@@ -1,0 +1,61 @@
+# ---------- Site identity ----------
+title: LearnSilicon
+tagline: Learn. Design. Build.
+description: >-
+  LearnSilicon publishes clear, practical articles on VLSI design,
+  digital and analog electronics, Verilog, semiconductors and technology news.
+author:
+  name: Sachin Sharma
+  url: https://onsachinsharma.github.io
+lang: en
+logo: /assets/img/icon-512.png
+
+# ---------- URLs ----------
+# Custom domain (CNAME file contains learnsilicon.com).
+# Before the domain is set up, the site still works at <user>.github.io/<repo>/ if you
+# temporarily set url to "https://onsachinsharma.github.io" and baseurl to "/<repo>".
+url: "https://onsachinsharma.github.io"
+baseurl: "/learnsilicon"
+
+# ---------- Monetisation & analytics (leave empty until approved) ----------
+adsense_client: ""        # e.g. "ca-pub-1234567890123456"
+adsense_slot_in_article: ""   # ad unit ID for the in-article slot
+adsense_slot_sidebar: ""      # ad unit ID for the end-of-post slot
+google_analytics: ""      # e.g. "G-XXXXXXXXXX"
+
+# ---------- Social ----------
+social:
+  github: OnSachinSharma
+  linkedin: ""
+  twitter: ""
+
+# ---------- Categories shown in the nav / home ----------
+nav_categories:
+  - { slug: vlsi, name: VLSI }
+  - { slug: electronics, name: Electronics }
+  - { slug: tech-news, name: Tech News }
+
+# ---------- Build ----------
+permalink: /:categories/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  math_engine: mathjax   # emits \( \) / \[ \] which KaTeX renders client-side
+  syntax_highlighter: rouge
+  hard_wrap: false
+paginate: false
+excerpt_separator: "<!--more-->"
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/img/og-image.png }
+  - scope: { path: "", type: posts }
+    values: { layout: post, math: false, comments: false }
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github]

@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% assign cat = page.categories | first %}
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-header">
+    <div class="card-meta">
+      {% for c in site.nav_categories %}{% if c.slug == cat %}<a class="pill" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endif %}{% endfor %}
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span>· {% include read-time.html content=content %}</span>
+    </div>
+    <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <div class="post-body prose" itemprop="articleBody">
+    {% assign parts = content | split: "<!--ad-->" %}
+    {% if parts.size > 1 %}
+      {{ parts[0] }}{% include ad.html slot=site.adsense_slot_in_article %}{{ parts[1] }}
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </div>
+
+  {% if page.tags.size > 0 %}
+  <p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>
+  {% endif %}
+
+  {% include ad.html slot=site.adsense_slot_sidebar %}
+
+  <footer class="author-box">
+    <img src="{{ '/assets/img/author.svg' | relative_url }}" alt="" width="56" height="56">
+    <div>
+      <strong>{{ site.author.name }}</strong>
+      <p>VLSI researcher at IIT Jammu. Writes about chip design, electronics and the technology around them. <a href="{{ site.author.url }}">More about me →</a></p>
+    </div>
+  </footer>
+
+  {% assign related = site.categories[cat] | where_exp: "p", "p.url != page.url" %}
+  {% if related.size > 0 %}
+  <section class="related">
+    <h2>More in this category</h2>
+    <ul>{% for p in related limit:3 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</article>

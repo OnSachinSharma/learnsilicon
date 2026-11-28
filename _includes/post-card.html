@@ -1,0 +1,11 @@
+{% assign p = include.post %}
+<article class="card">
+  <div class="card-meta">
+    {% assign cat = p.categories | first %}
+    {% for c in site.nav_categories %}{% if c.slug == cat %}<a class="pill" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endif %}{% endfor %}
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
+    <span>· {% include read-time.html content=p.content %}</span>
+  </div>
+  <h2 class="card-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+  <p class="card-excerpt">{{ p.description | default: p.excerpt | strip_html | truncatewords: 30 }}</p>
+</article>

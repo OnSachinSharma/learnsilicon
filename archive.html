@@ -1,0 +1,12 @@
+---
+layout: default
+title: Archive
+permalink: /archive/
+description: Every article published on LearnSilicon.
+---
+<header class="section-head"><p class="eyebrow">Archive</p><h1>All articles</h1><p class="lede">{{ site.posts.size }} articles and counting.</p></header>
+{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for y in years %}
+<h2 class="archive-year">{{ y.name }}</h2>
+<ul class="archive-list">{% for p in y.items %}<li><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d" }}</time><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{% endfor %}

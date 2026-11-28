@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="LearnSilicon home">
+      <img class="logo logo-light" src="{{ '/assets/img/logo-light.svg' | relative_url }}" alt="LearnSilicon" width="160" height="34">
+      <img class="logo logo-dark" src="{{ '/assets/img/logo-dark.svg' | relative_url }}" alt="" width="160" height="34">
+    </a>
+    <nav class="nav" aria-label="Main">
+      {% for c in site.nav_categories %}<a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}"{% if page.url contains c.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+      <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>

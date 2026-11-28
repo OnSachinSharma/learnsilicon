@@ -1,0 +1,29 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <p class="eyebrow">Learn chip design, one concept at a time</p>
+  <h1>{{ site.tagline }}</h1>
+  <p class="lede">Clear, practical tutorials on VLSI, Verilog and electronics, plus short takes on the semiconductor news that matters.</p>
+</section>
+
+{% assign featured = site.posts | where: "featured", true | first %}
+{% if featured %}
+<section class="featured">
+  <p class="eyebrow">Featured</p>
+  <h2><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h2>
+  <p>{{ featured.description | default: featured.excerpt | strip_html | truncatewords: 40 }}</p>
+  <a class="more" href="{{ featured.url | relative_url }}">Read the article →</a>
+</section>
+{% endif %}
+
+<section>
+  <div class="section-row">
+    <h2 class="section-title">Latest articles</h2>
+    <div class="chips">{% for c in site.nav_categories %}<a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endfor %}</div>
+  </div>
+  <div class="list">
+    {% for p in site.posts limit:10 %}{% include post-card.html post=p %}{% endfor %}
+  </div>
+</section>
