@@ -14,8 +14,8 @@ logo: /assets/img/icon-512.png
 # Custom domain (CNAME file contains learnsilicon.com).
 # Before the domain is set up, the site still works at <user>.github.io/<repo>/ if you
 # temporarily set url to "https://onsachinsharma.github.io" and baseurl to "/<repo>".
-url: "https://onsachinsharma.github.io"
-baseurl: "/learnsilicon"
+url: "https://learnsilicon.com"
+baseurl: ""
 
 # ---------- Monetisation & analytics (leave empty until approved) ----------
 adsense_client: ""        # e.g. "ca-pub-1234567890123456"
@@ -44,7 +44,6 @@ kramdown:
   math_engine: mathjax   # emits \( \) / \[ \] which KaTeX renders client-side
   syntax_highlighter: rouge
   hard_wrap: false
-paginate: false
 excerpt_separator: "<!--more-->"
 
 plugins:
