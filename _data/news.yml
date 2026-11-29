@@ -1,6 +1,90 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 - date: 2026-11-20
   region: Global
+  title: "Intel Foundry reportedly lands its first outside customer for 18A-P"
+  summary: "Intel executives say the foundry business has signed its first external customer for 18A-P, the performance version of its 18A process. The customer has not been named and no production date has been given, so treat this as an early signal rather than a confirmed ramp."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
+- date: 2026-11-20
+  region: Global
+  title: "US rule targets remote access to advanced AI compute"
+  summary: "The US Commerce Department issued a rule covering remote access to advanced American AI computing through data centres abroad, and added licence requirements that affect Singapore, Malaysia, Thailand, Indonesia and Brazil. Separately released US data show licence requests for 3.4 million Nvidia and AMD AI chips for China, of which more than 879,000 were approved."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
+- date: 2026-11-20
+  region: Global
+  title: "Nvidia widens packaging and substrate deals; SPIL to triple CoWoS-class capacity"
+  summary: "Nvidia expanded supply agreements with Amkor, Samsung Electro-Mechanics, SPIL, TSMC and others for substrates, advanced packaging and wafers. SPIL signed a multibillion-dollar deal to triple its advanced packaging capacity in Taiwan by mid-2029, a sign that packaging, not just wafers, is now the bottleneck for AI chips."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
+- date: 2026-11-20
+  region: Global
+  title: "JEDEC previews DDR6 memory"
+  summary: "JEDEC shared an early look at DDR6: higher data rates, a wider bus, a pseudo-channel architecture, optimisations for stacked dies and low-power modes for data centres. The specification is still a draft and details may change before release."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
+- date: 2026-11-20
+  region: Global
+  title: "EU says more than 20 Chips Act projects are now approved"
+  summary: "The European Commission says over 20 semiconductor projects have been approved under the EU Chips Act, adding up to more than €33 billion of public and private investment in European chip supply."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
+- date: 2026-11-18
+  region: Global
+  title: "Microsoft picks Intel's EMIB packaging for Azure custom chips"
+  summary: "Microsoft is the first company to announce it will use Intel Foundry's EMIB advanced packaging for its own Azure silicon. The multi-year deal also covers supply of next-generation Xeon server CPUs (Diamond Rapids) and joint work on CXL memory and confidential computing."
+  source: "Intel Newsroom"
+  url: "https://www.intel.com/content/www/us/en/newsroom/news/corporate/microsoft-azure-infrastructure-collaboration.html"
+- date: 2026-11-17
+  region: Global
+  title: "Nvidia posts $115.8 billion quarter as AI data-centre demand doubles"
+  summary: "Nvidia reported third-quarter fiscal 2027 revenue of $115.8 billion, up 103% year on year, with data-centre revenue of $107.6 billion. It guided to about $130 billion next quarter and assumes no data-centre compute revenue from China."
+  source: "NVIDIA Newsroom"
+  url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+- date: 2026-11-17
+  region: Global
+  title: "Siemens to buy Breker, adding SoC verification to its EDA tools"
+  summary: "Siemens agreed to acquire Breker Verification Systems, whose test-suite synthesis and system-level verification tools help find bugs in complex SoCs. The deal is expected to close in December 2026. Together with its planned purchase of debug-tools maker Lauterbach, it shows how much weight EDA vendors now put on verification, one of the biggest job areas for VLSI engineers."
+  source: "Siemens"
+  url: "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/"
+- date: 2026-11-13
+  region: India
+  title: "Paras Semiconductors and BroadPak plan an OSAT unit in Madhya Pradesh"
+  summary: "Paras Semiconductors and US-based BroadPak are partnering on an advanced-packaging OSAT facility in Madhya Pradesh, adding to the growing list of chip assembly and test projects outside Gujarat."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-164/"
+- date: 2026-11-13
+  region: Global
+  title: "UCIe 4.0 extends the chiplet standard to whole on-package systems"
+  summary: "The UCIe Consortium released version 4.0 of its chiplet interconnect specification. It moves beyond die-to-die links to systems of many chiplets in one package, and adds an on-package memory link between SoCs and memory logic chiplets."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-164/"
+- date: 2026-11-12
+  region: India
+  title: "Vishay and Kaynes sign term sheet for a chip back-end joint venture"
+  summary: "Vishay Intertechnology signed a binding term sheet to invest $56.4 million for a 49% stake in a Kaynes Technology subsidiary. The venture would do wafer processing, assembly, test and packaging for Vishay and possibly other customers, and plans to apply for support under India Semiconductor Mission 2.0. Definitive agreements and approvals are still pending."
+  source: "Vishay (SEC 8-K filing)"
+  url: "https://ir.vishay.com/static-files/c6393fdf-9329-4ce1-81d6-7074b9a4e95c"
+- date: 2026-11-11
+  region: India
+  title: "Qualcomm reportedly begins layoffs in India"
+  summary: "The Tribune reports, citing unnamed sources, that Qualcomm has started a phased round of job cuts in India beginning in Bengaluru, with around 1,000 roles possibly affected as part of a global restructuring. Qualcomm has not given an on-record figure for India."
+  source: "The Tribune"
+  url: "https://www.tribuneindia.com/news/business/semiconductor-firm-qualcomm-begins-layoffs-in-india-around-1000-jobs-may-be-at-risk/"
+- date: 2026-11-10
+  region: Global
+  title: "Infineon makes working power chips on 300 mm silicon carbide wafers"
+  summary: "Infineon says it has processed the first 300 mm silicon carbide (SiC) wafers into working power devices at its Villach fab in Austria, using existing silicon equipment. A 300 mm wafer holds about 2.3 times as many chips as a 200 mm one, which could cut the cost of SiC used in EVs and power supplies."
+  source: "electrive"
+  url: "https://www.electrive.com/2026/11/10/infineon-processes-sic-on-300-mm-wafers-for-the-first-time/"
+- date: 2026-11-06
+  region: India
+  title: "Semicon 2.0 application portal opens; 12 more ECMS projects cleared"
+  summary: "MeitY opened the Semicon 2.0 portal for applications on chip-making equipment and materials, new fabs, and ATMP/OSAT units. It also approved 12 projects under the Electronics Components Manufacturing Scheme worth ₹7,503 crore of investment and about 7,100 direct jobs across seven states. ECMS now totals 118 approved applications and ₹77,051 crore of expected investment."
+  source: "PIB"
+  url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&reg=48&lang=2"
+- date: 2026-11-20
+  region: Global
   title: "TSMC and Samsung pause some chip shipments to China under new US export rules"
   summary: "New US Bureau of Industry and Security rules, effective 19 November, require licences for chips made with US technology and sold to Chinese customers, and remove an exemption that covered some advanced chips. TSMC and Samsung have reportedly paused certain shipments while they apply for licences."
   source: "Seoul Economic Daily"
