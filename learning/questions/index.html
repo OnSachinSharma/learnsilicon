@@ -14,7 +14,7 @@ permalink: /learning/questions/
   {% for r in site.data.qbank_roles %}
   {% if r.live %}
   <a class="learn-card course-card" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}">
-    <p class="eyebrow">100 questions · Free</p><h3>{{ r.title }}</h3><p>{{ r.blurb }}</p><span class="more">Start practising →</span>
+    <p class="eyebrow">100 questions · Free PDF</p><h3>{{ r.title }}</h3><p>{{ r.blurb }}</p><span class="more">Start practising →</span>
   </a>
   {% else %}
   <div class="learn-card learn-card-soon"><p class="eyebrow">Coming next</p><h3>{{ r.title }}</h3><p>{{ r.blurb }}</p><span class="soon-badge">Coming soon</span></div>

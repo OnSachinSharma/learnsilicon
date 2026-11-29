@@ -36,7 +36,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
   <div class="section-row"><h2 class="section-title">Interview question banks</h2><a class="tag-free" href="{{ '/learning/questions/' | relative_url }}">100 free per role →</a></div>
   <div class="qb-roles">
     {% for r in site.data.qbank_roles %}
-    {% if r.live %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>100 questions · Free</em></a>
+    {% if r.live %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>100 questions · Free PDF</em></a>
     {% else %}<div class="qb-role is-soon"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>Coming soon</em></div>{% endif %}
     {% endfor %}
   </div>
