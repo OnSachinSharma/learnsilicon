@@ -3,7 +3,6 @@ title: "The ASIC Design Flow, From RTL to GDSII: A Map for Beginners"
 description: "A step-by-step tour of how a digital chip goes from Verilog to a layout file the foundry can manufacture: specification, RTL, verification, synthesis, physical design and sign-off."
 categories: [vlsi]
 tags: [asic-flow, synthesis, physical-design, sta, sign-off]
-featured: true
 ---
 
 Ask ten VLSI engineers what they do and you might get ten different answers: verification, synthesis, place and route, timing, DFT, physical verification. They all work on one pipeline, the **ASIC design flow**, which turns an idea into a file a foundry can manufacture. This article is a map of that pipeline. Each stage deserves its own deep dive, and we'll link to them as they're published.

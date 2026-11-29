@@ -62,4 +62,4 @@ Then open http://localhost:4000/
 - `contact.md`: your public email.
 - `_config.yml`: social links (LinkedIn, X).
 - Logo files are in `assets/img/` (logo-light.svg, logo-dark.svg, favicon.svg, og-image.png).
-- `assets/img/author.svg`: replace with your photo (e.g. `author.jpg`, then update `_layouts/post.html`).
+- The post footer shows a LearnSilicon box; edit it in `_layouts/post.html`.

@@ -5,8 +5,8 @@ description: >-
   LearnSilicon publishes clear, practical articles on VLSI design,
   digital and analog electronics, Verilog, semiconductors and technology news.
 author:
-  name: Sachin Sharma
-  url: https://onsachinsharma.github.io
+  name: LearnSilicon
+  url: https://learnsilicon.com
 lang: en
 logo: /assets/img/icon-512.png
 
@@ -25,8 +25,8 @@ google_analytics: ""      # e.g. "G-XXXXXXXXXX"
 
 # ---------- Social ----------
 social:
-  github: OnSachinSharma
-  linkedin: "https://www.linkedin.com/in/sachin-sharma-ln/"
+  github: ""
+  linkedin: ""
   twitter: ""
 
 # ---------- Categories shown in the nav / home ----------
