@@ -21,8 +21,8 @@ baseurl: ""
 adsense_client: ""        # e.g. "ca-pub-1234567890123456"
 adsense_slot_in_article: ""   # ad unit ID for the in-article slot
 adsense_slot_sidebar: ""      # ad unit ID for the end-of-post slot
-google_analytics: ""      # (unused) legacy GA4 measurement ID slot
-google_tag: "GTM-5Q7LKMG7"   # Google tag from Analytics > Set up a Google tag      # e.g. "G-XXXXXXXXXX"
+google_analytics: "G-0TQ665ZTCM"   # GA4 measurement ID (learnsilicon.com)
+google_tag: ""   # optional Google Tag Manager container ID (not used now)
 
 # ---------- Social ----------
 social:
