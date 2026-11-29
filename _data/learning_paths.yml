@@ -5,28 +5,28 @@
   level: Start here
   pages: 8
   description: The chip industry map, the five main job tracks, a six-month plan, a project ladder and an interview checklist.
-  exclusive: "A 19-page visual workbook: career mind maps for six tracks, a skill radar, a track chooser, a 24-week road map, 12 projects drawn as diagrams, resume and GitHub anatomy, and model answers you can see."
+  exclusive: "The complete career guide, 31 pages in 12 chapters: how the chip industry is organised, what each VLSI role does every day, the skills and tools each role needs, six-month plans for six tracks, portfolio projects, a resume formula with examples, the interview rounds, higher studies and programmes, and how careers grow. Includes readiness checklists and cited sources."
 - slug: rtl-to-gdsii
   title: "RTL to GDSII: How a Chip Is Made"
   level: Beginner
   pages: 9
   description: All 12 steps from Verilog code to a layout ready for the fab, from synthesis and floorplanning to routing and signoff, drawn step by step.
-  exclusive: "A 16-page visual workbook: the whole flow as mind maps and diagrams, files and tools at each stage, synthesis, STA, floorplan, CTS, routing and signoff drawn, common failures and fixes, a tape-out checklist and a free hands-on lab."
+  exclusive: "The complete course, 49 pages in 13 chapters: one 4-bit counter followed from specification to GDSII, covering Verilog, testbenches, synthesis and SDC, STA with worked slack numbers, DFT, floorplan and power, placement, CTS, routing, sign-off, CDC, resets and low power, and a hands-on open-source lab. Includes practice problems with solutions, interview questions, a glossary and references."
 - slug: vlsi-tools
   title: "VLSI Tools: Which Tool for Which Job"
   level: Beginner
   pages: 8
   description: Every EDA tool family, grouped by the question it answers, with the industry tools and a free tool to practise on for each.
-  exclusive: "A 16-page visual workbook: a free toolkit setup, Linux, Git, Make, Tcl and Python for chip work, an annotated Yosys script, timing report and SDC, a first SPICE deck, and an 8-week tools plan."
+  exclusive: "The complete course, 34 pages in 9 chapters: Linux, Tcl, Python, Make and Git for chip work, then simulators, synthesis, STA, place and route, physical verification and analog tools. Each stage shows real commands for an open-source tool next to its industry equivalent, plus an install guide. Includes practice problems with solutions, interview questions and references."
 - slug: layout-basics
   title: "Layout: From Transistors to Polygons"
   level: Beginner
   pages: 8
   description: Layers, a CMOS inverter drawn as layout and in cross-section, standard cells, design rules, analog matching and layout checks.
-  exclusive: "A 15-page visual workbook: layers, stick diagrams, standard cells, matching patterns, parasitics, latch-up, ESD, antenna and DRC rules drawn, LVS debugging, analog floorplanning, interview answers and a checklist."
+  exclusive: "The complete course, 83 pages in 14 chapters: process and layers, SKY130 design rules with real values, device layout, matching and common centroid, current mirrors and op-amp layout, routing, EM and IR with worked numbers, latch-up, isolation, reliability, verification, standard cells, floorplanning and hands-on labs. Includes 62 practice problems with solutions, interview questions and 15 references."
 - slug: analog-design-flow
   title: The Analog Design Flow
   level: Beginner to intermediate
   pages: 8
   description: From spec sheet to silicon with a two-stage op-amp, covering hand calculations, the four key simulations, corners, Monte Carlo and post-layout effects.
-  exclusive: "A 15-page visual workbook: the analog design loop, specs as numbers, the MOSFET and gm/ID on one page, amplifiers, mirrors, a two-stage op-amp sized with numbers, corners and Monte Carlo, noise, bandgap, LDO and interview answers."
+  exclusive: "The complete course, 35 pages in 11 chapters: MOSFET models and gm/ID sizing, single-stage amplifiers, mirrors and a bandgap, then a 5-transistor OTA and a two-stage Miller op-amp designed from spec with every number checked. Also covers noise and mismatch, testbenches, corners and Monte Carlo, layout hand-off, other key blocks and a SKY130 lab. Includes practice problems with solutions, interview questions and references."

@@ -1,7 +1,7 @@
 title: RTL Design
 role: RTL / Front-end Design Engineer
 description: The 100 questions that come up most in RTL design interviews, from digital basics and Verilog to timing, clock domain crossing and micro-architecture. Each one has a short, interview-ready answer.
-exclusive: "A visual interview kit: a one-page mind map of every topic, six cheat sheets, answers drawn as diagrams (synchronizer, clock gating, pipelining), 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
+exclusive: "An in-depth interview kit in 6 chapters with model answers that explain why: Verilog and SystemVerilog, building blocks, FSMs, timing, clock domain crossing and resets, and micro-architecture and low power. Includes worked numericals, answers drawn as diagrams (the synchroniser, clock gating and pipelining), trap questions, a 4-week plan, an interview-day checklist and cited references."
 sections:
 - name: Digital fundamentals
   qs:
