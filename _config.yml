@@ -34,6 +34,7 @@ nav_categories:
   - { slug: vlsi, name: VLSI }
   - { slug: electronics, name: Electronics }
   - { slug: industry, name: Industry }
+  - { slug: careers, name: Careers & AI }
 
 # ---------- Build ----------
 permalink: /:categories/:title/

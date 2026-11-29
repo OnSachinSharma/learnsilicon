@@ -11,7 +11,7 @@ free:
   - title: "The semiconductor industry"
     level: "For everyone"
     description: "Why chips matter, how the industry is changing, and what it means for India."
-    posts: [why-silicon-matters-for-india, what-are-chiplets]
+    posts: [why-silicon-matters-for-india, what-are-chiplets, vlsi-chip-design-jobs]
 
 # Paid courses: placeholders until launch.
 paid:

@@ -4,4 +4,4 @@
 - { tag: analog,        name: "Analog IC design",       blurb: "References, regulators, amplifiers." }
 - { tag: low-power,     name: "Low-power design",       blurb: "Microwatt circuits for long battery life." }
 - { tag: india,         name: "India semiconductors",   blurb: "ISM, fabs, OSATs and design talent." }
-- { tag: chiplets,      name: "Chiplets & packaging",   blurb: "Why big chips are breaking up." }
+- { tag: careers,       name: "Careers & jobs",         blurb: "VLSI roles, skills and the AI shift." }
