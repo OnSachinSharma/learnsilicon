@@ -1,0 +1,23 @@
+---
+layout: default
+title: VLSI Interview Question Banks
+description: Free VLSI interview question banks by job role, 100 questions with answers for each role, plus Exclusive PDFs with hundreds more.
+permalink: /learning/questions/
+---
+<a class="course-back" href="{{ '/learning/' | relative_url }}">← All learning</a>
+<header class="section-head">
+  <p class="eyebrow">Question banks</p>
+  <h1>Interview questions by role</h1>
+  <p class="lede">Pick the job you are preparing for. Every role gets 100 questions with answers, free. <span class="ex-badge">★ Exclusive</span> PDFs add hundreds more with detailed solutions.</p>
+</header>
+<div class="learn-grid">
+  {% for r in site.data.qbank_roles %}
+  {% if r.live %}
+  <a class="learn-card course-card" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}">
+    <p class="eyebrow">100 questions · Free</p><h3>{{ r.title }}</h3><p>{{ r.blurb }}</p><span class="more">Start practising →</span>
+  </a>
+  {% else %}
+  <div class="learn-card learn-card-soon"><p class="eyebrow">Coming next</p><h3>{{ r.title }}</h3><p>{{ r.blurb }}</p><span class="soon-badge">Coming soon</span></div>
+  {% endif %}
+  {% endfor %}
+</div>

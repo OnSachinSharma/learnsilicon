@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% assign b = site.data.qbank[page.bank] %}
+<div class="qb">
+  <a class="course-back" href="{{ '/learning/questions/' | relative_url }}">← All question banks</a>
+  <header class="section-head">
+    <p class="eyebrow">Question bank · {{ b.role }}</p>
+    <h1>{{ b.title }} interview questions</h1>
+    <p class="lede">{{ b.description }}</p>
+    <p class="qb-meta"><span class="tag-free">100 questions free</span> <button class="btn btn-ghost qb-toggle" type="button" data-open="0">Show all answers</button></p>
+  </header>
+  <nav class="qb-topics" aria-label="Topics">{% for s in b.sections %}<a href="#t{{ forloop.index }}">{{ s.name }} <span>{{ s.qs.size }}</span></a>{% endfor %}</nav>
+  {% assign n = 0 %}
+  {% for s in b.sections %}
+  <section class="qb-sec" id="t{{ forloop.index }}">
+    <h2>{{ s.name }}</h2>
+    {% for item in s.qs %}{% assign n = n | plus: 1 %}
+    <details class="qb-q" id="q{{ n }}">
+      <summary><span class="qb-n">{{ n }}</span><span class="qb-text">{{ item.q | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></summary>
+      <div class="qb-a">{{ item.a | markdownify }}</div>
+    </details>
+    {% endfor %}
+    {% if forloop.index == 3 %}<!--ad-->{% endif %}
+  </section>
+  {% endfor %}
+  <aside class="exclusive">
+    <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>{{ b.title }} Exclusive question bank (PDF)</strong></div>
+    <p style="margin:0 0 14px">{{ b.exclusive }}</p>
+    {% if site.exclusive_buy_url != "" %}<a class="btn ex-btn" href="{{ site.exclusive_buy_url }}" target="_blank" rel="noopener">Get the Exclusive PDF</a>
+    {% else %}<span class="btn ex-btn is-soon" aria-disabled="true">Exclusive PDF coming soon</span>{% endif %}
+    <p class="ex-note">The 100 questions above are free, always.</p>
+  </aside>
+</div>
+<script>
+document.querySelector('.qb-toggle').addEventListener('click',function(){var o=this.dataset.open==='1';document.querySelectorAll('.qb-q').forEach(function(d){d.open=!o});this.dataset.open=o?'0':'1';this.textContent=o?'Show all answers':'Hide all answers';});
+</script>

@@ -1,0 +1,217 @@
+title: RTL Design
+role: RTL / Front-end Design Engineer
+description: The 100 questions that come up most in RTL design interviews, from digital basics and Verilog to timing, clock domain crossing and micro-architecture. Each one has a short, interview-ready answer.
+exclusive: 300+ more RTL questions with detailed answers, waveforms and code, real interview rounds from product and service companies, and 20 whiteboard design problems solved step by step.
+sections:
+- name: Digital fundamentals
+  qs:
+  - q: What is the difference between combinational and sequential logic?
+    a: Combinational logic outputs depend only on the current inputs (gates, muxes, adders). Sequential logic outputs also depend on stored state, held in flip-flops or latches, so it has memory and usually a clock.
+  - q: Why are NAND and NOR called universal gates?
+    a: Any Boolean function can be built using only NAND gates, or only NOR gates. For example, a NAND with both inputs tied together is an inverter, and an inverter after a NAND gives AND.
+  - q: How do you build a 2:1 mux using only NAND gates?
+    a: "`y = (a & ~s) | (b & s)`. Use one NAND as an inverter for `s`, two NANDs for `NAND(a, ~s)` and `NAND(b, s)`, and a final NAND of those two outputs. That is four NAND gates in total."
+  - q: Implement an XOR gate with a 2:1 mux.
+    a: Use `a` as the select. When `a = 0` the output is `b`; when `a = 1` the output is `~b`. So connect `b` to input 0 and `~b` to input 1.
+  - q: What is the difference between a latch and a flip-flop?
+    a: A latch is level-sensitive. It is transparent while its enable is active, so the output follows the input. A flip-flop is edge-triggered and samples the input only at a clock edge. Most synchronous designs use flip-flops because their timing is easier to analyse.
+  - q: How is a D flip-flop built from latches?
+    a: Put two D latches in series in a master-slave arrangement. The master is transparent when the clock is low and the slave when it is high, so data passes through only on the rising edge.
+  - q: What are setup time and hold time?
+    a: Setup time is how long data must be stable before the active clock edge. Hold time is how long it must stay stable after the edge. Violating either can make the flip-flop go metastable or capture the wrong value.
+  - q: What is metastability?
+    a: A flip-flop enters a state between 0 and 1 when its input changes inside the setup and hold window. It eventually resolves to either value, but the time this takes is unbounded in theory. That is why asynchronous inputs need synchronizers.
+  - q: What is a glitch (hazard) in combinational logic?
+    a: A glitch is a short unwanted pulse on an output caused by different path delays when inputs change. A static-1 hazard is when an output that should stay 1 briefly drops to 0. Glitches matter on clocks, resets and asynchronous signals, but not on data sampled by flip-flops after it settles.
+  - q: How many flip-flops does a mod-N counter need?
+    a: "`ceil(log2(N))` flip-flops. For example, a mod-10 (decade) counter needs 4."
+  - q: What is the difference between a ripple counter and a synchronous counter?
+    a: In a ripple counter each flip-flop is clocked by the previous stage's output, so delays add up and outputs change at different times. In a synchronous counter all flip-flops share one clock, so all outputs update together. Synchronous counters are preferred in ASIC design.
+  - q: What is a Johnson counter, and how many states does it have?
+    a: A Johnson counter is a shift register whose inverted last output feeds back to the first stage. With n flip-flops it cycles through 2n states, and each state differs from the next by one bit.
+  - q: Why is Gray code used?
+    a: Only one bit changes between successive values. This makes Gray code safe for passing multi-bit counters, such as FIFO pointers, across clock domains, because a sampled value is either the old one or the new one.
+  - q: Convert binary to Gray code and back.
+    a: "Binary to Gray is `g = b ^ (b >> 1)`. Gray to binary: the MSB is the same, then each lower bit is `b[i] = b[i+1] ^ g[i]`, computed from the MSB down."
+  - q: What is the difference between a Moore and a Mealy machine?
+    a: In a Moore machine the outputs depend only on the current state. In a Mealy machine they depend on the state and the current inputs. Mealy machines often need fewer states and react one cycle earlier, but their outputs can glitch with the inputs.
+- name: Verilog language
+  qs:
+  - q: What is the difference between blocking (=) and non-blocking (<=) assignments?
+    a: A blocking assignment updates the variable immediately, before the next statement runs. A non-blocking assignment schedules the update for the end of the time step, so every right-hand side is read first. Use `<=` for sequential logic and `=` for combinational logic.
+  - q: What happens if you use blocking assignments in a shift register?
+    a: "Writing `b = a; c = b;` inside a clocked block makes `c` get the new value of `b` in the same cycle, so it synthesises to one flip-flop's worth of delay instead of two. Writing `b <= a; c <= b;` gives a proper two-stage shift register."
+  - q: What is the difference between wire and reg?
+    a: A `wire` is a net, driven continuously by an `assign` or a module output. A `reg` is a variable assigned inside `always` or `initial` blocks. A `reg` does not always become a hardware register; it becomes combinational logic if it is assigned in a combinational block.
+  - q: What is the difference between `==` and `===`?
+    a: "`==` is logical equality. It returns `x` if either operand has `x` or `z` bits. `===` is case equality: it compares `x` and `z` literally and always returns 0 or 1. `===` is for testbenches and is not synthesisable."
+  - q: What causes an unintended latch in RTL?
+    a: A combinational `always` block where some output is not assigned on every path, for example an `if` without an `else` or a `case` without a `default`. The tool must hold the old value, so it infers a latch. Fix it with default assignments at the top of the block.
+  - q: "What is the difference between `always @(*)` and listing signals in the sensitivity list?"
+    a: "`@(*)` automatically includes every signal read in the block. A hand-written list can miss a signal, which makes simulation differ from synthesis. SystemVerilog's `always_comb` is even better, because tools also check that it is truly combinational."
+  - q: What is the difference between a task and a function?
+    a: A function returns a value, executes in zero simulation time, and cannot contain delays or event controls. A task can have delays, waits and multiple outputs, and does not return a value. Both can be synthesisable if they have no timing controls.
+  - q: What is the difference between `parameter` and `localparam`?
+    a: A `parameter` can be overridden when the module is instantiated. A `localparam` is a constant that cannot be overridden, used for values derived inside the module.
+  - q: What does a `generate` block do?
+    a: It creates hardware structures at elaboration time, such as replicating instances in a `for` loop or choosing between implementations with `if` based on parameters. The loop variable must be a `genvar`.
+  - q: What is the difference between `casex` and `casez`?
+    a: "`casez` treats `z` and `?` as don't-cares. `casex` also treats `x` as a don't-care, which can hide `x` bugs in simulation. Prefer `casez`, or `case inside` in SystemVerilog."
+  - q: What do `full_case` and `parallel_case` mean, and why are they risky?
+    a: They are synthesis directives telling the tool that all cases are covered, or that only one case can match. The simulator ignores them, so they can create mismatches between simulation and the synthesised netlist. Use a proper `default` and `unique` or `priority` in SystemVerilog instead.
+  - q: How do you write a synchronous reset and an asynchronous reset flip-flop?
+    a: "Synchronous: `always @(posedge clk) if (rst) q <= 0; else q <= d;`. Asynchronous: `always @(posedge clk or posedge rst) if (rst) q <= 0; else q <= d;`. The asynchronous version has the reset in the sensitivity list."
+  - q: Which Verilog constructs are not synthesisable?
+    a: "Delays such as `#10`, `initial` blocks in most ASIC flows, `$display` and other system tasks, `===`, `wait`, `forever` without a clock, and real numbers. File I/O and `force`/`release` are also simulation-only."
+  - q: "What does the `` `timescale `` directive do?"
+    a: "`` `timescale 1ns/1ps `` sets the time unit for delays (1 ns) and the precision for rounding (1 ps) in the files that follow it. Mismatched timescales across files are a common source of simulation surprises."
+  - q: What is the difference between `$display`, `$monitor` and `$strobe`?
+    a: "`$display` prints once, immediately. `$strobe` prints once at the end of the time step, after non-blocking updates. `$monitor` prints every time one of its arguments changes."
+  - q: What is a race condition in Verilog?
+    a: Two processes read and write the same variable in the same time step, and the result depends on which one the simulator runs first. Using non-blocking assignments for clocked logic removes most races.
+  - q: How does a `for` loop synthesise?
+    a: It is unrolled at compile time into parallel hardware. The number of iterations must be fixed at elaboration. It does not become a sequential loop over clock cycles.
+  - q: What is the difference between signed and unsigned arithmetic in Verilog?
+    a: Values are unsigned by default. If any operand in an expression is unsigned, the whole expression is evaluated as unsigned, which can break comparisons and sign extension. Declare signals `signed` and use `$signed()` casts carefully.
+  - q: How are vectors of different widths handled in an assignment?
+    a: The shorter value is zero-extended (or sign-extended if signed), and a longer value is truncated from the MSB side, usually with only a lint warning. Width mismatches are a classic source of bugs, so lint for them.
+  - q: How do you model a tri-state bus?
+    a: "`assign bus = en ? data : 'bz;`. In ASICs, internal tri-states are usually avoided and replaced by muxes. Tri-states are used mainly at I/O pads."
+  - q: What is a `defparam` and why is it discouraged?
+    a: It overrides a parameter from anywhere in the hierarchy. It makes code hard to follow and is deprecated. Use `#(.PARAM(value))` at instantiation instead.
+  - q: What is the difference between `always_ff`, `always_comb` and `always_latch`?
+    a: These are SystemVerilog keywords that state your intent. The tool checks that `always_ff` has a clocked sensitivity list, that `always_comb` has no state, and that `always_latch` really is a latch, and it warns when the code does not match.
+  - q: What does the `logic` type in SystemVerilog replace?
+    a: "`logic` can be used where Verilog needed either `wire` or `reg`, as long as there is a single driver. It removes most wire-versus-reg confusion."
+  - q: What is the difference between `unique case` and `priority case`?
+    a: "`unique` tells the tool that exactly one item matches, so it can build parallel logic, and simulation warns if no item or more than one item matches. `priority` means items are checked in order and at least one matches, which gives priority logic."
+  - q: Write a parameterised synchronous counter with enable.
+    a: "`always @(posedge clk) if (rst) cnt <= '0; else if (en) cnt <= cnt + 1'b1;` with `cnt` declared as `[W-1:0]`, where `W` is a parameter."
+- name: Sequential logic and FSMs
+  qs:
+  - q: How do you design an FSM in RTL?
+    a: Use a state register in a clocked block, next-state logic in a combinational block with a default assignment, and output logic in either block. Define states with `localparam` or a SystemVerilog `enum`.
+  - q: Binary, one-hot or Gray state encoding, which one should you use?
+    a: Binary uses the fewest flip-flops. One-hot uses one flip-flop per state but has simple, fast next-state logic, so it is common in FPGAs and high-speed designs. Gray suits sequential state orders where only one bit should change.
+  - q: Design a sequence detector for 1011 with overlap.
+    a: "A Mealy machine needs states for the prefixes matched so far: S0 (none), S1 ('1'), S2 ('10') and S3 ('101'). On input 1 in S3, assert the output and go to S1, because the last '1' can start a new match. On input 0 in S3, go to S2, because '10' is a valid prefix."
+  - q: How do you detect a rising edge on a signal?
+    a: "Register the signal with `d <= sig` and compute `rise = sig & ~d`. If `sig` is asynchronous, synchronize it first."
+  - q: How do you design a clock divider by 2, by 3, and with 50% duty cycle?
+    a: Divide by 2 with a toggle flip-flop. Divide by 3 with a mod-3 counter, which gives a 33% duty cycle. For a 50% duty cycle with an odd divider, generate two divided clocks, one on the rising edge and one on the falling edge offset by half a cycle, and OR them.
+  - q: What is a shift register used for?
+    a: Serial-to-parallel and parallel-to-serial conversion, delays, LFSR-based pseudo-random number generation and CRC calculation. A shift register is a chain of flip-flops that share a clock.
+  - q: What is an LFSR?
+    a: A linear feedback shift register is a shift register whose input is an XOR of selected bits (taps). With a primitive polynomial it cycles through 2^n − 1 states. It is used for PRBS generation, scrambling, BIST and CRC.
+  - q: How do you design a debouncer for a push button?
+    a: Synchronize the input with two flip-flops, then count how long it stays at a new level. Only update the clean output after it has been stable for a few milliseconds.
+  - q: How do you build a pulse stretcher?
+    a: Load a counter when the short pulse arrives, and hold the output high until the counter reaches zero. This is often needed to pass a short pulse to a slower clock domain.
+  - q: What is a ring counter?
+    a: A shift register with its output fed straight back to its input and a single 1 circulating. With n flip-flops it has n states. Its decoding is trivial but it uses many flip-flops.
+  - q: What is a registered output and why is it preferred?
+    a: The output comes directly from a flip-flop instead of from combinational logic. It is glitch-free and has predictable timing at the block boundary, which makes integration and timing closure easier.
+  - q: How do you avoid FSM lock-up in illegal states?
+    a: Add a `default` in the next-state `case` that returns to a safe state such as IDLE. For one-hot or safety-critical designs, consider safe-FSM synthesis options.
+  - q: What is a handshake protocol?
+    a: A sender and a receiver exchange signals such as `valid` and `ready` (or `req` and `ack`) so that data moves only when both agree. A transfer happens on a clock edge where both `valid` and `ready` are high.
+  - q: In a valid/ready interface, what are the rules?
+    a: The source must not make `valid` depend combinationally on `ready`, and once `valid` is high it must keep the data stable until the transfer. The sink may assert `ready` before or after `valid`.
+  - q: What is a skid buffer?
+    a: A small two-entry buffer that registers the `ready` path in a valid/ready pipeline. It breaks long combinational `ready` chains without losing data when the downstream stage stalls.
+- name: Timing
+  qs:
+  - q: What is the setup time check equation?
+    a: "`Tclk ≥ Tclk-to-q + Tlogic + Tsetup − skew`, where skew is capture clock arrival minus launch clock arrival. If it fails, the path is too slow for the clock."
+  - q: What is the hold time check equation?
+    a: "`Tclk-to-q + Tlogic ≥ Thold + skew`. Hold does not depend on the clock period, so you cannot fix a hold violation by slowing the clock."
+  - q: What is slack?
+    a: Slack is required time minus arrival time. Positive slack means the path meets timing; negative slack is a violation. The worst negative slack (WNS) and total negative slack (TNS) summarise a design.
+  - q: What is clock skew, and is it always bad?
+    a: Skew is the difference in clock arrival times at two flip-flops. Positive skew (the capture clock is later) helps setup but hurts hold. Designers sometimes use it deliberately; this is called useful skew.
+  - q: What is clock jitter?
+    a: Jitter is cycle-to-cycle variation in when the clock edge arrives. It effectively shortens the available period, so it is modelled as clock uncertainty in timing analysis.
+  - q: How do you fix a setup violation?
+    a: Reduce the logic delay by restructuring, use faster or larger cells, pipeline the path, or reduce the load or wire length. As a last resort, lower the clock frequency.
+  - q: How do you fix a hold violation?
+    a: Add delay on the data path, usually buffers or delay cells, or reduce the clock skew. Hold is normally fixed after clock tree synthesis, when real clock skews are known.
+  - q: What is the maximum frequency of a circuit?
+    a: "`Fmax = 1 / (Tclk-to-q + Tlogic,max + Tsetup − skew)`, set by the worst setup path."
+  - q: What is a false path?
+    a: A timing path that exists in the netlist but can never be exercised functionally, or that does not need to meet timing, such as between asynchronous clock domains. It is declared with `set_false_path` so STA ignores it.
+  - q: What is a multicycle path?
+    a: A path that is allowed more than one clock cycle to settle, for example when its destination is enabled only every second cycle. It is declared with `set_multicycle_path`, and the hold check usually needs adjusting as well.
+  - q: What is pipelining, and what does it cost?
+    a: Pipelining inserts registers into a long path so that each stage has less logic, which raises the maximum frequency. It costs latency, extra flip-flops and power, plus control complexity for stalls and hazards.
+  - q: What is retiming?
+    a: Moving registers across combinational logic to balance stage delays without changing the circuit's function as seen from the outside. Synthesis tools can do this automatically.
+  - q: What is the difference between static timing analysis and timing simulation?
+    a: STA checks every path mathematically, without input vectors, so it is complete and fast. Timing (gate-level) simulation only checks the paths your test exercises, but it catches functional issues with real delays, such as reset problems.
+  - q: What is clock gating, and why is it used?
+    a: Clock gating turns off the clock to registers that are not changing, to save dynamic power. It is done with integrated clock gating (ICG) cells that use a latch to avoid glitches, never with a plain AND gate.
+  - q: Why can't you gate a clock with a simple AND gate?
+    a: If the enable changes while the clock is high, the output clock gets a glitch or a truncated pulse. An ICG cell latches the enable while the clock is low, so the gated clock is always clean.
+- name: Clock domain crossing and reset
+  qs:
+  - q: What is a clock domain crossing (CDC)?
+    a: Any path where data launched by one clock is captured by a flip-flop on a different, asynchronous clock. Without proper synchronization the capturing flip-flop can go metastable.
+  - q: How does a two-flop synchronizer work?
+    a: The first flip-flop may go metastable. The second samples it one cycle later, giving it a whole clock period to resolve, which makes the probability of failure extremely small. It only works for single-bit signals.
+  - q: Why can't you synchronize a multi-bit bus with a two-flop synchronizer on each bit?
+    a: Each bit may resolve on a different cycle, so the receiver can see a mix of old and new bits that was never sent. Use Gray code, a handshake, a mux-recirculation scheme or an asynchronous FIFO instead.
+  - q: What is MTBF in the context of synchronizers?
+    a: Mean time between failures, roughly `MTBF = e^(tr/τ) / (T0 · fclk · fdata)`, where `tr` is the resolution time allowed. Adding a third flip-flop increases `tr` and raises MTBF exponentially.
+  - q: How do you pass a single pulse from a fast clock to a slow clock?
+    a: Convert the pulse to a level by toggling a flip-flop in the source domain, synchronize the level with two flip-flops in the destination domain, then detect the edge with an XOR of the last two stages. Or stretch the pulse long enough to be sampled.
+  - q: What is an asynchronous FIFO and why does it use Gray pointers?
+    a: A FIFO with independent write and read clocks. The read and write pointers are converted to Gray code before being synchronized into the other domain, so only one bit changes at a time and a sampled pointer is always valid.
+  - q: How are full and empty detected in an asynchronous FIFO?
+    a: The pointers have one extra MSB. Empty is when the read pointer equals the synchronized write pointer. Full is when the write pointer equals the synchronized read pointer with the top two Gray bits inverted (for an n+1 bit Gray pointer).
+  - q: Why are synchronized flags in an async FIFO called pessimistic?
+    a: Each side sees the other's pointer a few cycles late. So the FIFO may report full or empty slightly longer than necessary, but never falsely report not-full or not-empty. That is safe.
+  - q: What is reset synchronization (asynchronous assert, synchronous de-assert)?
+    a: Reset is applied asynchronously so flip-flops reset even without a clock. It is released through a two-flop synchronizer so all flip-flops leave reset on the same clock edge, avoiding recovery and removal violations.
+  - q: What are recovery and removal time?
+    a: They are the setup and hold equivalents for an asynchronous reset release. The reset must be released at least the recovery time before a clock edge, and not within the removal time after it.
+  - q: Synchronous versus asynchronous reset, what are the trade-offs?
+    a: A synchronous reset needs a running clock and adds logic on the data path, but it is fully synchronous and filters glitches. An asynchronous reset works without a clock and keeps the data path clean, but its release must be synchronized and it is sensitive to glitches.
+  - q: What is reset domain crossing (RDC)?
+    a: A path between flip-flops that are reset by different, asynchronous resets. When one domain resets while the other runs, the receiving flip-flop can go metastable, so RDC checks look for these paths.
+  - q: What is a glitch-free clock mux?
+    a: A clock switch where each clock's enable passes through flip-flops clocked by that clock, with cross-coupled feedback. One clock is fully disabled before the other is enabled, so no runt pulses reach the output.
+  - q: Can a CDC path be checked by STA?
+    a: No. Between asynchronous clocks there is no fixed phase relationship, so STA paths are declared false or given max-delay constraints, and structural CDC tools check that the synchronization is correct.
+  - q: What is a quasi-static signal?
+    a: A signal, such as a configuration register, that changes rarely and only when the receiving logic is not using it. It can cross domains with simpler handling, but that assumption must be documented and verified.
+- name: Design techniques and micro-architecture
+  qs:
+  - q: How do you calculate the depth of a FIFO?
+    a: "Find the longest burst the writer can send and how much the reader can drain in that time. Depth ≥ burst − (burst / write rate) × read rate. For example, an 80-word burst written at 100 MHz and read at 80 MHz needs at least 80 − 64 = 16 entries, plus margin for synchronizer latency."
+  - q: Synchronous FIFO design, how do you generate full and empty?
+    a: Keep read and write pointers with one extra bit. Empty is when the pointers are fully equal. Full is when the lower bits are equal and the extra MSB differs. Alternatively, keep a count of entries.
+  - q: What is a round-robin arbiter?
+    a: An arbiter that gives each requester a turn in rotating priority. After a requester is granted, its priority becomes the lowest. It guarantees fairness with no starvation, unlike a fixed-priority arbiter.
+  - q: Design a fixed-priority arbiter for 4 requests.
+    a: "Grant the highest-priority request that is active: `gnt[0] = req[0]`, `gnt[1] = req[1] & ~req[0]`, and so on. A compact form is `gnt = req & ~(req - 1)`, which isolates the lowest set bit."
+  - q: How do you detect if a number is a power of two in hardware?
+    a: "`x != 0 && (x & (x - 1)) == 0`. Subtracting one clears the lowest set bit, so the AND is zero only if exactly one bit was set."
+  - q: How do you count the number of ones in a vector (popcount)?
+    a: Use a tree of adders that sums pairs of bits, then pairs of 2-bit sums, and so on. Its depth grows as log2(n), so it is faster than a chain of adders.
+  - q: What is a leading-zero counter used for?
+    a: It finds the position of the first 1 from the MSB. It is used in floating-point normalisation, priority encoders and divider logic, and is usually built as a tree.
+  - q: What are the main sources of power in CMOS, and how does RTL reduce them?
+    a: Dynamic power, roughly α·C·V²·f, plus short-circuit power and leakage. RTL reduces dynamic power with clock gating, operand isolation, avoiding unnecessary toggles and lower-activity encodings such as Gray.
+  - q: What is operand isolation?
+    a: Holding the inputs of a large block, such as a multiplier, at constant values when its result is not needed, so the block does not toggle and burn power.
+  - q: What is the difference between a ripple-carry adder and a carry-lookahead adder?
+    a: In a ripple-carry adder each bit waits for the carry from the previous bit, so delay grows linearly with width. A carry-lookahead adder computes carries in parallel from generate and propagate signals, so delay grows roughly as log(n) at the cost of more area.
+  - q: How do you implement a multiplication by a constant efficiently?
+    a: Use shifts and adds. For example, `x * 10 = (x << 3) + (x << 1)`. Synthesis does this automatically for constants, but it matters for area estimates and custom datapaths.
+  - q: What is the difference between a single-port and dual-port RAM?
+    a: A single-port RAM allows one read or write per cycle. A true dual-port RAM has two independent ports that can each read or write, possibly on different clocks. A simple dual-port RAM has one write port and one read port.
+  - q: What are pipeline hazards?
+    a: Structural hazards (two stages need the same resource), data hazards (an instruction needs a result that is not ready yet), and control hazards (branches change which instruction comes next). They are handled with stalls, forwarding and prediction.
+  - q: What does lint check, and why run it before simulation?
+    a: Lint finds coding problems without simulation, such as inferred latches, width mismatches, multiple drivers, combinational loops, missing resets and unsynthesisable constructs. Fixing these early saves days of debugging.
+  - q: What should you check in a design before handing it to synthesis?
+    a: Clean lint and CDC reports, passing regressions with good coverage, constraints (SDC) for all clocks and I/Os, no unintended latches, defined reset strategy, and reviewed area and timing estimates.
