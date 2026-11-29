@@ -11,6 +11,24 @@ description: Free courses and learning paths for VLSI and chip design, with opti
 </header>
 
 <section class="learn-section">
+  <div class="section-row"><h2 class="section-title">VLSI learning paths</h2><span class="tag-free">Free PDF</span></div>
+  <div class="path-grid">
+    {% for lp in site.data.learning_paths %}
+    {% capture pdf %}/assets/learning-paths/{{ lp.slug }}.pdf{% endcapture %}
+    <article class="path-card">
+      <a class="path-thumb" href="{{ pdf | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of the {{ lp.title }} visual guide" width="800" height="566" loading="lazy"></a>
+      <div class="path-body">
+        <p class="eyebrow">{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
+        <h3><a href="{{ pdf | relative_url }}" target="_blank" rel="noopener">{{ lp.title }}</a></h3>
+        <p>{{ lp.description }}</p>
+        <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="learn-section">
   <div class="section-row"><h2 class="section-title">Free courses</h2><span class="tag-free">Free</span></div>
   <div class="learn-grid">
     {% assign overviews = site.courses | where: "kind", "overview" %}
@@ -40,7 +58,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
 </section>
 
 <section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Reading paths</h2><span class="tag-free">Free</span></div>
+  <div class="section-row"><h2 class="section-title">Reading lists</h2><span class="tag-free">Free</span></div>
   <div class="learn-grid">
     {% for path in site.data.learning.free %}
     <article class="learn-card">

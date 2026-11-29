@@ -344,3 +344,18 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 .course-bar span{display:block;height:100%;background:var(--accent)}
 .lede .ex-badge{vertical-align:2px}
 @media (max-width:900px){.course-side{order:2;border-top:1px solid var(--line);padding-top:24px}.lesson{order:1}}
+/* Visual learning paths */
+.path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.path-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.path-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.path-thumb{display:block;aspect-ratio:800/566;overflow:hidden;border-bottom:1px solid var(--line)}
+.path-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.path-card:hover .path-thumb img{transform:scale(1.03)}
+.path-body{padding:20px 22px 22px}
+.path-body h3{margin:6px 0 8px;font-size:1.25rem}
+.path-body h3 a{color:var(--text)}
+.path-body p{color:var(--muted);margin:0 0 16px}
+.path-body .eyebrow{color:var(--accent);margin:0}
+.path-actions{display:flex;gap:10px;flex-wrap:wrap}
+.path-actions .btn{padding:9px 16px;font-size:14px}
+@media (max-width:760px){.path-grid{grid-template-columns:1fr}}
