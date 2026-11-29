@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{% assign cid = page.course %}
+{% assign course = site.courses | where: "course", cid | where: "kind", "overview" | first %}
+{% assign lessons = site.courses | where: "course", cid | where: "kind", "lesson" | sort: "lesson" %}
+<div class="course-layout">
+  <aside class="course-side">
+    <a class="course-back" href="{{ '/learning/' | relative_url }}">← All learning</a>
+    <a class="course-name" href="{{ course.url | relative_url }}">{{ course.title }}</a>
+    <p class="course-progress"><span id="cp-done">0</span> of {{ course.planned | default: lessons.size }} lessons completed</p>
+    <ol class="lesson-list">
+      {% for l in lessons %}<li data-lesson="{{ l.url }}"{% if l.url == page.url %} class="is-current"{% endif %}><a href="{{ l.url | relative_url }}"><span class="ln">{{ l.lesson }}</span>{{ l.title }}</a></li>{% endfor %}
+      {% for u in course.upcoming %}<li class="is-upcoming"><span class="ln">{{ lessons.size | plus: forloop.index }}</span>{{ u }} <em>soon</em></li>{% endfor %}
+    </ol>
+  </aside>
+  <article class="lesson">
+    {% if page.kind == "lesson" %}
+    <p class="eyebrow">{{ course.title }} · Lesson {{ page.lesson }}</p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
+    <p class="lesson-meta">{% include read-time.html content=content %}{% if page.objectives %} · What you'll learn below{% endif %}</p>
+    {% if page.objectives %}<div class="objectives"><strong>In this lesson you will:</strong><ul>{% for o in page.objectives %}<li>{{ o }}</li>{% endfor %}</ul></div>{% endif %}
+    {% else %}
+    <p class="eyebrow">Free course · {{ course.level }}</p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
+    {% endif %}
+    <div class="post-body prose">{{ content }}</div>
+
+    {% if page.exclusive %}{% include exclusive.html ex=page.exclusive %}{% endif %}
+    {% if page.kind == "lesson" %}
+    <div class="lesson-done"><label><input type="checkbox" id="lesson-done-box"> Mark this lesson as complete</label></div>
+    {% endif %}
+    <nav class="lesson-nav">
+      {% assign prev = nil %}{% assign next = nil %}
+      {% if page.kind == "lesson" %}
+        {% for l in lessons %}{% if l.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+        {% assign pi = i | minus: 1 %}{% assign ni = i | plus: 1 %}
+        {% if i > 0 %}{% assign prev = lessons[pi] %}{% endif %}
+        {% assign next = lessons[ni] %}
+      {% else %}
+        {% assign next = lessons.first %}
+      {% endif %}
+      {% if prev %}<a class="ln-prev" href="{{ prev.url | relative_url }}"><span>← Previous</span>{{ prev.title }}</a>{% elsif page.kind == "lesson" %}<a class="ln-prev" href="{{ course.url | relative_url }}"><span>← Course overview</span>{{ course.title }}</a>{% else %}<span></span>{% endif %}
+      {% if next %}<a class="ln-next" href="{{ next.url | relative_url }}"><span>{% if page.kind == "lesson" %}Next →{% else %}Start the course →{% endif %}</span>{{ next.title }}</a>{% else %}<span class="ln-next ln-soon"><span>Next</span>More lessons coming soon</span>{% endif %}
+    </nav>
+  </article>
+</div>
+<script>
+(function(){
+  var key='ls-progress-{{ cid }}', done={};
+  try{done=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  function paint(){var n=0;document.querySelectorAll('.lesson-list li[data-lesson]').forEach(function(li){var d=!!done[li.getAttribute('data-lesson')];li.classList.toggle('is-done',d);if(d)n++;});var c=document.getElementById('cp-done');if(c)c.textContent=n;}
+  var box=document.getElementById('lesson-done-box'),me='{{ page.url }}';
+  if(box){box.checked=!!done[me];box.addEventListener('change',function(){if(box.checked)done[me]=1;else delete done[me];try{localStorage.setItem(key,JSON.stringify(done));}catch(e){}paint();});}
+  paint();
+})();
+</script>

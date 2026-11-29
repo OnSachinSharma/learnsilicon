@@ -2,16 +2,45 @@
 layout: default
 title: Learning
 permalink: /learning/
-description: Structured learning paths for VLSI and chip design. Free guided paths today, with in-depth courses coming soon.
+description: Free courses and learning paths for VLSI and chip design, with optional Exclusive packs for solutions and interview prep.
 ---
 <header class="section-head">
   <p class="eyebrow">Learning</p>
   <h1>Learn chip design, step by step</h1>
-  <p class="lede">Guided paths that take you from the basics to industry-level skills. Start free today, with in-depth courses on the way.</p>
+  <p class="lede">Every course and lesson is free. Optional <span class="ex-badge">★ Exclusive</span> packs add worked solutions, interview questions and downloadable notes.</p>
 </header>
 
 <section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Free learning paths</h2><span class="tag-free">Free</span></div>
+  <div class="section-row"><h2 class="section-title">Free courses</h2><span class="tag-free">Free</span></div>
+  <div class="learn-grid">
+    {% assign overviews = site.courses | where: "kind", "overview" %}
+    {% for c in overviews %}
+    {% assign ls = site.courses | where: "course", c.course | where: "kind", "lesson" %}
+    <a class="learn-card course-card" href="{{ c.url | relative_url }}">
+      <p class="eyebrow">{{ c.level }} · {{ ls.size }} of {{ c.planned }} lessons live</p>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.description }}</p>
+      <div class="course-bar"><span style="width:{{ ls.size | times: 100 | divided_by: c.planned }}%"></span></div>
+      <span class="more">Start the course →</span>
+    </a>
+    {% endfor %}
+    <div class="learn-card learn-card-soon">
+      <p class="eyebrow">Coming next</p>
+      <h3>Analog IC Basics</h3>
+      <p>MOSFET models, current mirrors, amplifiers, references and regulators, from first principles.</p>
+      <span class="soon-badge">Coming soon</span>
+    </div>
+    <div class="learn-card learn-card-soon">
+      <p class="eyebrow">Coming next</p>
+      <h3>Static Timing Analysis</h3>
+      <p>Setup, hold, clocks, constraints and reading real timing reports.</p>
+      <span class="soon-badge">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<section class="learn-section">
+  <div class="section-row"><h2 class="section-title">Reading paths</h2><span class="tag-free">Free</span></div>
   <div class="learn-grid">
     {% for path in site.data.learning.free %}
     <article class="learn-card">
@@ -27,17 +56,13 @@ description: Structured learning paths for VLSI and chip design. Free guided pat
 </section>
 
 <section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Courses</h2><span class="tag-soon">Coming soon</span></div>
-  <div class="learn-grid">
-    {% for c in site.data.learning.paid %}
-    <article class="learn-card learn-card-soon">
-      <p class="eyebrow">{{ c.format }}</p>
-      <h3>{{ c.title }}</h3>
-      <p>{{ c.description }}</p>
-      <ul>{% for t in c.topics %}<li>{{ t }}</li>{% endfor %}</ul>
-      <span class="soon-badge">Coming soon</span>
-    </article>
-    {% endfor %}
+  <div class="exclusive">
+    <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>What's in the Exclusive packs?</strong></div>
+    <ul>
+      <li>Worked solutions to every exercise, with waveforms</li>
+      <li>Interview questions asked for RTL, verification and analog roles</li>
+      <li>Printable cheat sheets and notes (PDF)</li>
+    </ul>
+    <p class="ex-note" style="margin-top:0">Look for the Exclusive box at the end of each lesson. The lessons themselves are always free.</p>
   </div>
-  <p class="learn-note">Want to know when courses launch? <a href="{{ '/feed.xml' | relative_url }}">Follow the RSS feed</a> or check back soon.</p>
 </section>

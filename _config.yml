@@ -22,6 +22,7 @@ adsense_client: ""        # e.g. "ca-pub-1234567890123456"
 adsense_slot_in_article: ""   # ad unit ID for the in-article slot
 adsense_slot_sidebar: ""      # ad unit ID for the end-of-post slot
 google_analytics: "G-0TQ665ZTCM"   # GA4 measurement ID (learnsilicon.com)
+exclusive_buy_url: ""   # payment link for Exclusive content (e.g. Razorpay Payment Page); empty = "Coming soon"
 google_tag: ""   # optional Google Tag Manager container ID (not used now)
 
 # ---------- Social ----------
@@ -39,6 +40,10 @@ nav_categories:
 
 # ---------- Build ----------
 permalink: /:categories/:title/
+collections:
+  courses:
+    output: true
+    permalink: /learning/:path/
 markdown: kramdown
 highlighter: rouge
 kramdown:
@@ -55,6 +60,8 @@ plugins:
   - jekyll-redirect-from
 
 defaults:
+  - scope: { path: "", type: courses }
+    values: { layout: lesson, math: false }
   - scope: { path: "" }
     values: { image: /assets/img/og-image.png }
   - scope: { path: "", type: posts }

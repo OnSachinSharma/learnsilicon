@@ -1,0 +1,11 @@
+{% assign ex = include.ex %}
+<aside class="exclusive">
+  <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>{{ ex.title }}</strong></div>
+  <ul>{% for i in ex.items %}<li>{{ i }}</li>{% endfor %}</ul>
+  {% if site.exclusive_buy_url != "" %}
+  <a class="btn ex-btn" href="{{ site.exclusive_buy_url }}" target="_blank" rel="noopener">Get Exclusive access</a>
+  {% else %}
+  <span class="btn ex-btn is-soon" aria-disabled="true">Exclusive access coming soon</span>
+  {% endif %}
+  <p class="ex-note">The lesson above is free, always. Exclusive packs add solutions, interview prep and downloadable notes.</p>
+</aside>
