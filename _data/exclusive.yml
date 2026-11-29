@@ -1,0 +1,21 @@
+# Exclusive products: prices and payment links.
+# pay_url: paste the Razorpay Payment Page (or Payment Link) for each item when it is ready.
+#          Leave it empty and buyers can still send their details; you then email them the payment link.
+# Never put Google Drive links in this file: the repository is public. Put the Drive link in the
+# Razorpay Payment Page's success message (or email it after payment).
+prices:
+  kit: 35       # interview kits (₹)
+  course: 53    # courses (₹)
+kits:   # one per question bank; id = <bank>-kit
+  - { bank: rtl-design,          pay_url: "" }
+  - { bank: design-verification, pay_url: "" }
+  - { bank: physical-design,     pay_url: "" }
+  - { bank: dft,                 pay_url: "" }
+  - { bank: analog-design,       pay_url: "" }
+  - { bank: analog-layout,       pay_url: "" }
+courses:   # one per learning path; id = slug
+  - { slug: vlsi-career-roadmap, title: "VLSI Career Roadmap: the complete guide", pay_url: "" }
+  - { slug: rtl-to-gdsii,        title: "RTL to GDSII: the complete course",       pay_url: "" }
+  - { slug: vlsi-tools,          title: "VLSI Tools: the complete course",         pay_url: "" }
+  - { slug: layout-basics,       title: "Layout: the complete course",             pay_url: "" }
+  - { slug: analog-design-flow,  title: "Analog Design Flow: the complete course",  pay_url: "" }

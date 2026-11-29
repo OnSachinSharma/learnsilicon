@@ -1,0 +1,10 @@
+{%- comment -%}Builds the list of Exclusive items as JSON-ready data. Use: {% include ex-items.html %} then read ex_json.{%- endcomment -%}
+{%- assign X = site.data.exclusive -%}
+{%- capture ex_json -%}{
+{%- for k in X.kits -%}{%- assign b = site.data.qbank[k.bank] -%}
+"{{ k.bank }}-kit":{"kind":"Interview kit","title":{{ b.title | append: " Interview Kit" | jsonify }},"desc":{{ b.exclusive | jsonify }},"price":{{ X.prices.kit }},"pay":{{ k.pay_url | jsonify }},"back":{{ '/learning/questions/' | append: k.bank | append: '/' | relative_url | jsonify }}},
+{%- endfor -%}
+{%- for c in X.courses -%}{%- assign lp = site.data.learning_paths | where: "slug", c.slug | first -%}
+"{{ c.slug }}":{"kind":"Course","title":{{ c.title | jsonify }},"desc":{{ lp.exclusive | jsonify }},"price":{{ X.prices.course }},"pay":{{ c.pay_url | jsonify }},"back":{{ '/learning/' | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}{%- endcapture -%}

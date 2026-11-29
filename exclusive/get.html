@@ -1,0 +1,105 @@
+---
+layout: default
+title: Get your Exclusive PDF
+description: Fill in your details to get a LearnSilicon Exclusive course or interview kit.
+permalink: /exclusive/get/
+robots: noindex
+---
+{% include ex-items.html %}
+<div class="ex-get">
+  <a class="course-back" href="{{ '/exclusive/' | relative_url }}">← All Exclusive PDFs</a>
+  <header class="section-head">
+    <p class="eyebrow" id="exKind">★ Exclusive</p>
+    <h1 id="exTitle">Get your Exclusive PDF</h1>
+    <p class="lede" id="exDesc">Choose a course or interview kit from the <a href="{{ '/exclusive/' | relative_url }}">Exclusive page</a>.</p>
+    <p class="ex-get-price" id="exPrice" hidden></p>
+  </header>
+
+  <ol class="ex-progress" aria-label="Steps"><li class="is-on" id="st1">Your details</li><li id="st2">Payment</li><li id="st3">Download link by email</li></ol>
+
+  <form class="ex-form" id="exForm" hidden novalidate>
+    <div class="ex-row">
+      <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"><small>The Google Drive link is sent here.</small></label>
+    </div>
+    <div class="ex-row">
+      <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ ()-]{8,16}" maxlength="16"></label>
+      <label>I am a
+        <select name="profile" required>
+          <option value="">Choose one</option>
+          <option>Student</option><option>Recent graduate / job seeker</option><option>Working professional</option><option>Faculty / teacher</option><option>Other</option>
+        </select></label>
+    </div>
+    <div class="ex-row">
+      <label>College or company<input name="organisation" required maxlength="120"></label>
+      <label>City <span class="opt">(optional)</span><input name="city" autocomplete="address-level2" maxlength="60"></label>
+    </div>
+    <input type="text" name="_honey" class="ex-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ex-check"><input type="checkbox" name="consent" required><span>I agree that LearnSilicon may use these details to process my order and contact me about it, as described in the <a href="{{ '/privacy/' | relative_url }}" target="_blank">privacy policy</a>.</span></label>
+    <p class="ex-err" id="exErr" role="alert" hidden></p>
+    <button class="btn ex-btn" type="submit" id="exSubmit">Continue</button>
+  </form>
+
+  <section class="ex-done" id="exDone" hidden aria-live="polite">
+    <h2 id="exDoneTitle">Thanks! Your details are saved.</h2>
+    <div id="exPay" hidden>
+      <p>Next, pay <strong id="exPayAmt"></strong> securely. Please use the same email address (<b class="exMail"></b>) so we can match your payment.</p>
+      <a class="btn ex-btn" id="exPayBtn" href="#" target="_blank" rel="noopener">Pay now</a>
+      <p class="ex-note">After payment, the Google Drive download link is sent to <b class="exMail"></b>. Check your spam folder too.</p>
+    </div>
+    <div id="exSoon" hidden>
+      <p>Online payment is opening very soon. We have your request and will email <b class="exMail"></b> with the payment link and then your Google Drive download link.</p>
+      <p class="ex-note">Questions? Write to <a href="mailto:way2learnsilicon@gmail.com">way2learnsilicon@gmail.com</a>.</p>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var ITEMS = {{ ex_json }};
+  var ENDPOINT = {{ site.exclusive_form | jsonify }};
+  var id = new URLSearchParams(location.search).get('item');
+  var it = ITEMS[id];
+  if(!it) return;
+  var $ = function(i){return document.getElementById(i)};
+  $('exKind').textContent = '★ Exclusive ' + it.kind.toLowerCase() + ' · PDF';
+  $('exTitle').textContent = it.title;
+  $('exDesc').textContent = it.desc;
+  $('exPrice').textContent = '₹' + it.price;
+  $('exPrice').hidden = false;
+  document.title = it.title + ' · Exclusive · LearnSilicon';
+  var f = $('exForm'); f.hidden = false;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = $('exErr'); err.hidden = true;
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    var d = Object.fromEntries(new FormData(f).entries());
+    if(d._honey) return;
+    delete d._honey;
+    var body = {
+      _subject: 'Exclusive request: ' + it.title + ' (₹' + it.price + ')',
+      _template: 'table', _captcha: 'false',
+      item: it.title, item_id: id, price: '₹' + it.price,
+      name: d.name, email: d.email, phone: d.phone, profile: d.profile,
+      organisation: d.organisation, city: d.city || '', consent: 'yes',
+      _replyto: d.email
+    };
+    var btn = $('exSubmit'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'failed'); }); })
+      .then(function(){
+        f.hidden = true; $('exDone').hidden = false;
+        $('st1').classList.remove('is-on'); $('st1').classList.add('is-done'); $('st2').classList.add('is-on');
+        document.querySelectorAll('.exMail').forEach(function(x){ x.textContent = d.email; });
+        $('exDoneTitle').textContent = 'Thanks, ' + d.name.split(' ')[0] + '! Your details are saved.';
+        if(it.pay){ $('exPay').hidden = false; $('exPayAmt').textContent = '₹' + it.price; $('exPayBtn').href = it.pay; $('exPayBtn').textContent = 'Pay ₹' + it.price; }
+        else { $('exSoon').hidden = false; }
+        if(window.gtag) gtag('event', 'exclusive_request', {item_id: id, value: it.price, currency: 'INR'});
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = 'Continue';
+        err.innerHTML = 'Sorry, that did not go through. Please try again, or email your details to <a href="mailto:way2learnsilicon@gmail.com?subject=' + encodeURIComponent('Exclusive request: ' + it.title) + '">way2learnsilicon@gmail.com</a>.';
+        err.hidden = false;
+      });
+  });
+})();
+</script>

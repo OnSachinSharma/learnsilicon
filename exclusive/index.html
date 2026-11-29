@@ -1,0 +1,54 @@
+---
+layout: default
+title: Exclusive courses and interview kits
+description: In-depth Exclusive PDFs from LearnSilicon. Complete VLSI courses for ₹53 and role-wise interview kits for ₹35.
+permalink: /exclusive/
+---
+{% assign X = site.data.exclusive %}
+<header class="section-head">
+  <p class="eyebrow">★ Exclusive</p>
+  <h1>Go deeper with the Exclusive PDFs</h1>
+  <p class="lede">All lessons, learning paths and 100-question banks stay free. The Exclusive PDFs are complete, researched courses and interview kits with worked numbers, drawn answers and cited sources.</p>
+</header>
+
+<section class="learn-section">
+  <div class="section-row"><h2 class="section-title">Interview kits</h2><span class="ex-price">₹{{ X.prices.kit }} each</span></div>
+  <div class="ex-grid">
+    {% for k in X.kits %}{% assign b = site.data.qbank[k.bank] %}
+    <article class="ex-card">
+      <p class="eyebrow">Interview kit · PDF</p>
+      <h3>{{ b.title }}</h3>
+      <p>{{ b.exclusive }}</p>
+      <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.kit }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: k.bank | append: '-kit' | relative_url }}">Get the kit</a></div>
+      <a class="ex-free" href="{{ '/learning/questions/' | append: k.bank | append: '/' | relative_url }}">Free: 100 {{ b.title }} questions →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="learn-section">
+  <div class="section-row"><h2 class="section-title">Complete courses</h2><span class="ex-price">₹{{ X.prices.course }} each</span></div>
+  <div class="ex-grid">
+    {% for c in X.courses %}{% assign lp = site.data.learning_paths | where: "slug", c.slug | first %}
+    <article class="ex-card">
+      <p class="eyebrow">Course · PDF</p>
+      <h3>{{ c.title }}</h3>
+      <p>{{ lp.exclusive }}</p>
+      <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.course }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: c.slug | relative_url }}">Get the course</a></div>
+      <a class="ex-free" href="{{ '/assets/learning-paths/' | append: c.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">Free: the {{ lp.pages }}-page visual guide →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="learn-section">
+  <div class="exclusive">
+    <div class="ex-head"><span class="ex-badge">★ How it works</span><strong>Three steps to your PDF</strong></div>
+    <ol class="ex-steps">
+      <li><strong>Fill in your details</strong> on a short form (name, email, phone, college or company).</li>
+      <li><strong>Pay securely</strong> with UPI, card or net banking.</li>
+      <li><strong>Get the Google Drive link</strong> to download your PDF, sent to your email.</li>
+    </ol>
+    <p class="ex-note" style="margin-top:0">PDFs are for personal use. Questions? Write to <a href="mailto:way2learnsilicon@gmail.com">way2learnsilicon@gmail.com</a>.</p>
+  </div>
+</section>

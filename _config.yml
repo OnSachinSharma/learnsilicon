@@ -22,7 +22,10 @@ adsense_client: ""        # e.g. "ca-pub-1234567890123456"
 adsense_slot_in_article: ""   # ad unit ID for the in-article slot
 adsense_slot_sidebar: ""      # ad unit ID for the end-of-post slot
 google_analytics: "G-0TQ665ZTCM"   # GA4 measurement ID (learnsilicon.com)
-exclusive_buy_url: ""   # payment link for Exclusive content (e.g. Razorpay Payment Page); empty = "Coming soon"
+exclusive_buy_url: ""   # (old, unused by the Exclusive PDFs) payment link for lesson packs
+# Where the "Get Exclusive" details form is sent. FormSubmit emails each request to this address.
+# The first request sends an activation email: open it and click Activate once.
+exclusive_form: "https://formsubmit.co/ajax/way2learnsilicon@gmail.com"
 google_tag: ""   # optional Google Tag Manager container ID (not used now)
 
 # ---------- Social ----------

@@ -24,7 +24,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
         <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
         {% if lp.exclusive %}<div class="path-ex">
           <p><span class="ex-badge">★ Exclusive edition</span> {{ lp.exclusive }}</p>
-          {% if site.exclusive_buy_url != "" %}<a class="btn ex-btn" href="{{ site.exclusive_buy_url }}" target="_blank" rel="noopener">Buy Exclusive PDF</a>{% else %}<span class="btn ex-btn is-soon" aria-disabled="true">Exclusive PDF coming soon</span>{% endif %}
+          <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">Get the course for ₹{{ site.data.exclusive.prices.course }}</a>
         </div>{% endif %}
       </div>
     </article>
@@ -36,7 +36,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
   <div class="section-row"><h2 class="section-title">Interview question banks</h2><a class="tag-free" href="{{ '/learning/questions/' | relative_url }}">100 free per role →</a></div>
   <div class="qb-roles">
     {% for r in site.data.qbank_roles %}
-    {% if r.live %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>100 questions · Free PDF</em></a>
+    {% if r.live %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>100 questions · Free PDF · Kit ₹{{ site.data.exclusive.prices.kit }}</em></a>
     {% else %}<div class="qb-role is-soon"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>Coming soon</em></div>{% endif %}
     {% endfor %}
   </div>
@@ -89,12 +89,13 @@ description: Free courses and learning paths for VLSI and chip design, with opti
 
 <section class="learn-section">
   <div class="exclusive">
-    <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>What's in the Exclusive packs?</strong></div>
+    <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>What's in the Exclusive PDFs?</strong></div>
     <ul>
-      <li>Worked solutions to every exercise, with waveforms</li>
-      <li>Interview questions asked for RTL, verification and analog roles</li>
-      <li>Printable cheat sheets and notes (PDF)</li>
+      <li>Five complete courses (31 to 83 pages): Layout, RTL to GDSII, VLSI Tools, Analog Design Flow and the Career Roadmap, at ₹{{ site.data.exclusive.prices.course }} each</li>
+      <li>Six interview kits with model answers, worked numericals and trap questions, at ₹{{ site.data.exclusive.prices.kit }} each</li>
+      <li>Worked examples checked by hand, practice problems with solutions and cited references</li>
     </ul>
-    <p class="ex-note" style="margin-top:0">Look for the Exclusive box at the end of each lesson. The lessons themselves are always free.</p>
+    <a class="btn ex-btn" href="{{ '/exclusive/' | relative_url }}">See all Exclusive PDFs</a>
+    <p class="ex-note">The lessons, learning paths and 100-question banks are always free.</p>
   </div>
 </section>

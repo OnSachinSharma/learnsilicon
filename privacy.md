@@ -7,7 +7,10 @@ description: How LearnSilicon handles data, cookies and advertising.
 
 _Last updated: {{ site.time | date: "%B %-d, %Y" }}_
 
-LearnSilicon does not ask you to create an account and does not collect personal information directly.
+LearnSilicon does not ask you to create an account. The only personal information we collect is what you enter when you request an Exclusive PDF.
+
+## Exclusive PDF requests
+When you request an Exclusive course or interview kit, we ask for your name, email, phone number, whether you are a student or professional, your college or company, and optionally your city. The form is delivered to our email inbox through the FormSubmit service. We use these details only to process your order, send you the download link and answer questions about it. We do not sell or share them for marketing. Payments are handled by our payment provider (Razorpay); we do not see or store your card or bank details. To have your details deleted, email [way2learnsilicon@gmail.com](mailto:way2learnsilicon@gmail.com).
 
 ## Analytics
 This site may use Google Analytics to understand which articles are read. It collects anonymous usage data such as pages visited, device type and approximate location.
