@@ -1,0 +1,221 @@
+title: Analog Layout
+role: Analog / Custom Layout Engineer
+description: The 100 questions asked most in analog and custom layout interviews, covering CMOS process and layers, devices, matching, parasitics, reliability, latch-up and ESD, verification and standard cell layout. Each one has a short, interview-ready answer.
+exclusive: 300+ more layout questions with detailed answers and drawings, step-by-step layouts of common analog blocks, DRC and LVS debugging case studies, and floorplanning exercises for mixed-signal chips.
+sections:
+- name: Process and layers
+  qs:
+  - q: What is the difference between n-well, p-well and twin-well processes?
+    a: In an n-well process, NMOS devices sit in the p-type substrate and PMOS devices sit in n-wells. A twin-well process forms both n-wells and p-wells, so each device type is in its own optimised well. Most modern CMOS processes are twin-well.
+  - q: What is a deep n-well?
+    a: An n-type layer under a p-well that isolates the NMOS devices in it from the common substrate. It is used to shield sensitive analog circuits or to let NMOS bodies sit at a voltage other than ground.
+  - q: What are the main layers in a CMOS layout?
+    a: Wells, active (diffusion), poly (gate), n+ and p+ implants, contacts, metal layers, vias, and marker layers for special devices such as resistors, capacitors and thick-oxide transistors.
+  - q: What is the difference between drawn and effective channel length?
+    a: Drawn length is the poly width in layout. Effective length is shorter, because source and drain diffusions spread under the gate during processing.
+  - q: What is a contact versus a via?
+    a: A contact connects poly or diffusion to the first metal layer. A via connects one metal layer to the next.
+  - q: What is a guard ring?
+    a: A ring of substrate (p+) or well (n+) contacts around a device or block, tied to the supply. It collects stray carriers, isolates noise and reduces the risk of latch-up.
+  - q: What is STI?
+    a: Shallow Trench Isolation, oxide-filled trenches that separate active areas from each other. It replaced the older LOCOS isolation and introduces stress effects on nearby transistors.
+  - q: What are thick-oxide (I/O) transistors?
+    a: Transistors with a thicker gate oxide, which tolerate higher voltages such as 1.8 V or 3.3 V for I/O and analog circuits. They are slower and larger than core transistors and are marked with a special layer.
+  - q: What is silicide and when is it blocked?
+    a: A metal-silicon compound formed on poly and diffusion to lower their resistance. It is blocked on poly resistors, to get a stable high resistance, and on some ESD devices to improve robustness.
+  - q: What is the difference between a GDS layer and a mask?
+    a: GDS layers are what you draw. The foundry combines and processes them (for example, deriving implants or applying optical correction) to produce the actual masks used in the fab.
+  - q: What is a PDK?
+    a: A process design kit from the foundry, containing device models, parameterised cells (PCells), technology files, DRC, LVS and extraction rule decks, and documentation.
+  - q: What is a PCell?
+    a: A parameterised cell that generates device layout automatically from parameters such as width, length and number of fingers, so the layout is correct by construction and matches the schematic.
+  - q: What is the purpose of the metal stack?
+    a: Lower metals are thin, with fine pitch for local connections. Upper metals are thick, with low resistance, for power, clocks and long routes. Choosing the right layer for each net is a key layout skill.
+  - q: What is a dummy (fill) layer?
+    a: Filler shapes on poly, active and metal added to satisfy density rules and keep chemical-mechanical polishing uniform. Near sensitive analog devices, fill must be controlled or blocked to avoid mismatch.
+  - q: What are design rules based on?
+    a: The fab's ability to reliably print and manufacture shapes, including lithography limits, etch, alignment tolerances and electrical needs such as preventing shorts and ensuring contacts.
+- name: Devices in layout
+  qs:
+  - q: What is multi-finger layout of a transistor?
+    a: Splitting a wide transistor into several narrower fingers in parallel, sharing source and drain diffusions. It reduces gate resistance and junction capacitance and makes the layout more compact.
+  - q: How does fingering reduce drain capacitance?
+    a: With an even number of fingers, drains can be placed in the inner shared diffusions, so the drain area and its junction capacitance are smaller than for a single wide device.
+  - q: What is the difference between multiplier (m) and fingers (nf)?
+    a: Fingers share diffusions within one device. A multiplier places separate copies of the device. Both give the same total width, but layout, capacitance and matching behaviour differ.
+  - q: How are resistors made on-chip?
+    a: Using poly (often silicide-blocked for higher value), diffusion, well or metal. Each has a different sheet resistance, tolerance, temperature coefficient and parasitic capacitance.
+  - q: What is sheet resistance?
+    a: "The resistance of a square of a material, in ohms per square. A resistor's value is roughly sheet resistance × length / width plus contact resistance."
+  - q: How do you make an accurate resistor ratio?
+    a: Build both resistors from identical unit segments of the same width and orientation, interleave them or use common centroid, add dummies at the ends and keep contacts identical.
+  - q: What types of capacitors are available on-chip?
+    a: MOS capacitors (high density, voltage-dependent), MIM capacitors (metal-insulator-metal, linear and accurate) and MOM capacitors (finger capacitors from interleaved metal lines, which need no extra masks).
+  - q: Why do MIM and MOM capacitors have a top and bottom plate distinction?
+    a: The bottom plate has a larger parasitic capacitance to the substrate. Sensitive nodes are connected to the top plate, and the bottom plate goes to a low-impedance node.
+  - q: How are inductors laid out?
+    a: As spiral coils on the thickest top metal, often with a patterned ground shield underneath and keep-out areas around them, to maximise quality factor and reduce coupling.
+  - q: How do you lay out a BJT in a CMOS process?
+    a: A vertical parasitic PNP is formed from p+ diffusion (emitter), n-well (base) and p-substrate (collector). It is used in bandgap references, usually in arrays of unit devices for matching.
+  - q: What is a varactor?
+    a: A capacitor whose value changes with the applied voltage, often built from a MOS structure in an n-well (accumulation mode). It is used to tune LC oscillators.
+  - q: What is a diode-connected device and how is it laid out?
+    a: A transistor with its gate connected to its drain. In layout it is drawn like any transistor, with a short connection from the drain to the gate, kept identical to the matching mirror device.
+  - q: Why does gate resistance matter in RF and fast circuits?
+    a: The distributed resistance of a wide poly gate adds noise and slows switching. Fingering and contacting both ends of the gate reduce it.
+  - q: What is a well resistor and its drawbacks?
+    a: A resistor made from the n-well. It has high resistance per square but a large voltage coefficient, a large temperature coefficient and big parasitic capacitance to the substrate.
+  - q: What is a fuse or trim structure?
+    a: Poly or metal links, or one-time-programmable cells, that are cut or programmed after test to adjust values such as a bandgap or oscillator frequency.
+- name: Matching
+  qs:
+  - q: Why is matching important in analog layout?
+    a: Many analog circuits depend on two devices being identical, for example differential pairs, current mirrors and capacitor arrays. Mismatch causes offset, gain error, distortion and lower yield.
+  - q: What is the difference between random and systematic mismatch?
+    a: Random mismatch comes from atomic-scale variations and reduces with larger area. Systematic mismatch comes from gradients, layout asymmetry, stress or IR drop, and is reduced by careful layout.
+  - q: What are the basic rules for matching transistors?
+    a: Same size, shape, orientation and finger count; close together; same surroundings; common centroid or interdigitated arrangement; dummies at the edges; and identical routing and current direction.
+  - q: What is interdigitation?
+    a: Alternating fingers of two devices, such as ABAB, so a gradient across the arrangement affects both devices nearly equally.
+  - q: What is common-centroid layout?
+    a: Arranging the segments of two or more devices so they share the same geometric centre, such as ABBA or a 2×2 cross-coupled quad. Linear process gradients then cancel.
+  - q: Why are dummy devices added?
+    a: The outermost devices see different surroundings, such as etching and stress effects. Dummies at the ends make every real device see the same neighbours. Dummies are usually tied off so they are inactive.
+  - q: Why should matched devices have the same orientation?
+    a: Mobility and some process steps depend on direction, so a rotated device behaves slightly differently. All matched devices are drawn in the same direction.
+  - q: Why does current direction matter for matching?
+    a: Asymmetries such as angled implants can make a device behave slightly differently depending on which side is the source. Matched devices should conduct current in the same direction.
+  - q: What is the well proximity effect?
+    a: Transistors close to the edge of a well receive extra dopant scattered from the implant mask edge, which shifts their threshold voltage. Matched devices should be placed well inside the well, at the same distance from its edge.
+  - q: What is the LOD (length of diffusion) or stress effect?
+    a: STI stress changes mobility and threshold depending on the distance from the gate to the edge of the active area. Matched devices need the same diffusion length and surroundings, often by adding dummy fingers.
+  - q: How do you match capacitors?
+    a: Use identical unit capacitors in an array, place them in a common-centroid pattern, surround the array with dummy units and route the connections symmetrically to avoid unequal parasitics.
+  - q: How does metal routing affect matching?
+    a: Routing over one device and not the other, or different wire lengths, adds unequal parasitic capacitance, resistance and stress. Keep routing symmetric and avoid running unrelated metal over matched devices.
+  - q: Why does IR drop affect current mirror matching?
+    a: If the source connections of mirror transistors see different voltage drops on the ground or supply line, their effective VGS differs, which changes the current. Use wide, symmetric source connections or star connections.
+  - q: What is a cross-coupled quad?
+    a: A 2×2 common-centroid arrangement of a differential pair, with A and B on diagonals. It cancels gradients in both the x and y directions.
+  - q: What is thermal matching?
+    a: Matched devices should be the same distance from heat sources such as power transistors, or placed on a symmetry line through them, so they stay at the same temperature.
+- name: Parasitics and noise isolation
+  qs:
+  - q: What are the main layout parasitics?
+    a: Wire resistance, capacitance between wires and to substrate, coupling capacitance between neighbouring nets, junction capacitance of diffusions, contact and via resistance, and inductance on long or high-current wires.
+  - q: How do you reduce parasitic capacitance on a sensitive node?
+    a: Keep the wire short, use a higher metal layer with less capacitance to the substrate, increase spacing from other nets, and minimise the diffusion area attached to the node.
+  - q: How do you reduce wire resistance on high-current paths?
+    a: Use wider wires, thick top metals, multiple parallel layers strapped together and several vias at each layer change.
+  - q: What is substrate noise coupling?
+    a: Digital switching injects current into the shared substrate, which reaches sensitive analog devices as noise. It is reduced by separation, guard rings, deep n-wells and separate supplies and grounds.
+  - q: How do you separate analog and digital blocks on a mixed-signal chip?
+    a: Place them apart, give them separate power and ground domains joined at a single point or through the package, use guard rings and deep n-wells, and avoid routing digital signals over or near analog blocks.
+  - q: What is shielding in layout?
+    a: Surrounding a sensitive wire with grounded wires on the same layer and grounded planes above and below, so coupling from aggressors goes to ground instead of the signal.
+  - q: Why are differential signals routed as pairs?
+    a: Running both lines together, with the same length and environment, makes noise couple equally into both, so it appears as common mode and is rejected by the differential circuit.
+  - q: What is crosstalk, and how does layout reduce it?
+    a: Unwanted coupling between nearby signals. Increase spacing, shorten parallel runs, route on orthogonal layers, shield and avoid running fast digital lines next to sensitive analog lines.
+  - q: What is a star connection for supplies?
+    a: Connecting several blocks to a supply or ground at a single central point, so the current of one block does not cause voltage drop in another block's connection.
+  - q: Why should clock lines stay away from analog circuits?
+    a: Clocks switch continuously with sharp edges and couple strong periodic noise into neighbouring wires and the substrate. Spurs at the clock frequency then appear in analog outputs.
+- name: Reliability, latch-up and ESD
+  qs:
+  - q: What is latch-up?
+    a: Parasitic PNP and NPN bipolar transistors in CMOS form a thyristor between VDD and VSS. If triggered, it creates a low-resistance path with a large current that can destroy the chip.
+  - q: How do you prevent latch-up in layout?
+    a: Place well and substrate taps frequently, add guard rings around I/O and large drivers, keep enough spacing between NMOS and PMOS near I/Os, and follow the foundry's latch-up rules.
+  - q: What is ESD?
+    a: Electrostatic discharge, a short, high-voltage, high-current event when a charged person or machine touches a pin. Without protection it can rupture gate oxides and melt junctions.
+  - q: How is ESD protection laid out?
+    a: Diodes or clamp devices at each pad steer the discharge to the supply rails, and a power clamp between VDD and VSS absorbs it. Wide metal, many contacts, ballast resistance and guard rings make them robust.
+  - q: What are the common ESD test models?
+    a: The Human Body Model (HBM) and the Charged Device Model (CDM). The Machine Model is largely obsolete. Each specifies a test waveform and voltage level.
+  - q: What is electromigration and how does layout prevent it?
+    a: The movement of metal atoms under high current density, which can cause voids or shorts over time. Size wires and vias for their current using the foundry's EM limits, especially on supplies and output drivers.
+  - q: What is the antenna effect?
+    a: During fabrication, large metal areas connected to a gate collect charge from plasma etching, which can damage the thin gate oxide. Fix it with layer jumping near the gate or by adding a protection diode.
+  - q: What is self-heating and why does it matter?
+    a: Power dissipated in devices and wires raises their local temperature, which affects matching, resistor values and electromigration lifetime. Spread power devices out and account for it in EM checks.
+  - q: What is hot carrier injection?
+    a: High-energy carriers near the drain of a device under high field get trapped in the gate oxide, shifting its threshold over time. Using longer channels or limiting VDS on stressed devices helps.
+  - q: Why do I/O pads have special layout rules?
+    a: Pads face ESD, high currents, higher voltages and latch-up risks, so they have stricter spacing, guard ring and contact rules, and usually come from a foundry or vendor I/O library.
+- name: Verification and flow
+  qs:
+  - q: What is DRC, and what are common violations?
+    a: Design rule checking compares the layout against foundry rules. Common errors are minimum width, minimum spacing, enclosure of contacts and vias, minimum area, density, and well or implant rules.
+  - q: What is LVS?
+    a: Layout versus schematic extracts devices and nets from the layout and compares them with the schematic netlist. It confirms that the layout is the same circuit, with the same devices, sizes and connections.
+  - q: What are common LVS errors?
+    a: Shorts between nets, opens (missing connections), device size mismatch, missing or extra devices, wrong pin names or text labels, and floating or unconnected wells and substrate.
+  - q: How do you debug an LVS short?
+    a: Use the tool's short-locating feature to find the path between the two nets, highlight it in the layout, and look for overlapping shapes on the same layer, wrong vias or a mislabelled pin.
+  - q: What is parasitic extraction (PEX)?
+    a: Extracting resistances and capacitances from the layout into a netlist, so post-layout simulation can show how parasitics affect performance.
+  - q: Why is post-layout simulation essential in analog design?
+    a: Parasitic capacitance and resistance can reduce bandwidth, phase margin and accuracy, and introduce mismatch. Only post-layout simulation shows whether the layout still meets specs.
+  - q: What is ERC?
+    a: Electrical rule checking looks for issues such as floating gates, floating wells, shorts between supplies, devices without proper bulk connections and unconnected pins.
+  - q: What is a density rule, and how is it fixed?
+    a: Each layer needs its density in a window to be within limits. Fix it with dummy fill or by adjusting the layout. Fill near analog devices is often controlled or blocked to avoid affecting matching.
+  - q: What is a floorplan in analog layout?
+    a: The plan of where each sub-block, pin and supply goes before detailed layout. A good floorplan reflects signal flow, matching and isolation needs, and makes routing short and symmetric.
+  - q: What information should a layout engineer get from the designer?
+    a: Matching groups, critical nets and their constraints, current in each supply and wire, sensitive and noisy nodes, symmetry requirements, pin positions and any special device or shielding needs.
+- name: Standard cells and digital-aware layout
+  qs:
+  - q: What is a standard cell's height measured in?
+    a: Routing tracks of the lower metal pitch, for example a 9-track or 12-track library. All cells in a library share this height.
+  - q: Why do standard cells have power rails at the top and bottom edges?
+    a: So that cells placed side by side in a row automatically connect to VDD and VSS, and adjacent rows can share a rail when one is flipped.
+  - q: What is a stick diagram?
+    a: A simplified sketch of a layout using coloured lines for diffusion, poly and metal. It helps plan device order and connections before drawing the full layout.
+  - q: What is Euler path layout ordering?
+    a: Finding a path through the transistor graph so that NMOS and PMOS gates can be placed in the same order with shared diffusions and no breaks. It minimises cell width.
+  - q: Why are pins placed on grid in standard cells?
+    a: The router expects pins on routing tracks. Off-grid pins are hard to reach and cause routing problems or DRC errors at the chip level.
+  - q: What is cell abutment?
+    a: Placing cells directly next to each other so their boundaries, wells and power rails join without gaps or DRC violations.
+  - q: What are FinFET layout considerations?
+    a: Device width is quantised by the number of fins, gates are on a fixed pitch, many layers are restricted to one direction and multiple patterning applies. Layout becomes more regular, and dummy gates at edges are required.
+  - q: What is multiple patterning, and how does it affect layout?
+    a: At advanced nodes, shapes on one layer are split across two or more masks because they are too dense to print at once. Layouts must follow colouring rules, which constrains spacing and routing.
+  - q: What is a LEF abstract of a custom block?
+    a: A simplified view with the block's size, pin shapes and blockages, used by the place-and-route tool to integrate the custom block into the digital chip.
+  - q: Which tools are used for custom layout?
+    a: Cadence Virtuoso and Synopsys Custom Compiler in industry, with Calibre, Pegasus or IC Validator for DRC and LVS. For learning, Magic, KLayout and Netgen with open PDKs such as SKY130 and GF180MCU.
+- name: Laying out common analog blocks
+  qs:
+  - q: How do you lay out a differential pair?
+    a: Use a common-centroid or cross-coupled quad arrangement with dummies, keep both halves symmetric about an axis, route the drains symmetrically and connect the shared source with a wide, symmetric connection to the tail.
+  - q: How do you lay out a current mirror with several outputs?
+    a: Build every device from identical unit fingers, interleave the reference and output units in a common-centroid pattern, add dummies, and make the source connections wide and symmetric to avoid IR-drop mismatch.
+  - q: How do you lay out a two-stage op-amp?
+    a: Follow the signal flow, place the input pair with its load at the centre with symmetry, keep the high-impedance first-stage output short, put the compensation capacitor close to the second stage, and separate the output stage, which carries larger currents.
+  - q: How do you lay out a bandgap reference?
+    a: Place the BJT array in a common-centroid pattern, such as one unit surrounded by eight, with dummies; match the resistors with interleaving; keep the op-amp input pair matched; and keep the block away from heat sources and noisy circuits.
+  - q: Why is the 1:8 BJT array a common bandgap layout?
+    a: Eight units surround one central unit in a 3×3 grid, giving a natural common centroid for an area ratio of eight. The ratio sets the ΔVBE = VT ln(8).
+  - q: How do you lay out a capacitor DAC for a SAR ADC?
+    a: Use unit capacitors in a common-centroid array, with dummy units around the edges, route the bottom plates symmetrically and shield the top plates, which connect to the comparator input.
+  - q: How do you lay out a comparator?
+    a: Keep the input pair and latch symmetric and matched, minimise and equalise the capacitance on the latch nodes, and isolate it from clocks and digital logic that could cause kickback or offset.
+  - q: How do you lay out an LDO?
+    a: Make the pass transistor a large multi-finger array with wide metal for high current, place the output capacitor connection and sense point carefully, keep the error amplifier matched and quiet, and check EM and IR drop on the power path.
+  - q: Where should the sense point of a regulator be taken?
+    a: Close to the load (Kelvin sensing), so that voltage drop in the high-current wiring is inside the feedback loop and the load sees the correct voltage.
+  - q: How do you lay out an LC oscillator?
+    a: Place the inductor on top metal with a keep-out area, keep the tank and cross-coupled pair symmetric, minimise parasitic capacitance on the tank nodes and isolate it from the rest of the chip.
+  - q: How do you lay out a resistor ladder or string DAC?
+    a: Use identical unit resistors with the same orientation, add dummies at the ends, connect the taps symmetrically and keep the ladder away from heat sources and stress regions.
+  - q: Why are bond pads and ESD placed first in a mixed-signal floorplan?
+    a: Pad locations are fixed by the package and board, so analog blocks are placed near their pins and noisy digital I/Os are kept away from sensitive analog pins.
+  - q: What are the key checks before handing over an analog block?
+    a: Clean DRC, LVS, ERC and antenna; post-layout simulation results reviewed with the designer; EM and IR checks; correct pins and labels; and a LEF or abstract for integration.
+  - q: How do you handle a block that must fit an exact area?
+    a: Plan the floorplan early with the designer, estimate device areas, decide the aspect ratio and pin positions, and leave margin for routing, guard rings and dummies before detailed layout.
+  - q: What makes a layout easy for others to review and modify?
+    a: Clear hierarchy, sub-blocks that mirror the schematic, consistent naming and labels, regular arrays, symmetric routing, documented matching groups and no unnecessary flattening.

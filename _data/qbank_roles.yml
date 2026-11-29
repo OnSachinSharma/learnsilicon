@@ -1,4 +1,4 @@
-# Question banks by role. "bank" must match a file in _data/qbank/ when live.
+# Question banks by role. "bank" must match a file in _data/qbank/.
 - bank: rtl-design
   title: RTL Design
   blurb: Digital basics, Verilog, FSMs, timing, CDC and micro-architecture.
@@ -6,15 +6,20 @@
 - bank: design-verification
   title: Design Verification
   blurb: SystemVerilog, UVM, assertions, coverage and testbench architecture.
+  live: true
 - bank: physical-design
   title: Physical Design and STA
   blurb: Floorplan, placement, CTS, routing, timing closure and signoff.
+  live: true
 - bank: dft
   title: DFT
   blurb: Scan, ATPG, fault models, BIST and test compression.
+  live: true
 - bank: analog-design
   title: Analog Design
   blurb: MOSFETs, amplifiers, op-amps, references, LDOs and data converters.
+  live: true
 - bank: analog-layout
   title: Analog Layout
   blurb: Matching, parasitics, guard rings, DRC/LVS and reliability.
+  live: true

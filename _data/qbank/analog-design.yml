@@ -1,0 +1,221 @@
+title: Analog Design
+role: Analog / Mixed-Signal Design Engineer
+description: The 100 questions asked most in analog design interviews, from MOSFET basics and single-stage amplifiers to current mirrors, op-amps, stability, noise, references, regulators and data converters. Each one has a short, interview-ready answer.
+exclusive: 300+ more analog questions with detailed derivations, small-signal diagrams, hand-calculation worked examples, simulation setups and a full op-amp and LDO design walkthrough.
+sections:
+- name: MOSFET fundamentals
+  qs:
+  - q: What are the regions of operation of a MOSFET?
+    a: "For an NMOS, cutoff when VGS < VTH, triode (linear) when VGS > VTH and VDS < VGS − VTH, and saturation when VGS > VTH and VDS ≥ VGS − VTH. Below threshold there is also the subthreshold (weak inversion) region with exponential current."
+  - q: What is the square-law equation for saturation current?
+    a: "ID = ½ μnCox (W/L) (VGS − VTH)² (1 + λVDS). It is a long-channel approximation; short-channel devices deviate because of velocity saturation and other effects."
+  - q: What is overdrive voltage?
+    a: "VOV = VGS − VTH. It sets the current density and the minimum VDS for saturation, and it trades speed against headroom and gm efficiency."
+  - q: What is transconductance (gm), and its three common forms?
+    a: "gm = ∂ID/∂VGS. In saturation, gm = μnCox(W/L)VOV = √(2μnCox(W/L)ID) = 2ID/VOV."
+  - q: What is channel-length modulation?
+    a: "In saturation, increasing VDS shortens the effective channel, so ID rises slightly with VDS. It is modelled with λ and gives a finite output resistance ro ≈ 1/(λID)."
+  - q: How does channel length affect output resistance?
+    a: Longer channels have smaller λ, so ro is higher and intrinsic gain is larger. The cost is more gate capacitance and lower speed for the same current.
+  - q: What is intrinsic gain?
+    a: "gm·ro, the maximum voltage gain a single transistor can provide. It scales roughly with L / VOV and is lower in advanced nodes."
+  - q: What is body effect?
+    a: When the source-to-bulk voltage is non-zero, the threshold voltage increases. It is modelled by gmb, the back-gate transconductance, and reduces the gain of source followers and cascodes.
+  - q: What is subthreshold operation and when is it used?
+    a: Below VTH, current is exponential in VGS, like a BJT. It gives the highest gm/ID (most gm per current), so it is used in ultra-low-power circuits, at the cost of speed and matching.
+  - q: What is the gm/ID design method?
+    a: Sizing transistors using simulated lookup tables of gm/ID, intrinsic gain and transit frequency versus current density. It works across all inversion regions and is more accurate than square-law hand calculations in modern processes.
+  - q: What is fT?
+    a: "The transit frequency, where a transistor's small-signal current gain falls to one. Approximately fT ≈ gm / (2π(Cgs + Cgd)). It indicates the device's intrinsic speed."
+  - q: What are the main capacitances of a MOSFET?
+    a: Gate-source (Cgs), gate-drain (Cgd), and junction capacitances drain-bulk (Cdb) and source-bulk (Csb). In saturation, Cgs ≈ (2/3) W L Cox plus overlap; Cgd is mostly overlap capacitance.
+  - q: What is velocity saturation?
+    a: At high lateral fields in short channels, carrier velocity stops increasing with field. Current becomes closer to linear in VOV than square-law, and gm stops rising with VOV.
+  - q: Why is PMOS usually wider than NMOS for the same current?
+    a: Hole mobility is lower than electron mobility, typically by a factor of 2 to 4, so PMOS needs a larger W/L to carry the same current.
+  - q: How does temperature affect a MOSFET?
+    a: Mobility decreases with temperature, which reduces current, while threshold voltage also decreases, which increases current. At high VOV mobility dominates; near threshold the VTH effect dominates. A crossover point exists where the two cancel.
+- name: Single-stage amplifiers
+  qs:
+  - q: What is the gain of a common-source amplifier with a resistive load?
+    a: "Av = −gm (RD ∥ ro). Gain is inverting and limited by the load resistance and the transistor's output resistance."
+  - q: What is the gain of a common-source stage with a current-source load?
+    a: "Av = −gm (ro1 ∥ ro2). This is roughly half the intrinsic gain when the two transistors have similar ro."
+  - q: What does source degeneration do?
+    a: "Adding RS in the source reduces the effective transconductance to about gm / (1 + gmRS), which lowers gain but improves linearity and makes gain less dependent on gm."
+  - q: What are the properties of a source follower (common drain)?
+    a: Gain slightly below one (reduced further by body effect), high input impedance and low output impedance of about 1/gm. It is used as a voltage buffer and level shifter.
+  - q: What are the properties of a common-gate amplifier?
+    a: Non-inverting gain similar to common source, low input impedance of about 1/gm, and no Miller multiplication of Cgd. It is used in cascodes, current buffers and wideband inputs.
+  - q: What is a cascode and why is it used?
+    a: A common-source transistor stacked with a common-gate transistor. It multiplies the output resistance by about gm·ro, increasing gain, and it shields the input from the output, which reduces the Miller effect.
+  - q: What is the output resistance of a cascode?
+    a: "Approximately gm2·ro2·ro1, which is the intrinsic gain of the upper device times the output resistance of the lower one."
+  - q: What is the main drawback of cascodes?
+    a: Each stacked device needs its own VDS headroom, so output swing shrinks. This is a serious limit at low supply voltages.
+  - q: What is the Miller effect?
+    a: A capacitance between the input and output of an inverting amplifier with gain −A appears at the input multiplied by (1 + A). It greatly reduces the bandwidth of common-source stages.
+  - q: What is a folded cascode?
+    a: A cascode where the common-gate device is of the opposite type, so the signal current folds down into it. It allows the input and output to have similar DC levels and gives more output swing than a telescopic cascode.
+  - q: What is a gain-boosted (regulated) cascode?
+    a: An auxiliary amplifier holds the cascode transistor's source steady, multiplying output resistance by the auxiliary amplifier's gain. It gives very high DC gain without extra stacking.
+  - q: What is a differential pair, and why is it so common?
+    a: Two matched transistors sharing a tail current source. It amplifies the difference between its inputs, rejects common-mode noise and supply variations, and provides a natural input stage for op-amps.
+  - q: What is the differential gain of a differential pair with resistive loads?
+    a: "Adm = gm (RD ∥ ro) for a differential output. For a single-ended output taken from one side, it is half that."
+  - q: What limits the common-mode input range of a differential pair?
+    a: The tail current source needs enough VDS to stay in saturation at the low end, and the input devices must stay in saturation at the high end.
+  - q: What is CMRR?
+    a: The ratio of differential gain to common-mode gain, usually in dB. It is limited by the finite output resistance of the tail current source and by mismatch between the two halves.
+- name: Current mirrors and biasing
+  qs:
+  - q: How does a basic current mirror work?
+    a: A diode-connected transistor sets a gate voltage for a reference current. A second transistor with the same VGS copies the current, scaled by the ratio of their W/L.
+  - q: What causes error in a simple current mirror?
+    a: Channel-length modulation when the two transistors have different VDS, threshold and β mismatch, and systematic offset from layout or IR drop.
+  - q: What is a cascode current mirror and its advantage?
+    a: Adding cascode devices makes the output resistance much higher and forces matching VDS on the mirror devices. The cost is more headroom, about 2VOV + VTH in the basic version.
+  - q: What is a wide-swing cascode mirror?
+    a: A cascode mirror whose cascode bias is set so the output only needs about 2VOV of headroom, instead of 2VOV + VTH, preserving swing.
+  - q: What is a Wilson current mirror?
+    a: A mirror using feedback that increases output resistance and reduces errors, using three or four transistors. It is less common in CMOS than cascode mirrors.
+  - q: How do you make a bias current that does not depend on the supply?
+    a: Use a self-biased (beta-multiplier or constant-gm) circuit, where the current is set by a resistor and transistor ratios rather than VDD. It needs a start-up circuit.
+  - q: Why does a constant-gm bias need a start-up circuit?
+    a: It has two stable operating points, one of them with zero current. The start-up circuit injects current at power-up to push it into the correct state and then turns off.
+  - q: What is a constant-gm bias useful for?
+    a: The current is set so transconductance is roughly set by a resistor, about gm ∝ 1/R, so amplifier bandwidths track across process and temperature.
+  - q: How do you mirror current accurately to many blocks across a chip?
+    a: Distribute currents rather than voltages, because a bias voltage shifts with ground IR drop and threshold mismatch over long distances. Local mirrors then copy the distributed current.
+  - q: Why are mirror devices made with long channels?
+    a: Long channels increase output resistance and improve threshold matching, giving more accurate current copies.
+- name: Op-amps and feedback
+  qs:
+  - q: What are the main specifications of an op-amp?
+    a: DC gain, unity-gain bandwidth, phase margin, slew rate, input common-mode range, output swing, offset, noise, CMRR, PSRR, power and settling time.
+  - q: Describe a two-stage Miller op-amp.
+    a: A differential pair with a current-mirror load forms the first stage, a common-source amplifier forms the second, and a compensation capacitor Cc connects across the second stage to make the loop stable.
+  - q: What is the gain-bandwidth product of a two-stage op-amp?
+    a: "GBW ≈ gm1 / (2π Cc), where gm1 is the input pair's transconductance."
+  - q: What does the Miller compensation capacitor do?
+    a: It creates a dominant pole at the first-stage output and pushes the second-stage pole to higher frequency (pole splitting), so the loop has enough phase margin.
+  - q: What is the right-half-plane zero in Miller compensation, and how is it removed?
+    a: "A feed-forward path through Cc creates a zero at about gm6/Cc in the right half-plane, which adds phase lag. A nulling resistor in series with Cc, ideally Rz ≈ 1/gm6 or larger, moves the zero to infinity or into the left half-plane."
+  - q: What is phase margin, and what value is typical?
+    a: The difference between the phase at the unity loop-gain frequency and −180°. About 60° is a common target, giving fast settling with little ringing.
+  - q: What is slew rate in a two-stage op-amp?
+    a: "SR = Itail / Cc for the internal node, or limited by the output stage current divided by the load capacitance, whichever is smaller."
+  - q: What is a telescopic cascode op-amp?
+    a: A single-stage op-amp with cascoded input and load devices. It offers high gain, high speed and low power, but limited output swing and input range.
+  - q: Why do fully differential op-amps need common-mode feedback (CMFB)?
+    a: The differential feedback sets the difference between outputs but not their average. A CMFB loop senses the output common mode and adjusts a bias to hold it at the desired level.
+  - q: What are the four feedback topologies?
+    a: Series-shunt (voltage amplifier), shunt-series (current amplifier), series-series (transconductance) and shunt-shunt (transimpedance), named by how the feedback samples the output and mixes at the input.
+  - q: What are the benefits of negative feedback?
+    a: It stabilises gain against device variation, extends bandwidth, reduces distortion and can raise or lower input and output impedance, at the cost of reduced gain.
+  - q: How does input offset arise in an op-amp?
+    a: Random mismatch in threshold voltage and current factor between paired transistors, plus systematic offset from unequal drain voltages or currents in the design.
+  - q: How can offset be reduced?
+    a: Use larger input devices (mismatch falls with √(WL)), common-centroid layout, careful systematic design, and techniques such as auto-zeroing, chopping or trimming.
+  - q: What is PSRR?
+    a: Power Supply Rejection Ratio, how well the circuit suppresses supply noise from appearing at its output. It usually gets worse at higher frequency.
+  - q: How do you check stability in simulation?
+    a: Break the loop with a stability analysis, such as Spectre's stb or a Middlebrook-style injection, and read the loop gain magnitude and phase to get phase and gain margin. A transient step response confirms the result.
+- name: Noise, mismatch and frequency response
+  qs:
+  - q: What are the main noise sources in a MOSFET?
+    a: Thermal noise in the channel and flicker (1/f) noise at the oxide interface. Resistors also add thermal noise. Shot noise matters in junctions and subthreshold devices.
+  - q: What is the thermal noise of a MOSFET in saturation?
+    a: "Input-referred voltage noise density is about 4kTγ / gm, where γ is about 2/3 for long-channel devices and higher for short channels. Higher gm means lower noise."
+  - q: How do you reduce flicker noise?
+    a: Use larger gate area (W·L), PMOS input devices in processes where they have lower 1/f noise, or chopping, which moves the signal away from low frequencies.
+  - q: What is the flicker noise corner?
+    a: The frequency where the 1/f noise density equals the thermal noise density. Below it, flicker noise dominates.
+  - q: What is kT/C noise?
+    a: "Sampling a voltage onto a capacitor freezes a noise voltage with RMS value √(kT/C), independent of the resistor. Bigger capacitors give less noise, which sets a minimum capacitor size in switched-capacitor circuits and ADCs."
+  - q: What is input-referred noise and why use it?
+    a: The noise at the output divided by the gain, giving an equivalent noise source at the input. It lets you compare noise directly with input signal levels.
+  - q: What is Pelgrom's law?
+    a: "The standard deviation of threshold mismatch between two identical transistors is σ(ΔVTH) = AVT / √(WL). Doubling the area improves matching by √2."
+  - q: What is the dominant pole approximation?
+    a: If one pole is much lower in frequency than all the others, the amplifier behaves like a first-order system up to near the next pole. Bandwidth is set by the dominant pole.
+  - q: How do you estimate the pole at a node?
+    a: The pole frequency is about 1/(2π R C), where R is the resistance seen at the node and C the total capacitance at the node. This is the basis of open-circuit time constant analysis.
+  - q: What is settling time?
+    a: The time for the output to reach and stay within a given error band, such as 0.1%, after a step. It includes slewing and linear settling, and depends on bandwidth and phase margin.
+- name: References, regulators and data converters
+  qs:
+  - q: How does a bandgap reference work?
+    a: It adds a voltage that falls with temperature (CTAT, a VBE of about −2 mV/°C) to a voltage that rises with temperature (PTAT, proportional to ΔVBE = VT ln N). Weighted correctly, the sum is nearly flat, around 1.2 V.
+  - q: Why is the bandgap voltage about 1.2 V?
+    a: The temperature-independent sum extrapolates to roughly the silicon bandgap voltage at 0 K, about 1.2 V.
+  - q: How do you build a reference below 1 V?
+    a: Use a current-mode bandgap, which sums PTAT and CTAT currents into a resistor, so the output level is set by a resistor ratio and can be any convenient value.
+  - q: What limits bandgap accuracy?
+    a: Op-amp offset (amplified by the circuit gain), resistor mismatch, BJT mismatch, curvature of VBE with temperature and process spread. Trimming is often used.
+  - q: What is an LDO?
+    a: A low-dropout linear regulator, which uses a pass transistor controlled by an error amplifier to hold a steady output from a slightly higher input. It is quiet but wastes the dropout voltage as heat.
+  - q: What is dropout voltage?
+    a: The minimum difference between input and output at which the regulator still regulates. With a PMOS pass device it is roughly the load current times the device's on-resistance.
+  - q: Why is LDO stability difficult?
+    a: The output pole moves with load current and output capacitance, and the capacitor's ESR adds a zero. Compensation must work from light to full load, often with an internal pole-zero scheme or a minimum ESR.
+  - q: What are the main ADC architectures and their trade-offs?
+    a: Flash is fastest but needs 2^N − 1 comparators. SAR is very power-efficient at medium speed and resolution. Pipeline suits high speed with medium to high resolution. Sigma-delta gives high resolution at lower bandwidth using oversampling and noise shaping.
+  - q: How does a SAR ADC work?
+    a: A capacitor DAC and a comparator perform a binary search. Each cycle tests one bit from the MSB down, keeping or clearing it based on the comparator, so N bits need about N comparison cycles.
+  - q: What is the quantization SNR of an ideal N-bit ADC?
+    a: "SNR ≈ 6.02N + 1.76 dB for a full-scale sine input."
+  - q: What are DNL and INL?
+    a: DNL (differential non-linearity) is how much each code step differs from the ideal 1 LSB. INL (integral non-linearity) is how far the transfer curve deviates from a straight line. DNL below −1 LSB means missing codes.
+  - q: What is ENOB?
+    a: "Effective number of bits, ENOB = (SINAD − 1.76) / 6.02. It expresses the real performance of an ADC including noise and distortion."
+  - q: What is a PLL and its main blocks?
+    a: A phase-locked loop locks an oscillator to a reference. It has a phase-frequency detector, charge pump, loop filter, voltage-controlled oscillator and a feedback divider, so the output frequency is N times the reference.
+  - q: What is the difference between a ring oscillator and an LC oscillator?
+    a: Ring oscillators are small, tunable over a wide range and easy to integrate but have more phase noise. LC oscillators use an inductor and capacitor tank, giving much lower phase noise but taking more area.
+  - q: What is a comparator and what limits its performance?
+    a: A circuit that decides whether one input is above another. Offset, noise, speed, kickback to the inputs and metastability for very small inputs are its main limits. Latched comparators are common in ADCs.
+- name: Switched-capacitor and sampling circuits
+  qs:
+  - q: How does a switched capacitor emulate a resistor?
+    a: "A capacitor C switched between two nodes at frequency fs transfers charge C·ΔV each cycle, giving an average current like a resistor of value R = 1/(fs·C). Its value is set by a clock and a capacitor ratio, which are precise on-chip."
+  - q: What is a sample-and-hold circuit?
+    a: A switch and a capacitor that track the input when the switch is on and hold its value when the switch opens. It is the front end of most ADCs.
+  - q: What is charge injection?
+    a: When a MOS switch turns off, the charge in its channel flows out to the source and drain, causing an error voltage on the sampling capacitor. Dummy switches, complementary switches and bottom-plate sampling reduce it.
+  - q: What is clock feedthrough?
+    a: The gate clock edge couples through the gate-to-source overlap capacitance onto the sampling capacitor, adding an error. It depends on the overlap capacitance relative to the sampling capacitance.
+  - q: Why is bottom-plate sampling used?
+    a: The bottom-plate switch opens slightly earlier, so its charge injection does not depend on the input signal. This makes the remaining error a constant offset that differential circuits cancel.
+  - q: What is a bootstrapped switch?
+    a: A switch whose gate voltage is driven to the input voltage plus VDD, so its VGS, and therefore its on-resistance, stays nearly constant as the input changes. It greatly improves sampling linearity.
+  - q: Why use a transmission gate instead of a single NMOS switch?
+    a: An NMOS passes low voltages well and a PMOS passes high voltages well. In parallel they conduct across the whole rail-to-rail range with a more even on-resistance.
+  - q: What is the gain of a switched-capacitor amplifier?
+    a: In a basic charge-transfer gain stage, the magnitude of the gain is the ratio of the sampling capacitor to the feedback capacitor, C1/C2. Capacitor ratios match well, so the gain is accurate.
+  - q: What is a non-overlapping clock and why is it needed?
+    a: Two clock phases that are never high at the same time. It prevents switches from both phases conducting at once, which would short nodes and lose charge.
+  - q: What limits the speed of a switched-capacitor circuit?
+    a: The settling of the op-amp within one clock phase, which depends on its bandwidth, slew rate and the feedback factor, plus the RC time constants of the switches.
+- name: Design scenarios
+  qs:
+  - q: Your op-amp's step response rings. What do you check?
+    a: Phase margin through a stability analysis, the load capacitance versus what the design assumed, the compensation capacitor and nulling resistor, and whether parasitics after layout moved the second pole.
+  - q: Gain is lower than your hand calculation. What could cause it?
+    a: Devices not fully in saturation, a lower ro than assumed because of short channel length or square-law inaccuracy, body effect, or a load (such as a feedback network or the next stage) reducing the output resistance.
+  - q: How do you increase the gain of a stage without more current?
+    a: Increase the output resistance with longer channels, cascoding or gain boosting, or use a lower overdrive so gm/ID is higher, accepting lower speed or more area.
+  - q: How do you reduce the power of an amplifier while keeping bandwidth?
+    a: Operate the input devices at higher gm/ID (moderate inversion), reduce parasitic and load capacitance, and use more efficient topologies such as class-AB outputs or current reuse.
+  - q: A bandgap output varies a lot across corners. What do you check?
+    a: Op-amp offset and its gain multiplication, resistor ratio and BJT area ratio, start-up behaviour, the headroom of mirrors at low supply and the curvature of the PTAT and CTAT sum.
+  - q: Why might a circuit work at typical corner but fail at slow-slow cold?
+    a: Higher thresholds reduce headroom, so cascode or tail devices leave saturation, and lower currents reduce bandwidth and slew rate. Low supply voltage makes it worse.
+  - q: How do you choose the channel length for an analog transistor?
+    a: Use longer L where output resistance, gain and matching matter, such as current sources and mirrors, and shorter L where speed matters, such as input devices of fast amplifiers, guided by gm/ID and fT charts.
+  - q: What should you check before taping out an analog block?
+    a: Performance across PVT corners and Monte Carlo, post-layout simulation with parasitics, start-up and power-down behaviour, stability under all loads, reliability (electromigration, ageing, voltage limits) and clean DRC and LVS.
+  - q: What is the trade-off between noise, power and area?
+    a: Lower thermal noise needs more gm, which costs current. Lower flicker noise and better matching need larger devices, which costs area and adds capacitance that hurts speed.
+  - q: How would you test an analog block on silicon?
+    a: With an evaluation board, precision sources and measurement equipment, or on-chip test buses and built-in measurements. Measure the key specs, compare with simulation corners, and characterise over temperature and supply.

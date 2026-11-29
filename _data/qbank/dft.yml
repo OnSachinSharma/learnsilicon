@@ -1,0 +1,219 @@
+title: DFT
+role: Design for Test (DFT) Engineer
+description: The 100 questions asked most in DFT interviews, covering test basics, fault models, scan design, ATPG, compression, memory BIST, boundary scan and DFT in the physical flow. Each one has a short, interview-ready answer.
+exclusive: 300+ more DFT questions with detailed answers, scan and ATPG debug case studies, coverage-improvement walkthroughs, and worked examples of test time and pattern count calculations.
+sections:
+- name: Test fundamentals
+  qs:
+  - q: What is DFT and why is it needed?
+    a: Design for Test means adding hardware that makes a chip easy to test after manufacturing. Without it, internal logic is too hard to control and observe from the pins, so manufacturing defects would slip through to customers.
+  - q: What is the difference between verification and manufacturing test?
+    a: Verification checks that the design is correct before tapeout. Manufacturing test checks each fabricated chip for physical defects such as shorts and opens, assuming the design itself is correct.
+  - q: What are controllability and observability?
+    a: Controllability is how easily a node can be set to 0 or 1 from the inputs. Observability is how easily a node's value can be seen at the outputs. DFT improves both.
+  - q: What is fault coverage versus test coverage?
+    a: Fault coverage is detected faults divided by all faults. Test coverage is detected faults divided by testable faults, excluding faults that can never be detected, such as untestable or redundant ones. Test coverage is usually the higher number.
+  - q: What is DPPM?
+    a: Defective Parts Per Million, the number of faulty chips that escape testing and reach customers per million shipped. Automotive targets are very low, close to zero, which drives very high coverage requirements.
+  - q: What is yield?
+    a: The fraction of manufactured dies that work. Testing does not change yield; it sorts good dies from bad ones so bad ones are not shipped.
+  - q: What is ATE?
+    a: Automatic Test Equipment, the tester that applies patterns to each chip and compares responses. Tester time is expensive, so pattern count and test time matter.
+  - q: What is the difference between structural and functional test?
+    a: Functional test checks that the chip performs its functions, like running software. Structural test targets specific fault models with generated patterns, which gives measurable coverage and is much more efficient.
+  - q: What are wafer sort and final test?
+    a: Wafer sort (probe test) tests dies on the wafer before packaging. Final test tests packaged parts, often at different temperatures. Catching bad dies early avoids packaging costs.
+  - q: What is burn-in?
+    a: Running chips at high temperature and voltage for a period to make weak parts fail early (infant mortality) before shipment. It is common for high-reliability markets like automotive.
+  - q: What is IDDQ testing?
+    a: Measuring quiescent supply current. A defect such as a bridge can cause abnormal leakage. It is less effective at advanced nodes because normal leakage is already high and varies widely.
+  - q: What is a test mode?
+    a: A configuration, usually selected by test pins or a test controller, that reconfigures the chip for testing, for example by connecting scan chains, bypassing PLLs or controlling clocks and resets.
+  - q: Why must DFT logic be verified?
+    a: Bugs in scan, compression or BIST logic can make the chip untestable or let defective parts pass. DFT logic is checked with design rule checks, simulation of patterns and equivalence checking.
+  - q: What is the cost of test made of?
+    a: Tester time (pattern count, scan chain length and test frequency), tester memory, the area of DFT logic, the engineering effort and the cost of escapes. DFT aims to reduce all of these.
+  - q: What is in-system or in-field test?
+    a: Running tests while the chip is in the product, for example at power-up or periodically in cars. It uses logic and memory BIST to meet functional safety standards such as ISO 26262.
+- name: Fault models
+  qs:
+  - q: What is a fault model?
+    a: A simplified description of how a physical defect affects the logic, so tools can generate patterns for it and measure coverage. The most common is the stuck-at fault.
+  - q: What is a stuck-at fault?
+    a: A node permanently stuck at logic 0 (stuck-at-0) or logic 1 (stuck-at-1). Each node has two such faults. It is the classic fault model for static defects.
+  - q: How many stuck-at faults does a 2-input AND gate have?
+    a: Six in total, counted as stuck-at-0 and stuck-at-1 on each of its three pins (two inputs and one output). After fault collapsing, fewer need to be targeted.
+  - q: What is fault collapsing?
+    a: Removing faults that are equivalent, meaning detected by exactly the same tests, or dominated by others. For an AND gate, any input stuck-at-0 is equivalent to the output stuck-at-0. It reduces the fault list and ATPG time.
+  - q: What is a transition fault?
+    a: A node that is too slow to rise or too slow to fall (slow-to-rise or slow-to-fall). It models timing defects and needs at-speed testing with two patterns, one to set the initial value and one to launch the transition.
+  - q: What is a path delay fault?
+    a: An extra delay accumulated along a specific path that makes it exceed the clock period. It is tested on selected critical paths because there are far too many paths to test all of them.
+  - q: What is a bridging fault?
+    a: Two nets shorted together, so one overrides the other or they form a wired-AND or wired-OR. Layout-aware tools extract likely bridges from neighbouring wires.
+  - q: What is cell-aware testing?
+    a: A fault model that targets defects inside standard cells, derived from analysing each cell's transistor-level layout. It catches defects that stuck-at and transition patterns miss, which helps reach very low DPPM.
+  - q: What is a small delay defect?
+    a: A delay too small to fail a transition test on a short path, but enough to fail on a long path. Timing-aware ATPG targets the longest paths through each fault to catch these.
+  - q: What is an undetectable or redundant fault?
+    a: A fault that no test can detect, because of logic redundancy or because the node is tied or blocked. It usually indicates redundant logic or tied signals and is excluded from test coverage.
+  - q: What is an ATPG-untestable fault?
+    a: A fault that might be detectable in theory but that the tool cannot test under current constraints, such as blocked clocks, non-scan flip-flops or limits on effort. Improving DFT can often recover them.
+  - q: What is the single stuck-at fault assumption?
+    a: Patterns are generated assuming only one fault exists at a time. In practice, patterns that detect all single stuck-at faults also detect most multiple faults.
+  - q: What does it mean to sensitise and propagate a fault?
+    a: To detect a stuck-at-0 on a node, the node must first be driven to 1 (activation), then the difference must be passed through the downstream logic to an observable output (propagation) by setting the other gate inputs to non-controlling values.
+  - q: What are controlling and non-controlling values?
+    a: A controlling value alone determines a gate's output, such as 0 for AND and 1 for OR. To propagate a fault through a gate, its other inputs must be at the non-controlling value.
+  - q: What is fault simulation?
+    a: Simulating the circuit with each fault injected to see which patterns detect it. It is used to grade patterns, including functional ones, and to drop already-detected faults during ATPG.
+- name: Scan design
+  qs:
+  - q: What is a scan flip-flop?
+    a: A flip-flop with a mux in front of its D input. In functional mode it captures normal data; when scan enable is high it takes its input from the scan-in pin, so flip-flops connect into a shift register.
+  - q: How does a scan test work?
+    a: Shift a pattern into the scan chains (shift mode), apply values at primary inputs, pulse the functional clock once to capture the logic response (capture mode), then shift the response out while shifting the next pattern in.
+  - q: What is scan insertion?
+    a: Replacing ordinary flip-flops with scan flip-flops and stitching them into chains, usually done by the synthesis or DFT tool after or during synthesis.
+  - q: Why are scan chains balanced?
+    a: Shift time is set by the longest chain, so chains of equal length minimise test time.
+  - q: Why should scan chains not mix clock domains carelessly?
+    a: Flip-flops on different clocks can create hold problems during shift. When domains are mixed in one chain, lock-up latches are inserted at the boundary.
+  - q: What is a lock-up latch?
+    a: A latch placed between two scan flip-flops clocked by skewed clocks or different domains. It holds the data for half a cycle so the next flip-flop does not capture new data too early, avoiding hold violations during shift.
+  - q: What is scan shift frequency limited by?
+    a: Mainly by power, because all flip-flops toggle at once during shift, which causes high power and IR drop. Scan enable timing and tester limits also matter. Shift is usually much slower than the functional clock.
+  - q: What are scan DRCs?
+    a: Design rule checks that verify flip-flops are controllable and observable in test mode, for example that clocks and asynchronous resets are controllable from pins, that there are no combinational loops, and that chains trace correctly.
+  - q: How do you handle asynchronous resets in scan?
+    a: Make them controllable in test mode, often by gating the reset with a test signal so it stays inactive during shift, then optionally test the reset logic separately.
+  - q: How are internally generated clocks handled for scan?
+    a: Clocks from PLLs or dividers are bypassed or muxed with a test clock in test mode, so the tester controls them. On-chip clock controllers (OCC) are used for at-speed tests.
+  - q: What is an OCC (on-chip clock controller)?
+    a: A circuit that, in test mode, lets the slow tester clock control shift and then lets a set number of fast PLL clock pulses through for at-speed capture.
+  - q: What are launch-on-shift and launch-on-capture?
+    a: Two ways to create the transition for at-speed test. In launch-on-shift (LOS) the last shift launches the transition, which needs an at-speed scan enable. In launch-on-capture (LOC, broadside) two functional capture pulses are used, which is easier to implement.
+  - q: What are non-scan flip-flops and why are they a problem?
+    a: Flip-flops left out of scan chains cannot be directly loaded or observed, which reduces coverage. They exist for timing or area reasons, or by mistake, and ATPG must treat them as sequential elements.
+  - q: What is a shadow logic or test point?
+    a: Extra observation or control points inserted at hard-to-test nodes, such as the outputs of large logic cones, to improve coverage and reduce pattern count.
+  - q: What is scan wrapping of memories or macros?
+    a: Adding scan cells around a non-scan block such as a memory or analog macro, so the logic around it can be tested by controlling and observing its boundary.
+- name: ATPG and compression
+  qs:
+  - q: What is ATPG?
+    a: Automatic Test Pattern Generation, where a tool generates input patterns that detect the targeted faults and the expected output responses, aiming for maximum coverage with the fewest patterns.
+  - q: What are the D-algorithm and PODEM?
+    a: Classic ATPG algorithms. The D-algorithm propagates a fault effect, written D for 1/0 and D-bar for 0/1, through the circuit. PODEM searches only over primary input assignments, which is usually more efficient.
+  - q: What is pattern compaction?
+    a: Merging patterns that target different faults into one pattern when they do not conflict, reducing the total pattern count. Static compaction happens afterwards; dynamic compaction happens during generation.
+  - q: What is scan compression?
+    a: Hardware that lets a few tester channels drive many short internal scan chains through a decompressor, and compacts many chain outputs into a few channels through a compactor. It cuts test time and tester memory by large factors.
+  - q: What are the main compression architectures?
+    a: Examples include Synopsys DFTMAX and TestMAX, Siemens Tessent TestKompress (EDT) and Cadence Modus compression. They differ in how decompression and output compaction work, but share the same idea.
+  - q: What is X-masking in compression?
+    a: Unknown (X) values from uninitialised or non-scan logic can corrupt compacted outputs. X-masking logic blocks those chain outputs so the compactor still gives valid signatures.
+  - q: What is the compression ratio?
+    a: Roughly the number of internal chains divided by the number of external scan channels. Higher ratios mean shorter chains and less test data, but more X-masking and routing issues.
+  - q: What determines test time in scan test?
+    a: The number of patterns multiplied by the longest chain length, divided by the shift frequency, plus capture cycles. Compression reduces the chain length, and compaction reduces the pattern count.
+  - q: What causes low ATPG coverage?
+    a: Uncontrollable clocks or resets, non-scan flip-flops, black-boxed blocks, X sources, tied logic, constraints that are too strict, and logic that is not observable. Coverage analysis reports group the untested faults by reason.
+  - q: What is pattern simulation with timing?
+    a: Simulating ATPG patterns on the gate-level netlist with SDF timing to make sure they pass on real silicon timing before they go to the tester.
+  - q: What are ATPG constraints?
+    a: Conditions that patterns must respect, such as holding a pin at a value or forbidding certain states, to keep the chip in a legal or safe test configuration.
+  - q: What is a pattern failure on the tester and how is it debugged?
+    a: A mismatch between expected and observed responses. Diagnosis tools map failing scan cells and patterns back to likely defect locations, which helps distinguish design issues from real manufacturing defects.
+  - q: What is scan diagnosis used for?
+    a: Locating where defects are on failing parts. Aggregating diagnosis over many failing chips reveals systematic yield problems, which feeds back to the fab and design teams.
+  - q: What is low-power ATPG?
+    a: Generating patterns that limit the number of toggling flip-flops during shift and capture, using fill methods like adjacent fill, so test power and IR drop stay within safe limits.
+  - q: What are fill methods for don't-care bits?
+    a: After a pattern targets its faults, many bits are don't-care. Random fill helps detect extra faults; zero or adjacent fill reduces toggling and power.
+- name: Memory BIST, logic BIST and boundary scan
+  qs:
+  - q: What is BIST?
+    a: Built-In Self-Test, on-chip hardware that generates test patterns and checks responses itself, so a chip can test parts of itself with minimal tester involvement.
+  - q: Why do memories need MBIST instead of scan?
+    a: Memories are dense arrays with their own fault types, such as coupling and address decoder faults. Algorithmic tests run by an MBIST controller test them efficiently and at speed.
+  - q: What is a March algorithm?
+    a: A sequence of read and write operations applied to every address in ascending or descending order. March C- is a common example; it detects stuck-at, transition, address decoder and many coupling faults.
+  - q: What is memory repair?
+    a: Memories include spare rows or columns. MBIST finds failing cells, and the repair logic remaps them to spares, often storing the repair information in fuses. This raises yield.
+  - q: What is logic BIST (LBIST)?
+    a: An on-chip pseudo-random pattern generator, usually an LFSR, drives the scan chains, and a MISR compacts the responses into a signature that is compared with the expected value. It is popular for in-field testing.
+  - q: What is a MISR?
+    a: A Multiple Input Signature Register, an LFSR that combines many parallel inputs into one signature over many cycles. Any error is very likely to produce a different signature.
+  - q: What is aliasing in signature analysis?
+    a: When a faulty response produces the same signature as the good one by chance. With an n-bit MISR the probability is about 2^-n, so it is very small for wide MISRs.
+  - q: Why does LBIST need test points and X-bounding?
+    a: Random patterns struggle with random-resistant logic, such as wide AND gates, so test points improve coverage. Any X value would corrupt the signature, so all X sources must be blocked.
+  - q: What is JTAG (IEEE 1149.1)?
+    a: A standard test access port with TCK, TMS, TDI, TDO and optional TRST, plus a TAP controller state machine. It gives standard access to boundary scan and other on-chip test features.
+  - q: What is boundary scan?
+    a: Scan cells placed at each I/O pin and connected in a chain. It lets you test board-level connections between chips, such as solder joints, without physical probes.
+  - q: What are the mandatory JTAG instructions?
+    a: BYPASS, SAMPLE/PRELOAD and EXTEST. IDCODE is commonly implemented as well. INTEST and others are optional.
+  - q: How many states does the TAP controller have?
+    a: Sixteen states, controlled by TMS on each rising edge of TCK. Holding TMS high for five clocks always returns it to Test-Logic-Reset.
+  - q: What is IEEE 1687 (IJTAG)?
+    a: A standard for accessing and controlling embedded instruments, such as BIST engines and sensors, through networks of segment-insertion bits (SIBs), described in ICL and PDL languages.
+  - q: What is IEEE 1500?
+    a: A standard for wrapping embedded cores so each core can be tested independently, using a wrapper boundary register and wrapper instruction register. It enables reuse of core-level patterns in an SoC.
+  - q: What is hierarchical DFT?
+    a: Implementing and generating patterns for each core or block separately, then reusing those patterns at the chip level through wrappers. It reduces ATPG run time and makes large SoCs manageable.
+- name: DFT in the implementation flow
+  qs:
+  - q: Where does DFT fit in the ASIC flow?
+    a: DFT architecture is planned early. Scan and compression are inserted during or after synthesis, BIST and JTAG logic are added at RTL or netlist level, and patterns are generated after the netlist is final and verified after layout.
+  - q: Why is scan stitching order decided after placement?
+    a: The initial stitching order is logical. After placement, chains are reordered by physical location to reduce wire length and congestion.
+  - q: What timing constraints does scan add?
+    a: Scan shift mode needs its own timing mode, with the scan enable treated as a high-fanout timing-critical signal for some methods. Capture modes and at-speed modes also need separate constraints.
+  - q: Why is scan enable a concern in physical design?
+    a: It fans out to every scan flip-flop. For launch-on-shift it must switch at speed, so it is buffered as a tree and its timing is checked carefully.
+  - q: What are hold problems during scan shift?
+    a: Shift paths go directly from one flip-flop's output to the next one's scan input, with almost no logic in between. With clock skew, hold violations are common and are fixed with buffers or lock-up latches.
+  - q: What is a test-mode equivalence check?
+    a: Formal equivalence checking between the pre-DFT and post-DFT netlists with test logic disabled, to prove scan insertion did not change functional behaviour.
+  - q: Why simulate ATPG patterns on the gate-level netlist?
+    a: To catch problems ATPG models do not show, such as timing issues, incorrect clock control or X propagation, before the patterns reach the tester.
+  - q: What is the impact of DFT on area and timing?
+    a: Scan muxes add area, typically a few percent, and a small delay on the D path. Compression, BIST and test points add more. Careful planning keeps the timing impact off critical paths.
+  - q: What is an at-speed test and why does it matter?
+    a: A test that captures at the functional clock frequency to detect timing-related defects. Stuck-at tests at slow speed miss them, so at-speed transition patterns are standard for modern chips.
+  - q: What is a test access mechanism for analog blocks?
+    a: Analog and mixed-signal blocks are tested with dedicated analog test buses, loopback paths or built-in measurements, because scan does not cover analog circuits.
+  - q: What is IEEE 1149.6?
+    a: An extension of boundary scan for AC-coupled and differential high-speed I/Os, where standard DC boundary scan cannot test the connections.
+  - q: What is the role of fuses or OTP in test?
+    a: They store memory repair data, trimming and calibration values and chip IDs determined during test, so each chip keeps its own settings.
+  - q: What reports do DFT engineers sign off on?
+    a: Scan DRC reports, coverage reports for each fault model, pattern counts and test time, MBIST results, JTAG and boundary scan compliance, and simulation results of patterns with timing.
+  - q: How do you improve coverage late in a project?
+    a: Analyse untested fault categories, fix clock and reset control issues, add test points, wrap black boxes, relax unnecessary ATPG constraints and increase ATPG effort on the remaining faults.
+  - q: What tools are commonly used for DFT?
+    a: Siemens Tessent (scan, compression, ATPG, MBIST and LBIST), Synopsys TestMAX and DFTMAX, and Cadence Modus. Open-source flows such as Fault are available for learning.
+- name: Scenario and calculation questions
+  qs:
+  - q: A design has 100,000 scan flip-flops and 10 scan chains. How long is each chain?
+    a: With balanced chains, 100,000 / 10 = 10,000 flip-flops per chain. Every pattern needs about 10,000 shift cycles.
+  - q: In that design, how long does shifting 5,000 patterns take at 50 MHz?
+    a: About 5,000 × 10,000 = 50 million shift cycles. At 50 MHz that is 50,000,000 / 50,000,000 = 1 second, plus a small number of capture cycles.
+  - q: If you add compression with 200 internal chains and keep 10 channels, what changes?
+    a: Each chain becomes 100,000 / 200 = 500 flip-flops long, so shift time per pattern drops by 20 times. Pattern count may rise somewhat, but test time and data volume still fall a lot.
+  - q: Coverage is stuck at 92% because of a black-boxed analog block. What do you do?
+    a: Add wrapper scan cells or observation points at the block boundary, so the logic driving and receiving the block becomes controllable and observable, and model the black box outputs as X-masked or constrained.
+  - q: Scan shift fails on silicon but capture is fine. What are likely causes?
+    a: Hold violations in the shift path due to clock skew, missing lock-up latches between domains, too high a shift frequency causing IR drop, or a broken chain. Chain test patterns and diagnosis locate the failing segment.
+  - q: What is a chain test pattern?
+    a: A simple pattern, such as 0011 repeated, shifted through every chain without capture. It checks that chains shift correctly before running ATPG patterns, and it is the first test applied.
+  - q: Transition coverage is much lower than stuck-at coverage. Why?
+    a: Transition tests need two patterns and at-speed clocking, so they are harder to generate. Common causes are uncontrollable clock pulses through the OCC, false and multicycle paths that must be masked, and non-scan or slow logic.
+  - q: How do you handle multicycle and false paths in at-speed test?
+    a: Their endpoints can fail at speed even though the design is correct, so ATPG masks those endpoints or uses timing exceptions read from the SDC to avoid false failures.
+  - q: Why might scan patterns pass in simulation but fail on the tester?
+    a: Timing differences between simulation and silicon, IR drop during shift or capture, tester timing setup, analog behaviour of I/Os, or real manufacturing defects. Diagnosis separates design-related failures from defective parts.
+  - q: How do you reduce test power during capture?
+    a: Use low-power fill, clock gating in test mode, staggered clocking of different domains, limiting the number of capture clocks pulsed at once, and power-aware ATPG constraints.

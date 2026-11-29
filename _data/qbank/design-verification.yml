@@ -1,0 +1,217 @@
+title: Design Verification
+role: Design Verification Engineer
+description: The 100 questions asked most in verification interviews, covering verification planning, SystemVerilog, OOP and constrained randomization, assertions, coverage and UVM. Each one has a short, interview-ready answer.
+exclusive: 300+ more verification questions with detailed answers, complete UVM testbench walkthroughs, SVA and coverage coding exercises with solutions, and debugging scenarios from real projects.
+sections:
+- name: Verification fundamentals
+  qs:
+  - q: What is the goal of functional verification?
+    a: To show, before tapeout, that the design behaves as the specification says in every situation that matters. It finds bugs early, when fixing them costs hours instead of a new set of masks.
+  - q: What is a verification plan?
+    a: A document listing the features to verify, how each will be checked (directed test, random test, assertion or formal), the coverage goals and the sign-off criteria. It turns the spec into a measurable list.
+  - q: What is the difference between directed and constrained-random testing?
+    a: Directed tests drive specific, hand-written scenarios. Constrained-random tests generate many legal stimulus combinations automatically and rely on checkers and coverage to judge them. Random testing finds corner cases nobody thought of.
+  - q: What is coverage-driven verification?
+    a: You define coverage goals up front, run constrained-random tests, measure what was exercised, and then steer constraints or write directed tests to close the holes. Coverage tells you when you are done.
+  - q: What is a testbench made of?
+    a: A stimulus generator, a driver that converts transactions to pin activity, a monitor that observes pins, a scoreboard that compares results with a reference model, and coverage collection. The DUT sits in the middle.
+  - q: What is a scoreboard?
+    a: A component that receives observed outputs from monitors and compares them with expected results, usually from a reference model. It reports mismatches and missing or extra transactions.
+  - q: What is a reference model?
+    a: A high-level, usually untimed, model of what the design should do, written in SystemVerilog, C or Python. The scoreboard compares the DUT's outputs against it.
+  - q: What is the difference between black-box, white-box and grey-box verification?
+    a: Black-box testing uses only the external interfaces. White-box testing also looks at internal signals. Grey-box testing mixes both, for example adding assertions on internal FIFOs while driving only the ports.
+  - q: What is regression testing?
+    a: Running the full set of tests, often with many random seeds, after every change, to make sure nothing that used to work has broken. Regressions run nightly or on every check-in.
+  - q: What is a random seed and why does it matter?
+    a: The seed initialises the random number generator. The same seed reproduces exactly the same random test, which is essential for debugging a failure. Different seeds explore different scenarios.
+  - q: What is the difference between simulation and formal verification?
+    a: Simulation checks the behaviours your tests happen to exercise. Formal verification mathematically proves a property for all possible inputs within a bound, but it works best on smaller blocks.
+  - q: What is gate-level simulation and when is it needed?
+    a: Simulating the synthesised netlist, often with SDF timing. It catches issues RTL simulation misses, such as reset and X-propagation problems, synthesis-simulation mismatches and DFT logic issues.
+  - q: What is X-propagation and why is it dangerous?
+    a: An unknown value (X), for example from an uninitialised register, can be hidden or turned into a 0 or 1 by RTL constructs like `if`. The simulation then passes while the silicon misbehaves. X-propagation checks expose these cases.
+  - q: What is the difference between verification and validation?
+    a: Verification asks whether the design was built right, meaning it matches the spec. Validation asks whether the right design was built, meaning it meets the real system's needs, often checked on silicon or emulation.
+  - q: What are emulation and FPGA prototyping used for?
+    a: Running the design orders of magnitude faster than simulation, so you can boot software, run long scenarios and test real workloads before silicon.
+- name: SystemVerilog language
+  qs:
+  - q: What is the difference between `logic`, `bit` and `reg`?
+    a: "`logic` and `reg` are 4-state (0, 1, X, Z). `bit` is 2-state (0 and 1), which saves memory and speeds up simulation but hides X values. Use `logic` for design signals and `bit` for testbench data where X is not meaningful."
+  - q: What are static, dynamic and associative arrays?
+    a: "A static (fixed-size) array has its size set at compile time. A dynamic array (`int d[]`) is sized at run time with `new[]`. An associative array (`int a[string]`) is indexed by any key and stores only the entries used, which suits sparse memories."
+  - q: What is a queue in SystemVerilog?
+    a: "A variable-size ordered collection, `int q[$]`, with `push_back`, `push_front`, `pop_back`, `pop_front` and `insert`. Queues are ideal for scoreboards and FIFOs in testbenches."
+  - q: What is the difference between a packed and an unpacked array?
+    a: "A packed array (`bit [7:0] b`) is stored as one contiguous vector and can be used in arithmetic. An unpacked array (`bit b [8]`) is a collection of separate elements."
+  - q: What is an interface?
+    a: A construct that bundles related signals, such as a bus, into one object, so they can be passed to modules and classes as a single item. Interfaces can also hold modports, clocking blocks, tasks and assertions.
+  - q: What is a modport?
+    a: A named view of an interface that defines signal directions for one side, for example a master view and a slave view. It prevents a component from driving a signal it should only read.
+  - q: What is a clocking block and why use it?
+    a: A clocking block defines when testbench signals are sampled and driven relative to a clock edge, with input and output skews. It removes race conditions between the testbench and the DUT.
+  - q: What is a virtual interface?
+    a: A handle to an interface instance that can be stored in a class. Classes are dynamic and cannot contain an interface directly, so drivers and monitors use virtual interfaces to reach the DUT pins.
+  - q: What is the difference between `fork-join`, `fork-join_any` and `fork-join_none`?
+    a: "`join` waits for all child threads. `join_any` continues when any one finishes. `join_none` continues immediately and leaves the threads running in the background."
+  - q: How do you stop threads started by fork?
+    a: "`disable fork` kills all child threads of the current process. A common pattern is `fork ... join_any` followed by `disable fork` to implement a timeout."
+  - q: What is the difference between a `task` and a `function` in SystemVerilog?
+    a: Functions execute in zero time and cannot block. Tasks can consume time with delays or waits. A `void` function returns nothing, and functions may call other functions but not tasks.
+  - q: What is a mailbox?
+    a: A built-in class for passing messages between threads, like a FIFO. `put` and `get` can block when it is full or empty, so producer and consumer stay synchronized. It can be bounded or unbounded.
+  - q: What is a semaphore?
+    a: A built-in class that holds keys. Threads `get` keys before using a shared resource and `put` them back afterwards, which serialises access, for example to a shared bus.
+  - q: What is an event in SystemVerilog?
+    a: "A synchronisation object. One thread triggers it with `->ev` and others wait with `@ev` or `wait(ev.triggered)`. The `triggered` form avoids missing an event triggered in the same time step."
+  - q: What is the difference between `initial` and `final` blocks?
+    a: An `initial` block runs once at time zero. A `final` block runs once at the end of simulation, which makes it useful for printing summaries and checking that scoreboards are empty.
+  - q: What is a `program` block?
+    a: A block intended for testbench code that runs in the reactive region of the scheduler, to avoid races with the design. Modern UVM testbenches rarely use it and rely on clocking blocks instead.
+  - q: What are the main regions of the SystemVerilog scheduler?
+    a: Within a time step the main regions are active (blocking assignments and evaluation), inactive (`#0`), NBA (non-blocking updates), observed (assertions are evaluated) and reactive (program code and assertion action blocks). Knowing them explains most race conditions.
+  - q: What does `$cast` do?
+    a: It assigns a value to a variable of a different type with a run-time check, most often a base-class handle to a derived-class handle. As a function it returns 0 if the cast is illegal instead of causing an error.
+  - q: What is the difference between `$urandom` and `$random`?
+    a: "`$random` returns a signed 32-bit value and is not thread-stable. `$urandom` returns unsigned values and is thread-stable, so each thread has its own stream, giving better reproducibility. `$urandom_range(max, min)` gives a range."
+  - q: What are `string` methods you commonly use?
+    a: "`len()`, `substr()`, `toupper()`, `tolower()`, `atoi()`, `itoa()`, `compare()`, plus `$sformatf` to build formatted strings."
+  - q: What does `inside` do?
+    a: "It checks membership in a set or range: `if (x inside {[0:15], 20, 25})`. It is also widely used in constraints."
+  - q: What is `typedef` used for?
+    a: It creates a named type, such as an `enum`, a `struct` or a class forward declaration, making code clearer and reusable.
+  - q: What is the difference between a `struct` and a `union`?
+    a: A struct holds all its members at once. A union holds one member at a time, with all members sharing the same storage. A packed union lets you view the same bits in different ways.
+  - q: How do you write to a file from a testbench?
+    a: "Open it with `fd = $fopen(\"out.txt\", \"w\")`, write with `$fdisplay(fd, ...)` or `$fwrite`, and close it with `$fclose(fd)`."
+  - q: What is DPI-C?
+    a: The Direct Programming Interface, which lets SystemVerilog call C functions (`import "DPI-C"`) and lets C call SystemVerilog (`export`). It is used for C reference models and software-driven tests.
+- name: OOP and constrained randomization
+  qs:
+  - q: Why use classes in a testbench?
+    a: Classes let you model transactions and components as objects that can be created dynamically, extended through inheritance and reused across projects. UVM is built entirely on them.
+  - q: What is the difference between a class handle and an object?
+    a: A handle is a pointer to an object. Declaring `Packet p;` creates only a null handle; `p = new();` creates the object. Copying a handle does not copy the object.
+  - q: What is the difference between a shallow copy and a deep copy?
+    a: A shallow copy (`p2 = new p1;`) copies the variables, but handles inside still point to the same nested objects. A deep copy also copies those nested objects, usually through a custom `copy()` method.
+  - q: What is polymorphism?
+    a: Calling a `virtual` method through a base-class handle runs the derived class's version. It lets a testbench swap behaviour, such as an error-injecting driver, without changing the code that calls it.
+  - q: What is the difference between a virtual and a non-virtual method?
+    a: For a virtual method, the object type decides which version runs. For a non-virtual method, the handle type decides. Without `virtual`, overriding in a derived class does not work through a base handle.
+  - q: What is an abstract (virtual) class?
+    a: A class declared `virtual class` that cannot be instantiated. It defines a common interface, often with `pure virtual` methods that every derived class must implement.
+  - q: What do `rand` and `randc` mean?
+    a: "`rand` variables get a new random value on each `randomize()` call, and values can repeat. `randc` is random-cyclic: it goes through every value in its range before repeating any."
+  - q: How do you write a constraint?
+    a: "Inside a class: `constraint c_len { len inside {[4:64]}; len % 4 == 0; }`. Constraints are declarative equations the solver must satisfy together."
+  - q: What is the difference between hard and soft constraints?
+    a: Hard constraints must always be met, and a conflict makes `randomize()` fail. Soft constraints (`soft`) are defaults that a test can override with a conflicting inline constraint without error.
+  - q: What is `randomize() with {}`?
+    a: "An inline constraint added for one call: `assert(p.randomize() with { len == 8; });`. It is the usual way for a test to steer a generic transaction."
+  - q: What does `dist` do in a constraint?
+    a: "It sets a weighted distribution: `addr dist { 0 := 10, [1:254] :/ 80, 255 := 10 };`. `:=` gives weight to each value, and `:/` divides the weight across a range."
+  - q: What is `solve ... before`?
+    a: It changes the probability distribution by telling the solver to pick some variables first, without changing which solutions are legal. It is useful when one variable gates another, such as a mode bit.
+  - q: How do you turn constraints on and off?
+    a: "`obj.c_name.constraint_mode(0)` disables a constraint block, and `obj.var.rand_mode(0)` makes a variable non-random."
+  - q: What are `pre_randomize` and `post_randomize`?
+    a: Callbacks that run automatically before and after `randomize()`. `post_randomize` is often used to compute dependent fields like a CRC or parity.
+  - q: Why should you always check the result of randomize()?
+    a: "It returns 0 if the constraints conflict, and the variables then keep their old values silently. Wrap it as `if (!p.randomize()) $fatal(...)` or use `assert`."
+- name: Assertions (SVA)
+  qs:
+  - q: What are immediate and concurrent assertions?
+    a: An immediate assertion checks a condition at one moment, like an `if` statement. A concurrent assertion checks a temporal property over clock cycles and is evaluated on a sampling clock.
+  - q: What does `|->` mean versus `|=>`?
+    a: "`a |-> b` is an overlapping implication: if `a` holds, `b` must hold in the same cycle. `a |=> b` is non-overlapping: `b` must hold in the next cycle. `a |=> b` is the same as `a |-> ##1 b`."
+  - q: Write an assertion that every request gets a grant within 1 to 4 cycles.
+    a: "`assert property (@(posedge clk) disable iff (rst) req |-> ##[1:4] gnt);`"
+  - q: What does `disable iff` do?
+    a: It stops the assertion from being checked, and cancels attempts in progress, while a condition such as reset is true. Without it, assertions fire false failures during reset.
+  - q: What are `$rose`, `$fell`, `$stable` and `$past`?
+    a: Sampled-value functions. `$rose(a)` is true when `a` went from 0 to 1 since the last clock, `$fell` the opposite, `$stable(a)` when it did not change, and `$past(a, n)` returns its value n cycles earlier.
+  - q: What is the difference between `##[1:$]` and `##[1:4]`?
+    a: "`##[1:4]` waits one to four cycles. `##[1:$]` waits one or more cycles with no upper bound (eventually), which formal tools handle but simulation can only partly check."
+  - q: What does the repetition operator `[*3]` mean?
+    a: "Consecutive repetition. `a [*3]` means `a` is true for three consecutive cycles. `[->3]` (goto) and `[=3]` (non-consecutive) count occurrences that need not be consecutive."
+  - q: What is the difference between assert, assume and cover?
+    a: "`assert` checks the design meets a property. `assume` constrains the inputs, which is mainly used in formal. `cover` records whether a scenario ever happened, which is useful for coverage."
+  - q: Where should assertions be placed?
+    a: Interface protocol assertions are best placed in or bound to the interface. Internal design assertions, such as FIFO overflow, belong in the RTL or are attached with `bind` so the RTL stays clean.
+  - q: What does `bind` do?
+    a: It attaches a module or interface containing assertions to a design module without editing the design's source code. The bound module can see the design's signals.
+  - q: Write an assertion that a FIFO is never written when full.
+    a: "`assert property (@(posedge clk) disable iff (rst) full |-> !wr_en);`"
+  - q: Write an assertion for one-hot encoding.
+    a: "`assert property (@(posedge clk) $onehot(state));` Use `$onehot0` if all-zero is also legal."
+  - q: Write an assertion that data stays stable while valid is high and ready is low.
+    a: "`assert property (@(posedge clk) disable iff (rst) (valid && !ready) |=> $stable(data) && valid);`"
+  - q: What are vacuous passes?
+    a: If the left side of an implication is never true, the assertion passes without checking anything. That is why every key assertion should have a matching `cover` that shows the antecedent actually happened.
+  - q: How are assertions useful beyond finding bugs?
+    a: They document the designer's assumptions, pinpoint the exact cycle and location of a failure, provide functional coverage through `cover`, and can be reused directly in formal verification.
+- name: Coverage
+  qs:
+  - q: What is the difference between code coverage and functional coverage?
+    a: Code coverage is measured automatically from the RTL (lines, branches, toggles, FSM states). Functional coverage is written by the engineer to measure whether spec features and scenarios were exercised. You need both.
+  - q: What types of code coverage are there?
+    a: Line (statement), branch, condition or expression, toggle (each bit went 0 to 1 and 1 to 0) and FSM (states and transitions visited).
+  - q: Can you have 100% code coverage and still have bugs?
+    a: Yes. Code coverage only shows that lines were executed, not that the results were checked or that every feature combination happened. A missing feature has no code to cover at all.
+  - q: What is a covergroup?
+    a: A construct that samples variables at defined events and counts how often values or ranges occur. It contains coverpoints and crosses, and it is sampled on a clock edge or by calling `sample()`.
+  - q: What are bins?
+    a: Buckets that group the values of a coverpoint, such as `bins small = {[0:15]};`. Automatic bins are created per value if you do not define any. Each bin is hit when a sampled value falls into it.
+  - q: What are `ignore_bins` and `illegal_bins`?
+    a: "`ignore_bins` exclude values from coverage calculation. `illegal_bins` flag an error if a value ever occurs, which turns coverage into a checker as well."
+  - q: What is cross coverage?
+    a: Coverage of combinations of two or more coverpoints, for example every packet length crossed with every packet type. Crosses find missing combinations but can grow very large, so use `binsof` and `ignore_bins` to trim them.
+  - q: What are transition bins?
+    a: "Bins that track sequences of values, such as `bins t = (IDLE => BUSY => DONE);`. They are used to cover FSM paths and protocol orders."
+  - q: Where should covergroups be sampled?
+    a: Usually in a monitor or a dedicated coverage collector component, sampled when a complete transaction is observed, so coverage reflects what actually happened on the bus.
+  - q: How do you close coverage holes?
+    a: Analyse which bins are missing, then adjust constraints, add new test scenarios or directed tests, or justify and exclude bins that are not reachable with a documented review.
+  - q: What is coverage merging?
+    a: Combining coverage databases from many tests and seeds in a regression to get the total coverage. Tools also rank tests by how much unique coverage each adds.
+  - q: What is a coverage option like `at_least`?
+    a: "`option.at_least = N` requires a bin to be hit N times before it counts as covered. Other options include `weight`, `goal`, and `per_instance` for separate reports per instance."
+  - q: What is toggle coverage good for?
+    a: It shows that every bit of a signal changed in both directions. It quickly finds stuck bits, unused bus bits and connections that were never exercised.
+  - q: What is assertion coverage?
+    a: It reports how often each assertion's antecedent and each `cover property` actually happened. It confirms that assertions were not just passing vacuously.
+  - q: What are typical sign-off coverage targets?
+    a: They depend on the company, but often 100% of the functional coverage plan and close to 100% code coverage, with every remaining hole reviewed and justified.
+- name: UVM
+  qs:
+  - q: What is UVM?
+    a: The Universal Verification Methodology, a standard SystemVerilog class library (IEEE 1800.2) that gives a common structure for reusable testbenches, with components, phases, sequences, a factory and reporting.
+  - q: What are the main UVM components?
+    a: Test, environment, agent, sequencer, driver, monitor, scoreboard and subscriber. An agent groups the sequencer, driver and monitor for one interface.
+  - q: What is the difference between `uvm_component` and `uvm_object`?
+    a: Components form the static testbench hierarchy, exist for the whole simulation and take part in phases. Objects are transient data, such as transactions and sequences, created and destroyed during the run.
+  - q: What are active and passive agents?
+    a: An active agent has a sequencer, driver and monitor and drives stimulus. A passive agent has only a monitor and observes, which is used when another block drives that interface.
+  - q: What are the UVM phases?
+    a: Build, connect, end_of_elaboration and start_of_simulation (functions, zero time), then run (a task, where simulation time passes), then extract, check, report and final. Build runs top-down; most others run bottom-up.
+  - q: What is the UVM factory?
+    a: A mechanism that creates objects by type name, so a test can override a type, such as replacing a normal driver with an error-injecting one, without changing the environment code. Classes register with `uvm_component_utils` or `uvm_object_utils` and are created with `type_id::create()`.
+  - q: What is the difference between a type override and an instance override?
+    a: A type override replaces a class everywhere it is created. An instance override replaces it only at a specific hierarchical path.
+  - q: What is `uvm_config_db` used for?
+    a: Passing configuration, such as virtual interfaces and settings objects, from higher levels of the hierarchy to lower ones with `set()` and `get()`, without hard-coded connections.
+  - q: How does a sequence send items to a driver?
+    a: The sequence calls `start_item(req)`, randomizes it, then `finish_item(req)`. The sequencer arbitrates and the driver calls `seq_item_port.get_next_item(req)`, drives it on the interface, then calls `item_done()`.
+  - q: What is a virtual sequence?
+    a: A sequence that does not drive items itself but starts sequences on several sequencers, coordinating stimulus across multiple interfaces.
+  - q: What are TLM ports and analysis ports?
+    a: Transaction-level communication channels between components. Analysis ports broadcast transactions from a monitor to any number of subscribers, such as scoreboards and coverage collectors, and never block.
+  - q: What are objections in UVM?
+    a: Tests raise an objection at the start of the run phase and drop it when stimulus is complete. The run phase ends when all objections are dropped, which controls when simulation stops.
+  - q: What is a RAL model?
+    a: The UVM Register Abstraction Layer models the DUT's registers and fields, so tests can read and write registers by name, and it tracks expected values through a mirror. It also supports built-in register tests.
+  - q: What is the difference between front-door and back-door register access?
+    a: Front-door access goes through the bus protocol like real software. Back-door access reads or writes the register directly through its HDL path in zero time, which is useful for fast setup and checking.
+  - q: What are UVM callbacks?
+    a: Hooks inside a component where users can register extra behaviour, such as error injection, without modifying or extending the component class itself.
