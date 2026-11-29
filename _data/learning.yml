@@ -1,0 +1,29 @@
+# Free paths list post slugs (part of the URL) in reading order.
+free:
+  - title: "Digital VLSI foundations"
+    level: "Beginner"
+    description: "Write correct RTL, understand timing, and see how a chip goes from code to silicon."
+    posts: [blocking-vs-nonblocking-verilog, setup-and-hold-time-explained, clock-domain-crossing-synchronizers, asic-design-flow-rtl-to-gdsii]
+  - title: "Analog IC essentials"
+    level: "Beginner to intermediate"
+    description: "From the CMOS inverter to the references and regulators that power every chip."
+    posts: [cmos-inverter-switching-threshold, how-bandgap-reference-works, ldo-regulator-explained]
+  - title: "The semiconductor industry"
+    level: "For everyone"
+    description: "Why chips matter, how the industry is changing, and what it means for India."
+    posts: [why-silicon-matters-for-india, what-are-chiplets]
+
+# Paid courses: placeholders until launch.
+paid:
+  - title: "Verilog for VLSI: Zero to Tape-out"
+    format: "Video course + projects"
+    description: "Hands-on RTL design and verification with real projects, from counters to a RISC-V core."
+    topics: ["Synthesizable Verilog and SystemVerilog", "Testbenches and verification basics", "Mini-project: pipelined RISC-V core"]
+  - title: "Analog IC Design Masterclass"
+    format: "Video course + design files"
+    description: "Design op-amps, bandgaps and LDOs, with simulation walkthroughs."
+    topics: ["MOSFET models and biasing", "OTA, bandgap and LDO design", "Layout and post-layout checks"]
+  - title: "VLSI Interview Preparation"
+    format: "Question bank + mock interviews"
+    description: "Curated questions and worked answers for design, verification and physical design roles."
+    topics: ["Digital design and STA questions", "Verilog coding problems", "Analog and CMOS fundamentals"]

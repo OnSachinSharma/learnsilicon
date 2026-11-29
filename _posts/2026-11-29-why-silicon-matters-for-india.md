@@ -1,7 +1,8 @@
 ---
 title: "Why Silicon Matters, Especially for India"
 description: "Chips sit inside everything from phones to pacemakers. Here is why semiconductors have become a strategic priority for India, what the India Semiconductor Mission has built so far, and where the opportunities are for Indian engineers."
-categories: [tech-news]
+categories: [industry]
+redirect_from: /tech-news/why-silicon-matters-for-india/
 tags: [india, semiconductors, ism, policy, careers]
 featured: true
 ---

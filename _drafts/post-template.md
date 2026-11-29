@@ -1,7 +1,7 @@
 ---
 title: "Your Post Title"
 description: "One or two sentences. Shown in Google results, social cards and on the home page."
-categories: [vlsi]        # one of: vlsi, electronics, tech-news
+categories: [vlsi]        # one of: vlsi, electronics, industry
 tags: [verilog, timing]
 math: false               # set true if the post uses $$ ... $$ maths
 featured: false           # true puts it in the Featured box on the home page

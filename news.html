@@ -1,0 +1,30 @@
+---
+layout: default
+title: News
+permalink: /news/
+description: The latest semiconductor, silicon and VLSI news from India and around the world, summarised with links to the original sources.
+---
+<header class="section-head">
+  <p class="eyebrow">News</p>
+  <h1>Chip and VLSI news</h1>
+  <p class="lede">Short summaries of what's happening in semiconductors, in India and worldwide. Every item links to its original source.</p>
+</header>
+<div class="news-filter chips" role="tablist">
+  <button class="chip is-active" data-region="all">All</button>
+  <button class="chip" data-region="India">India</button>
+  <button class="chip" data-region="Global">Global</button>
+</div>
+{% assign items = site.data.news | sort: "date" | reverse %}
+<div class="list news-list">
+{% for n in items %}<div data-region="{{ n.region }}">{% include news-item.html item=n %}</div>{% endfor %}
+</div>
+<script>
+document.querySelectorAll('.news-filter .chip').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.news-filter .chip').forEach(function(x){x.classList.remove('is-active')});
+    b.classList.add('is-active');
+    var r=b.getAttribute('data-region');
+    document.querySelectorAll('.news-list > div').forEach(function(d){d.hidden = r!=='all' && d.getAttribute('data-region')!==r;});
+  });
+});
+</script>

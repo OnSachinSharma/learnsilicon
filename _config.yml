@@ -33,7 +33,7 @@ social:
 nav_categories:
   - { slug: vlsi, name: VLSI }
   - { slug: electronics, name: Electronics }
-  - { slug: tech-news, name: Tech News }
+  - { slug: industry, name: Industry }
 
 # ---------- Build ----------
 permalink: /:categories/:title/
@@ -50,6 +50,7 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
+  - jekyll-redirect-from
 
 defaults:
   - scope: { path: "" }

@@ -1,0 +1,31 @@
+# Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
+- date: 2026-11-20
+  region: Global
+  title: "TSMC and Samsung pause some chip shipments to China under new US export rules"
+  summary: "New US Bureau of Industry and Security rules, effective 19 November, require licences for chips made with US technology and sold to Chinese customers, and remove an exemption that covered some advanced chips. TSMC and Samsung have reportedly paused certain shipments while they apply for licences."
+  source: "Seoul Economic Daily"
+  url: "https://en.sedaily.com/world/2026/11/20/tsmc-samsung-halt-some-chip-shipments-to-china-as-us-rules"
+- date: 2026-11-19
+  region: India
+  title: "DRDO steps up its semiconductor and quantum push"
+  summary: "DRDO showed indigenous chip components at ESTIC 2026 in New Delhi and has signed a deep-tech agreement with startup Zero mK India to develop a 20-millikelvin dilution refrigerator for quantum research."
+  source: "Indian Defence News"
+  url: "https://www.indiandefensenews.in/2026/11/drdo-accelerates-indias-semiconductor.html"
+- date: 2026-11-13
+  region: India
+  title: "Semiconductor SEZ notified in Visakhapatnam"
+  summary: "The Commerce Ministry notified a 12.14-hectare Special Economic Zone for semiconductor manufacturing in Visakhapatnam, Andhra Pradesh, on 10 November. The developer is Advanced System in Package Technologies (ASIP), one of the units approved under the India Semiconductor Mission."
+  source: "India Briefing"
+  url: "https://www.india-briefing.com/news/india-notifies-semiconductor-sez-visakhapatnam-andhra-pradesh-47868.html/"
+- date: 2026-11-06
+  region: Global
+  title: "Global chip sales reach $518 billion in Q3"
+  summary: "Worldwide semiconductor sales reached about $518 billion in the third quarter of 2026, up 24% from the second quarter, according to SIA/WSTS figures. Counterpoint reported Q3 DRAM revenue close to $200 billion as AI demand and higher prices tightened memory supply."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-163/"
+- date: 2026-05-05
+  region: India
+  title: "Cabinet approves two more units, taking ISM to 12 projects"
+  summary: "The Union Cabinet approved a compound-semiconductor fab and ATMP unit by Crystal Matrix in Dholera and an OSAT unit by Suchi Semicon in Surat. The India Semiconductor Mission now has 12 approved projects worth about ₹1.64 lakh crore, two of which have started commercial shipments."
+  source: "PIB"
+  url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258116&reg=3&lang=1"

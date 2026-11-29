@@ -1,0 +1,43 @@
+---
+layout: default
+title: Learning
+permalink: /learning/
+description: Structured learning paths for VLSI and chip design. Free guided paths today, with in-depth courses coming soon.
+---
+<header class="section-head">
+  <p class="eyebrow">Learning</p>
+  <h1>Learn chip design, step by step</h1>
+  <p class="lede">Guided paths that take you from the basics to industry-level skills. Start free today, with in-depth courses on the way.</p>
+</header>
+
+<section class="learn-section">
+  <div class="section-row"><h2 class="section-title">Free learning paths</h2><span class="tag-free">Free</span></div>
+  <div class="learn-grid">
+    {% for path in site.data.learning.free %}
+    <article class="learn-card">
+      <p class="eyebrow">{{ path.level }}</p>
+      <h3>{{ path.title }}</h3>
+      <p>{{ path.description }}</p>
+      <ol>
+        {% for slug in path.posts %}{% for p in site.posts %}{% if p.slug == slug %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}{% endfor %}
+      </ol>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="learn-section">
+  <div class="section-row"><h2 class="section-title">Courses</h2><span class="tag-soon">Coming soon</span></div>
+  <div class="learn-grid">
+    {% for c in site.data.learning.paid %}
+    <article class="learn-card learn-card-soon">
+      <p class="eyebrow">{{ c.format }}</p>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.description }}</p>
+      <ul>{% for t in c.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+      <span class="soon-badge">Coming soon</span>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="learn-note">Want to know when courses launch? <a href="{{ '/feed.xml' | relative_url }}">Follow the RSS feed</a> or check back soon.</p>
+</section>

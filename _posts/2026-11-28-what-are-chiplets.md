@@ -1,7 +1,8 @@
 ---
 title: "Chiplets in Plain Words: Why the Industry Is Breaking Up Big Chips"
 description: "A short explainer on chiplets, advanced packaging and the UCIe standard, and why they matter for the future of processors."
-categories: [tech-news]
+categories: [industry]
+redirect_from: /tech-news/what-are-chiplets/
 tags: [chiplets, packaging, ucie, semiconductors]
 ---
 

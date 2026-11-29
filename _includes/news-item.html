@@ -1,0 +1,10 @@
+{% assign n = include.item %}
+<article class="news-item">
+  <div class="card-meta">
+    <span class="pill{% if n.region == 'India' %} pill-india{% endif %}">{{ n.region }}</span>
+    <time datetime="{{ n.date | date_to_xmlschema }}">{{ n.date | date: "%b %-d, %Y" }}</time>
+  </div>
+  <h3 class="news-title"><a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.title }}</a></h3>
+  {% unless include.compact %}<p class="news-summary">{{ n.summary }}</p>{% endunless %}
+  <p class="news-source">Source: <a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.source }} ↗</a></p>
+</article>

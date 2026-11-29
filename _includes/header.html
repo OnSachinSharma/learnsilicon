@@ -5,8 +5,9 @@
       <img class="logo logo-dark" src="{{ '/assets/img/logo-dark.svg' | relative_url }}" alt="" width="160" height="34">
     </a>
     <nav class="nav" aria-label="Main">
-      {% for c in site.nav_categories %}<a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}"{% if page.url contains c.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
-      <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.layout == 'category' or page.url == '/archive/' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/news/' | relative_url }}"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
+      <a class="nav-cta" href="{{ '/learning/' | relative_url }}"{% if page.url == '/learning/' %} aria-current="page"{% endif %}>Learning</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
   </div>

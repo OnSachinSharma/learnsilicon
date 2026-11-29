@@ -1,0 +1,13 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+description: In-depth articles on VLSI, chip design, analog electronics and the semiconductor industry.
+---
+<header class="section-head">
+  <p class="eyebrow">Blog</p>
+  <h1>Articles</h1>
+  <p class="lede">In-depth, first-principles articles on chip design, electronics and the semiconductor industry.</p>
+</header>
+<div class="chips" style="margin-top:20px">{% for c in site.nav_categories %}<a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endfor %}<a href="{{ '/archive/' | relative_url }}">Archive</a></div>
+<div class="list">{% for p in site.posts %}{% include post-card.html post=p %}{% endfor %}</div>
