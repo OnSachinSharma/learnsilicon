@@ -1,7 +1,7 @@
 title: Analog Layout
 role: Analog / Custom Layout Engineer
 description: The 100 questions asked most in analog and custom layout interviews, covering CMOS process and layers, devices, matching, parasitics, reliability, latch-up and ESD, verification and standard cell layout. Each one has a short, interview-ready answer.
-exclusive: 300+ more layout questions with detailed answers and drawings, step-by-step layouts of common analog blocks, DRC and LVS debugging case studies, and floorplanning exercises for mixed-signal chips.
+exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, fingers, capacitor arrays and differential routing drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
 sections:
 - name: Process and layers
   qs:

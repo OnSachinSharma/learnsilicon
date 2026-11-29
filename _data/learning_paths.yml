@@ -5,28 +5,28 @@
   level: Start here
   pages: 8
   description: The chip industry map, the five main job tracks, a six-month plan, a project ladder and an interview checklist.
-  exclusive: Week-by-week 24-week study plan, 12 project briefs with testbench outlines, resume and GitHub templates, and model interview answers.
+  exclusive: "A 19-page visual workbook: career mind maps for six tracks, a skill radar, a track chooser, a 24-week road map, 12 projects drawn as diagrams, resume and GitHub anatomy, and model answers you can see."
 - slug: rtl-to-gdsii
   title: "RTL to GDSII: How a Chip Is Made"
   level: Beginner
   pages: 9
   description: All 12 steps from Verilog code to a layout ready for the fab, from synthesis and floorplanning to routing and signoff, drawn step by step.
-  exclusive: A full worked example taken through every step with real tool reports explained line by line, plus a flow scripts pack.
+  exclusive: "A 16-page visual workbook: the whole flow as mind maps and diagrams, files and tools at each stage, synthesis, STA, floorplan, CTS, routing and signoff drawn, common failures and fixes, a tape-out checklist and a free hands-on lab."
 - slug: vlsi-tools
   title: "VLSI Tools: Which Tool for Which Job"
   level: Beginner
   pages: 8
   description: Every EDA tool family, grouped by the question it answers, with the industry tools and a free tool to practise on for each.
-  exclusive: Step-by-step install and first-run labs for the free tools, Tcl command cheat sheets and annotated example reports.
+  exclusive: "A 16-page visual workbook: a free toolkit setup, Linux, Git, Make, Tcl and Python for chip work, an annotated Yosys script, timing report and SDC, a first SPICE deck, and an 8-week tools plan."
 - slug: layout-basics
   title: "Layout: From Transistors to Polygons"
   level: Beginner
   pages: 8
   description: Layers, a CMOS inverter drawn as layout and in cross-section, standard cells, design rules, analog matching and layout checks.
-  exclusive: Guided SKY130 layout labs (inverter, NAND, current mirror), a DRC and LVS error-fixing guide and stick-diagram practice sheets.
+  exclusive: "A 15-page visual workbook: layers, stick diagrams, standard cells, matching patterns, parasitics, latch-up, ESD, antenna and DRC rules drawn, LVS debugging, analog floorplanning, interview answers and a checklist."
 - slug: analog-design-flow
   title: The Analog Design Flow
   level: Beginner to intermediate
   pages: 8
   description: From spec sheet to silicon with a two-stage op-amp, covering hand calculations, the four key simulations, corners, Monte Carlo and post-layout effects.
-  exclusive: A complete two-stage op-amp design worked with numbers, gm/ID sizing tables, ready-to-run ngspice decks and a corner checklist.
+  exclusive: "A 15-page visual workbook: the analog design loop, specs as numbers, the MOSFET and gm/ID on one page, amplifiers, mirrors, a two-stage op-amp sized with numbers, corners and Monte Carlo, noise, bandgap, LDO and interview answers."

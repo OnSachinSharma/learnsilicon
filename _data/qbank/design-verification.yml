@@ -1,7 +1,7 @@
 title: Design Verification
 role: Design Verification Engineer
 description: The 100 questions asked most in verification interviews, covering verification planning, SystemVerilog, OOP and constrained randomization, assertions, coverage and UVM. Each one has a short, interview-ready answer.
-exclusive: 300+ more verification questions with detailed answers, complete UVM testbench walkthroughs, SVA and coverage coding exercises with solutions, and debugging scenarios from real projects.
+exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, the UVM testbench, SV scheduler and coverage closure drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
 sections:
 - name: Verification fundamentals
   qs:

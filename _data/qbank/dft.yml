@@ -1,7 +1,7 @@
 title: DFT
 role: Design for Test (DFT) Engineer
 description: The 100 questions asked most in DFT interviews, covering test basics, fault models, scan design, ATPG, compression, memory BIST, boundary scan and DFT in the physical flow. Each one has a short, interview-ready answer.
-exclusive: 300+ more DFT questions with detailed answers, scan and ATPG debug case studies, coverage-improvement walkthroughs, and worked examples of test time and pattern count calculations.
+exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, scan, stuck-at testing and March C- MBIST drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
 sections:
 - name: Test fundamentals
   qs:

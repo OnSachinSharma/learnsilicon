@@ -1,7 +1,7 @@
 title: Physical Design and STA
 role: Physical Design / STA Engineer
 description: The 100 questions asked most in physical design and timing interviews, from inputs and floorplanning to placement, clock tree synthesis, routing, signoff and static timing analysis. Each one has a short, interview-ready answer.
-exclusive: 300+ more PD and STA questions with detailed answers, annotated timing reports, step-by-step fixes for real violations, ECO scenarios and a full block taken from netlist to GDS.
+exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, OCV and CRPR, IR drop maps and the timing-fix toolkit drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
 sections:
 - name: Inputs and basics
   qs:
