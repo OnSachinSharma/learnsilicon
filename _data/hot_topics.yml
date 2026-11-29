@@ -1,0 +1,7 @@
+# Hot topics shown on the home page. "tag" must match a tag used in posts.
+- { tag: verilog,       name: "Verilog & RTL",          blurb: "Write synthesizable, race-free RTL." }
+- { tag: sta,           name: "Timing & STA",           blurb: "Setup, hold and timing closure." }
+- { tag: analog,        name: "Analog IC design",       blurb: "References, regulators, amplifiers." }
+- { tag: low-power,     name: "Low-power design",       blurb: "Microwatt circuits for long battery life." }
+- { tag: india,         name: "India semiconductors",   blurb: "ISM, fabs, OSATs and design talent." }
+- { tag: chiplets,      name: "Chiplets & packaging",   blurb: "Why big chips are breaking up." }

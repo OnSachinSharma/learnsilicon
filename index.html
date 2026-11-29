@@ -3,41 +3,103 @@ layout: default
 title: Home
 ---
 <section class="hero">
-  <p class="eyebrow">Learn chip design, one concept at a time</p>
-  <h1>{{ site.tagline }}</h1>
-  <p class="lede">Clear, practical tutorials on VLSI, Verilog and electronics, plus the latest chip and VLSI news from India and the world.</p>
+  <div class="hero-text">
+    <p class="eyebrow">VLSI · Chip design · Electronics</p>
+    <h1>{{ site.tagline }}</h1>
+    <p class="lede">Clear, first-principles tutorials on VLSI, Verilog and analog design, plus daily chip and semiconductor news from India and the world.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/learning/' | relative_url }}">Start learning</a>
+      <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>{{ site.posts.size }}</strong> in-depth articles</li>
+      <li><strong>{{ site.data.learning.free.size }}</strong> free learning paths</li>
+      <li><strong>Daily</strong> chip news</li>
+    </ul>
+  </div>
+  <div class="hero-visual">{% include hero-art.svg.html %}</div>
+</section>
+
+<section class="block">
+  <div class="section-row">
+    <h2 class="section-title">🔥 Hot topics</h2>
+    <a class="more" href="{{ '/topics/' | relative_url }}">All topics →</a>
+  </div>
+  <div class="topic-grid">
+    {% for t in site.data.hot_topics %}{% assign n = site.tags[t.tag] | size %}
+    <a class="topic-card" href="{{ '/topics/' | relative_url }}#{{ t.tag }}">
+      <strong>{{ t.name }}</strong>
+      <span>{{ t.blurb }}</span>
+      <em>{{ n }} article{% if n != 1 %}s{% endif %}</em>
+    </a>
+    {% endfor %}
+  </div>
 </section>
 
 {% assign featured = site.posts | where: "featured", true | first %}
-{% if featured %}
-<section class="featured">
-  <p class="eyebrow">Featured</p>
-  <h2><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h2>
-  <p>{{ featured.description | default: featured.excerpt | strip_html | truncatewords: 40 }}</p>
-  <a class="more" href="{{ featured.url | relative_url }}">Read the article →</a>
+<section class="block">
+  <div class="section-row"><h2 class="section-title">Featured</h2></div>
+  <div class="feature-grid">
+    {% if featured %}
+    <a class="feature-main" href="{{ featured.url | relative_url }}">
+      {% assign fcat = featured.categories | first %}
+      <span class="pill">{% for c in site.nav_categories %}{% if c.slug == fcat %}{{ c.name }}{% endif %}{% endfor %}</span>
+      <h3>{{ featured.title }}</h3>
+      <p>{{ featured.description | strip_html | truncatewords: 36 }}</p>
+      <span class="more">Read the article →</span>
+    </a>
+    {% endif %}
+    <div class="feature-side">
+      {% assign shown = 0 %}
+      {% for p in site.posts %}{% if p.url != featured.url and shown < 3 %}{% assign shown = shown | plus: 1 %}{% assign pc = p.categories | first %}
+      <a class="feature-mini" href="{{ p.url | relative_url }}">
+        <span class="pill">{% for c in site.nav_categories %}{% if c.slug == pc %}{{ c.name }}{% endif %}{% endfor %}</span>
+        <h4>{{ p.title }}</h4>
+        <span class="meta">{% include read-time.html content=p.content %}</span>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
 </section>
-{% endif %}
 
-<div class="home-grid">
+<section class="block">
+  <div class="section-row"><h2 class="section-title">Explore by category</h2></div>
+  <div class="cat-grid">
+    {% for c in site.nav_categories %}{% assign cp = site.pages | where: "slug", c.slug | first %}{% assign n = site.categories[c.slug] | size %}
+    <a class="cat-card cat-{{ c.slug }}" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">
+      <strong>{{ c.name }}</strong>
+      <span>{{ cp.description }}</span>
+      <em>{{ n }} article{% if n != 1 %}s{% endif %} →</em>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="home-grid block">
 <section>
   <div class="section-row">
-    <h2 class="section-title">Latest articles</h2>
+    <h2 class="section-title">More articles</h2>
     <a class="more" href="{{ '/blog/' | relative_url }}">All articles →</a>
   </div>
   <div class="list">
-    {% for p in site.posts limit:6 %}{% include post-card.html post=p %}{% endfor %}
+    {% for p in site.posts limit:5 offset:4 %}{% include post-card.html post=p %}{% endfor %}
   </div>
 </section>
 <aside class="home-news">
   <div class="section-row">
-    <h2 class="section-title">Latest news</h2>
+    <h2 class="section-title">News highlights</h2>
     <a class="more" href="{{ '/news/' | relative_url }}">All news →</a>
   </div>
   {% assign items = site.data.news | sort: "date" | reverse %}
   {% for n in items limit:5 %}{% include news-item.html item=n compact=true %}{% endfor %}
-  <a class="learn-promo" href="{{ '/learning/' | relative_url }}">
-    <strong>Start learning →</strong>
-    <span>Free guided paths in digital VLSI and analog IC design.</span>
-  </a>
 </aside>
 </div>
+
+<section class="learn-band">
+  <div>
+    <p class="eyebrow">Learning</p>
+    <h2>Go from basics to industry-ready</h2>
+    <p>Follow free guided paths in digital VLSI and analog IC design. In-depth courses are coming soon.</p>
+  </div>
+  <a class="btn btn-light" href="{{ '/learning/' | relative_url }}">Explore learning paths →</a>
+</section>

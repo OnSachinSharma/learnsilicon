@@ -5,9 +5,10 @@
       <img class="logo logo-dark" src="{{ '/assets/img/logo-dark.svg' | relative_url }}" alt="" width="160" height="34">
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.layout == 'category' or page.url == '/archive/' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.layout == 'category' or page.url == '/archive/' or page.url == '/topics/' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ '/news/' | relative_url }}"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
-      <a class="nav-cta" href="{{ '/learning/' | relative_url }}"{% if page.url == '/learning/' %} aria-current="page"{% endif %}>Learning</a>
+      <a href="{{ '/learning/' | relative_url }}"{% if page.url == '/learning/' %} aria-current="page"{% endif %}>Learning</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
   </div>
