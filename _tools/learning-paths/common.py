@@ -20,6 +20,15 @@ table{border-collapse:collapse;width:100%;font-size:9.6pt}
 th,td{border-bottom:1px solid #e3e5e8;padding:1.8mm 3mm;text-align:left;vertical-align:top}
 th{background:#e6f4f2;color:#0f766e;font-weight:600}
 td code{font-family:'JetBrains Mono',monospace;font-weight:600;color:#0f766e}
+.tg{display:grid;gap:4mm}
+.tc{border-radius:10px;padding:4mm 5mm;border:1.4px solid #e3e5e8;background:#fff;font-size:10pt;line-height:1.4}
+.tc h4{margin:0 0 1.2mm;font-size:12.5pt}
+.tc .q{color:#5f6670;font-style:italic;margin:0 0 2mm}
+.chips{display:flex;flex-wrap:wrap;gap:1.4mm;margin-top:1.4mm}
+.chip{font-size:9.4pt;border-radius:20px;padding:.5mm 2.4mm;background:#f1f3f5;color:#374151;font-weight:600}
+.chip.free{background:#e6f4f2;color:#0f766e}
+.lbl{font-size:8pt;font-weight:700;letter-spacing:.06em;color:#8a9099;text-transform:uppercase;margin-top:2.2mm}
+.mono{font-family:'JetBrains Mono',monospace}
 .cover{background:linear-gradient(135deg,#0b3f3b 0%,#0f766e 55%,#14b8a6 100%);color:#fff;padding:18mm 18mm}
 .cover h1{font-size:40pt;line-height:1.05;margin:8mm 0 4mm;letter-spacing:-.03em;max-width:140mm}
 .cover .kick{font-size:11pt;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
@@ -78,3 +87,11 @@ def render(html, name, outdir):
     import subprocess
     hp=f"/tmp/lp/{name}.html"; open(hp,"w").write(html)
     subprocess.run(["node","/tmp/lp/render.js",hp,f"{outdir}/{name}.pdf",f"/tmp/lp/{name}.png"],check=True)
+
+def wrap(s,n):
+    words=s.split(); lines=[]; cur=""
+    for wd in words:
+        if cur and len(cur)+1+len(wd)>n: lines.append(cur); cur=wd
+        else: cur=(cur+" "+wd).strip()
+    if cur: lines.append(cur)
+    return lines

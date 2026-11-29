@@ -21,7 +21,11 @@ description: Free courses and learning paths for VLSI and chip design, with opti
         <p class="eyebrow">{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
         <h3><a href="{{ pdf | relative_url }}" target="_blank" rel="noopener">{{ lp.title }}</a></h3>
         <p>{{ lp.description }}</p>
-        <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
+        <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
+        {% if lp.exclusive %}<div class="path-ex">
+          <p><span class="ex-badge">★ Exclusive edition</span> {{ lp.exclusive }}</p>
+          {% if site.exclusive_buy_url != "" %}<a class="btn ex-btn" href="{{ site.exclusive_buy_url }}" target="_blank" rel="noopener">Buy Exclusive PDF</a>{% else %}<span class="btn ex-btn is-soon" aria-disabled="true">Exclusive PDF coming soon</span>{% endif %}
+        </div>{% endif %}
       </div>
     </article>
     {% endfor %}
