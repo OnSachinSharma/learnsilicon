@@ -26,7 +26,7 @@ google_analytics: ""      # e.g. "G-XXXXXXXXXX"
 # ---------- Social ----------
 social:
   github: OnSachinSharma
-  linkedin: ""
+  linkedin: "https://www.linkedin.com/in/sachin-sharma-ln/"
   twitter: ""
 
 # ---------- Categories shown in the nav / home ----------

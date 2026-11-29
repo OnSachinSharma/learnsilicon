@@ -5,9 +5,10 @@ permalink: /contact/
 description: Get in touch with LearnSilicon.
 ---
 
-Questions, corrections, collaboration or sponsorship enquiries are welcome.
+Questions, corrections, topic requests, collaboration and sponsorship enquiries are all welcome.
 
-- **Email:** your-email@example.com <!-- replace with a public address -->
+- **Email:** [sachinsharmace@gmail.com](mailto:sachinsharmace@gmail.com)
+- **LinkedIn:** [sachin-sharma-ln](https://www.linkedin.com/in/sachin-sharma-ln/)
 - **GitHub:** [{{ site.social.github }}](https://github.com/{{ site.social.github }})
 
 I read every message and usually reply within a few days.

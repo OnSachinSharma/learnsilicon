@@ -4,7 +4,6 @@ description: "What setup and hold constraints really mean, how to derive them, a
 categories: [vlsi]
 tags: [sta, timing, verilog, flip-flops]
 math: true
-featured: true
 ---
 
 Every synchronous digital circuit makes one promise: data will be stable when the clock edge arrives. Setup and hold times are the two numbers that define what "stable" means. Get them wrong and your chip works in simulation but fails on silicon.
