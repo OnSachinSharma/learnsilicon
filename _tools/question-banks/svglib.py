@@ -28,6 +28,8 @@ class SVG:
     def text(self, x, y, s, size=13, color=INK, weight=500, anchor="middle", mono=False, italic=False):
         f = MONO if mono else FONT
         st = ' font-style="italic"' if italic else ""
+        if mono:
+            st += ' style="font-variant-ligatures:none"'
         return self.add(f'<text x="{x}" y="{y}" font-family="{f}" font-size="{size}" fill="{color}" '
                         f'font-weight="{weight}" text-anchor="{anchor}"{st}>{esc(s)}</text>')
 
