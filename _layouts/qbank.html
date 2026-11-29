@@ -2,23 +2,46 @@
 layout: default
 ---
 {% assign b = site.data.qbank[page.bank] %}
+{% assign img_base = '/assets/questions/img/' | append: page.bank | append: '/' %}
 <div class="qb">
   <a class="course-back" href="{{ '/learning/questions/' | relative_url }}">← All question banks</a>
   <header class="section-head">
     <p class="eyebrow">Question bank · {{ b.role }}</p>
     <h1>{{ b.title }} interview questions</h1>
     <p class="lede">{{ b.description }}</p>
-    <p class="qb-meta"><span class="tag-free">100 questions free</span> <a class="btn btn-primary" href="{{ '/assets/questions/' | append: page.bank | append: '-100-questions.pdf' | relative_url }}" download>Download free PDF</a> <button class="btn btn-ghost qb-toggle" type="button" data-open="0">Show all answers</button></p>
+    <p class="qb-meta"><span class="tag-free">100 questions free</span>{% if b.updated %} <span class="qb-updated">Updated {{ b.updated }}</span>{% endif %} <a class="btn btn-primary" href="{{ '/assets/questions/' | append: page.bank | append: '-100-questions.pdf' | relative_url }}" download>Download free PDF</a> <button class="btn btn-ghost qb-toggle" type="button" data-open="0">Show all answers</button></p>
   </header>
+  {% if b.rounds %}
+  <details class="qb-guide" open>
+    <summary>How {{ b.title }} interviews actually run</summary>
+    <p class="qb-guide-sub">From recent interview reports at product companies and design-service firms in India and abroad. Rounds vary by company; this is the common shape.</p>
+    <ol class="qb-rounds">{% for r in b.rounds %}<li><strong>{{ r.name }}</strong><span>{{ r.what }}</span></li>{% endfor %}</ol>
+    {% if b.prep %}<div class="qb-prep"><strong>Before the interview</strong><ul>{% for p in b.prep %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+  </details>
+  {% endif %}
   <nav class="qb-topics" aria-label="Topics">{% for s in b.sections %}<a href="#t{{ forloop.index }}">{{ s.name }} <span>{{ s.qs.size }}</span></a>{% endfor %}</nav>
+  {% if b.rounds %}
+  <div class="qb-filter" role="group" aria-label="Filter questions">
+    <span>Show:</span>
+    <button type="button" class="is-on" data-f="all">All 100</button>
+    <button type="button" data-f="fresher">Fresher</button>
+    <button type="button" data-f="experienced">Experienced</button>
+    <button type="button" data-f="hot">Most asked</button>
+    <em class="qb-count"></em>
+  </div>
+  {% endif %}
   {% assign n = 0 %}
   {% for s in b.sections %}
   <section class="qb-sec" id="t{{ forloop.index }}">
     <h2>{{ s.name }}</h2>
     {% for item in s.qs %}{% assign n = n | plus: 1 %}
-    <details class="qb-q" id="q{{ n }}">
-      <summary><span class="qb-n">{{ n }}</span><span class="qb-text">{{ item.q | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></summary>
-      <div class="qb-a">{{ item.a | markdownify }}</div>
+    <details class="qb-q" id="q{{ n }}" data-lvl="{{ item.lvl | default: 'both' }}"{% if item.hot %} data-hot="1"{% endif %}>
+      <summary><span class="qb-n">{{ n }}</span><span class="qb-qw"><span class="qb-text">{{ item.q | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% if item.lvl or item.type or item.hot %}<span class="qb-tags">{% if item.hot %}<i class="t-hot">Most asked</i>{% endif %}{% if item.lvl == 'fresher' %}<i>Fresher</i>{% elsif item.lvl == 'experienced' %}<i>Experienced</i>{% elsif item.lvl == 'both' %}<i>Fresher + experienced</i>{% endif %}{% if item.type %}<i class="t-type">{{ item.type | capitalize }}</i>{% endif %}</span>{% endif %}</span></summary>
+      <div class="qb-a">
+        {% if item.img %}<figure class="qb-fig"><img src="{{ img_base | append: item.img | relative_url }}" alt="Diagram for question {{ n }}" loading="lazy"></figure>{% endif %}
+        {{ item.a | markdownify }}
+        {% if item.follow %}<div class="qb-follow"><p class="qb-follow-q"><b>Likely follow-up:</b> {{ item.follow.q | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{{ item.follow.a | markdownify }}</div>{% endif %}
+      </div>
     </details>
     {% endfor %}
     {% if forloop.index == 3 %}<!--ad-->{% endif %}
@@ -33,5 +56,14 @@ layout: default
   </aside>
 </div>
 <script>
-document.querySelector('.qb-toggle').addEventListener('click',function(){var o=this.dataset.open==='1';document.querySelectorAll('.qb-q').forEach(function(d){d.open=!o});this.dataset.open=o?'0':'1';this.textContent=o?'Show all answers':'Hide all answers';});
+(function(){
+  var qs=document.querySelectorAll('.qb-q');
+  document.querySelector('.qb-toggle').addEventListener('click',function(){var o=this.dataset.open==='1';qs.forEach(function(d){if(d.style.display!=='none')d.open=!o});this.dataset.open=o?'0':'1';this.textContent=o?'Show all answers':'Hide all answers';});
+  var bar=document.querySelector('.qb-filter'); if(!bar) return;
+  var cnt=bar.querySelector('.qb-count');
+  function apply(f){var shown=0;qs.forEach(function(d){var l=d.dataset.lvl,ok=f==='all'||(f==='hot'&&d.dataset.hot)||(f===l)||(l==='both'&&(f==='fresher'||f==='experienced'));d.style.display=ok?'':'none';if(ok)shown++;});
+    document.querySelectorAll('.qb-sec').forEach(function(s){var any=[].some.call(s.querySelectorAll('.qb-q'),function(d){return d.style.display!=='none'});s.style.display=any?'':'none';});
+    cnt.textContent=f==='all'?'':shown+' questions';}
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('is-on',x===b)});apply(b.dataset.f);});
+})();
 </script>
