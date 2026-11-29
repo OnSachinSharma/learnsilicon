@@ -2,7 +2,7 @@ title: DFT
 role: Design for Test (DFT) Engineer
 description: The 100 questions DFT interviewers really ask, picked from recent interview reports at chip product companies and DFT-service firms. Fault models and pattern counting, scan design and DRCs, ATPG and coverage debug, at-speed test with OCC, compression, MBIST and repair, JTAG and IEEE 1500, with worked numericals, the likely follow-up and diagrams.
 updated: November 2026
-exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, scan, stuck-at testing, JTAG and MBIST drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
+exclusive: "An in-depth interview kit in 5 chapters with model answers that explain why: fault models, scan design and timing, ATPG and compression, memory BIST and JTAG, and DFT in the flow. Includes worked numericals, answers drawn as diagrams (scan, finding a stuck-at fault and March C- MBIST), trap questions, a 4-week plan, an interview-day checklist and cited references."
 rounds:
   - name: Online test
     what: "Digital electronics and Verilog MCQs, CMOS basics and aptitude. Some service companies add DFT basics: fault models, scan, controllability and observability."

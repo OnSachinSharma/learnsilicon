@@ -2,7 +2,7 @@ title: Analog Design
 role: Analog / Mixed-Signal Design Engineer
 description: The 100 analog design questions interviewers really ask, picked from recent interview reports at analog and mixed-signal companies and design centres. MOSFET operation, single-stage amplifiers, the diff pair and mirrors, op-amp stability and compensation, noise and mismatch, bandgaps and LDOs, switched capacitors and data converters, with worked numericals, the likely follow-up and diagrams.
 updated: November 2026
-exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, the diff pair, feedback and the Miller effect drawn and solved, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
+exclusive: "An in-depth interview kit in 6 chapters with model answers that explain why: devices and amplifiers, differential pairs and mirrors, op-amps and stability, noise and references, data converters, PLLs and LDOs, and simulation. Includes worked numericals, answers drawn as diagrams (the differential pair, feedback and the Miller effect), trap questions, a 4-week plan, an interview-day checklist and cited references."
 rounds:
   - name: Online test
     what: "Network theory, RC and RLC transients, op-amp circuits, diode and MOSFET basics, and aptitude. Some companies add a short Laplace or Bode-plot question."

@@ -2,7 +2,7 @@ title: Analog Layout
 role: Analog / Custom Layout Engineer
 description: The 100 analog and custom layout questions interviewers really ask, picked from recent interview reports at analog, mixed-signal and layout-service companies. CMOS process and devices, fingers and stick diagrams, matching, parasitics and shielding, latch-up, ESD, EM, IR and antenna, DRC, LVS and extraction, FinFET rules and real layout scenarios, with the likely follow-up and diagrams.
 updated: November 2026
-exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, fingers, capacitor arrays and differential routing drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
+exclusive: "An in-depth interview kit in 5 chapters with model answers that explain why: process and devices, matching and layout-dependent effects, routing, EM and IR, latch-up, ESD and antenna, and DRC, LVS and extraction. Includes worked numericals, answers drawn as diagrams (fingers, capacitor arrays and differential routing), trap questions, a 4-week plan, an interview-day checklist and cited references."
 rounds:
   - name: Online test
     what: "Digital and analog basics: CMOS inverter, MOSFET operation, resistor and capacitor networks, simple op-amp circuits, and aptitude. Some companies add questions on process layers and DRC."

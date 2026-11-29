@@ -2,7 +2,7 @@ title: Physical Design and STA
 role: Physical Design / STA Engineer
 description: The 100 questions physical design and STA interviewers really ask, picked from recent interview reports at chip product companies and implementation-service firms. Inputs and sanity checks, floorplan and power grid, placement and congestion, CTS, routing and sign-off, and a deep STA section with worked numericals, each answer explained step by step with the likely follow-up and diagrams.
 updated: November 2026
-exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, OCV and CRPR, IR drop and antenna fixes drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
+exclusive: "An in-depth interview kit in 5 chapters with model answers that explain why: STA, OCV, CRPR and signal integrity, floorplanning and power grids, placement, CTS and routing, and timing closure and sign-off. Includes worked numericals, answers drawn as diagrams (OCV and CRPR, IR drop maps and the timing-fix toolkit), trap questions, a 4-week plan, an interview-day checklist and cited references."
 rounds:
   - name: Online test
     what: "For freshers: digital electronics MCQs, CMOS basics (inverter, delay, power), simple STA calculations, and aptitude. Some firms add basic Tcl or Linux commands."
