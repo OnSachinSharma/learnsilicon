@@ -1,0 +1,5 @@
+---
+layout: null
+sitemap: false
+---
+[{% for p in site.posts %}{% assign cs = p.categories | first %}{% assign c = cs %}{% for x in site.nav_categories %}{% if x.slug == cs %}{% assign c = x.name %}{% endif %}{% endfor %}{"type":"Article","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"desc":{{ p.description | strip_html | jsonify }},"cat":{{ c | jsonify }},"tags":{{ p.tags | join: " " | jsonify }},"date":{{ p.date | date: "%b %-d, %Y" | jsonify }},"body":{{ p.content | strip_html | normalize_whitespace | truncate: 4000 | jsonify }}},{% endfor %}{% assign items = site.data.news | sort: "date" | reverse %}{% for n in items %}{"type":"News","title":{{ n.title | jsonify }},"url":{{ n.url | jsonify }},"desc":{{ n.summary | jsonify }},"cat":{{ n.region | jsonify }},"tags":"","date":{{ n.date | date: "%b %-d, %Y" | jsonify }},"body":""}{% unless forloop.last %},{% endunless %}{% endfor %}]

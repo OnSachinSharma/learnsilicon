@@ -248,3 +248,16 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 }
 @media (max-width:1000px){.topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stats{gap:20px}}
+
+/* Search */
+.nav-search{display:inline-flex;align-items:center}
+.nav-search svg{display:block}
+.search-form{margin:24px 0 8px;max-width:var(--w)}
+.search-form input{width:100%;font:17px var(--sans);padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);outline:none}
+.search-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-status{color:var(--muted);font-size:14px;margin:8px 0 0}
+.pill-news{background:#fff3e6;color:#b45309}
+@media (prefers-color-scheme:dark){.pill-news{background:#3a2a14;color:#fbbf24}}
+.hero-search{margin-top:20px;max-width:440px}
+.hero-search input{width:100%;font:15px var(--sans);padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+.hero-search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}

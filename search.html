@@ -1,0 +1,43 @@
+---
+layout: default
+title: Search
+permalink: /search/
+description: Search LearnSilicon articles and news.
+sitemap: false
+---
+<header class="section-head">
+  <p class="eyebrow">Search</p>
+  <h1>Search LearnSilicon</h1>
+</header>
+<form class="search-form" action="{{ '/search/' | relative_url }}" role="search" onsubmit="return false">
+  <input id="search-input" type="search" name="q" placeholder="Try “Verilog”, “bandgap”, “India”…" autocomplete="off" autofocus aria-label="Search articles and news">
+</form>
+<p id="search-status" class="search-status"></p>
+<div id="search-results" class="list"></div>
+<script>
+(function(){
+  var input=document.getElementById('search-input'),out=document.getElementById('search-results'),status=document.getElementById('search-status'),data=null;
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function run(){
+    var q=input.value.trim().toLowerCase();
+    history.replaceState(null,'',q?('?q='+encodeURIComponent(q)):location.pathname);
+    if(!q){out.innerHTML='';status.textContent='';return;}
+    var words=q.split(/\s+/);
+    var res=data.map(function(d){
+      var t=d.title.toLowerCase(),h=(d.desc+' '+d.tags+' '+d.cat).toLowerCase(),b=d.body.toLowerCase(),s=0;
+      for(var i=0;i<words.length;i++){var w=words[i];var hit=false;
+        if(t.indexOf(w)>-1){s+=10;hit=true;} if(h.indexOf(w)>-1){s+=4;hit=true;} if(b.indexOf(w)>-1){s+=1;hit=true;}
+        if(!hit)return null;}
+      return {d:d,s:s};
+    }).filter(Boolean).sort(function(a,b){return b.s-a.s;});
+    status.textContent=res.length+' result'+(res.length===1?'':'s')+' for “'+input.value.trim()+'”';
+    out.innerHTML=res.map(function(r){var d=r.d,ext=d.type==='News';
+      return '<article class="card"><div class="card-meta"><span class="pill'+(ext?' pill-news':'')+'">'+esc(d.type)+'</span><span>'+esc(d.cat)+' · '+esc(d.date)+'</span></div>'+
+        '<h2 class="card-title"><a href="'+esc(d.url)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(d.title)+(ext?' ↗':'')+'</a></h2><p class="card-excerpt">'+esc(d.desc)+'</p></article>';}).join('');
+  }
+  fetch('{{ "/search.json" | relative_url }}').then(function(r){return r.json();}).then(function(j){
+    data=j; var q=new URLSearchParams(location.search).get('q'); if(q){input.value=q;} run();
+  });
+  input.addEventListener('input',run);
+})();
+</script>
