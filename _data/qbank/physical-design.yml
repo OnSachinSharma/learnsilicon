@@ -1,217 +1,1098 @@
 title: Physical Design and STA
 role: Physical Design / STA Engineer
-description: The 100 questions asked most in physical design and timing interviews, from inputs and floorplanning to placement, clock tree synthesis, routing, signoff and static timing analysis. Each one has a short, interview-ready answer.
-exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, OCV and CRPR, IR drop maps and the timing-fix toolkit drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
+description: The 100 questions physical design and STA interviewers really ask, picked from recent interview reports at chip product companies and implementation-service firms. Inputs and sanity checks, floorplan and power grid, placement and congestion, CTS, routing and sign-off, and a deep STA section with worked numericals, each answer explained step by step with the likely follow-up and diagrams.
+updated: November 2026
+exclusive: "A visual interview kit: a one-page mind map, six cheat sheets, OCV and CRPR, IR drop and antenna fixes drawn as diagrams, 10 trap questions, 30 bonus questions with answers, a 4-week plan and an interview-day checklist."
+rounds:
+  - name: Online test
+    what: "For freshers: digital electronics MCQs, CMOS basics (inverter, delay, power), simple STA calculations, and aptitude. Some firms add basic Tcl or Linux commands."
+  - name: Technical round 1
+    what: "Fundamentals: the PD flow end to end, inputs and their contents (LIB, LEF, SDC), setup and hold equations, and a timing path numerical with arrival, required time and slack."
+  - name: Technical round 2
+    what: "Stage by stage: floorplan and macro placement, power planning and IR drop, placement and congestion, CTS targets and NDRs, routing, DRC/LVS, antenna and crosstalk. Experienced candidates get OCV, CRPR, MMMC corners and ECOs."
+  - name: Scenario round
+    what: "Open problems from real blocks: 'timing is not closing, what do you do?', 'how do you handle congestion?', 'thousands of hold violations after CTS', 'IR drop hot spot near a macro'."
+  - name: Project and tools
+    what: "Your block in detail: size, frequency, cell count, utilisation, macros, the worst problem you fixed. Tool commands (Innovus, ICC2, PrimeTime, Tempus) and Tcl scripting come up for experienced roles."
+  - name: Manager and HR
+    what: "Ownership of a block through tape-out, working with synthesis, DFT and STA teams, handling schedule pressure."
+prep:
+  - "Be able to draw the flow and say, for each stage, its inputs, its goal and the checks you run before moving on."
+  - "Practise timing numericals with clock latency, uncertainty, OCV derates and CRPR until you can do them in two minutes."
+  - "Know your project's numbers: area, utilisation, frequency, cell and macro count, WNS/TNS at each stage, final IR drop."
+  - "For every problem (congestion, hold, IR drop, DRC), have an ordered list of fixes, cheapest first."
 sections:
-- name: Inputs and basics
+- name: Flow, inputs and sanity checks
   qs:
-  - q: What are the inputs to physical design?
-    a: The gate-level netlist, timing constraints (SDC), timing libraries (.lib) for each corner, physical libraries (LEF for cells and technology), the technology file and parasitic models (RC tech files), plus floorplan and power intent (UPF) where used.
-  - q: What are the outputs of physical design?
-    a: The final GDSII (or OASIS) layout, a post-layout netlist, SPEF parasitics, SDF delays for gate-level simulation, and signoff reports for timing, power, DRC and LVS.
-  - q: What does a LEF file contain?
-    a: The technology LEF has layers, routing pitches, vias and design rules. The cell LEF has each cell's size, pin shapes and blockages. It is an abstract physical view, without transistor details.
-  - q: What does a Liberty (.lib) file contain?
-    a: Timing, power and noise data for each cell at one process-voltage-temperature corner, including delay and transition tables indexed by input slew and output load, setup and hold constraints, pin capacitance and leakage.
-  - q: What is an SDC file?
-    a: Synopsys Design Constraints, a Tcl-based format that defines clocks, generated clocks, input and output delays, clock uncertainty, false and multicycle paths, and design rules like max transition.
-  - q: What is a standard cell?
-    a: A pre-designed, pre-characterised logic gate or flip-flop with a fixed height and power rails at the top and bottom, so cells can be placed side by side in rows.
-  - q: What is the difference between a hard macro and a soft macro?
-    a: A hard macro, such as an SRAM or PLL, has a fixed layout. A soft macro is delivered as RTL or a netlist and is implemented with the rest of the design.
-  - q: What is utilisation?
-    a: The fraction of the core area occupied by cells. Starting utilisation is often in the 60 to 75% range to leave room for buffering, clock tree and routing; too high causes congestion.
-  - q: What is the difference between die area and core area?
-    a: The die is the whole chip including the I/O ring. The core is the inner area where standard cells and macros are placed.
-  - q: What is a well tap cell, and why is it needed?
-    a: A cell that connects the n-well to VDD and the substrate to VSS at regular intervals. It prevents latch-up. Many modern libraries do not have taps inside each cell, so tap cells are placed in a regular pattern.
-  - q: What are endcap (boundary) cells?
-    a: Cells placed at the ends of each row and around macros to protect the edge devices and satisfy well and implant rules at boundaries.
-  - q: What are decap cells?
-    a: Decoupling capacitor cells placed near switching logic. They supply charge during fast current spikes and reduce dynamic IR drop.
-  - q: What are filler cells?
-    a: Cells that fill empty gaps in rows after placement and routing, so wells, implants and power rails are continuous and density rules are met.
-  - q: What is a tie-high or tie-low cell?
-    a: A cell that provides a constant 1 or 0 to an input. Gate inputs are not tied directly to the power rails, to protect the thin gate oxide from ESD and supply noise.
-  - q: What are multi-Vt cells?
-    a: The same logic function built with different threshold voltages. Low-Vt cells are faster but leak more; high-Vt cells are slower but leak less. Tools use low-Vt only on critical paths.
+  - q: Walk through the physical design flow from netlist to GDSII.
+    lvl: fresher
+    type: concept
+    hot: true
+    img: pd-flow.svg
+    a: |
+      1. **Import and sanity checks:** netlist, SDC, libraries, technology files; check the design and constraints are clean.
+      2. **Floorplan:** die and core size, macro placement, I/O pins, blockages.
+      3. **Power planning:** rings, straps and standard-cell rails, power switches if needed.
+      4. **Placement:** place standard cells, optimise for timing and congestion, insert buffers for high-fanout nets.
+      5. **Clock tree synthesis (CTS):** build the clock network to meet skew, latency and transition targets, then fix hold.
+      6. **Routing:** global, track assignment and detailed routing, with timing and crosstalk optimisation.
+      7. **Sign-off:** STA across all modes and corners, physical verification (DRC, LVS, antenna, density), IR drop and electromigration, logical equivalence (LEC), then fill and GDSII.
+
+      Any failure at sign-off is fixed with an **ECO** (engineering change order) and the checks are re-run.
+  - q: What are the inputs to physical design, and what does each one contain?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      | Input | Contains |
+      |---|---|
+      | Gate-level netlist (Verilog) | Cells and how they connect, from synthesis |
+      | SDC | Clocks, I/O delays, exceptions, design rules (max transition, capacitance) |
+      | Liberty (.lib / .db) | Timing, power and pin capacitance of every cell, per PVT corner |
+      | Technology LEF / tech file | Layers, routing pitch, width and spacing rules, vias |
+      | Cell LEF | Size, pin shapes and blockages of each cell and macro (abstract view) |
+      | RC tech files (QRC / TLU+) | Parasitic models to extract wire R and C |
+      | UPF / CPF | Power domains, isolation, level shifters, retention (for low-power designs) |
+      | DEF (optional) | Floorplan or placement from an earlier run |
+
+      Sign-off also needs DRC/LVS rule decks from the foundry and the GDS of every cell and macro.
+  - q: What is the difference between LIB and LEF files?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      - **Liberty (.lib)** is the **timing and power** view: cell functions, timing arcs with delay and output transition tables (indexed by input slew and output load), setup/hold constraint tables, pin capacitances, leakage and internal power. One file per PVT corner. Used by synthesis, placement optimisation and STA.
+      - **LEF** is the **physical** view: cell width and height, pin locations and layers, obstructions (blockages), and in the technology LEF the layers, pitches, design rules and vias. Used by the place-and-route tool.
+
+      In short: LIB says how fast a cell is, LEF says what shape it has and where it can be connected.
+  - q: What sanity checks do you run before starting floorplan and placement?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      - **Netlist:** no floating inputs, no multiply driven nets, no unresolved references (missing cells or modules), no assign statements or tri-states the tool cannot handle.
+      - **Libraries:** every cell in the netlist has LIB and LEF views, consistent across corners; no "don't use" cells instantiated.
+      - **Constraints (`check_timing`):** every flop has a clock, no unconstrained endpoints, inputs and outputs have delays, no combinational loops, generated clocks defined, exceptions point to real objects.
+      - **Timing baseline:** zero-wire-load timing report, so you know which violations already exist before placement.
+      - **Design rules:** max transition, capacitance and fanout limits set.
+
+      Problems caught here cost minutes; the same problems found after routing cost days.
+  - q: What are PVT corners, and which corner is worst for setup and for hold?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      Cells are characterised at combinations of **P**rocess (slow, typical, fast transistors), **V**oltage and **T**emperature.
+
+      - **Setup** is usually worst at the **slow** corner: slow process, low voltage, and high temperature (cells and wires are slowest).
+      - **Hold** is usually worst at the **fast** corner: fast process, high voltage, low temperature (data arrives earliest).
+
+      Exception: **temperature inversion**. At advanced nodes with low supply voltage, transistor delay can **increase at low temperature** because the threshold voltage rises. Then the worst setup corner may be cold, and both hot and cold corners must be checked. Wire RC corners (Cworst, RCworst, Cbest, RCbest) are combined with the device corners too.
+  - q: What are physical-only cells? Explain tap, endcap, decap, filler and tie cells.
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      They have no logic function in the netlist but are needed for a manufacturable, reliable chip:
+
+      - **Well tap cells:** connect the n-well to VDD and the substrate to VSS at regular intervals, to prevent **latch-up**. Placed in a checkerboard pattern within the maximum distance the foundry allows.
+      - **Endcap (boundary) cells:** at the ends of each row and around macros, so the wells and implants end properly and DRC is clean.
+      - **Decap cells:** capacitors between VDD and VSS that supply charge during fast switching, reducing **dynamic IR drop**. They leak, so use them where needed.
+      - **Filler cells:** fill gaps in rows so wells and implant layers are continuous. Inserted after routing.
+      - **Tie-high / tie-low cells:** drive constant 1 or 0 to gate inputs, instead of connecting gates directly to the power rails, which protects the gate oxide from ESD and power-supply glitches.
+  - q: What is NLDM, and why were CCS and ECSM models introduced?
+    lvl: experienced
+    type: concept
+    a: |
+      **NLDM** (non-linear delay model) describes each timing arc with 2D tables: delay and output transition as a function of input transition and output load capacitance. The output is modelled as a voltage source with a linear ramp.
+
+      At smaller nodes, wire resistance is large and waveforms are not simple ramps, so NLDM loses accuracy (often a few percent or more). **CCS** (Synopsys) and **ECSM** (Cadence) model the output as a **current source** or a set of voltage points over time. That handles resistive interconnect, the Miller effect and waveform shape better, and is used for sign-off at advanced nodes. They also model noise and power more accurately.
+  - q: What is the difference between ideal clocks and propagated clocks?
+    lvl: fresher
+    type: concept
+    a: |
+      Before CTS, the clock network does not exist, so STA treats clocks as **ideal**: each clock arrives at every flop at the same time (plus any latency and uncertainty you set to mimic the future tree).
+
+      After CTS, you switch to **propagated** clocks (`set_propagated_clock`), and STA uses the real delays through the clock buffers and wires. Skew becomes real, and the uncertainty used before CTS (to model skew) is reduced to cover only jitter and margin.
+  - q: What is clock uncertainty, and why does its value change between stages?
+    lvl: both
+    type: concept
+    a: |
+      `set_clock_uncertainty` is a margin subtracted from the setup requirement (and added to the hold requirement). It covers effects not modelled elsewhere:
+
+      - **Before CTS:** expected skew of the not-yet-built clock tree, plus jitter and extra margin. It is relatively large.
+      - **After CTS:** skew is now calculated from the real tree, so uncertainty is reduced to **jitter** (from the PLL spec) plus a design margin.
+
+      Typical mistake: leaving the pre-CTS uncertainty on after CTS, which double-counts skew and over-fixes timing, wasting area and power.
+  - q: What is logical equivalence checking (LEC/FEV), and when is it run?
+    lvl: both
+    type: concept
+    a: |
+      LEC formally proves that two representations of a design implement the same logic, without simulation. It maps the state points (flops, latches) and compares the logic cones between them.
+
+      It is run:
+      - RTL vs synthesised netlist,
+      - netlist before vs after scan insertion (with scan mode constrained off),
+      - netlist after placement, CTS and routing (buffering, resizing and restructuring must not change function),
+      - after every **ECO**.
+
+      Common reasons for failure: wrong constraints for test mode, retimed or merged flops that need guidance, and unintended changes from manual ECOs.
+  - q: Write a minimal SDC for a block with one clock, inputs and outputs.
+    lvl: fresher
+    type: code
+    hot: true
+    a: |
+      ```tcl
+      create_clock -name clk -period 2.0 [get_ports clk]          ;# 500 MHz
+      set_clock_uncertainty -setup 0.10 [get_clocks clk]          ;# pre-CTS skew + jitter
+      set_clock_uncertainty -hold  0.05 [get_clocks clk]
+      set_clock_transition 0.10 [get_clocks clk]                  ;# ideal clock slew before CTS
+      set_input_delay  0.8 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+      set_output_delay 0.8 -clock clk [all_outputs]
+      set_driving_cell -lib_cell BUFX4 [all_inputs]
+      set_load 0.02 [all_outputs]
+      set_max_transition 0.25 [current_design]
+      set_false_path -from [get_ports rst_n]                      ;# only if reset is synchronised inside
+      ```
+
+      Explain each line: the clock, the margin, how much of the cycle the outside world uses, the strength of what drives the inputs and the load on the outputs, and design rules. Interviewers often ask why the clock port is removed from the input delay list (it is the clock, not data) and whether the reset false path is safe (only if the reset is synchronised inside the block).
 - name: Floorplan and power planning
   qs:
-  - q: What are the main goals of floorplanning?
-    a: Define the die and core size, place I/Os and macros, create the power grid and set blockages, so that the rest of the flow can meet timing, avoid congestion and meet IR-drop targets.
-  - q: What are good practices for macro placement?
-    a: Place macros near the core edges with pins facing the core, keep them close to the logic they talk to, align and group similar macros, leave channels between them for routing, and keep them away from the core centre so standard cells have a large contiguous area.
-  - q: What is a halo (keep-out margin) around a macro?
-    a: An area around a macro where standard cells are not placed. It leaves room for routing to the macro pins and avoids congestion and noise near the macro edges.
-  - q: What is the difference between hard, soft and partial placement blockages?
-    a: A hard blockage allows no standard cells. A soft blockage blocks cells during initial placement but allows buffers during optimisation. A partial blockage limits the cell density in an area to a percentage.
-  - q: What is a routing blockage?
-    a: An area where routing is not allowed on some or all layers, for example over sensitive analog blocks or to reserve tracks.
-  - q: How is the power grid structured?
-    a: Power rings around the core and macros, vertical and horizontal stripes on upper metal layers forming a mesh, and follow-pin rails on metal 1 along each standard cell row, connected with via stacks.
-  - q: How do you decide the width and pitch of power stripes?
-    a: From the expected current, the allowed IR drop and electromigration limits. Early static IR analysis is used to check the grid, then adjust width and pitch while balancing routing resources.
-  - q: What is IR drop?
-    a: The voltage lost across the resistance of the power grid when current flows, so cells see less than the nominal supply. It slows cells down and can cause timing failures.
-  - q: What is the difference between static and dynamic IR drop?
-    a: Static IR drop uses average current. Dynamic IR drop uses instantaneous switching current, which is larger at clock edges and must be handled with decaps and a stronger grid.
-  - q: What is electromigration?
-    a: The gradual movement of metal atoms caused by high current density, which can eventually create voids (opens) or hillocks (shorts). Wires and vias must be wide enough for their current.
-  - q: What is a power domain, and what is UPF?
-    a: A power domain is a region whose supply can be switched off or run at a different voltage. UPF (Unified Power Format, IEEE 1801) describes the domains, power switches, isolation cells, level shifters and retention registers.
-  - q: What are isolation cells and level shifters?
-    a: Isolation cells clamp the outputs of a powered-off domain to a known value so they do not float into active logic. Level shifters convert signals between domains running at different voltages.
-  - q: What is a retention flip-flop?
-    a: A flip-flop with a small always-on latch that keeps its state while the main domain is powered down, so the block can resume quickly without a full reset.
-  - q: How does pin placement affect the design?
-    a: Pins placed near the logic that uses them shorten wires and help timing. Poor pin placement creates long routes, congestion and timing problems at the block or chip level.
-  - q: What is aspect ratio in floorplanning?
-    a: The ratio of the core height to its width. Very elongated cores can make routing harder in one direction, so a near-square ratio is usually a good starting point unless the package or neighbours dictate otherwise.
-- name: Placement
+  - q: How do you decide the die size, utilisation and aspect ratio?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      - **Core area** ≈ (standard-cell area + macro area + halos and channels) / target utilisation.
+      - **Utilisation** = cell area / available core area. Typical starting points are about 60 to 75% for standard-cell logic: too high causes congestion and leaves no room for buffers, resizing and CTS; too low wastes silicon and lengthens wires.
+      - **Aspect ratio** = height / width. Usually close to 1, unless the package, I/O count or a top-level slot dictates otherwise. A very long, thin block lengthens wires in one direction and can starve routing in the other.
+      - **I/O-limited vs core-limited:** if the pad ring needs more perimeter than the core requires, the die is pad-limited and the core will have spare area.
+
+      For a block inside a chip, the top-level floorplan usually fixes the shape, and you must fit within it.
+  - q: What are the guidelines for placing macros?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      - Place macros near the **core boundary**, leaving the centre as a large, continuous area for standard cells. This avoids fragmenting the placement region and makes routing easier.
+      - Face macro **pins toward the core** logic they connect to, and use **flylines** to place macros close to their connected logic or I/O.
+      - Leave **channels** between macros wide enough for the signals and power that must pass through, or abut them with no channel.
+      - Add a **halo (keep-out margin)** around each macro so standard cells do not crowd its pins.
+      - Group macros that talk to each other; follow the **data flow**.
+      - Respect orientation rules (some technologies allow only certain orientations for poly direction) and avoid notches and narrow gaps that become congestion hot spots.
+  - q: Why are macros usually placed at the boundary and not in the centre?
+    lvl: fresher
+    type: concept
+    a: |
+      A macro in the middle splits the standard-cell area into pieces. Logic that should be together is pushed apart, wires go around the macro, and the regions next to it become **congested**. It also blocks routing tracks on the metal layers the macro uses.
+
+      At the boundary, the standard cells get one large, continuous region, timing paths stay shorter, and macro pins can face inward. The exception is when the data flow really requires a macro near some logic, or for very large designs where the floorplan follows the architecture.
+  - q: How do you estimate the channel width needed between two macros?
+    lvl: experienced
+    type: numerical
+    a: |
+      Count the signals that must route **through** the channel and divide by the routing capacity per micron.
+
+      Example: two facing macros each have 100 pins on that edge, so 200 nets must leave through the channel vertically. Two metal layers run in that direction with a pitch of 0.2 µm, so each micron of width offers `2 / 0.2 = 10` tracks.
+
+      Width ≈ `200 / 10 = 20 µm`, plus room for the power straps that run through the channel and for buffers that may be needed on long nets. Add margin (often 20 to 30%) because detailed routing never reaches 100% track usage.
+  - q: What are placement blockages? Explain hard, soft and partial blockages.
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      - **Hard blockage:** no standard cells may be placed there at all. Used in narrow channels between macros, near macro corners, and in areas reserved for something else.
+      - **Soft blockage:** the initial placer will not put cells there, but optimisation (buffering, resizing, legalisation) may. Used in channels that should stay mostly free for routing but may need repeaters.
+      - **Partial blockage:** limits the cell density in an area to a percentage (for example 40%), to relieve congestion around pin-dense macros.
+
+      **Routing blockages** are separate: they stop routes on chosen layers in an area. A **halo** is a blockage that moves with its macro.
+  - q: Explain a power grid with rings, straps and rails.
+    lvl: fresher
+    type: concept
+    hot: true
+    img: power-grid.svg
+    a: |
+      - **Rings:** wide VDD and VSS wires around the core (and around large macros), connected to the power pads or bumps.
+      - **Straps (stripes):** a mesh of wide wires on upper metal layers across the core, connected to the rings. Their width, pitch and layers are chosen to meet IR-drop and EM limits.
+      - **Rails (follow-pins):** thin lines on the lowest metal along each standard-cell row. Cells in a row share them; alternate rows are flipped so they share a VDD or VSS rail with the neighbouring row.
+      - **Vias** stack down from the straps to the rails at every crossing.
+
+      Upper layers are thicker and less resistive, so they carry current across the chip; lower layers deliver it locally. Flip-chip designs feed power from bumps spread over the die instead of only from the edge, which reduces IR drop in the centre.
+  - q: What is IR drop? What is the difference between static and dynamic IR drop, and how do you fix it?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      Current through the resistance of the power grid lowers the supply each cell actually sees: `V_cell = VDD − I·R` (and ground rises on the VSS side). Lower supply makes cells slower, so IR drop causes timing failures and, at worst, functional failures.
+
+      - **Static IR drop** uses average current. It shows whether the grid is strong enough overall.
+      - **Dynamic IR drop** uses switching activity in time (vector-based or vectorless). Simultaneous switching of many cells, like the clock edge or a bus, causes short deep dips.
+
+      Fixes: add or widen straps, add vias, use more upper metal; place **decap** cells near hot spots; spread high-activity cells out (lower local density); stagger clock arrival; add power pads or bumps. Designs are often given a budget such as around 5% of VDD for static drop and somewhat more for dynamic, but the exact number is set per project.
+  - q: What is electromigration, and how is it prevented?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      Electromigration (EM) is the slow movement of metal atoms caused by high **current density** (electrons transferring momentum to atoms). Over time it creates **voids** (opens) and **hillocks** (shorts to neighbours), causing failures in the field after months or years.
+
+      - **Power EM** (DC current, one direction) is the main concern in power rails and straps.
+      - **Signal EM** (AC, bidirectional) matters for high-frequency, heavily loaded nets such as clocks.
+
+      Prevention: keep current density below the foundry limits, which are given per layer, width and temperature. Widen wires, add parallel straps, use multiple (redundant) vias, use **non-default rules** (wider wires) for clock and high-current nets, and reduce driver strength where possible.
+  - q: Why are decap cells needed, and what is their downside?
+    lvl: both
+    type: concept
+    a: |
+      When many cells switch at once, the current spike cannot come quickly through the inductance of the package and the resistance of the grid. A **decoupling capacitor** next to the cells supplies that charge locally, reducing **dynamic IR drop** and supply noise.
+
+      Downsides: decaps **leak** (they are gate-oxide capacitors), take area, and can add to reliability concerns if over-used. So they are placed mainly near high-activity logic such as clock buffers and wide datapaths, after dynamic IR analysis shows where they help, and in the gaps that would otherwise get plain filler cells.
+  - q: What is power gating, and which special cells does it need in physical design?
+    lvl: experienced
+    type: concept
+    a: |
+      Power gating switches off the supply to an idle block to remove its **leakage**, using **power switch** cells (header PMOS on VDD or footer NMOS on VSS) between the always-on supply and the block's virtual supply.
+
+      It needs:
+      - **Power switches**, placed in rows or a grid inside the domain, often daisy-chained so they turn on gradually and limit rush current.
+      - **Isolation cells** on outputs of the powered-down domain, so floating values do not corrupt always-on logic.
+      - **Retention flops** if state must survive power-down.
+      - **Level shifters** where domains run at different voltages.
+      - **Always-on buffers** for control signals that pass through the switched domain.
+
+      All of this is described in the UPF/CPF file, and the tools check the domain crossings.
+  - q: How do you decide where the I/O pins of a block go?
+    lvl: fresher
+    type: concept
+    a: |
+      - Follow the **top-level floorplan**: pins must face the blocks they connect to, to keep top-level wires short.
+      - Group pins of the same bus together and keep them in order.
+      - Put timing-critical pins close to the logic they drive inside the block.
+      - Spread pins out so they do not create congestion at one edge, and keep them on allowed layers and pitches.
+      - Avoid placing pins where macros sit against the edge.
+
+      In hierarchical flows, pin placement is agreed between the top-level and block owners and often refined after a first trial placement.
+  - q: What are multi-voltage design challenges in the floorplan?
+    lvl: experienced
+    type: concept
+    a: |
+      - Each **voltage area** is a region with its own power grid, so its cells must be placed inside it, with its own rings and straps.
+      - **Level shifters** are placed at domain boundaries (usually in the receiving domain or at the boundary, as the UPF specifies).
+      - **Isolation cells** and **always-on** cells need an always-on supply inside a switchable domain, so the grid must provide both supplies there.
+      - **Timing** across domains must use the correct voltage corner for each side.
+      - Signals crossing from a lower to a higher voltage without a level shifter cause leakage or failure, so checks must catch every crossing.
+  - q: What is the difference between a hard macro and a soft macro?
+    lvl: fresher
+    type: concept
+    a: |
+      - A **hard macro** has a fixed layout: memories (SRAMs from a memory compiler), PLLs, analog blocks, and pre-hardened IPs. You get LEF, LIB and GDS; you place it as a whole and cannot change its inside.
+      - A **soft macro** is delivered as RTL or a netlist, and is synthesised, placed and routed along with the rest of the design, so it can be optimised and shaped to fit.
+
+      Hard macros give predictable timing and area but constrain the floorplan; soft macros are flexible but must be closed by you.
+  - q: How does flip-chip packaging change power planning compared with wire bond?
+    lvl: experienced
+    type: concept
+    a: |
+      - **Wire bond:** power enters only through pads on the **periphery**. Current must travel from the edges to the centre through the grid, so the centre has the worst IR drop, and wide rings and thick straps are needed.
+      - **Flip-chip:** solder **bumps** are spread over the whole die, with a redistribution layer (RDL) connecting them. Power enters close to where it is used, so IR drop is lower and more uniform, and the grid can be lighter.
+
+      With flip-chip, the floorplan must also respect the **bump pattern**: power and ground bumps are interleaved over the core, and macros and power switches are placed relative to them.
+- name: Placement and optimisation
   qs:
   - q: What happens during placement?
-    a: The tool assigns a legal location in the rows to every standard cell, first roughly (global placement) and then exactly (legalisation), while optimising wire length, timing and congestion.
-  - q: What is the difference between global and detailed placement?
-    a: Global placement spreads cells over the area to minimise wire length and timing, allowing some overlap. Detailed placement (legalisation) snaps cells to rows and sites without overlap and makes local improvements.
-  - q: What optimisations happen during placement?
-    a: Cell sizing, buffer insertion, logic restructuring, pin swapping, Vt swapping and removing unnecessary buffers, all aimed at fixing timing and design rule violations.
-  - q: What is congestion, and how do you detect it?
-    a: Congestion is when more routes need to pass through an area than there are tracks available. Tools show it as a congestion map after global routing, reporting overflow per routing grid cell.
-  - q: How do you fix congestion?
-    a: Reduce local cell density with partial blockages or cell padding, improve macro placement and channels, add routing layers if possible, change pin placement, or restructure logic with high fan-in.
-  - q: What is timing-driven placement?
-    a: Placement that weights nets on critical paths more heavily, keeping their cells close together so those wires are short.
-  - q: What are max transition, max capacitance and max fanout rules?
-    a: Design rule constraints that limit how slow a signal edge can be, how much load a cell can drive and how many inputs one output can feed. Violations make delays inaccurate and hurt reliability.
-  - q: How are high-fanout nets handled?
-    a: Through buffer trees built during placement optimisation, except for clocks, which are handled by clock tree synthesis, and some resets and scan enables, which may get special treatment.
-  - q: What is scan chain reordering?
-    a: After placement, the order of flip-flops in scan chains is changed to follow their physical locations. This shortens the scan wiring without changing the test function.
-  - q: What is a placement density screen or cell padding?
-    a: Extra spacing added around certain cells, or a density limit in a region, to reduce congestion and leave room for later buffering.
-  - q: What is spare cell insertion?
-    a: Unused gates and flip-flops spread across the design so that later metal-only ECOs can fix bugs by rewiring, without changing the base layers.
-  - q: What is a bound or region constraint?
-    a: A constraint that keeps a group of cells within a specified area, used to place related logic together or near a macro or I/O.
-  - q: Why does timing usually get worse from placement to routing?
-    a: Placement estimates wire parasitics. Real routes are longer, detoured and coupled to neighbours, so delays increase. Correlation between stages is something PD engineers watch closely.
-  - q: What is a magnet placement?
-    a: Pulling cells connected to a specific object, such as a port or macro pin, close to that object to shorten critical connections.
-  - q: What is useful-skew optimisation during placement?
-    a: Deliberately delaying or advancing clocks at certain flip-flops to borrow time between neighbouring pipeline stages, improving overall timing.
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      1. **Global (coarse) placement:** cells are spread over the core to minimise wire length while respecting density, timing and congestion targets. Cells may overlap at this stage.
+      2. **Legalisation:** cells snap onto rows and sites without overlap.
+      3. **Detailed placement:** local swaps and moves to improve wire length and timing.
+      4. **Optimisation:** buffering long nets, resizing cells, swapping threshold-voltage types, restructuring logic, and **high-fanout net synthesis** for nets like reset and scan enable.
+
+      Scan chains are often **reordered** after placement to shorten scan wiring. Spare cells are scattered for future ECOs.
+  - q: What causes congestion, and how do you fix it?
+    lvl: both
+    type: scenario
+    hot: true
+    a: |
+      Congestion means more routes need to pass through an area than it has tracks, which shows up as overflow in global routing and later as DRC violations and detours that hurt timing.
+
+      **Causes:** high cell density, pin-dense cells (complex AOI/OAI, wide muxes), narrow channels between macros, macros with many pins facing a small area, poor macro placement, too high utilisation, and logic with heavy interconnect (crossbars, wide muxes).
+
+      **Fixes, cheapest first:**
+      - Look at the congestion map and find the reason before changing anything.
+      - Partial or soft blockages to lower density in the hot spot; cell padding for pin-dense cells.
+      - Improve the floorplan: widen channels, move or reorient macros, move pins.
+      - Lower overall utilisation or allow congestion-driven placement.
+      - Ask synthesis to avoid pin-dense cells in that logic, or restructure the RTL (for example split a huge mux).
+  - q: What is high-fanout net synthesis (HFNS), and why is it not done in synthesis?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      Nets such as **reset**, **scan enable** and enable signals can drive thousands of pins. HFNS builds a **buffer tree** for such nets so every pin gets a sharp enough transition and the driver is not overloaded.
+
+      It is done in **placement**, not synthesis, because the right tree depends on **where** the loads are. Synthesis does not know cell locations, so a buffer tree built there would be wrong after placement, wasting area and creating long wires. In synthesis these nets are usually marked ideal (`set_ideal_network`) and left to PD. Clocks are excluded from HFNS; they are handled in CTS.
+  - q: What optimisation techniques does the tool use to fix setup timing during placement?
+    lvl: both
+    type: concept
+    a: |
+      - **Upsizing** cells on the critical path (stronger drive).
+      - **Vt swap** to low-Vt cells (faster but leakier).
+      - **Buffering** long wires or splitting heavy loads; removing unnecessary buffers.
+      - **Logic restructuring:** moving late-arriving signals closer to the output, cloning (duplicating) drivers to split fanout.
+      - **Pin swapping** to put the late signal on the faster input pin of a cell.
+      - **Moving cells** closer together along the critical path (timing-driven placement), or using bounds to keep related logic together.
+
+      Each fix costs area, power or leakage, so the tool and the engineer choose the cheapest one that closes the path.
+  - q: What is scan chain reordering, and why is it done after placement?
+    lvl: both
+    type: concept
+    a: |
+      Scan insertion in synthesis connects flops into chains in an order that ignores where they will be placed. After placement, the scan connections can criss-cross the whole block, wasting wires and adding congestion.
+
+      **Reordering** reconnects the flops within each chain (or between compatible chains) in placement order, using a SCANDEF file that tells the tool which reorderings are legal. Chain length and the shift order constraints from DFT must be kept, and the new order is written back so the ATPG patterns use it.
+  - q: What are bounds, regions and fences?
+    lvl: experienced
+    type: concept
+    a: |
+      They constrain where the cells of a module or group may go:
+
+      - **Region (soft bound / guide):** the tool tries to place the group there, but may place cells elsewhere.
+      - **Bound / region (hard):** the group's cells must be placed inside, but other cells may also go there.
+      - **Fence (exclusive):** the group's cells must be inside, and **no other** cells may be placed there.
+
+      Uses: keeping tightly connected logic together to improve timing, keeping a voltage area's cells inside it, and isolating sensitive blocks. Over-constraining with fences can raise congestion inside them.
+  - q: What are spare cells, and why are they placed?
+    lvl: fresher
+    type: concept
+    a: |
+      Spare cells are unused gates and flops (NAND, NOR, inverters, flip-flops, sometimes configurable "ECO cells") scattered across the design, with inputs tied off.
+
+      If a bug is found after the base layers are made, a **metal-only ECO** can connect spare cells to fix it by changing only metal and via masks, which is far cheaper and faster than a full re-spin. They are spread uniformly so a spare cell is always close to any logic that might need fixing.
+  - q: When would you use an inverter pair instead of a buffer, and vice versa?
+    lvl: both
+    type: concept
+    a: |
+      A buffer is two inverters inside one cell. Using **separate inverters** gives the tool more freedom: they can be placed apart along a long wire, sized independently, and each stage drives a smaller load, often giving a lower total delay. For **clock trees**, inverters also balance rising and falling transitions, which helps keep the **duty cycle** (pulse width) intact.
+
+      **Buffers** keep the polarity in one cell, which is simpler for data nets and hold fixing (delay buffers), and easier to reason about in ECOs.
+  - q: What is the difference between multi-Vt cells, and how are they used to balance speed and leakage?
+    lvl: both
+    type: concept
+    a: |
+      The same cell is offered with several **threshold voltages**: ultra-low Vt, low Vt, standard Vt, high Vt.
+
+      - **Low Vt:** faster, but leakage current is much higher (leakage rises roughly exponentially as Vt falls).
+      - **High Vt:** slower, but leaks much less.
+
+      Strategy: build the design mostly with high or standard Vt, then swap to low Vt **only on critical paths**. After timing closes, a leakage recovery step swaps back cells that have positive slack. Designs often limit low-Vt usage to a percentage of the cells.
+  - q: What is timing-driven placement, and what does "congestion vs timing trade-off" mean?
+    lvl: experienced
+    type: concept
+    a: |
+      **Timing-driven placement** weights nets on critical paths so the placer pulls their cells closer together. **Congestion-driven placement** spreads cells out where routing demand is high.
+
+      They pull in opposite directions: packing critical logic tightly helps timing but can create a congestion hot spot, and spreading cells relieves congestion but lengthens critical wires. The engineer balances them with effort settings, density limits and guidance, and checks both the timing report and the congestion map after each run.
+  - q: Why might placement show good timing but the design fails timing after routing?
+    lvl: experienced
+    type: scenario
+    a: |
+      Placement estimates wire parasitics from **virtual routes**. After real routing:
+
+      - **Detours** around congestion make wires longer than estimated.
+      - **Crosstalk** adds delta delays that placement did not model.
+      - Routes go on **thinner, more resistive lower layers** than assumed.
+      - **Via resistance** and real coupling capacitance are higher than estimated.
+      - The clock tree added after placement brought real skew.
+
+      Good practice: correlate placement and route estimates early (compare a trial route with the virtual one), keep margins on critical paths, fix congestion early, and use layer promotion for long critical nets.
+  - q: What checks do you do after placement before moving to CTS?
+    lvl: both
+    type: concept
+    a: |
+      - **Timing:** setup WNS/TNS with ideal clocks (hold is usually ignored until CTS); no huge violations that CTS cannot help with.
+      - **Congestion:** global route overflow within limits, no hot spots.
+      - **Legal placement:** no overlaps, all cells on rows, no cells in blockages.
+      - **DRVs:** max transition, max capacitance and fanout fixed.
+      - **Utilisation and density** within target, with room left for CTS buffers and hold buffers.
+      - **Scan chains** reordered and valid; tap and endcap cells in place.
+      - **Power:** cells connected to rails, power grid consistent.
+  - q: How does physical design reduce leakage and dynamic power?
+    lvl: both
+    type: concept
+    a: |
+      **Leakage:** use high-Vt cells wherever timing allows and recover leakage after timing closes; avoid oversizing; power gating of idle blocks (from the UPF).
+
+      **Dynamic power** (`α·C·V²·f`):
+      - Reduce **switched capacitance**: shorter wires through good placement, smaller cells where timing allows, fewer buffers.
+      - Reduce **clock power**: clock gating close to the root, multi-bit flops, sensible skew targets, efficient clock tree cells.
+      - Keep **transitions** sharp (slow slews increase short-circuit power).
+      - Place high-activity nets on short routes and keep them away from long parallel runs (coupling capacitance).
+
+      Power-aware placement and optimisation use switching activity (SAIF or VCD) so the tool knows which nets matter.
 - name: Clock tree synthesis
   qs:
-  - q: What is the goal of clock tree synthesis (CTS)?
-    a: To distribute the clock from its source to every sink (flip-flops and macros) with low skew, acceptable latency and good transition times, while meeting power and area limits.
-  - q: What are clock latency and its components?
-    a: Latency is the delay from the clock source to a flip-flop's clock pin. Source latency is from the clock origin to the clock definition point; network latency is from that point to the sinks.
-  - q: What is the difference between global skew and local skew?
-    a: Global skew is the largest difference in clock arrival between any two sinks. Local skew is between flip-flops that actually have a timing path between them, which is what matters for timing.
-  - q: Why are clock buffers and inverters special?
-    a: Clock cells are designed with balanced rise and fall delays, so the duty cycle stays intact. Using inverters instead of buffers can reduce power and duty-cycle distortion.
-  - q: What are the common clock tree structures?
-    a: H-tree, balanced tree, mesh (clock grid) and spine or fishbone structures. Meshes have very low skew but use more power and routing; trees are the most common in ASIC blocks.
-  - q: What are non-default rules (NDRs) for clock nets?
-    a: Wider wires and double spacing for clock routes. They reduce resistance, coupling capacitance and crosstalk, and improve electromigration margin.
-  - q: Why is clock shielding used?
-    a: Ground or power wires are routed alongside clock nets to block crosstalk from neighbouring signals, keeping clock edges clean.
-  - q: What is a clock tree exception like a sync pin or exclude pin?
-    a: An exclude (ignore) pin is a clock sink that CTS should not balance. A float or stop pin marks where a clock path ends or needs special latency, for example for macros with internal clock delay.
-  - q: What is a generated clock and how does CTS treat it?
-    a: A clock derived from another, for example by a divider. It is declared with `create_generated_clock` so timing traces it back to the master clock, and CTS balances it with its master where required.
-  - q: What is clock gating from a CTS point of view?
-    a: Integrated clock gating cells are part of the clock tree. CTS must place them sensibly and include the enable timing check (clock gating setup and hold) at the gate.
-  - q: What is the post-CTS optimisation step?
-    a: After CTS, real clock latencies replace ideal clocks, so setup and hold are re-checked. Hold violations are mainly fixed at this stage because skew is now known.
-  - q: What is the difference between ideal and propagated clocks?
-    a: Before CTS, clocks are ideal, meaning they arrive at all sinks at the same time, possibly with an uncertainty. After CTS, clocks are propagated, so the real delay through the tree is used.
-  - q: What is clock uncertainty and why does it change across stages?
-    a: An extra margin for jitter and, before CTS, for expected skew. After CTS the skew part is removed because real skew is calculated, so uncertainty usually becomes smaller.
-  - q: How does CTS affect power?
-    a: The clock network switches every cycle and can be a large share of dynamic power. Reducing buffers, using clock gating and choosing efficient structures saves significant power.
-  - q: What is multi-source CTS?
-    a: A hybrid where a top-level mesh or H-tree drives many local tap points, and small trees connect those taps to the sinks. It combines low skew with manageable power.
-- name: Routing and physical signoff
+  - q: What is the goal of CTS, and what are its inputs?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      CTS builds the network of buffers or inverters and wires that delivers the clock from its source to every sink (flop clock pins, macro clock pins), so that:
+
+      - **skew** between related sinks is within target,
+      - **insertion delay (latency)** is as low as practical,
+      - **transitions** are sharp and within limits, with a good duty cycle,
+      - **power** and area of the tree are reasonable.
+
+      Inputs: the placed design, clock definitions from SDC, a **CTS specification** (target skew, maximum latency, max transition and capacitance, list of allowed clock cells), **non-default routing rules** for clock nets, and lists of sinks to balance, ignore or exclude.
+  - q: Define skew, latency and insertion delay. Is zero skew the goal?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      - **Latency** is the time for the clock to travel from its definition point to a sink. **Source latency** is from the real clock source (for example the PLL) to the clock definition point; **network latency** (insertion delay) is from the definition point through the tree to the sink.
+      - **Skew** is the difference in latency between two sinks. **Local skew** is between sinks that share a timing path; **global skew** is between any two sinks.
+
+      Zero skew is **not** the real goal. What matters is the timing of each path: a small, controlled amount of skew is acceptable, and **useful skew** (deliberately delaying a capture flop) can fix setup. Chasing zero global skew wastes buffers and power.
+  - q: Why are clock nets routed with non-default rules (NDR) and shielding?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      - **Double width** lowers resistance, so the clock is faster and less sensitive to process variation, and lowers current density for **electromigration**.
+      - **Double spacing** lowers coupling capacitance to neighbours, reducing **crosstalk** that would add jitter-like delay changes to the clock.
+      - **Shielding** with VSS or VDD wires on each side removes coupling almost entirely for the most sensitive nets.
+      - Clock nets often use **higher metal layers** for lower resistance.
+
+      The cost is routing tracks, so NDRs are applied mainly to the trunk and upper levels of the tree, and sometimes relaxed at the leaves.
+  - q: What clock tree structures exist? Compare an H-tree, a conventional tree and a clock mesh.
+    lvl: experienced
+    type: concept
+    img: h-tree.svg
+    a: |
+      - **Conventional (balanced buffer tree):** the tool clusters sinks and builds a tree with buffers. Lowest power and most flexible; skew depends on placement.
+      - **H-tree:** a symmetric structure where every endpoint is the same distance from the root, so skew is very low by construction. Used for the top levels of large, high-speed clocks.
+      - **Clock mesh:** a grid of wires driven by many drivers in parallel; sinks connect to the nearest mesh point. Very low skew and good tolerance to variation, but high power and needs special analysis (SPICE-like). Used in high-performance processors.
+      - **Multi-source CTS** combines an H-tree or mesh at the top with conventional trees at the bottom, a common compromise in modern high-speed blocks.
+  - q: Why is hold fixed after CTS and not before?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      Hold depends heavily on **clock skew**: `hold slack = (Tcq + Tdata_min) − (Thold + skew)`. Before CTS, clocks are ideal, so the real skew is unknown and hold numbers are meaningless. Fixing hold then would insert many buffers that may turn out unnecessary (or not enough) once the real tree exists, and those buffers would hurt setup and congestion.
+
+      After CTS, with propagated clocks and real skew, hold violations are real and can be fixed accurately, usually by inserting delay cells on the data path at the endpoint side. Final hold sign-off is still after routing, with extracted parasitics.
+  - q: What is useful skew, and what is concurrent clock and data optimisation (CCD)?
+    lvl: experienced
+    type: concept
+    hot: true
+    a: |
+      **Useful skew** deliberately delays the clock to the capture flop of a failing setup path (or advances the launch flop), giving the path more time, as long as the **next** path (where that flop launches) and all hold checks still have slack.
+
+      **CCD** (concurrent clock and data optimisation) is a tool step that optimises clock latencies and the data path **together**: for each flop it chooses a clock arrival that balances the slack on the paths into and out of it, instead of first building a zero-skew tree and then fixing data paths. It usually gives better timing and power than plain CTS followed by data optimisation, but the resulting skew is not "balanced", so STA must be done with propagated clocks only.
+  - q: Which cells are used in clock trees, and how are they chosen?
+    lvl: both
+    type: concept
+    a: |
+      Dedicated **clock buffers and clock inverters** from the library. They have balanced rise and fall delays (to keep the duty cycle), strong drive, and are often characterised more carefully. Integrated clock gating cells, clock muxes and dividers sit in the tree too.
+
+      Choices:
+      - Mid-strength cells usually give the best balance; very large cells add input capacitance and power, very small ones add stages and sensitivity to variation.
+      - Use **inverters** where the tool can balance them, because two inverters are often faster and better at preserving the duty cycle than a buffer.
+      - Exclude cells with poor variation behaviour, very low Vt (leakage) or very high Vt (slow, variable) according to the CTS spec.
+  - q: How do clock gating cells affect CTS and timing?
+    lvl: both
+    type: concept
+    a: |
+      Integrated clock gating (ICG) cells sit inside the clock tree, between the root and groups of flops.
+
+      - **CTS:** the tool must build the tree through the ICGs, balancing the sinks behind each gate with the rest. ICGs are usually placed close to the flops they drive (to save clock power after them) or cloned/merged to balance fanout.
+      - **Timing:** the enable pin of the ICG has a **clock gating setup check**. Because the ICG is earlier in the tree than the flops it feeds, its clock arrives earlier, which takes time away from the enable path. Enables coming from far away can become critical paths after CTS.
+  - q: What are the main checks after CTS?
+    lvl: both
+    type: concept
+    a: |
+      - **Skew and latency** per clock against targets, and the reports for each skew group.
+      - **Clock transitions and capacitances** within limits (max transition violations on the clock are serious).
+      - **Setup and hold** timing with propagated clocks; hold fixing done or planned.
+      - **Duty cycle** and pulse width checks for clocks feeding both edges or latches.
+      - **Clock power** and the number of clock cells.
+      - **Congestion and utilisation** after the new buffers.
+      - All clock nets have their NDRs and shielding; no clock net left unbuffered.
+  - q: What is a generated clock, and why must it be defined for CTS and STA?
+    lvl: both
+    type: concept
+    a: |
+      A generated clock is derived from a master clock inside the design: a divider, a clock mux output, or a gated clock. It is declared with `create_generated_clock -source <master pin> -divide_by 2 <output pin>`.
+
+      Without the definition, STA would treat the divider output as an unclocked net, losing the timing relationship between the master and divided domains; CTS would not know the latency through the divider and could not balance flops on both sides. With it, STA computes the generated clock's edges and latency from the master's, including the delay through the divider.
+  - q: Why can clock skew be fixed but jitter cannot?
+    lvl: fresher
+    type: concept
+    a: |
+      **Skew** is a **spatial**, deterministic difference: the clock reaches different flops at different times because of different paths. CTS can reduce it by balancing the tree.
+
+      **Jitter** is a **temporal** variation of the clock edge from cycle to cycle, caused by the PLL, supply noise and crosstalk. It is random from one edge to the next, so it cannot be balanced away; it is budgeted in the clock uncertainty, and reduced at its source with a cleaner PLL, quieter supplies and shielding.
+  - q: How do you reduce the power of the clock tree?
+    lvl: experienced
+    type: concept
+    a: |
+      The clock tree switches every cycle and can be a large fraction of dynamic power, so:
+
+      - Push **clock gating** cells as close to the root as possible, so more of the tree is off when idle; merge or clone gates sensibly.
+      - Use a **realistic skew target**: tighter skew means more buffers.
+      - **Cluster** flops of the same gating group together so the leaf nets are short.
+      - Use **multi-bit flip-flops** (several flops sharing one clock pin), which cut clock pin capacitance and leaf wiring.
+      - Avoid oversized clock drivers; use the smallest cells that meet transition limits.
+      - Choose NDRs carefully: double spacing reduces coupling capacitance, but very wide wires add capacitance.
+  - q: Which pins are sink pins and which are ignore or exclude pins in CTS?
+    lvl: experienced
+    type: concept
+    a: |
+      - **Sink (stop) pins:** where the tree ends and which must be balanced: flop and latch clock pins, macro clock pins.
+      - **Ignore (exclude) pins:** pins on the clock net that receive the clock but should **not** be balanced: a clock going into a divider's data pin, an output port used only for observation, a mux used as data. The tool still drives them within transition limits.
+      - **Float pins / macro models:** for macros with internal clock trees, the CTS spec gives the internal delay so the tool can balance the macro's sinks properly with the rest.
+
+      Defining these correctly is one of the main parts of a CTS specification.
+  - q: What are skew groups, and when do you balance different clocks together?
+    lvl: experienced
+    type: concept
+    a: |
+      A **skew group** is a set of sinks whose skew the CTS tool balances against each other. By default, each clock's sinks form one group.
+
+      - Sinks that only talk to each other through asynchronous paths do not need to be balanced; separate groups save buffers and power.
+      - **Inter-clock balancing** is needed when two clocks are **synchronous** and have timing paths between them, for example a clock and its divided-by-2 version. Their latencies must be matched, or the paths between them see large skew.
+      - Special groups are created for sinks with tight requirements, such as a source-synchronous interface where data and clock must leave together.
+- name: Routing and physical sign-off
   qs:
   - q: What are the stages of routing?
-    a: Global routing plans paths across routing tiles, track assignment assigns wires to tracks, and detailed routing creates exact, DRC-clean wires and vias. Search-and-repair then fixes the remaining violations.
-  - q: What is a preferred routing direction?
-    a: Each metal layer has a preferred direction, alternating horizontal and vertical between layers. This makes routing more efficient and is reflected in the technology file.
-  - q: What is crosstalk?
-    a: Coupling through capacitance between neighbouring wires. A switching aggressor can induce a glitch on a quiet victim (functional noise) or speed up or slow down the victim's transition (delta delay).
-  - q: How do you reduce crosstalk?
-    a: Increase spacing, use shielding, upsize the victim's driver, reduce parallel run length, change layers, or downsize the aggressor's driver if timing allows.
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      1. **Global routing:** divide the chip into routing cells (tiles), assign each net a coarse path through them, and estimate congestion (overflow).
+      2. **Track assignment:** assign each global route segment to actual routing tracks on specific layers.
+      3. **Detailed routing:** draw the exact wires and vias, fixing all spacing, width and via rules (DRC), using search-and-repair iterations.
+      4. **Post-route optimisation:** fix setup, hold and DRVs with real parasitics, and fix crosstalk (SI).
+
+      Special nets (power, clocks) are routed before the signal nets.
   - q: What is the antenna effect, and how is it fixed?
-    a: During manufacturing, long metal connected to a transistor gate can collect charge and damage the thin gate oxide. Fix it by jumping to a higher layer near the gate or adding an antenna diode to discharge it.
-  - q: What is DRC?
-    a: Design Rule Checking verifies that the layout meets the foundry's rules for width, spacing, enclosure, density and more. It must be clean before tapeout.
-  - q: What is LVS?
-    a: Layout Versus Schematic extracts devices and connections from the layout and compares them with the netlist. It finds shorts, opens and missing or extra devices.
-  - q: What is an ERC check?
-    a: Electrical Rule Checking finds electrical problems such as floating gates, unconnected wells, shorted supplies and missing taps, which DRC and LVS may not flag.
-  - q: What is metal fill and why is it added?
-    a: Dummy metal shapes added to empty areas so every layer meets minimum and maximum density rules. This keeps chemical-mechanical polishing (CMP) uniform. Fill adds capacitance, so final extraction must include it.
-  - q: What is an ECO?
-    a: An Engineering Change Order is a small change to fix a timing or functional problem late in the flow without redoing the whole implementation. Metal-only ECOs reuse the existing base layers by rewiring spare cells.
-  - q: What is parasitic extraction?
-    a: Calculating the resistance and capacitance of every routed net from the layout and writing them out, usually as SPEF, so signoff timing and power use real values.
-  - q: What is double patterning?
-    a: In advanced nodes, shapes on a layer are too close to print in one exposure, so they are split across two masks with different colours. Layouts must be decomposable, which adds colouring rules.
-  - q: What are redundant vias?
-    a: Two or more vias used in place of one where space allows. They improve yield and reliability, because a single failed via would otherwise open the connection.
-  - q: What is a signoff corner?
-    a: A combination of process, voltage, temperature and RC extraction conditions (for example, slow process, low voltage, high temperature, maximum RC) at which timing and other checks must pass.
-  - q: What are the main checks needed before tapeout?
-    a: Timing at all corners and modes, DRC, LVS, ERC, antenna, IR drop, electromigration, crosstalk noise, logic equivalence between netlists, and power intent checks.
+    lvl: fresher
+    type: concept
+    hot: true
+    img: antenna.svg
+    a: |
+      During manufacturing, plasma etching charges metal wires. If a long wire connects to a transistor **gate** and is not yet connected to any diffusion (because the upper layers that complete the connection have not been built), the charge can only discharge through the thin gate oxide and can damage it.
+
+      The foundry limits the **antenna ratio**: the metal area connected to a gate (at each layer as it is manufactured) divided by the gate area.
+
+      Fixes:
+      - **Jumper (layer hopping):** break the long wire and route a piece on a higher layer, so the gate is only connected to a short lower segment until the top layer is built.
+      - **Antenna diode:** add a reverse-biased diode near the gate to give the charge a safe path to the substrate.
+      - Move the driver closer, or insert a buffer to split the net.
+  - q: What is crosstalk? Explain delta delay and glitch, and their fixes.
+    lvl: both
+    type: concept
+    hot: true
+    img: crosstalk.svg
+    a: |
+      Neighbouring wires are coupled through **coupling capacitance**. When an **aggressor** switches, it disturbs the **victim**:
+
+      - **Delta delay:** if the victim is switching at the same time, the aggressor speeds it up (same direction) or slows it down (opposite direction). This can cause **setup** violations (slowed) or **hold** violations (sped up), and STA with SI enabled adds these deltas.
+      - **Glitch (noise bump):** if the victim is quiet, a switching aggressor creates a voltage bump. If it is large enough and reaches a flop, latch, or clock, it can flip a value.
+
+      Fixes: increase **spacing**, **shield** sensitive nets, move one net to another layer, **upsize the victim driver** (stronger holding), **downsize the aggressor** or slow its slew, insert buffers to shorten parallel runs, and avoid long parallel wires between timing-critical nets.
+  - q: What is LVS, and what errors does it report?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      **Layout versus schematic** extracts devices and their connections from the layout and compares them with the netlist (the schematic).
+
+      Typical errors:
+      - **Shorts:** two different nets connected together in the layout.
+      - **Opens:** one net split into pieces.
+      - **Device mismatches:** missing or extra devices, wrong sizes (for custom layout).
+      - **Pin and port mismatches:** missing, extra or wrongly named pins.
+      - **Unconnected wells or substrate**, floating gates.
+
+      LVS must be clean for tape-out. Shorts are usually debugged first because one short can create many apparent mismatches.
+  - q: What kinds of DRC violations do you see after routing, and how do you fix them?
+    lvl: both
+    type: concept
+    a: |
+      Common ones:
+      - **Spacing** between wires or vias too small.
+      - **Width** below minimum, **minimum area** of a metal shape (small stubs), **end-of-line** rules.
+      - **Via enclosure** (metal not covering the via enough).
+      - **Short** between nets, especially near pins of dense cells.
+      - **Density** too low or too high in a window (fixed by fill or spreading).
+      - **Notch** and jog rules; double-patterning **coloring** conflicts at advanced nodes.
+
+      Fixes: let the router run more search-and-repair iterations, then fix the cause: congestion (spread cells, add blockages), pin access problems (pad pin-dense cells), or manual edits for a few left over. Most violations come from congestion, so the real fix is often in placement.
+  - q: Why is metal fill (dummy fill) added, and what is its effect on timing?
+    lvl: both
+    type: concept
+    a: |
+      Chemical mechanical polishing (**CMP**) flattens each layer. If metal density varies a lot, polishing is uneven: sparse areas dish and dense areas erode, changing wire thickness. Foundries therefore require metal **density** within a range in every window. Dummy metal shapes are added in empty areas to meet it.
+
+      Fill adds **coupling capacitance** to nearby signal wires, so timing should be checked with fill (or with fill effects modelled in extraction). Critical nets can have fill kept further away, and fill is often added before the final sign-off extraction.
+  - q: What is an ECO? Compare a pre-mask (full-layer) ECO and a metal-only ECO.
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      An **engineering change order** is a small, controlled change to an implemented design, for a functional bug fix or a timing fix, without rerunning the full flow.
+
+      - **Pre-mask (all-layer) ECO:** done before masks are made. Cells can be added, removed or moved freely, then placement is legalised and routing is patched.
+      - **Metal-only (post-mask) ECO:** the base layers (transistors) are already manufactured, so only **metal and via** layers can change. The fix must use existing **spare cells** or programmable ECO cells and rewiring. It saves the cost of most masks and much of the fabrication time.
+
+      After any ECO: run LEC, STA, DRC, LVS and the relevant power checks again.
+  - q: What is double patterning, and why does it affect routing at advanced nodes?
+    lvl: experienced
+    type: concept
+    a: |
+      At nodes below about 20 nm, the minimum metal pitch on the tightest layers is smaller than what one lithography exposure can print. **Double (multiple) patterning** splits the shapes of one layer across two (or more) masks, called colours, so shapes that are too close on one mask are put on different masks.
+
+      For routing this means: adjacent shapes must be **colourable** (no odd cycles of too-close shapes), same-colour spacing rules are larger, and misalignment between masks adds variation in coupling capacitance. Routers handle colouring automatically, and extraction must consider colour-dependent parasitics.
+  - q: Which design-for-manufacturability (DFM) steps are done in routing?
+    lvl: experienced
+    type: concept
+    a: |
+      - **Redundant (double) vias:** replace single vias with two where possible, because single vias are a common yield and reliability failure.
+      - **Wire spreading:** move wires apart where there is room to reduce the chance of shorts from particles.
+      - **Wire widening** in open areas to reduce opens.
+      - **Litho-friendly routing** to avoid patterns that print poorly (hotspot fixing).
+      - **Metal fill** for planarity.
+
+      These improve yield without changing function, but some add capacitance, so timing is rechecked.
+  - q: What is the difference between static and dynamic power analysis, and why does sign-off need both IR and EM checks?
+    lvl: experienced
+    type: concept
+    a: |
+      - **Static (average) analysis** uses average power per instance from activity rates; it shows whether the power grid has enough metal on average, and is used for power EM and static IR drop.
+      - **Dynamic analysis** follows current waveforms over time, either from simulation vectors (vector-based) or estimated switching (vectorless). It finds short deep IR dips when many cells switch together.
+
+      IR drop affects **timing and function** now; EM affects **lifetime**. A design can pass IR drop and still fail EM on a narrow rail carrying high average current, so both are sign-off checks.
+  - q: Why are upper metal layers used for power, clocks and long global routes?
+    lvl: fresher
+    type: concept
+    a: |
+      Upper metal layers are **thicker and wider**, so they have much lower resistance per unit length. That gives less IR drop for power, faster and less variable clocks, and lower delay for long nets.
+
+      Lower layers are thin with tight pitch: good for dense local connections between nearby cells, but too resistive for long distances. The usual stack is: M1 and M2 for cell pins and local routing, middle layers for most signal routing, top thick layers for power and long global wires.
+  - q: What is the difference between DRC in the PnR tool and sign-off DRC?
+    lvl: fresher
+    type: concept
+    a: |
+      The place-and-route tool checks a **simplified** set of rules from the technology LEF while it routes, so it can fix violations quickly.
+
+      **Sign-off DRC** (Calibre, ICV, Pegasus) runs the foundry's **full rule deck** on the final GDS, including cell internals, fill, density, antenna and the complex rules the router does not model. A clean router report does not guarantee clean sign-off, so sign-off DRC is run on the merged GDS before tape-out, and any remaining errors are fixed (often by ECO in the PnR tool).
+  - q: What are the main checks before tape-out?
+    lvl: both
+    type: concept
+    a: |
+      - **STA** clean (setup, hold, transitions, capacitances, pulse widths, clock gating, recovery/removal) for all modes and corners, with SI.
+      - **DRC, LVS, antenna, ERC** clean on the final merged GDS; density and fill done.
+      - **IR drop and EM** within limits, static and dynamic.
+      - **LEC** between the final netlist and the synthesised (or RTL) reference.
+      - **Low-power checks** (isolation, level shifters, power switches) against the UPF.
+      - **DFT** checks: scan chains and test modes still correct; ATPG patterns validated on the final netlist.
+      - Gate-level simulation on key tests with SDF, if required by the project.
+  - q: What is a pin access problem, and how is it avoided?
+    lvl: experienced
+    type: concept
+    a: |
+      At advanced nodes, standard-cell pins are tiny and close together, and the M1/M2 tracks above them are few. The router may not find a legal way to connect to every pin, especially when **pin-dense cells** (multi-input AOI, flops, muxes) sit next to each other. It shows up as DRC violations and opens clustered at certain cells.
+
+      Avoid it with: **cell padding** or spacing rules for problem cells, limiting their use in synthesis, placement that avoids abutting pin-dense cells, routing-aware legalisation, and libraries and tools that support pin-access-aware placement.
 - name: Static timing analysis
   qs:
-  - q: What is static timing analysis?
-    a: A method that checks every timing path against the clock constraints, using cell and wire delays, without applying input vectors. It is complete and fast, and it is the signoff method for timing.
   - q: What are the four types of timing paths?
-    a: Input port to register, register to register, register to output port, and input port to output port (purely combinational).
-  - q: What are the start and end points of a timing path?
-    a: Startpoints are clock pins of flip-flops or input ports. Endpoints are data pins of flip-flops or output ports.
-  - q: What is the setup timing check?
-    a: "Data must arrive before the capture edge minus setup time: `launch edge + clock latency(launch) + Tcq + Tdata ≤ capture edge + clock latency(capture) − Tsetup − uncertainty`."
-  - q: What is the hold timing check?
-    a: Data must not change too soon after the capture edge, so the new data does not overwrite the value being captured. It compares the earliest data arrival with the capture edge plus hold time, on the same clock edge.
-  - q: Why do setup checks use the next edge and hold checks use the same edge?
-    a: Setup ensures data launched at one edge is captured at the following edge. Hold ensures data launched at an edge does not corrupt what is being captured at that same edge.
-  - q: Why don't hold violations depend on clock frequency?
-    a: Both the launch and capture happen on the same edge, so the clock period cancels out of the hold equation.
-  - q: What is slack and how is it calculated?
-    a: For setup, slack equals required time minus arrival time. For hold, slack equals arrival time minus required time. Negative slack means a violation.
-  - q: What are WNS and TNS?
-    a: Worst Negative Slack is the slack of the single worst path. Total Negative Slack is the sum of the negative slacks of all failing endpoints, which shows how widespread the problem is.
-  - q: What is OCV, and why is derating used?
-    a: On-chip variation means identical cells on the same die can have slightly different delays. Derating makes the launch path slower and the capture path faster for setup (and the reverse for hold) to model this pessimistically.
-  - q: What is AOCV and POCV?
-    a: Advanced and parametric OCV. Instead of one flat derate, AOCV uses tables based on path depth and distance, and POCV uses statistical sigma values per cell, which reduce unnecessary pessimism.
-  - q: What is CPPR (or CRPR)?
-    a: Clock Path Pessimism Removal. The shared part of the launch and capture clock paths cannot be both fast and slow at once, so the derating difference on that common section is credited back.
-  - q: What is the difference between a false path and a multicycle path?
-    a: A false path is never timed. A multicycle path is timed, but with more than one clock cycle allowed for setup, usually with a matching hold adjustment.
-  - q: For a multicycle path of 2 for setup, what hold setting is usually needed?
-    a: "`set_multicycle_path 2 -setup` moves the setup check one cycle later, which also moves the default hold check. Add `set_multicycle_path 1 -hold` to bring the hold check back to the original edge."
-  - q: What is a timing corner versus a timing mode?
-    a: A corner is a PVT and RC condition. A mode is a functional configuration such as functional, scan shift or low-power mode, each with its own constraints. Multi-corner multi-mode (MCMM) analysis checks them all together.
-  - q: Which corner is usually worst for setup and which for hold?
-    a: Setup is usually worst at the slow corner (slow process, low voltage, high temperature or, at advanced nodes, sometimes low temperature due to temperature inversion). Hold is usually worst at the fast corner.
-  - q: What is temperature inversion?
-    a: At advanced nodes with low supply voltages, cells can become slower at low temperature instead of high temperature, because threshold voltage effects dominate. Both temperature extremes must be checked.
-  - q: What is time borrowing in latch-based designs?
-    a: A latch is transparent for part of the cycle, so a slow path can use some time from the next stage. STA tools calculate how much is borrowed and check the following path accordingly.
-  - q: What is clock gating check?
-    a: STA checks that the enable of a clock gate is stable around the clock edge (gating setup and hold), so the gated clock does not glitch.
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      1. **Input to register:** from an input port to a flop's data pin. Constrained by `set_input_delay`.
+      2. **Register to register:** from a launching flop's clock pin, through logic, to a capturing flop's data pin. Fully internal.
+      3. **Register to output:** from a flop to an output port. Constrained by `set_output_delay`.
+      4. **Input to output:** pure combinational path from input port to output port. Constrained by both delays (or `set_max_delay`).
+
+      Each path starts at a **startpoint** (input port or clock pin of a sequential cell) and ends at an **endpoint** (output port or data pin of a sequential cell).
+  - q: "Using the diagram: find the setup and hold slack."
+    lvl: both
+    type: numerical
+    hot: true
+    img: sta-numerical.svg
+    a: |
+      **Setup (max delays):**
+      - Arrival = launch clock latency + Tcq + logic max = `0.5 + 0.2 + 1.5 = 2.2 ns`
+      - Required = period + capture clock latency − setup − uncertainty = `2.0 + 0.7 − 0.1 − 0.05 = 2.55 ns`
+      - **Setup slack = 2.55 − 2.2 = +0.35 ns** (met)
+
+      **Hold (min delays, same edge):**
+      - Arrival = `0.5 + 0.2 + 0.3 = 1.0 ns`
+      - Required = capture clock latency + hold + uncertainty = `0.7 + 0.05 + 0.05 = 0.8 ns`
+      - **Hold slack = 1.0 − 0.8 = +0.2 ns** (met)
+
+      The 0.2 ns of positive skew (capture clock 0.7 vs launch 0.5) helped setup and cost hold margin. A good habit in interviews: write arrival and required time separately, then subtract. In a real tool the clock buffers also get different early and late delays, which is where OCV comes in.
+  - q: What is on-chip variation (OCV), and how are derates applied?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      Even on one die, identical cells and wires have different delays because of local process, voltage and temperature variation. STA models this pessimistically with **derates**:
+
+      - **Setup check:** make the launch clock path and data path **slower** (late derate, for example ×1.05) and the capture clock path **faster** (early derate, for example ×0.95).
+      - **Hold check:** the opposite: launch and data **faster**, capture clock **slower**.
+
+      Flat OCV applies one derate everywhere, which is too pessimistic for long paths (random variation averages out over many stages) and too optimistic for short ones. **AOCV** (advanced OCV) varies the derate with the path depth and distance, and **POCV/SOCV** (parametric) models each cell's delay as a mean and sigma, combining them statistically. POCV/SOCV is standard at advanced nodes.
+  - q: What is CRPR (clock reconvergence pessimism removal)?
+    lvl: experienced
+    type: numerical
+    hot: true
+    img: crpr.svg
+    a: |
+      With OCV, the launch clock path uses **late** delays and the capture clock path uses **early** delays. But the part of the clock tree **shared** by both paths is one physical set of wires and buffers. In a single clock edge it cannot be slow for the launch and fast for the capture at the same time, so the difference is artificial pessimism.
+
+      In the diagram the shared part has 1.00 ns late and 0.90 ns early delay. STA has subtracted 0.10 ns of margin that does not exist, so **CRPR adds back 0.10 ns** to the slack.
+
+      For hold checks, where launch and capture are the same edge, CRPR applies fully. For setup checks between different edges, tools only remove the pessimism that is truly common (some components, like jitter, are not removed). Missing CRPR makes timing look much worse than it is, especially for flops that share most of their clock tree.
+  - q: How do you fix setup violations after routing?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      From least to most disruptive:
+
+      1. **Vt swap** to faster cells on the critical path.
+      2. **Upsize** drivers on the path, or **downsize** non-critical loads on its nets.
+      3. **Buffer** long wires, or remove extra buffers; **re-route** long nets on higher layers (layer promotion), or use NDR to reduce resistance.
+      4. Fix **crosstalk** on the path (spacing, shielding) if SI delta delay is a large part of it.
+      5. **Useful skew:** delay the capture clock if the next stage has slack.
+      6. Re-place or restructure the logic (cloning, pin swapping) in an ECO.
+      7. If none of these is enough: go back to synthesis or the RTL for pipelining, or revisit the constraint (is it really a single-cycle path?).
+
+      Always check the fix does not break hold or DRVs on neighbouring paths.
+  - q: How do you fix hold violations, and why must hold be fixed at every corner?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      Hold violations mean data arrives too early, so the fix is to **add delay to the data path**, usually near the capture flop so the delay does not affect other endpoints:
+
+      - insert **delay cells or buffers**,
+      - **downsize** cells on the path, or swap to **higher Vt** (slower),
+      - route a slightly longer wire (detour), rarely.
+      - Reducing clock skew (capture clock arriving later than launch) also helps.
+
+      Hold is checked at the **fast** corners (and with min delays), but the buffers you add also slow the path in the **slow** corner, so a hold fix can create a setup violation there. That is why hold fixing must consider all corners at once (MCMM). A hold violation on silicon cannot be fixed by lowering the frequency, so hold must be clean in every corner.
+  - q: What is a multicycle path, and why do you also need a hold multiplier?
+    lvl: both
+    type: concept
+    hot: true
+    img: mcp.svg
+    a: |
+      A multicycle path is allowed **N** clock cycles instead of one, for example because the data is only sampled every second cycle (an enable controls both ends).
+
+      `set_multicycle_path 2 -setup` moves the setup capture edge from the next edge to the second edge. But STA places the hold check **one cycle before the setup edge**, so the hold check also moves forward by one cycle. Now hold requires the data to arrive **after** the first capture edge, which is impossible without huge delays.
+
+      `set_multicycle_path 1 -hold` (from the same start and end points) moves the hold check back to its normal edge. Rule: for a setup multiplier N, use a hold multiplier N − 1. Forgetting it is one of the most common SDC mistakes and causes massive, false hold violations.
+  - q: What is a false path? Give examples, and explain why false paths are risky.
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      A false path is a path STA should ignore because it can never cause a functional failure:
+
+      - Paths between **asynchronous clock domains** that go through proper synchronizers (better: `set_clock_groups -asynchronous`).
+      - **Static configuration** registers written only once at boot, before the logic using them starts.
+      - Paths that are **logically impossible** (mutually exclusive mux selects).
+      - **Test-only** paths in functional mode, and vice versa.
+
+      Risk: STA stops checking it completely. If the path is **not** truly false, the chip can fail silently. So every false path needs a written reason, reviews with the designer, and ideally checks in CDC tools or simulation. Use the narrowest form (`-from`/`-through`/`-to` specific pins), never broad wildcards.
+  - q: What do `set_input_delay` and `set_output_delay` mean?
+    lvl: fresher
+    type: concept
+    hot: true
+    a: |
+      They describe the timing of the world **outside** the block, relative to a clock.
+
+      - `set_input_delay 3 -clock clk [get_ports din]`: the data on `din` arrives **3 ns after** the clock edge, because of logic in the block that drives it. So inside this block, the input-to-register path has `period − 3 ns` (minus setup and uncertainty).
+      - `set_output_delay 4 -clock clk [get_ports dout]`: the external logic needs **4 ns** of the next cycle (its own logic plus setup), so inside this block the register-to-output path must finish within `period − 4 ns`.
+
+      With `-min` and `-max` options they also cover hold checks at the interface. In a hierarchical design these come from **budgeting** the top-level paths between blocks.
+  - q: What is a half-cycle path? How does it affect setup and hold?
+    lvl: experienced
+    type: numerical
+    a: |
+      A path that launches on one edge and captures on the **opposite** edge, for example from a positive-edge flop to a negative-edge flop.
+
+      With a 2 ns clock and 50% duty cycle, the launch is at 0 ns and the next falling edge is at 1 ns, so the path has only **1 ns** for setup (half the period).
+
+      For hold, the capture edge used is the falling edge **before** the launch, at −1 ns. The data must not arrive before −1 ns + hold, which is always true, so hold is very relaxed.
+
+      Half-cycle paths are setup-critical, and duty-cycle distortion in the clock tree makes them worse, which is why duty cycle matters in CTS.
+  - q: What are max transition, max capacitance and max fanout violations, and why do they matter?
+    lvl: fresher
+    type: concept
+    a: |
+      They are **design rule (DRV)** limits, from the library and the SDC:
+
+      - **Max transition (slew):** the input transition at a pin must not be slower than a limit. Slow transitions increase delay and short-circuit power, make cells more sensitive to noise, and may fall **outside the library tables** (delays become extrapolated and unreliable).
+      - **Max capacitance:** the load a driver sees must be below its limit, or its output transition and delay become unreliable, and EM can be a risk.
+      - **Max fanout:** a guideline limit on the number of loads.
+
+      DRVs are fixed with buffering and sizing, usually before timing, because timing numbers on a path with DRV violations are not trustworthy.
+  - q: What is time borrowing in latches, and how does STA handle it?
+    lvl: experienced
+    type: concept
+    a: |
+      A positive-level latch is transparent while the clock is high. Data that arrives **after** the latch opens (but before it closes, minus setup) still passes through; the late part **borrows** time from the next stage.
+
+      STA checks the path to the latch against the **opening** edge first. If it is late, the tool computes how much time is borrowed (up to the closing edge minus setup), and that borrowed time is subtracted from the next path starting at the latch output. Reports show the "time borrowed from endpoint". A `set_max_time_borrow` constraint can limit how much borrowing is allowed.
+  - q: What is a clock gating check?
+    lvl: both
+    type: concept
+    a: |
+      When a clock passes through a logic gate controlled by an enable, STA checks that the **enable** does not change while the clock could pass through, or the gated clock would glitch.
+
+      - For an **AND**-type gate (clock passes when high), the enable must be stable while the clock is high: it must arrive before the rising edge (**gating setup**) and change only after the falling edge (**gating hold**).
+      - For an **OR**-type gate, the opposite edges apply.
+
+      Integrated clock gating cells have these checks built into their library model (setup/hold on the enable pin to the clock pin). STA reports them as `clock_gating_setup` and `clock_gating_hold`.
+  - q: What is MMMC (multi-mode multi-corner) analysis, and why is it needed?
+    lvl: both
+    type: concept
+    hot: true
+    a: |
+      A chip has several **modes** (functional at full speed, low-power mode at reduced voltage, scan shift, scan capture, test modes, each with different clocks and constraints) and must work at several **corners** (process, voltage, temperature, RC extraction).
+
+      An **analysis view** is one mode with one corner. MMMC analyses (and optimises) all relevant views at the same time. Otherwise fixing setup in one view could break hold in another, and the design would bounce between violations.
+
+      A typical sign-off can have dozens of views. Engineers choose a smaller set of **dominant** views for daily optimisation and run the full set at sign-off.
   - q: What are recovery and removal checks?
-    a: Timing checks for asynchronous reset or set de-assertion relative to the clock, equivalent to setup and hold for the reset release.
-  - q: What are input and output delays in SDC?
-    a: "`set_input_delay` tells the tool how much of the clock period is used outside the block before data reaches an input. `set_output_delay` says how much time is needed after an output. Together they budget the path across blocks."
-  - q: What is a virtual clock?
-    a: A clock defined without any source pin in the design, used as a reference for input and output delays when the external logic is clocked by a clock that does not enter the block.
-  - q: How do you fix setup violations at the physical design stage?
-    a: Upsize cells, use lower-Vt cells, add or remove buffers, restructure logic, move cells closer, change layers for long nets, adjust useful skew, or, if needed, go back to RTL to add pipelining.
-  - q: How do you fix hold violations?
-    a: Insert delay cells or buffers on the data path, downsize cells, use higher-Vt cells, or adjust clock skew, while making sure setup on the same path still passes.
-  - q: What is a timing ECO?
-    a: A late change, usually driven from the signoff STA tool, that resizes cells or inserts buffers to fix the final timing violations with minimal disturbance to the layout.
+    lvl: fresher
+    type: concept
+    a: |
+      They are the setup-like and hold-like checks for the **de-assertion** of an asynchronous reset (or set) relative to the clock.
+
+      - **Recovery:** the reset must be released at least the recovery time **before** the active clock edge, so the flop is ready to capture normally on that edge.
+      - **Removal:** the reset must stay asserted at least the removal time **after** the clock edge.
+
+      STA checks them on the reset network from the reset synchronizer to every flop's reset pin. The reset tree is often a high-fanout net, so these checks can become critical after HFNS and CTS.
+  - q: What is the difference between graph-based analysis and path-based analysis?
+    lvl: experienced
+    type: concept
+    a: |
+      **Graph-based analysis (GBA)** propagates the **worst** slew at each pin to all paths through it. It is fast but pessimistic: a path may be timed with a slew that actually came from a different, slower path.
+
+      **Path-based analysis (PBA)** re-times each path with the **actual** slews and derates along that specific path. It removes that pessimism, often recovering tens of picoseconds, but is much slower.
+
+      Typical flow: optimise with GBA, then use PBA on the remaining violating paths before deciding they need real fixes, so you do not over-fix.
+  - q: What is the difference between `set_clock_groups -asynchronous`, `-logically_exclusive` and `-physically_exclusive`?
+    lvl: experienced
+    type: concept
+    a: |
+      All of them tell STA not to time paths between the clock groups, but they mean different things for **signal integrity**:
+
+      - **`-asynchronous`:** the clocks are both active and unrelated. No timing paths between them, but crosstalk between their nets **is** analysed, with the worst alignment assumed.
+      - **`-logically_exclusive`:** the clocks can both exist on the chip but never interact logically (for example two clocks into a mux). Crosstalk between them is still considered.
+      - **`-physically_exclusive`:** the clocks can never exist at the same time (for example two definitions on the same pin for different modes). No crosstalk is computed between them either.
+
+      Choosing the wrong option can hide real crosstalk problems.
+  - q: How does input slew and output load affect cell delay? Read a value from a NLDM table.
+    lvl: fresher
+    type: numerical
+    a: |
+      Cell delay increases with both **input transition** (a slow input takes longer to cross the switching threshold) and **output load** (more capacitance to charge).
+
+      Example NLDM table (delay in ns):
+
+      | slew \ load | 0.01 pF | 0.05 pF |
+      |---|---|---|
+      | 0.05 ns | 0.10 | 0.20 |
+      | 0.20 ns | 0.14 | 0.26 |
+
+      For slew 0.05 ns and load 0.03 pF (halfway between the two load columns), the tool interpolates: `(0.10 + 0.20) / 2 = 0.15 ns`. For a point between both rows and columns it does bilinear interpolation. Outside the table it **extrapolates**, which is inaccurate, which is one reason for max transition and capacitance limits.
+  - q: What is the difference between a setup check and a hold check in terms of clock edges?
+    lvl: fresher
+    type: concept
+    a: |
+      For a single-cycle path between flops on the same clock:
+
+      - **Setup** checks the data launched at edge *n* against the capture at edge *n + 1*. It makes sure the data is **not too slow**.
+      - **Hold** checks the data launched at edge *n* against the capture at the **same** edge *n*. It makes sure the new data is **not too fast**, so it does not overwrite the value being captured at edge *n*.
+
+      That is why setup depends on the clock period and hold does not. With different clocks, STA finds the closest pair of launch and capture edges for setup and derives the hold edges from them.
+  - q: Why does STA need an extracted parasitic file after routing? What is SPEF?
+    lvl: fresher
+    type: concept
+    a: |
+      Before routing, wire delays are estimated. After routing, the real wires have resistance and capacitance (to ground and to neighbours) that depend on their exact layers, widths, lengths and surroundings. An **extraction** tool (StarRC, Quantus) computes them using the foundry's RC models and writes **SPEF** (Standard Parasitic Exchange Format), a file of R and C networks for every net, including coupling capacitances.
+
+      Sign-off STA reads the netlist, libraries, SDC and SPEF for each RC corner. Without SPEF, timing is only an estimate and crosstalk cannot be analysed.
+  - q: "Timing is clean in the PnR tool but fails in sign-off STA. Why?"
+    lvl: experienced
+    type: scenario
+    a: |
+      - **Different parasitics:** the PnR tool uses fast internal extraction; sign-off uses StarRC/Quantus with more accurate models, metal fill and colour effects.
+      - **Different analysis settings:** SI enabled in sign-off but not in PnR, different OCV/POCV tables, PBA vs GBA, CRPR settings.
+      - **Missing views:** sign-off runs corners or modes not used during optimisation.
+      - **Different constraints:** a different SDC version, or exceptions applied differently.
+      - **Library differences:** CCS in sign-off vs NLDM in PnR.
+
+      The fix is **correlation**: compare the same path in both tools, find which component differs (cell delay, wire delay, SI delta, derate), and align settings so the PnR tool is slightly pessimistic relative to sign-off.
+  - q: What is the critical path, and how do you read a timing report?
+    lvl: fresher
+    type: concept
+    a: |
+      The critical path is the path with the **worst (most negative or smallest) slack** for a check. A timing report lists, for one path:
+
+      1. **Startpoint and endpoint**, the path group (clock), and the check type (max for setup, min for hold).
+      2. The **launch clock** edge and latency.
+      3. Each **cell and net** along the data path, with incremental delay, cumulative arrival time, transition and load.
+      4. The **capture clock** edge, its latency, CRPR, setup or hold time and uncertainty, giving the **required time**.
+      5. **Slack** = required − arrival.
+
+      When reading it, look for: big single delays (a weak driver or long wire), many logic levels, large transitions, large SI deltas, and a large difference between launch and capture clock latency.
+  - q: What is the WNS and TNS? Which matters more?
+    lvl: fresher
+    type: concept
+    a: |
+      - **WNS (worst negative slack):** the slack of the single worst failing path.
+      - **TNS (total negative slack):** the sum of the negative slacks of all failing endpoints.
+      - The **number of violating endpoints** is reported too.
+
+      WNS shows how far the design is from the target frequency; TNS shows how widespread the problem is. A design with a WNS of −50 ps on one path is in a very different state from one with −50 ps WNS and 20,000 failing endpoints. For sign-off both must be zero (no violations); during optimisation, tracking both tells you whether to fix a few paths or rethink the floorplan.
+  - q: "A flip-flop has setup 0.1 ns and hold 0.05 ns. It is wrapped in a cell with a 0.2 ns buffer on D and a 0.3 ns buffer on CLK. What are the setup and hold times of the new cell?"
+    lvl: both
+    type: numerical
+    hot: true
+    a: |
+      Data at the outer D pin reaches the inner flop 0.2 ns later; the clock reaches it 0.3 ns later.
+
+      - **Setup:** data must reach the inner D 0.1 ns before the inner clock edge. Inner edge is at `t + 0.3`, data arrives at `t_D + 0.2`, so `t_D + 0.2 ≤ t + 0.3 − 0.1` → `t_D ≤ t`. **New setup = 0.1 + 0.2 − 0.3 = 0 ns.**
+      - **Hold:** data must stay until 0.05 ns after the inner edge: `t_D' + 0.2 ≥ t + 0.3 + 0.05` → **new hold = 0.05 − 0.2 + 0.3 = 0.15 ns.**
+
+      General rule: data delay adds to setup and subtracts from hold; clock delay does the opposite. This explains why a flop's setup or hold can be negative in a library, and is a favourite fresher question.
+  - q: When several timing exceptions apply to the same path, which one wins?
+    lvl: experienced
+    type: concept
+    a: |
+      Precedence by **type**, highest first:
+      1. `set_false_path`
+      2. `set_max_delay` / `set_min_delay`
+      3. `set_multicycle_path`
+
+      Among exceptions of the same type, the **more specific** one wins: `-from` a pin is more specific than `-from` a clock, and `-from`/`-to` together are more specific than either alone (tools document the exact order).
+
+      This matters when a broad false path accidentally covers a path that a specific multicycle path was meant to constrain: the false path silently wins. `report_exceptions` and checks for ignored exceptions help catch it.
+  - q: What are minimum pulse width and minimum period checks?
+    lvl: experienced
+    type: concept
+    a: |
+      - **Minimum pulse width:** the high and low phases of a clock at a pin must be at least as long as the library requires (for flops, latches, memories). Unequal rise and fall delays in the clock tree **shrink one phase** as the clock travels, so a clock that is 50% at the source may be 45/55 at the leaves.
+      - **Minimum period:** some cells (memories especially) specify the fastest clock they can accept.
+
+      These checks are reported separately from setup and hold (`report_min_pulse_width`), and they are a reason why CTS uses balanced clock cells and why duty-cycle distortion matters at high frequency.
+  - q: What is source latency, and when do you set it?
+    lvl: both
+    type: concept
+    a: |
+      Total clock latency = **source latency** (from the real clock origin, such as the PLL output or a pin of the chip, to the point where the clock is defined) + **network latency** (from that point through the clock tree to the sink).
+
+      You set `set_clock_latency -source` when the clock is defined at a block's port but has already travelled through a top-level tree or the package before arriving. It matters for paths between this clock and other clocks or I/O, where the relative arrival times change the check. For a reg-to-reg path within one clock, source latency is common to both sides and cancels out.
+- name: Scenarios and projects
+  qs:
+  - q: Timing is not closing on your block. What do you do?
+    lvl: both
+    type: scenario
+    hot: true
+    a: |
+      1. **Analyse before fixing:** group the violations. Are they in one area, one clock, one kind of path (in2reg, reg2out, through one macro)? Is it setup, hold or both?
+      2. **Check the constraints** first: wrong clock definitions, missing multicycle or false paths, unrealistic I/O delays, too much uncertainty after CTS.
+      3. **Check data quality:** correct libraries and corners, DRV violations, congestion causing detours, SI deltas.
+      4. **Physical causes:** cells of a critical path spread across the block, macros or pins placed against the data flow. Fix the floorplan, add bounds, move pins.
+      5. **Optimisation:** Vt swaps, sizing, buffering, useful skew, layer promotion.
+      6. **If still failing:** feed back to synthesis (restructure, different cells) or to the RTL designer (pipeline, retime) with specific paths and numbers.
+
+      Interviewers want to hear this order: understand, check constraints, then fix the cheapest cause.
+  - q: After CTS you have thousands of hold violations. What do you check first?
+    lvl: experienced
+    type: scenario
+    a: |
+      Thousands of violations usually mean a **systematic** cause, not thousands of real paths:
+
+      - **Uncertainty** still set to the pre-CTS value (adds to the hold requirement on every path).
+      - **Clocks still ideal** in some views, or wrong latency settings.
+      - Missing **CRPR**.
+      - A missing **hold multiplier** on multicycle paths.
+      - Paths between **asynchronous clocks** not declared as such.
+      - Scan shift paths (flop to flop with no logic between) in test mode, which genuinely need hold buffers but are expected.
+      - Large real skew from a poorly built tree, for example an unbalanced skew group.
+
+      Fix the systematic cause first, then fix the remaining real violations with delay cells, checking setup in the slow corners.
+  - q: There is an IR-drop hot spot near a large memory. How do you fix it?
+    lvl: experienced
+    type: scenario
+    a: |
+      1. Find what draws the current: the memory itself, a cluster of high-activity logic next to it, or clock buffers.
+      2. **Strengthen the grid locally:** add straps over or around the memory, add vias, use extra layers, and make sure the memory's own power pins connect to the grid on all sides it allows.
+      3. **Add decap** cells near the switching logic.
+      4. **Spread** high-activity cells away from the memory (lower local density, padding).
+      5. **Stagger** activity: different clock latency for nearby groups, or avoid all memory banks switching on the same edge.
+      6. Re-run dynamic IR with realistic vectors and check timing with the IR-drop-aware voltage.
+  - q: How should you describe your physical design project in an interview?
+    lvl: fresher
+    type: scenario
+    hot: true
+    a: |
+      Give the **numbers** and **decisions**, then a problem you solved:
+
+      1. **Block:** what it does, technology node, frequency, instance count, macro count, area, utilisation, number of clocks.
+      2. **Floorplan:** how you placed the macros and pins, and why.
+      3. **Power plan:** layers, strap width and pitch, IR-drop result.
+      4. **Placement and CTS:** congestion, skew and latency achieved.
+      5. **Routing and sign-off:** WNS/TNS at each stage, DRC/LVS status, final timing.
+      6. **One real problem** (congestion near a macro, hold explosion, crosstalk) and exactly how you diagnosed and fixed it.
+
+      Interviewers often ask "why?" for every number. Know why your utilisation was 70% and why that strap pitch was chosen.
+  - q: Write a Tcl loop that reports the slack of the worst path to each output port.
+    lvl: experienced
+    type: code
+    a: |
+      In PrimeTime-style Tcl:
+
+      ```tcl
+      foreach_in_collection p [all_outputs] {
+          set name [get_object_name $p]
+          set path [get_timing_paths -to $p -delay_type max -max_paths 1]
+          if {[sizeof_collection $path] > 0} {
+              puts [format "%-30s %8.3f" $name [get_attribute $path slack]]
+          }
+      }
+      ```
+
+      Points interviewers check: using `foreach_in_collection` for collections (not plain `foreach`), getting attributes with `get_attribute`, and handling unconstrained ports (no path returned). Scripting questions like this are common for experienced PD and STA roles.
+  - q: What is the difference between flat and hierarchical physical design, and what is timing budgeting?
+    lvl: experienced
+    type: concept
+    a: |
+      - **Flat:** the whole chip is placed and routed as one design. Best quality of results, but run time and memory grow quickly with size.
+      - **Hierarchical:** the chip is split into **blocks** (partitions) implemented separately, then assembled at the top level as hard macros (with timing models such as ETM or ILM). It allows parallel teams and reuse, but needs careful interfaces.
+
+      **Timing budgeting** splits the time of each path that crosses a block boundary between the top level and the blocks, producing `set_input_delay`/`set_output_delay` constraints for each block. Poor budgets make one side fail while the other has plenty of slack, so budgets are refined as the blocks mature.
+  - q: Most of your DRC violations are clustered around the corners of a macro. Why, and what do you do?
+    lvl: experienced
+    type: scenario
+    a: |
+      Macro corners and edges are where routing is hardest: many nets turn there, the macro blocks some layers, its pins add access demand, and standard cells are often packed right up to it.
+
+      Fixes:
+      - Add or enlarge a **halo** and a **hard blockage** at the corners (corner blockages are common in floorplan guidelines).
+      - Add **partial blockages** along pin-dense edges.
+      - Check the macro's routing blockages in its LEF and the layers above it; route over it only where allowed.
+      - Widen the channel if two macros meet there.
+      - Re-run placement and routing; the corners are almost always a floorplan issue rather than a routing one.
