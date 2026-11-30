@@ -1,5 +1,6 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
+# Also follow the DAILY RUN RULES at the top of README.md.
 - date: 2026-11-30
   region: Global
   title: "Nvidia makes GPU location tracking compulsory for overseas cloud renters"

@@ -25,4 +25,8 @@ $$
 always @(posedge clk) q <= d;
 ```
 
+Before writing, read the DAILY RUN RULES at the top of README.md (own words, cite sources, no prices, end with the Visit us line).
+
 Note: inside maths, write \lvert x \rvert instead of |x| (a bare | is read as a table).
+
+*Visit us: [learnsilicon.com](https://learnsilicon.com)*

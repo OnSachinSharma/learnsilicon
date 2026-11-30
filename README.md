@@ -1,5 +1,23 @@
 # LearnSilicon
 
+## DAILY RUN RULES (owner's standing rules, these override older instructions)
+
+Anyone, human or automated, doing the daily update must follow these:
+
+1. **Every day, by default, do both:** update the News section (`_data/news.yml`) and publish
+   **one polished, professional article** in `_posts/`.
+2. **Article topic:** the day's biggest chip, VLSI, semiconductor or AI-hardware story, explained
+   in depth (what happened, why it matters, technical background, what it means for engineers
+   and for India). Quality bar: `_posts/2026-11-30-nvidia-congress-chip-export-hearings.md`.
+   Work like a serious professional journalist and engineer: accurate, balanced, no hype,
+   no rumours, clear H2 sections, 900-1500 words.
+3. **Own words only:** rephrase every news title, summary and article sentence. Never copy or
+   lightly edit text from any source; keep only facts, figures and names.
+4. **Cite sources:** link facts inline and end the article with a "Sources" list (with dates).
+5. **End every article with** `*Visit us: [learnsilicon.com](https://learnsilicon.com)*`.
+6. **Mention no prices** (no product prices, share prices or price targets).
+7. No personal details about the site owner anywhere on the site.
+
 A clean, fast technical blog built with Jekyll. It runs on GitHub Pages for free.
 
 Built in: Verilog/SPICE syntax highlighting, LaTeX maths (KaTeX, self-hosted),
