@@ -487,3 +487,8 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 .sub-msg{flex-basis:100%;font-size:14px;color:#b45309}
 .sub-ok{margin:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 @media (max-width:720px){.subscribe{grid-template-columns:1fr;padding:20px}}
+/* Placement bundle */
+.ex-bundle{border-width:2px;border-color:#d97706;padding:26px 28px}
+.ex-bundle h2{margin:2px 0 4px;font-size:24px}
+.ex-bundle .ex-price s{font-weight:500;opacity:.6;margin-left:6px}
+.ex-bundle .ex-card-foot{justify-content:flex-start;gap:16px}
