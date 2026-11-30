@@ -1,4 +1,28 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
+- date: 2026-11-29
+  region: Global
+  title: "Microchip plans a separate company for its data-centre chips"
+  summary: "Microchip will move its data-centre product line into its own company, to be called PMC Solutions, which should begin running independently from 1 April 2027. A public listing is planned in the next year to year and a half, with Microchip holding on to 80% or more. In the same announcement it lifted its sales outlook for the October to December 2026 quarter."
+  source: "Microchip (GlobeNewswire)"
+  url: "https://www.globenewswire.com/news-release/2026/11/29/3411593/0/en/microchip-announces-intention-to-separate-its-data-center-solutions-business-unit-dcs-into-a-standalone-business-and-raises-revenue-guidance-for-december-2026-quarter.html"
+- date: 2026-11-27
+  region: Global
+  title: "TSMC opens its 1.4nm-class A14 node to chip designers"
+  summary: "Customers can now start designing chips on TSMC's A14 process using an early (v0.9) design kit, and the Cadence and Synopsys tool flows are already certified for it. Compared with N2P, TSMC claims up to 14% more speed at equal power or 23% less power at equal speed. Trial production is planned for late 2027."
+  source: "HotHardware"
+  url: "https://hothardware.com/news/tsmc-a14-node-hits-design-milestone"
+- date: 2026-11-26
+  region: India
+  title: "Report: India's chip demand could roughly double by 2030"
+  summary: "CareEdge Advisory estimates India's semiconductor market at $45-50 billion this year and expects it to reach $100-110 billion by 2030, led by networking and telecom chips, which it sees growing to about a third of the total. The report also points out how heavily India still relies on imports, which tripled from $11.9 billion in FY21 to $36.5 billion in FY26."
+  source: "IANS via NationPress"
+  url: "https://www.nationpress.com/all/indias-chip-market-to-hit-dollar100-110-bn-by-2030"
+- date: 2026-11-20
+  region: Global
+  title: "New US export rules slow some TSMC and Samsung shipments to China"
+  summary: "From 19 November, the US Commerce Department requires a licence before chips built with American technology can be sold to Chinese customers, and an earlier exemption for some advanced chips has been dropped. TSMC and Samsung are reported to have held back certain orders until licences come through."
+  source: "Seoul Economic Daily"
+  url: "https://en.sedaily.com/world/2026/11/20/tsmc-samsung-halt-some-chip-shipments-to-china-as-us-rules"
 - date: 2026-11-20
   region: Global
   title: "Intel Foundry reportedly lands its first outside customer for 18A-P"
@@ -29,6 +53,12 @@
   summary: "The European Commission says over 20 semiconductor projects have been approved under the EU Chips Act, adding up to more than €33 billion of public and private investment in European chip supply."
   source: "Semiconductor Engineering"
   url: "https://semiengineering.com/chip-industry-week-in-review-165/"
+- date: 2026-11-19
+  region: India
+  title: "DRDO widens its work on chips and quantum technology"
+  summary: "At ESTIC 2026 in New Delhi, DRDO displayed chip components developed in India. It has also partnered with the startup Zero mK India to build a dilution refrigerator able to reach 20 millikelvin, a key piece of equipment for quantum computing research."
+  source: "Indian Defence News"
+  url: "https://www.indiandefensenews.in/2026/11/drdo-accelerates-indias-semiconductor.html"
 - date: 2026-11-18
   region: Global
   title: "Microsoft picks Intel's EMIB packaging for Azure custom chips"
@@ -37,16 +67,28 @@
   url: "https://www.intel.com/content/www/us/en/newsroom/news/corporate/microsoft-azure-infrastructure-collaboration.html"
 - date: 2026-11-17
   region: Global
+  title: "Siemens is buying verification specialist Breker"
+  summary: "Siemens has agreed to take over Breker Verification Systems, a San Jose firm whose tools automatically generate tests for full systems-on-chip, adding them to its EDA verification line-up. Closing is expected in December 2026, and the price has not been made public."
+  source: "Siemens"
+  url: "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/"
+- date: 2026-11-17
+  region: Global
   title: "Nvidia posts $115.8 billion quarter as AI data-centre demand doubles"
   summary: "Nvidia reported third-quarter fiscal 2027 revenue of $115.8 billion, up 103% year on year, with data-centre revenue of $107.6 billion. It guided to about $130 billion next quarter and assumes no data-centre compute revenue from China."
   source: "NVIDIA Newsroom"
   url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
-- date: 2026-11-17
+- date: 2026-11-13
   region: Global
-  title: "Siemens to buy Breker, adding SoC verification to its EDA tools"
-  summary: "Siemens agreed to acquire Breker Verification Systems, whose test-suite synthesis and system-level verification tools help find bugs in complex SoCs. The deal is expected to close in December 2026. Together with its planned purchase of debug-tools maker Lauterbach, it shows how much weight EDA vendors now put on verification, one of the biggest job areas for VLSI engineers."
-  source: "Siemens"
-  url: "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/"
+  title: "GlobalFoundries starts building a new fab in New York"
+  summary: "Construction has begun on a new 300mm fab at GlobalFoundries' Malta, New York campus, the first of two fabs backed by a US-Japan programme worth up to $21 billion. The first fab, costing around $10 billion, is due to start production in 2029 and could add roughly 900,000 wafers a year once fully ramped."
+  source: "GlobalFoundries"
+  url: "https://investors.gf.com/news-releases/news-release-details/globalfoundries-breaks-ground-first-new-semiconductor-fab-under"
+- date: 2026-11-13
+  region: India
+  title: "Visakhapatnam gets a special economic zone for chipmaking"
+  summary: "On 10 November the Commerce Ministry approved a 12.14-hectare semiconductor SEZ in Visakhapatnam, Andhra Pradesh. It will be developed by Advanced System in Package Technologies (ASIP), a company whose unit is already approved under the India Semiconductor Mission."
+  source: "India Briefing"
+  url: "https://www.india-briefing.com/news/india-notifies-semiconductor-sez-visakhapatnam-andhra-pradesh-47868.html/"
 - date: 2026-11-13
   region: India
   title: "Paras Semiconductors and BroadPak plan an OSAT unit in Madhya Pradesh"
@@ -78,38 +120,20 @@
   source: "electrive"
   url: "https://www.electrive.com/2026/11/10/infineon-processes-sic-on-300-mm-wafers-for-the-first-time/"
 - date: 2026-11-06
+  region: Global
+  title: "Chip sales jump 24% in the third quarter"
+  summary: "SIA/WSTS data put global semiconductor sales at about $518 billion for July to September 2026, a 24% rise over the previous quarter. Memory was a big driver: Counterpoint estimates DRAM revenue alone came close to $200 billion as AI servers soaked up supply and pushed prices up."
+  source: "Semiconductor Engineering"
+  url: "https://semiengineering.com/chip-industry-week-in-review-163/"
+- date: 2026-11-06
   region: India
   title: "Semicon 2.0 application portal opens; 12 more ECMS projects cleared"
   summary: "MeitY opened the Semicon 2.0 portal for applications on chip-making equipment and materials, new fabs, and ATMP/OSAT units. It also approved 12 projects under the Electronics Components Manufacturing Scheme worth ₹7,503 crore of investment and about 7,100 direct jobs across seven states. ECMS now totals 118 approved applications and ₹77,051 crore of expected investment."
   source: "PIB"
   url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&reg=48&lang=2"
-- date: 2026-11-20
-  region: Global
-  title: "TSMC and Samsung pause some chip shipments to China under new US export rules"
-  summary: "New US Bureau of Industry and Security rules, effective 19 November, require licences for chips made with US technology and sold to Chinese customers, and remove an exemption that covered some advanced chips. TSMC and Samsung have reportedly paused certain shipments while they apply for licences."
-  source: "Seoul Economic Daily"
-  url: "https://en.sedaily.com/world/2026/11/20/tsmc-samsung-halt-some-chip-shipments-to-china-as-us-rules"
-- date: 2026-11-19
-  region: India
-  title: "DRDO steps up its semiconductor and quantum push"
-  summary: "DRDO showed indigenous chip components at ESTIC 2026 in New Delhi and has signed a deep-tech agreement with startup Zero mK India to develop a 20-millikelvin dilution refrigerator for quantum research."
-  source: "Indian Defence News"
-  url: "https://www.indiandefensenews.in/2026/11/drdo-accelerates-indias-semiconductor.html"
-- date: 2026-11-13
-  region: India
-  title: "Semiconductor SEZ notified in Visakhapatnam"
-  summary: "The Commerce Ministry notified a 12.14-hectare Special Economic Zone for semiconductor manufacturing in Visakhapatnam, Andhra Pradesh, on 10 November. The developer is Advanced System in Package Technologies (ASIP), one of the units approved under the India Semiconductor Mission."
-  source: "India Briefing"
-  url: "https://www.india-briefing.com/news/india-notifies-semiconductor-sez-visakhapatnam-andhra-pradesh-47868.html/"
-- date: 2026-11-06
-  region: Global
-  title: "Global chip sales reach $518 billion in Q3"
-  summary: "Worldwide semiconductor sales reached about $518 billion in the third quarter of 2026, up 24% from the second quarter, according to SIA/WSTS figures. Counterpoint reported Q3 DRAM revenue close to $200 billion as AI demand and higher prices tightened memory supply."
-  source: "Semiconductor Engineering"
-  url: "https://semiengineering.com/chip-industry-week-in-review-163/"
 - date: 2026-05-05
   region: India
-  title: "Cabinet approves two more units, taking ISM to 12 projects"
-  summary: "The Union Cabinet approved a compound-semiconductor fab and ATMP unit by Crystal Matrix in Dholera and an OSAT unit by Suchi Semicon in Surat. The India Semiconductor Mission now has 12 approved projects worth about ₹1.64 lakh crore, two of which have started commercial shipments."
+  title: "Two new approvals bring India's chip mission to 12 projects"
+  summary: "The Union Cabinet cleared a compound-semiconductor fab with assembly and test by Crystal Matrix in Dholera, and a chip packaging (OSAT) plant by Suchi Semicon in Surat. That takes the India Semiconductor Mission to 12 approved projects worth about ₹1.64 lakh crore, two of which are already shipping products."
   source: "PIB"
   url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258116&reg=3&lang=1"
