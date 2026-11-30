@@ -1,61 +1,61 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 - date: 2026-11-29
   region: Global
-  title: "Microchip to spin off its data-centre chip unit as PMC Solutions"
-  summary: "Microchip Technology plans to separate its Data Center Solutions business into a standalone company, PMC Solutions, expected to start operating on 1 April 2027, with an IPO planned within 12 to 18 months. Microchip intends to keep at least 80% ownership and also raised its revenue guidance for the December 2026 quarter."
+  title: "Microchip plans a separate company for its data-centre chips"
+  summary: "Microchip will move its data-centre product line into its own company, to be called PMC Solutions, which should begin running independently from 1 April 2027. A public listing is planned in the next year to year and a half, with Microchip holding on to 80% or more. In the same announcement it lifted its sales outlook for the October to December 2026 quarter."
   source: "Microchip (GlobeNewswire)"
   url: "https://www.globenewswire.com/news-release/2026/11/29/3411593/0/en/microchip-announces-intention-to-separate-its-data-center-solutions-business-unit-dcs-into-a-standalone-business-and-raises-revenue-guidance-for-december-2026-quarter.html"
 - date: 2026-11-27
   region: Global
-  title: "TSMC's A14 (1.4nm-class) process is ready for customer designs"
-  summary: "TSMC says version 0.9 of the A14 process design kit is ready for customer design work, with Cadence and Synopsys having completed design-flow certification. TSMC quotes up to 14% higher performance at the same power, or 23% lower power at the same performance, versus N2P, with risk production expected in the second half of 2027."
+  title: "TSMC opens its 1.4nm-class A14 node to chip designers"
+  summary: "Customers can now start designing chips on TSMC's A14 process using an early (v0.9) design kit, and the Cadence and Synopsys tool flows are already certified for it. Compared with N2P, TSMC claims up to 14% more speed at equal power or 23% less power at equal speed. Trial production is planned for late 2027."
   source: "HotHardware"
   url: "https://hothardware.com/news/tsmc-a14-node-hits-design-milestone"
 - date: 2026-11-26
   region: India
-  title: "India's chip market seen reaching $100-110 billion by 2030"
-  summary: "A CareEdge Advisory report projects India's semiconductor market to grow from $45-50 billion in 2026 to $100-110 billion by 2030, with networking and communications rising to a 33.3% share. The report notes semiconductor imports rose from $11.9 billion in FY21 to $36.5 billion in FY26."
+  title: "Report: India's chip demand could roughly double by 2030"
+  summary: "CareEdge Advisory estimates India's semiconductor market at $45-50 billion this year and expects it to reach $100-110 billion by 2030, led by networking and telecom chips, which it sees growing to about a third of the total. The report also points out how heavily India still relies on imports, which tripled from $11.9 billion in FY21 to $36.5 billion in FY26."
   source: "IANS via NationPress"
   url: "https://www.nationpress.com/all/indias-chip-market-to-hit-dollar100-110-bn-by-2030"
 - date: 2026-11-20
   region: Global
-  title: "TSMC and Samsung pause some chip shipments to China under new US export rules"
-  summary: "New US Bureau of Industry and Security rules, effective 19 November, require licences for chips made with US technology and sold to Chinese customers, and remove an exemption that covered some advanced chips. TSMC and Samsung have reportedly paused certain shipments while they apply for licences."
+  title: "New US export rules slow some TSMC and Samsung shipments to China"
+  summary: "From 19 November, the US Commerce Department requires a licence before chips built with American technology can be sold to Chinese customers, and an earlier exemption for some advanced chips has been dropped. TSMC and Samsung are reported to have held back certain orders until licences come through."
   source: "Seoul Economic Daily"
   url: "https://en.sedaily.com/world/2026/11/20/tsmc-samsung-halt-some-chip-shipments-to-china-as-us-rules"
 - date: 2026-11-19
   region: India
-  title: "DRDO steps up its semiconductor and quantum push"
-  summary: "DRDO showed indigenous chip components at ESTIC 2026 in New Delhi and has signed a deep-tech agreement with startup Zero mK India to develop a 20-millikelvin dilution refrigerator for quantum research."
+  title: "DRDO widens its work on chips and quantum technology"
+  summary: "At ESTIC 2026 in New Delhi, DRDO displayed chip components developed in India. It has also partnered with the startup Zero mK India to build a dilution refrigerator able to reach 20 millikelvin, a key piece of equipment for quantum computing research."
   source: "Indian Defence News"
   url: "https://www.indiandefensenews.in/2026/11/drdo-accelerates-indias-semiconductor.html"
 - date: 2026-11-17
   region: Global
-  title: "Siemens to acquire verification company Breker"
-  summary: "Siemens has signed an agreement to acquire Breker Verification Systems, a San Jose company known for SoC-level test generation, to strengthen its EDA verification portfolio. The deal is expected to close in December 2026; financial terms were not disclosed."
+  title: "Siemens is buying verification specialist Breker"
+  summary: "Siemens has agreed to take over Breker Verification Systems, a San Jose firm whose tools automatically generate tests for full systems-on-chip, adding them to its EDA verification line-up. Closing is expected in December 2026, and the price has not been made public."
   source: "Siemens"
   url: "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/"
 - date: 2026-11-13
   region: Global
-  title: "GlobalFoundries breaks ground on new 300mm fab in New York"
-  summary: "GlobalFoundries broke ground on the first new fab at its Malta, New York site under a U.S.-Japan initiative providing up to $21 billion for two fabs. The roughly $10 billion fab is expected to come online in 2029 and, at full output, to add about 900,000 300mm wafers of annual capacity."
+  title: "GlobalFoundries starts building a new fab in New York"
+  summary: "Construction has begun on a new 300mm fab at GlobalFoundries' Malta, New York campus, the first of two fabs backed by a US-Japan programme worth up to $21 billion. The first fab, costing around $10 billion, is due to start production in 2029 and could add roughly 900,000 wafers a year once fully ramped."
   source: "GlobalFoundries"
   url: "https://investors.gf.com/news-releases/news-release-details/globalfoundries-breaks-ground-first-new-semiconductor-fab-under"
 - date: 2026-11-13
   region: India
-  title: "Semiconductor SEZ notified in Visakhapatnam"
-  summary: "The Commerce Ministry notified a 12.14-hectare Special Economic Zone for semiconductor manufacturing in Visakhapatnam, Andhra Pradesh, on 10 November. The developer is Advanced System in Package Technologies (ASIP), one of the units approved under the India Semiconductor Mission."
+  title: "Visakhapatnam gets a special economic zone for chipmaking"
+  summary: "On 10 November the Commerce Ministry approved a 12.14-hectare semiconductor SEZ in Visakhapatnam, Andhra Pradesh. It will be developed by Advanced System in Package Technologies (ASIP), a company whose unit is already approved under the India Semiconductor Mission."
   source: "India Briefing"
   url: "https://www.india-briefing.com/news/india-notifies-semiconductor-sez-visakhapatnam-andhra-pradesh-47868.html/"
 - date: 2026-11-06
   region: Global
-  title: "Global chip sales reach $518 billion in Q3"
-  summary: "Worldwide semiconductor sales reached about $518 billion in the third quarter of 2026, up 24% from the second quarter, according to SIA/WSTS figures. Counterpoint reported Q3 DRAM revenue close to $200 billion as AI demand and higher prices tightened memory supply."
+  title: "Chip sales jump 24% in the third quarter"
+  summary: "SIA/WSTS data put global semiconductor sales at about $518 billion for July to September 2026, a 24% rise over the previous quarter. Memory was a big driver: Counterpoint estimates DRAM revenue alone came close to $200 billion as AI servers soaked up supply and pushed prices up."
   source: "Semiconductor Engineering"
   url: "https://semiengineering.com/chip-industry-week-in-review-163/"
 - date: 2026-05-05
   region: India
-  title: "Cabinet approves two more units, taking ISM to 12 projects"
-  summary: "The Union Cabinet approved a compound-semiconductor fab and ATMP unit by Crystal Matrix in Dholera and an OSAT unit by Suchi Semicon in Surat. The India Semiconductor Mission now has 12 approved projects worth about ₹1.64 lakh crore, two of which have started commercial shipments."
+  title: "Two new approvals bring India's chip mission to 12 projects"
+  summary: "The Union Cabinet cleared a compound-semiconductor fab with assembly and test by Crystal Matrix in Dholera, and a chip packaging (OSAT) plant by Suchi Semicon in Surat. That takes the India Semiconductor Mission to 12 approved projects worth about ₹1.64 lakh crore, two of which are already shipping products."
   source: "PIB"
   url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258116&reg=3&lang=1"
