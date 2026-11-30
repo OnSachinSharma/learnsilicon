@@ -1,4 +1,5 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
+# RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 - date: 2026-11-29
   region: Global
   title: "Microchip plans a separate company for its data-centre chips"
