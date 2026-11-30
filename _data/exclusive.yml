@@ -6,7 +6,7 @@
 prices:
   kit: 35       # interview kits (₹)
   course: 53    # courses (₹)
-  bundle: 89    # Placement bundle: all 6 interview kits (₹)
+  bundle: 129   # Placement bundle: all 6 interview kits (₹)
 bundle:   # all six interview kits in one purchase; id = placement-bundle
   title: "Placement Bundle: all 6 interview kits"
   pay_url: ""
