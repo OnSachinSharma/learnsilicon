@@ -1,4 +1,16 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
+- date: 2026-11-29
+  region: Global
+  title: "Microchip to spin off its data-centre chip unit as PMC Solutions"
+  summary: "Microchip Technology plans to separate its Data Center Solutions business into a standalone company, PMC Solutions, expected to start operating on 1 April 2027, with an IPO planned within 12 to 18 months. Microchip intends to keep at least 80% ownership and also raised its revenue guidance for the December 2026 quarter."
+  source: "Microchip (GlobeNewswire)"
+  url: "https://www.globenewswire.com/news-release/2026/11/29/3411593/0/en/microchip-announces-intention-to-separate-its-data-center-solutions-business-unit-dcs-into-a-standalone-business-and-raises-revenue-guidance-for-december-2026-quarter.html"
+- date: 2026-11-26
+  region: India
+  title: "India's chip market seen reaching $100-110 billion by 2030"
+  summary: "A CareEdge Advisory report projects India's semiconductor market to grow from $45-50 billion in 2026 to $100-110 billion by 2030, with networking and communications rising to a 33.3% share. The report notes semiconductor imports rose from $11.9 billion in FY21 to $36.5 billion in FY26."
+  source: "IANS via NationPress"
+  url: "https://www.nationpress.com/all/indias-chip-market-to-hit-dollar100-110-bn-by-2030"
 - date: 2026-11-27
   region: Global
   title: "TSMC's A14 (1.4nm-class) process is ready for customer designs"
