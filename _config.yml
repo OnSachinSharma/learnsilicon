@@ -31,7 +31,7 @@ google_tag: ""   # optional Google Tag Manager container ID (not used now)
 # ---------- Social ----------
 social:
   github: ""
-  linkedin: ""
+  linkedin: "https://www.linkedin.com/company/144193555/"
   twitter: ""
 
 # ---------- Categories shown in the nav / home ----------

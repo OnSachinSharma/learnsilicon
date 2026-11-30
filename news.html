@@ -8,6 +8,7 @@ description: The latest semiconductor, silicon and VLSI news from India and arou
   <p class="eyebrow">News</p>
   <h1>Chip and VLSI news</h1>
   <p class="lede">Short summaries of what's happening in semiconductors, in India and worldwide. Every item links to its original source.</p>
+  {% assign latest = site.data.news | sort: "date" | last %}<p class="card-meta">Last updated {{ latest.date | date: "%b %-d, %Y" }}</p>
 </header>
 <div class="news-filter chips" role="tablist">
   <button class="chip is-active" data-region="all">All</button>
@@ -18,6 +19,15 @@ description: The latest semiconductor, silicon and VLSI news from India and arou
 <div class="list news-list">
 {% for n in items %}<div data-region="{{ n.region }}">{% include news-item.html item=n %}</div>{% endfor %}
 </div>
+<aside class="exclusive">
+  <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>Turn the news into an offer letter</strong></div>
+  <ul>
+    <li>Interview kits for RTL, DV, PD, DFT, analog and layout roles: ₹{{ site.data.exclusive.prices.kit }} each</li>
+    <li>Course PDFs, from RTL-to-GDSII to the VLSI career roadmap: ₹{{ site.data.exclusive.prices.course }} each</li>
+  </ul>
+  <a class="btn ex-btn" href="{{ '/exclusive/' | relative_url }}">See the Exclusive PDFs</a>
+  <p class="ex-note">The news and every lesson stay free. Exclusives add worked answers and interview prep.</p>
+</aside>
 <script>
 document.querySelectorAll('.news-filter .chip').forEach(function(b){
   b.addEventListener('click',function(){
