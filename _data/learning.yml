@@ -3,7 +3,7 @@ free:
   - title: "Digital VLSI foundations"
     level: "Beginner"
     description: "Write correct RTL, understand timing, and see how a chip goes from code to silicon."
-    posts: [blocking-vs-nonblocking-verilog, setup-and-hold-time-explained, clock-domain-crossing-synchronizers, asic-design-flow-rtl-to-gdsii]
+    posts: [blocking-vs-nonblocking-verilog, finite-state-machines-verilog, setup-and-hold-time-explained, clock-domain-crossing-synchronizers, asic-design-flow-rtl-to-gdsii]
   - title: "Analog IC essentials"
     level: "Beginner to intermediate"
     description: "From the CMOS inverter to the references and regulators that power every chip."

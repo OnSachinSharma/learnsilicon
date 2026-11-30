@@ -1,4 +1,10 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
+- date: 2026-11-27
+  region: Global
+  title: "TSMC's A14 (1.4nm-class) process is ready for customer designs"
+  summary: "TSMC says version 0.9 of the A14 process design kit is ready for customer design work, with Cadence and Synopsys having completed design-flow certification. TSMC quotes up to 14% higher performance at the same power, or 23% lower power at the same performance, versus N2P, with risk production expected in the second half of 2027."
+  source: "HotHardware"
+  url: "https://hothardware.com/news/tsmc-a14-node-hits-design-milestone"
 - date: 2026-11-20
   region: Global
   title: "TSMC and Samsung pause some chip shipments to China under new US export rules"
@@ -11,6 +17,18 @@
   summary: "DRDO showed indigenous chip components at ESTIC 2026 in New Delhi and has signed a deep-tech agreement with startup Zero mK India to develop a 20-millikelvin dilution refrigerator for quantum research."
   source: "Indian Defence News"
   url: "https://www.indiandefensenews.in/2026/11/drdo-accelerates-indias-semiconductor.html"
+- date: 2026-11-17
+  region: Global
+  title: "Siemens to acquire verification company Breker"
+  summary: "Siemens has signed an agreement to acquire Breker Verification Systems, a San Jose company known for SoC-level test generation, to strengthen its EDA verification portfolio. The deal is expected to close in December 2026; financial terms were not disclosed."
+  source: "Siemens"
+  url: "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/"
+- date: 2026-11-13
+  region: Global
+  title: "GlobalFoundries breaks ground on new 300mm fab in New York"
+  summary: "GlobalFoundries broke ground on the first new fab at its Malta, New York site under a U.S.-Japan initiative providing up to $21 billion for two fabs. The roughly $10 billion fab is expected to come online in 2029 and, at full output, to add about 900,000 300mm wafers of annual capacity."
+  source: "GlobalFoundries"
+  url: "https://investors.gf.com/news-releases/news-release-details/globalfoundries-breaks-ground-first-new-semiconductor-fab-under"
 - date: 2026-11-13
   region: India
   title: "Semiconductor SEZ notified in Visakhapatnam"
