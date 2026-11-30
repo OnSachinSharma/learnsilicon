@@ -1,5 +1,23 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
+- date: 2026-11-30
+  region: Global
+  title: "Nvidia makes GPU location tracking compulsory for overseas cloud renters"
+  summary: "A day before its chief executive faces US lawmakers, Nvidia said its Fleet Intelligence software, which lets customers prove where their GPUs physically sit, will be required for cloud firms outside the US that rent out GPU capacity. The tool already covers over 100,000 data-centre GPUs. Nvidia is also creating a chief compliance officer role that reports to the board, and will keep checking customer sites after delivery."
+  source: "The Next Web"
+  url: "https://thenextweb.com/news/nvidia-export-compliance-fleet-intelligence-huang-congress"
+- date: 2026-11-30
+  region: Global
+  title: "Memory chipmakers rally on HBM demand and Korean market support"
+  summary: "Shares of SK Hynix rose about 9%, Micron about 8% and Sandisk about 5% on 30 November. SK Hynix doubled its daily share buyback and South Korea activated a market stabilisation fund, while KB Securities expects high-bandwidth memory to take 32% of DRAM wafers in 2027, up from 22%."
+  source: "24/7 Wall St."
+  url: "https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/"
+- date: 2026-11-29
+  region: Global
+  title: "Senate Banking schedules a public hearing on AI chip export oversight"
+  summary: "The US Senate Banking Committee will hold a public session on 3 December at 10 a.m. Eastern (8:30 p.m. IST) on whether advanced AI chips reached China despite export rules, with Nvidia's Jensen Huang as witness. Three House committees hold closed-door interviews with Nvidia on 1 and 2 December."
+  source: "TokenPost"
+  url: "https://www.tokenpost.com/news/regulation/64442"
 - date: 2026-11-29
   region: Global
   title: "Microchip plans a separate company for its data-centre chips"
