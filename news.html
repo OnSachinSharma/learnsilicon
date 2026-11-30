@@ -19,6 +19,7 @@ description: The latest semiconductor, silicon and VLSI news from India and arou
 <div class="list news-list">
 {% for n in items %}<div data-region="{{ n.region }}">{% include news-item.html item=n %}</div>{% endfor %}
 </div>
+{% include subscribe.html id="news" %}
 <aside class="exclusive">
   <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>Turn the news into an offer letter</strong></div>
   <ul>

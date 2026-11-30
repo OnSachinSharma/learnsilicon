@@ -28,6 +28,13 @@ exclusive_buy_url: ""   # (old, unused by the Exclusive PDFs) payment link for l
 exclusive_form: "https://formsubmit.co/ajax/way2learnsilicon@gmail.com"
 google_tag: ""   # optional Google Tag Manager container ID (not used now)
 
+# ---------- Search engines ----------
+# Google Search Console: choose "URL prefix", method "HTML tag", copy only the content="..." code,
+# then remove the # below and paste it. Same for Bing Webmaster Tools.
+# webmaster_verifications:
+#   google: "PASTE_GOOGLE_CODE"
+#   bing: "PASTE_BING_CODE"
+
 # ---------- Social ----------
 social:
   github: ""

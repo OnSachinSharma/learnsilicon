@@ -477,3 +477,13 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 .ex-form[hidden],.ex-done[hidden],.ex-get [hidden]{display:none!important}
 .exclusive .ex-steps li::marker{content:counter(list-item) ".  ";font-size:inherit;font-weight:700;color:#b45309}
 @media (max-width:640px){.nav{max-width:100%;gap:16px}}
+/* Chip Weekly sign-up */
+.subscribe{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin:40px 0;padding:24px 28px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--line)}
+.subscribe h2{margin:6px 0 8px;font-size:22px;line-height:1.3}
+.subscribe p{margin:0}
+.sub-form{display:flex;flex-wrap:wrap;gap:10px}
+.sub-form input[type=email]{flex:1 1 200px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+.sub-note{flex-basis:100%;font-size:13px;color:var(--muted)}
+.sub-msg{flex-basis:100%;font-size:14px;color:#b45309}
+.sub-ok{margin:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media (max-width:720px){.subscribe{grid-template-columns:1fr;padding:20px}}
