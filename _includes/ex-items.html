@@ -1,7 +1,7 @@
 {%- comment -%}Builds the list of Exclusive items as JSON-ready data. Use: {% include ex-items.html %} then read ex_json.{%- endcomment -%}
 {%- assign X = site.data.exclusive -%}
 {%- capture ex_json -%}{
-"placement-bundle":{"kind":"Interview kit bundle","title":{{ X.bundle.title | jsonify }},"desc":"All six interview kits in one purchase: RTL Design, Design Verification, Physical Design, DFT, Analog Design and Analog Layout. Each has a one-page mind map, cheat sheets, answers drawn as diagrams, trap questions, bonus questions and a 4-week plan.","price":{{ X.prices.bundle }},"pay":{{ X.bundle.pay_url | jsonify }},"back":{{ '/exclusive/' | relative_url | jsonify }}},
+"placement-bundle":{"kind":"Interview kit bundle","title":{{ X.bundle.title | jsonify }},"desc":"All six interview kits in one purchase: RTL Design, Design Verification, Physical Design, DFT, Analog Design and Analog Layout. Each has 27 to 30 real reported interview questions with what is being tested, a model answer, follow-ups and the trap, plus interview loops, a one-page mind map, cheat sheets, answers drawn as diagrams, 30 rapid-fire questions and a 4-week plan.","price":{{ X.prices.bundle }},"pay":{{ X.bundle.pay_url | jsonify }},"back":{{ '/exclusive/' | relative_url | jsonify }}},
 {%- for k in X.kits -%}{%- assign b = site.data.qbank[k.bank] -%}
 "{{ k.bank }}-kit":{"kind":"Interview kit","title":{{ b.title | append: " Interview Kit" | jsonify }},"desc":{{ b.exclusive | jsonify }},"price":{{ X.prices.kit }},"pay":{{ k.pay_url | jsonify }},"back":{{ '/learning/questions/' | append: k.bank | append: '/' | relative_url | jsonify }}},
 {%- endfor -%}

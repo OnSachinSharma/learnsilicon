@@ -2,7 +2,7 @@ title: RTL Design
 role: RTL / Front-end Design Engineer
 description: The 100 questions RTL design interviewers really ask, picked from recent interview reports at chip product companies and design-service firms. Logic puzzles, Verilog traps, FSMs, clock dividers, timing numericals, CDC, FIFO depth and arbiters, each with a worked answer, the follow-up you will get next, and diagrams where they help.
 updated: November 2026
-exclusive: "An in-depth interview kit in 6 chapters with model answers that explain why: Verilog and SystemVerilog, building blocks, FSMs, timing, clock domain crossing and resets, and micro-architecture and low power. Includes worked numericals, answers drawn as diagrams (the synchroniser, clock gating and pipelining), trap questions, a 4-week plan, an interview-day checklist and cited references."
+exclusive: "29 questions candidates actually report from chip companies and design centres, none repeated from the free bank. Covers live RTL coding, logic puzzles and FSMs, timing and synthesis, CDC and RDC, and the micro-architecture design round. Each question shows what the interviewer is really testing, a model answer, the likely follow-ups and the trap to avoid. Also includes how each type of employer runs its interview loop, a one-page mind map, cheat sheets, answers drawn as diagrams (the synchroniser, clock gating and pipelining), 30 rapid-fire questions, a 4-week plan, an interview-day checklist and cited sources. 30 pages."
 rounds:
   - name: Online test
     what: "Mostly for freshers and campus drives. Aptitude, 20 to 40 digital electronics MCQs (K-maps, counters, flip-flop conversions, timing), and often basic C. Some product companies add a short Verilog section."

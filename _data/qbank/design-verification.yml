@@ -2,7 +2,7 @@ title: Design Verification
 role: Design Verification Engineer
 description: The 100 questions verification interviewers really ask, picked from recent interview reports at chip product companies and verification-service firms. Test planning, SystemVerilog and OOP traps, constraint writing, assertions from waveforms, coverage, UVM internals and bus protocols, each with a worked answer, working code, the likely follow-up and diagrams where they help.
 updated: November 2026
-exclusive: "An in-depth interview kit in 5 chapters with model answers that explain why: SystemVerilog OOP and constraints, UVM in depth, coverage and assertions, simulation semantics and debugging, and verification planning. Includes worked numericals, answers drawn as diagrams (the UVM testbench, the SV scheduler and coverage closure), trap questions, a 4-week plan, an interview-day checklist and cited references."
+exclusive: "30 questions candidates actually report from chip companies and design centres, none repeated from the free bank. Covers SystemVerilog coding and constraints, UVM, SVA, coverage closure and protocol checking. Each question shows what the interviewer is really testing, a model answer, the likely follow-ups and the trap to avoid. Also includes how each type of employer runs its interview loop, a one-page mind map, cheat sheets, answers drawn as diagrams (the UVM testbench, the SV scheduler and coverage closure), 30 rapid-fire questions, a 4-week plan, an interview-day checklist and cited sources. 30 pages."
 rounds:
   - name: Online test
     what: "Common at service companies and campus drives. Digital electronics MCQs, Verilog and SystemVerilog output-prediction questions, aptitude, and sometimes C programming."

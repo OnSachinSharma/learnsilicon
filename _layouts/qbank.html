@@ -11,7 +11,7 @@ layout: default
     <p class="lede">{{ b.description }}</p>
     <p class="qb-meta"><span class="tag-free">100 questions free</span>{% if b.updated %} <span class="qb-updated">Updated {{ b.updated }}</span>{% endif %} <a class="btn btn-primary" href="{{ '/assets/questions/' | append: page.bank | append: '-100-questions.pdf' | relative_url }}" download>Download free PDF</a> <button class="btn btn-ghost qb-toggle" type="button" data-open="0">Show all answers</button></p>
   </header>
-  <p class="ex-teaser"><span class="ex-badge">★ Exclusive</span> Want model answers with the reasoning, worked numericals and trap questions? <a href="{{ '/exclusive/get/?item=' | append: page.bank | append: '-kit' | relative_url }}">Get the {{ b.title }} interview kit for ₹{{ site.data.exclusive.prices.kit }}</a></p>
+  <p class="ex-teaser"><span class="ex-badge">★ Exclusive</span> Want real reported interview questions with model answers, follow-ups and traps? <a href="{{ '/exclusive/get/?item=' | append: page.bank | append: '-kit' | relative_url }}">Get the {{ b.title }} interview kit for ₹{{ site.data.exclusive.prices.kit }}</a></p>
   {% if b.rounds %}
   <details class="qb-guide" open>
     <summary>How {{ b.title }} interviews actually run</summary>
