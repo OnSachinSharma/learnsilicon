@@ -10,6 +10,9 @@ For a long time, a VLSI PhD in India had two obvious exits: teach, or join a mul
 
 <!--more-->
 
+[![Mind map of VLSI and chip design jobs in India for PhD holders: industry R&D, fabs and packaging, government labs, academia, startups and ISM, pay, in-demand specialisations, and how to apply](/assets/img/posts/vlsi-jobs-india-phd-mindmap.svg)](/assets/img/posts/vlsi-jobs-india-phd-mindmap.svg)
+*The whole guide on one page. Tap the image to open it full size.*
+
 ## The market in numbers
 
 Design is still where most of the jobs are. A [Careernet hiring report covered by Bizz Buzz](https://www.bizzbuzz.news/technology/indias-semiconductor-job-market-surges-over-3500-open-roles-in-early-2026-1390929) counts roughly 79 chip design companies operating about 180 units in India, employing more than 1.1 lakh people. Open roles at the India centres of global chip companies grew from 2,426 in January 2026 to 3,549 in March, and VLSI design accounted for 37 to 45% of them. Bengaluru and Hyderabad lead.
