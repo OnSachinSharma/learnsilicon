@@ -10,6 +10,7 @@ description: The latest semiconductor, silicon and VLSI news from India and arou
   <p class="lede">Short summaries of what's happening in semiconductors, in India and worldwide. Every item links to its original source.</p>
   {% assign latest = site.data.news | sort: "date" | last %}<p class="card-meta">Last updated {{ latest.date | date: "%b %-d, %Y" }}</p>
 </header>
+{% include whatsapp.html id="news" %}
 <div class="news-filter chips" role="tablist">
   <button class="chip is-active" data-region="all">All</button>
   <button class="chip" data-region="India">India</button>
