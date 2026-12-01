@@ -1,0 +1,30 @@
+{%- comment -%}Thin "Latest" ticker under the header. Built automatically at each build from:
+the newest news items (_data/news.yml), the newest posts, and the Exclusive offer (_data/exclusive.yml).
+Turn it off by setting ribbon: false in _config.yml. Number of items: ribbon_items (news and posts each).{%- endcomment -%}
+{%- if site.ribbon != false -%}
+{%- assign rn = site.ribbon_items | default: 4 -%}
+{%- assign rnews = site.data.news -%}
+{%- capture ribbon_items -%}
+<li><a class="rb-item rb-offer" href="{{ '/exclusive/' | relative_url }}"><span class="rb-tag">Offer</span>{{ site.data.exclusive.bundle.title }} for just ₹{{ site.data.exclusive.prices.bundle }}</a></li>
+{%- for i in (0..rn) -%}{%- if i == rn -%}{%- break -%}{%- endif -%}
+{%- assign n = rnews[i] -%}{%- if n -%}
+<li><a class="rb-item" href="{{ '/news/' | relative_url }}"><span class="rb-tag">News</span>{{ n.title }}</a></li>
+{%- endif -%}
+{%- assign p = site.posts[i] -%}{%- if p -%}
+<li><a class="rb-item" href="{{ p.url | relative_url }}"><span class="rb-tag rb-blog">Blog</span>{{ p.title }}</a></li>
+{%- endif -%}
+{%- endfor -%}
+{%- if site.social.whatsapp_channel != "" -%}
+<li><a class="rb-item" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener"><span class="rb-tag rb-wa">WhatsApp</span>Get daily chip news on our WhatsApp channel</a></li>
+{%- endif -%}
+{%- endcapture -%}
+<div class="ribbon" role="region" aria-label="Latest on LearnSilicon">
+  <div class="wrap ribbon-inner">
+    <span class="rb-label">Latest</span>
+    <div class="rb-viewport">
+      <ul class="rb-track">{{ ribbon_items }}</ul>
+      <ul class="rb-track rb-copy" aria-hidden="true">{{ ribbon_items | replace: '<a ', '<a tabindex="-1" ' }}</ul>
+    </div>
+  </div>
+</div>
+{%- endif -%}
