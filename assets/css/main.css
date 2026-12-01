@@ -122,7 +122,7 @@ pre code{background:none;padding:0;font-size:inherit}
 .site-footer{border-top:1px solid var(--line);margin-top:72px}
 .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 24px;font-size:14px;color:var(--muted)}
 .footer-inner p{margin:0}
-.footer-links{display:flex;gap:18px}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .footer-links a{color:var(--muted)}
 
 @media (max-width:640px){
@@ -492,3 +492,36 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 .ex-bundle h2{margin:2px 0 4px;font-size:24px}
 .ex-bundle .ex-price s{font-weight:500;opacity:.6;margin-left:6px}
 .ex-bundle .ex-card-foot{justify-content:flex-start;gap:16px}
+/* WhatsApp channel */
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#0b1f14}
+.btn-wa .wa-icon{flex:none}
+.wa-card{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:28px 0;padding:22px 24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #25d366}
+.wa-card h2{margin:6px 0 6px;font-size:20px;line-height:1.3}
+.wa-card p{margin:0 0 14px;color:var(--muted)}
+.wa-card .eyebrow{color:#128c7e}
+@media (prefers-color-scheme:dark){.wa-card .eyebrow{color:#25d366}}
+.wa-qr{flex:none;width:140px;height:140px;border-radius:10px;background:#fff;padding:6px}
+.wa-compact{padding:18px 20px}
+.wa-compact h2{font-size:18px}
+.home-news .wa-card{margin:20px 0 0}
+@media (max-width:640px){.wa-qr{display:none}}
+/* "Latest" running ribbon */
+.ribbon{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13px;line-height:1}
+.ribbon-inner{display:flex;align-items:center;gap:12px;height:32px}
+.rb-label{flex:none;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:6px}
+.rb-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;animation:rbPulse 1.6s ease-in-out infinite}
+.rb-viewport{flex:1;min-width:0;overflow:hidden;display:flex;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.rb-track{flex:none;display:flex;gap:36px;margin:0;padding:0 18px;list-style:none;white-space:nowrap;animation:rbScroll var(--rb-speed,70s) linear infinite}
+.ribbon:hover .rb-track,.ribbon:focus-within .rb-track{animation-play-state:paused}
+.rb-item{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+.rb-item:hover{color:var(--accent)}
+.rb-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.rb-tag{color:#0b1412}}
+.rb-tag.rb-blog{background:#4f46e5;color:#fff}
+.rb-tag.rb-wa{background:#25d366;color:#0b1f14}
+.rb-offer{font-weight:600}
+.rb-offer .rb-tag{background:#d97706;color:#fff}
+@keyframes rbScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes rbPulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.rb-track{animation:none}.rb-copy{display:none}.rb-viewport{overflow-x:auto}.rb-label::before{animation:none}}
+@media (max-width:640px){.ribbon-inner{padding:0 12px;gap:8px}.rb-track{gap:28px}}

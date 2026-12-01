@@ -11,6 +11,7 @@ title: Home
     <div class="hero-actions">
       <a class="btn btn-primary" href="{{ '/learning/' | relative_url }}">Start learning</a>
       <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      {% if site.social.whatsapp_channel != "" %}<a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join on WhatsApp</a>{% endif %}
     </div>
     <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search articles and news…" aria-label="Search"></form>
     </div>
@@ -95,6 +96,7 @@ title: Home
   </div>
   {% assign items = site.data.news | sort: "date" | reverse %}
   {% for n in items limit:5 %}{% include news-item.html item=n compact=true %}{% endfor %}
+  {% include whatsapp.html id="home" compact=true %}
 </aside>
 </div>
 <div class="block">{% include subscribe.html id="home" %}</div>

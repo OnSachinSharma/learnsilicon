@@ -40,6 +40,11 @@ social:
   github: ""
   linkedin: "https://www.linkedin.com/company/144193555/"
   twitter: ""
+  whatsapp_channel: "https://whatsapp.com/channel/0029VbEf7F14Y9lvNFYJWQ1X"   # WhatsApp channel invite link (leave "" to hide every WhatsApp button)
+
+# ---------- "Latest" ribbon under the header ----------
+ribbon: true        # set to false to hide the running ribbon
+ribbon_items: 4     # how many news items and how many blog posts it shows (plus the Exclusive offer)
 
 # ---------- Categories shown in the nav / home ----------
 nav_categories:
