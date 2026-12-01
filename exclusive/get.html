@@ -45,7 +45,7 @@ robots: noindex
     <div id="exPay" hidden>
       <p>Next, pay <strong id="exPayAmt"></strong> securely. Please use the same email address (<b class="exMail"></b>) so we can match your payment.</p>
       <a class="btn ex-btn" id="exPayBtn" href="#" target="_blank" rel="noopener">Pay now</a>
-      <p class="ex-note">After payment, the Google Drive download link is sent to <b class="exMail"></b>. Check your spam folder too.</p>
+      <p class="ex-note">Right after you pay, the Google Drive download link appears on the payment screen. Keep that tab open until you have saved it. We also email it to <b class="exMail"></b> (check your spam folder too).</p>
     </div>
     <div id="exSoon" hidden>
       <p>Online payment is opening very soon. We have your request and will email <b class="exMail"></b> with the payment link and then your Google Drive download link.</p>
@@ -61,6 +61,16 @@ robots: noindex
   var it = ITEMS[id];
   if(!it) return;
   var $ = function(i){return document.getElementById(i)};
+  // Fill the buyer's email and phone into the Razorpay Payment Page, so the payment matches the request.
+  function payUrl(base, d){
+    try {
+      var u = new URL(base);
+      u.searchParams.set('email', d.email.trim().toLowerCase());
+      var ph = (d.phone || '').replace(/\D/g, '').slice(-10);
+      if(ph.length === 10) u.searchParams.set('phone', ph);
+      return u.toString();
+    } catch(e){ return base; }
+  }
   $('exKind').textContent = '★ Exclusive ' + it.kind.toLowerCase() + ' · PDF';
   $('exTitle').textContent = it.title;
   $('exDesc').textContent = it.desc;
@@ -91,7 +101,7 @@ robots: noindex
         $('st1').classList.remove('is-on'); $('st1').classList.add('is-done'); $('st2').classList.add('is-on');
         document.querySelectorAll('.exMail').forEach(function(x){ x.textContent = d.email; });
         $('exDoneTitle').textContent = 'Thanks, ' + d.name.split(' ')[0] + '! Your details are saved.';
-        if(it.pay){ $('exPay').hidden = false; $('exPayAmt').textContent = '₹' + it.price; $('exPayBtn').href = it.pay; $('exPayBtn').textContent = 'Pay ₹' + it.price; }
+        if(it.pay){ $('exPay').hidden = false; $('exPayAmt').textContent = '₹' + it.price; $('exPayBtn').href = payUrl(it.pay, d); $('exPayBtn').textContent = 'Pay ₹' + it.price; }
         else { $('exSoon').hidden = false; }
         if(window.gtag) gtag('event', 'exclusive_request', {item_id: id, value: it.price, currency: 'INR'});
       })
