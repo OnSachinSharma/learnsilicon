@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-01
+  region: Global
+  title: "WSTS lifts its 2026 chip market outlook to $1.8 trillion as memory sales soar"
+  summary: "In its autumn forecast, World Semiconductor Trade Statistics now expects global chip sales to grow 127% in 2026 to about $1.8 trillion, roughly $292 billion more than it projected in the spring. Memory is the main driver, set to grow about 345% and pass $1 trillion for the first time, while logic grows 55%. WSTS sees the market reaching about $2.6 trillion in 2027."
+  source: "WSTS"
+  url: "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027"
+- date: 2026-12-01
+  region: Global
+  title: "TSMC reportedly adds an AI Design Kit so agents can help lay out A14 chips"
+  summary: "According to Taiwan's Economic Daily News, TSMC showed an AI Design Kit for its A14 (1.4nm-class) process at its European OIP forum, packaging design rules, cell heights, routing tracks and other know-how in a form AI agents can use. The kit sits on top of the normal PDK and EDA tools rather than replacing them, and is said to let agents generate place-and-route settings from plain-language prompts. The reported aim is to cut a typical design cycle from about 18 months to 12."
+  source: "Wccftech"
+  url: "https://wccftech.com/tsmc-ai-design-kit-1-4nm-process-33-percent-timeline-reduction/"
+- date: 2026-11-30
+  region: Global
+  title: "Samsung tipped as a second source for Amazon and Google server CPUs"
+  summary: "Korean media, cited by TrendForce, report that Samsung Foundry could start making Arm-based server processors such as Amazon's Graviton6 and Google's Axion3 from 2028, likely on 2nm, alongside TSMC. The report links the move to tight TSMC 3nm capacity. Neither Amazon nor Google has confirmed the plan."
+  source: "TrendForce"
+  url: "https://www.trendforce.com/news/2026/11/30/news-samsung-may-be-second-foundry-for-amazon-google-next-gen-server-cpus-from-2028-amid-tsmc-capacity-crunch/"
 - date: 2026-11-30
   region: Global
   title: "Nvidia makes GPU location tracking compulsory for overseas cloud renters"
