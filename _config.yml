@@ -26,6 +26,10 @@ exclusive_buy_url: ""   # (old, unused by the Exclusive PDFs) payment link for l
 # Where the "Get Exclusive" details form is sent. FormSubmit emails each request to this address.
 # The first request sends an activation email: open it and click Activate once.
 exclusive_form: "https://formsubmit.co/ajax/way2learnsilicon@gmail.com"
+# Resume builder (/resume/). Paste the Cloudflare Worker address here when it is set up,
+# e.g. "https://learnsilicon-resume.yourname.workers.dev". Leave "" to show "opening soon".
+resume_api: ""
+resume_price: 17
 google_tag: ""   # optional Google Tag Manager container ID (not used now)
 
 # ---------- Search engines ----------
@@ -82,4 +86,4 @@ defaults:
   - scope: { path: "", type: posts }
     values: { layout: post, math: false, comments: false }
 
-exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github, resume-worker]

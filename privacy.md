@@ -12,6 +12,9 @@ LearnSilicon does not ask you to create an account. The only personal informatio
 ## Exclusive PDF requests
 When you request an Exclusive course or interview kit, we ask for your name, email, phone number, whether you are a student or professional, your college or company, and optionally your city. The form is delivered to our email inbox through the FormSubmit service. We use these details only to process your order, send you the download link and answer questions about it. We do not sell or share them for marketing. Payments are handled by our payment provider (Razorpay); we do not see or store your card or bank details. To have your details deleted, email [way2learnsilicon@gmail.com](mailto:way2learnsilicon@gmail.com).
 
+## Resume builder {#resume-builder}
+When you use the resume builder, your name, email, phone, city and links stay in your browser and are not sent to us. Your old resume (if you upload one) and your notes are sent once to our AI writer (Anthropic's Claude, through our own server code) only to write your resume. We do not save your resume, your notes or the result: they are processed in memory and forgotten when your resume is returned. Anthropic may keep API requests for a limited time under its own policies for safety checks; under its commercial terms, API data is not used to train its models by default. Our server only remembers your payment's order number for 24 hours, so you can rebuild without paying twice. Payment is handled by Razorpay, and your name, email and phone are filled into the Razorpay payment window to save you typing. The resume builder is for people aged 18 or older.
+
 If you sign up for Chip Weekly, we collect only your email address, delivered to our inbox through FormSubmit. We use it only to send the weekly email and the free sample. Reply "stop" to any email, or write to us, and we will remove you.
 
 ## Analytics
