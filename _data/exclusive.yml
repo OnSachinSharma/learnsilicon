@@ -1,8 +1,14 @@
 # Exclusive products: prices and payment links.
-# pay_url: paste the Razorpay Payment Page (or Payment Link) for each item when it is ready.
+#
+# pay_url: the Razorpay Payment Page for each item. Paste the LONG link that looks like
+#          https://pages.razorpay.com/pl_XXXXXXXXXXXX/view  (not the short rzp.io link),
+#          so the buyer's email and phone are filled in for them automatically.
 #          Leave it empty and buyers can still send their details; you then email them the payment link.
-# Never put Google Drive links in this file: the repository is public. Put the Drive link in the
-# Razorpay Payment Page's success message (or email it after payment).
+#
+# Delivery: in each Payment Page, open Page Settings, choose "Show custom message" and put that
+#           item's Google Drive link there (Drive sharing: "Anyone with the link", Viewer).
+#           Buyers see it the moment they pay. Also turn on email receipts.
+# Never put Google Drive links in this file: the repository is public.
 prices:
   kit: 35       # interview kits (₹)
   course: 53    # courses (₹)
