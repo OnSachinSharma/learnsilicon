@@ -1,0 +1,344 @@
+---
+layout: default
+title: VLSI Resume Builder (₹17)
+description: Turn your rough notes and old resume into a clean one-page resume for RTL, DV, PD, DFT, Analog and Layout roles. ATS-friendly, ready in a minute, ₹17.
+permalink: /resume/
+---
+<div class="cv-app">
+  <header class="section-head">
+    <p class="eyebrow">Resume builder · ₹{{ site.resume_price | default: 17 }}</p>
+    <h1>Your VLSI resume, rewritten in a minute</h1>
+    <p class="lede">Upload your old resume or type rough notes. We turn them into a clean one-page resume written the way VLSI recruiters read: the right keywords for your role, strong project bullets, and a plain layout that ATS software can read.</p>
+  </header>
+
+  <ol class="ex-progress" aria-label="Steps"><li class="is-on" id="cvSt1">Your details</li><li id="cvSt2">Pay ₹{{ site.resume_price | default: 17 }}</li><li id="cvSt3">Edit and download</li></ol>
+
+  <p class="cv-soon" id="cvSoon" hidden>The resume builder opens very soon. You can look around the form now; payment switches on shortly.</p>
+
+  <form class="ex-form" id="cvForm" novalidate>
+    <div class="ex-row">
+      <label>Target role
+        <select name="role" required>
+          <option value="">Choose one</option>
+          <option value="rtl">RTL Design</option>
+          <option value="dv">Design Verification (DV)</option>
+          <option value="pd">Physical Design (PD)</option>
+          <option value="dft">DFT</option>
+          <option value="analog">Analog Design</option>
+          <option value="layout">Analog / Custom Layout</option>
+          <option value="fpga">FPGA / Embedded Hardware</option>
+        </select></label>
+      <label>Experience
+        <select name="level" required>
+          <option value="">Choose one</option>
+          <option value="student">Student / fresher</option>
+          <option value="junior">0 to 2 years</option>
+          <option value="mid">2 to 5 years</option>
+          <option value="senior">5+ years</option>
+        </select></label>
+    </div>
+
+    <fieldset class="cv-box">
+      <legend>Contact details <small>(stay in your browser, never sent to our servers)</small></legend>
+      <div class="ex-row">
+        <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+      </div>
+      <div class="ex-row">
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="16"></label>
+        <label>City<input name="city" autocomplete="address-level2" maxlength="60"></label>
+      </div>
+      <label>LinkedIn / GitHub links <span class="opt">(optional, one per line)</span><textarea name="links" rows="2" maxlength="300"></textarea></label>
+    </fieldset>
+
+    <fieldset class="cv-box">
+      <legend>Your old resume <small>(optional but helps a lot)</small></legend>
+      <label>Upload PDF <span class="opt">(up to 2 MB)</span><input type="file" name="pdf" id="cvPdf" accept="application/pdf"></label>
+      <details><summary>No PDF? Paste the text instead</summary>
+        <textarea name="resume_text" rows="6" maxlength="12000" placeholder="Paste your current resume text here"></textarea>
+      </details>
+    </fieldset>
+
+    <fieldset class="cv-box">
+      <legend>Rough notes <small>(short phrases are fine, we will polish them)</small></legend>
+      <label>Education<textarea name="education" rows="3" maxlength="4000" placeholder="B.Tech ECE, ABC Institute, 2021-2025, CGPA 8.1"></textarea></label>
+      <label>Projects<textarea name="projects" rows="5" maxlength="4000" placeholder="Async FIFO in Verilog with gray code pointers, tested with SV testbench on Questa. UART in Verilog on Basys3 FPGA..."></textarea></label>
+      <label>Internships / work experience<textarea name="experience" rows="4" maxlength="4000" placeholder="6 month intern at XYZ Semi, wrote UVM sequences for APB block, fixed coverage holes..."></textarea></label>
+      <label>Skills and tools<textarea name="skills" rows="3" maxlength="4000" placeholder="Verilog, SystemVerilog, UVM, Python, Questa, Vivado, Linux, Git"></textarea></label>
+      <label>Certifications, achievements, anything else<textarea name="other" rows="3" maxlength="4000"></textarea></label>
+      <label>Target companies or job post <span class="opt">(optional)</span><input name="target" maxlength="300" placeholder="e.g. Qualcomm, Intel, NXP"></label>
+    </fieldset>
+
+    <input type="text" name="_honey" class="ex-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ex-check"><input type="checkbox" name="adult" required><span>I am 18 or older.</span></label>
+    <label class="ex-check"><input type="checkbox" name="consent" required><span>I agree that my resume and notes are sent to our AI writer only to create this resume and are not stored, as described in the <a href="{{ '/privacy/' | relative_url }}#resume-builder" target="_blank">privacy policy</a>.</span></label>
+    <p class="ex-err" id="cvErr" role="alert" hidden></p>
+    <div class="cv-actions">
+      <button class="btn ex-btn" type="submit" id="cvSubmit">Pay ₹{{ site.resume_price | default: 17 }} and build my resume</button>
+      <button class="btn btn-ghost" type="button" id="cvRetry" hidden>Build again with my payment</button>
+    </div>
+    <p class="ex-note">Secure payment by Razorpay (UPI, cards, net banking). Your resume appears on this page in about a minute. If anything fails after payment, press Try again: you will not be charged twice.</p>
+  </form>
+
+  <p class="cv-wait" id="cvWait" hidden aria-live="polite"><span class="cv-spin" aria-hidden="true"></span> Writing your resume. This takes about 30 to 60 seconds, please keep this page open…</p>
+
+  <section id="cvOut" hidden>
+    <div class="cv-toolbar">
+      <p><strong>Your resume is ready.</strong> Click any line to edit it. Replace anything in [square brackets] with your real numbers.</p>
+      <div class="cv-actions">
+        <button class="btn ex-btn" type="button" id="cvPrint">Download PDF</button>
+        <button class="btn btn-ghost" type="button" id="cvCopy">Copy as text</button>
+        <button class="btn btn-ghost" type="button" id="cvAgain" hidden>Rebuild with changes</button>
+      </div>
+      <p class="ex-note">Download PDF opens your browser's print window: choose <b>Save as PDF</b> as the printer, paper A4, and turn off "Headers and footers".</p>
+    </div>
+    <article class="cv-paper" id="cv" contenteditable="true" spellcheck="true"></article>
+    <div class="cv-tips" id="cvTipsBox" hidden>
+      <h2>Make it even stronger</h2>
+      <ul id="cvTips"></ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var API = {{ site.resume_api | jsonify }};
+  var PRICE = {{ site.resume_price | default: 17 | jsonify }};
+  var PAID_KEY = 'ls_cv_payment';
+  var $ = function(i){ return document.getElementById(i); };
+  var f = $('cvForm'), err = $('cvErr');
+  var testCode = (location.hash.match(/test=([^&]+)/) || [])[1] || '';
+  var lastBody = null;
+
+  function track(name, extra){ if(window.gtag) gtag('event', name, extra || {}); }
+  function step(n){
+    ['cvSt1','cvSt2','cvSt3'].forEach(function(id, i){
+      var el = $(id); el.className = i + 1 < n ? 'is-done' : (i + 1 === n ? 'is-on' : '');
+    });
+  }
+  function showErr(msg){ err.textContent = msg; err.hidden = !msg; if(msg) err.scrollIntoView({block:'center', behavior:'smooth'}); }
+  function busy(on){
+    $('cvSubmit').disabled = on; $('cvRetry').disabled = on;
+    $('cvWait').hidden = !on;
+  }
+
+  if(!API && !testCode){ $('cvSoon').hidden = false; }
+
+  // A payment from the last 24 hours, kept only in this browser, so a failed build can be retried.
+  function savedPayment(){
+    try {
+      var p = JSON.parse(localStorage.getItem(PAID_KEY) || 'null');
+      if(p && Date.now() - p.at < 23 * 3600 * 1000) return p.payment;
+    } catch(e){}
+    return null;
+  }
+  function savePayment(payment){ try { localStorage.setItem(PAID_KEY, JSON.stringify({payment: payment, at: Date.now()})); } catch(e){} }
+  if(savedPayment()) $('cvRetry').hidden = false;
+
+  function readPdf(file){
+    return new Promise(function(resolve, reject){
+      if(!file) return resolve('');
+      if(file.type !== 'application/pdf') return reject('Please upload a PDF file.');
+      if(file.size > 2 * 1024 * 1024) return reject('The PDF is larger than 2 MB. Please paste the text instead.');
+      var r = new FileReader();
+      r.onload = function(){ resolve(String(r.result).split(',')[1] || ''); };
+      r.onerror = function(){ reject('The PDF could not be read.'); };
+      r.readAsDataURL(file);
+    });
+  }
+
+  function collect(){
+    var d = Object.fromEntries(new FormData(f).entries());
+    if(d._honey) return Promise.reject('');
+    var notes = {education: d.education, projects: d.projects, experience: d.experience, skills: d.skills, other: d.other};
+    var filled = ['education','projects','experience','skills'].some(function(k){ return (notes[k] || '').trim().length > 20; });
+    var file = $('cvPdf').files[0];
+    if(!file && !(d.resume_text || '').trim() && !filled){
+      return Promise.reject('Please upload your old resume, paste it, or fill in your education and projects.');
+    }
+    return readPdf(file).then(function(pdf){
+      return {
+        contact: {name: d.name, email: d.email, phone: d.phone, city: d.city,
+                  links: (d.links || '').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean)},
+        body: {role: d.role, level: d.level, target: d.target, notes: notes,
+               resume_text: d.resume_text || '', resume_pdf: pdf || undefined}
+      };
+    });
+  }
+
+  function post(path, body){
+    return fetch(API.replace(/\/$/, '') + path, {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ j._status = r.status; return j; });
+    });
+  }
+
+  function loadCheckout(){
+    if(window.Razorpay) return Promise.resolve();
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = resolve; s.onerror = function(){ reject('Could not load the payment window. Check your internet and try again.'); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function pay(contact){
+    step(2);
+    return Promise.all([post('/order', {}), loadCheckout()]).then(function(res){
+      var o = res[0];
+      if(!o.order_id) throw (o.error || 'Could not start the payment.');
+      track('begin_checkout', {value: PRICE, currency: 'INR', item_id: 'resume'});
+      return new Promise(function(resolve, reject){
+        var rp = new window.Razorpay({
+          key: o.key_id, amount: o.amount, currency: o.currency, order_id: o.order_id,
+          name: 'LearnSilicon', description: 'VLSI resume builder',
+          prefill: {name: contact.name, email: contact.email, contact: contact.phone},
+          theme: {color: '#0f766e'},
+          handler: function(resp){ savePayment(resp); track('purchase', {value: PRICE, currency: 'INR', transaction_id: resp.razorpay_payment_id, items: [{item_id: 'resume'}]}); resolve(resp); },
+          modal: {ondismiss: function(){ reject('Payment was cancelled. You have not been charged.'); }}
+        });
+        rp.on('payment.failed', function(r){ reject((r && r.error && r.error.description) || 'Payment failed. You have not been charged.'); });
+        rp.open();
+      });
+    });
+  }
+
+  var contactNow = null;
+  function build(body){
+    busy(true); showErr('');
+    return post('/generate', body).then(function(j){
+      busy(false);
+      if(!j.resume){
+        if(savedPayment()) $('cvRetry').hidden = false;
+        throw (j.error || 'Something went wrong. Please press Try again.');
+      }
+      step(3);
+      render(j.resume, contactNow);
+      track('resume_ready', {role: body.role});
+    }, function(){
+      busy(false);
+      if(savedPayment()) $('cvRetry').hidden = false;
+      throw 'Network problem. Please press Try again. You will not be charged twice.';
+    });
+  }
+
+  function start(useSaved){
+    showErr('');
+    if(!API){ showErr('The resume builder is not open yet. Please check back soon.'); return; }
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    collect().then(function(c){
+      contactNow = c.contact; lastBody = c.body;
+      track('resume_start', {role: c.body.role});
+      if(testCode){ c.body.test_code = decodeURIComponent(testCode); return build(c.body); }
+      var paid = useSaved ? savedPayment() : null;
+      var payment = paid ? Promise.resolve(paid) : pay(c.contact);
+      return payment.then(function(p){ c.body.payment = p; lastBody = c.body; return build(c.body); });
+    }).catch(function(m){ busy(false); if(m) showErr(String(m)); });
+  }
+
+  f.addEventListener('submit', function(e){ e.preventDefault(); start(false); });
+  $('cvRetry').addEventListener('click', function(){ start(true); });
+  $('cvAgain').addEventListener('click', function(){ $('cvOut').hidden = true; f.hidden = false; step(1); f.scrollIntoView({behavior:'smooth'}); });
+
+  // ---------- render ----------
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function list(items){
+    var ul = el('ul');
+    (items || []).filter(Boolean).forEach(function(t){ ul.appendChild(el('li', null, t)); });
+    return ul;
+  }
+  function section(title){ var s = el('section', 'cv-sec'); s.appendChild(el('h2', null, title)); return s; }
+  function row(left, right){
+    var r = el('div', 'cv-row');
+    r.appendChild(el('strong', null, left));
+    if(right) r.appendChild(el('span', 'cv-dates', right));
+    return r;
+  }
+
+  function render(cv, contact){
+    var c = cv.contact || {};
+    contact = contact || {};
+    var paper = $('cv'); paper.innerHTML = '';
+    paper.appendChild(el('h1', 'cv-name', contact.name || cv.name || 'Your Name'));
+    if(cv.headline) paper.appendChild(el('p', 'cv-headline', cv.headline));
+    var bits = [contact.email || c.email, contact.phone || c.phone, contact.city || c.location]
+      .concat(contact.links && contact.links.length ? contact.links : (c.links || []))
+      .filter(Boolean);
+    paper.appendChild(el('p', 'cv-contact', bits.join('  |  ')));
+
+    if(cv.summary){ var s = section('Summary'); s.appendChild(el('p', null, cv.summary)); paper.appendChild(s); }
+
+    if((cv.skills || []).length){
+      var sk = section('Skills');
+      cv.skills.forEach(function(g){
+        if(!g.items || !g.items.length) return;
+        var p = el('p', 'cv-skill'); p.appendChild(el('strong', null, g.group + ': ')); p.appendChild(document.createTextNode(g.items.join(', ')));
+        sk.appendChild(p);
+      });
+      paper.appendChild(sk);
+    }
+
+    var projects = section('Projects');
+    (cv.projects || []).forEach(function(p){
+      projects.appendChild(row(p.title + (p.context ? ' (' + p.context + ')' : ''), ''));
+      if(p.tools && p.tools.length) projects.appendChild(el('p', 'cv-tools', 'Tools: ' + p.tools.join(', ')));
+      projects.appendChild(list(p.bullets));
+    });
+    var exp = section('Experience');
+    (cv.experience || []).forEach(function(x){
+      exp.appendChild(row(x.title + (x.org ? ', ' + x.org : '') + (x.location ? ', ' + x.location : ''), x.dates));
+      exp.appendChild(list(x.bullets));
+    });
+    var hasProj = (cv.projects || []).length, hasExp = (cv.experience || []).length;
+    var expFirst = lastBody && (lastBody.level === 'mid' || lastBody.level === 'senior');
+    if(expFirst){ if(hasExp) paper.appendChild(exp); if(hasProj) paper.appendChild(projects); }
+    else { if(hasProj) paper.appendChild(projects); if(hasExp) paper.appendChild(exp); }
+
+    if((cv.education || []).length){
+      var ed = section('Education');
+      cv.education.forEach(function(e){
+        ed.appendChild(row(e.degree + (e.institution ? ', ' + e.institution : '') + (e.score ? ' (' + e.score + ')' : ''), e.dates));
+      });
+      paper.appendChild(ed);
+    }
+    if((cv.certifications || []).length){ var ce = section('Certifications'); ce.appendChild(list(cv.certifications)); paper.appendChild(ce); }
+    if((cv.achievements || []).length){ var ac = section('Achievements'); ac.appendChild(list(cv.achievements)); paper.appendChild(ac); }
+
+    var tips = $('cvTips'); tips.innerHTML = '';
+    (cv.tips || []).forEach(function(t){ tips.appendChild(el('li', null, t)); });
+    $('cvTipsBox').hidden = !(cv.tips || []).length;
+
+    f.hidden = true;
+    $('cvAgain').hidden = !savedPayment() && !testCode;
+    $('cvRetry').hidden = !savedPayment();
+    $('cvOut').hidden = false;
+    $('cvOut').scrollIntoView({behavior: 'smooth'});
+  }
+
+  $('cvPrint').addEventListener('click', function(){
+    var name = ($('cv').querySelector('.cv-name') || {}).textContent || 'Resume';
+    var old = document.title; document.title = name.trim().replace(/\s+/g, '_') + '_Resume';
+    track('resume_download');
+    window.print();
+    setTimeout(function(){ document.title = old; }, 1000);
+  });
+  // Print only the resume (also when the student presses Ctrl+P).
+  window.addEventListener('beforeprint', function(){ if(!$('cvOut').hidden) document.body.classList.add('cv-printing'); });
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('cv-printing'); });
+  $('cvCopy').addEventListener('click', function(){
+    var text = $('cv').innerText;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){
+      $('cvCopy').textContent = 'Copied';
+      setTimeout(function(){ $('cvCopy').textContent = 'Copy as text'; }, 2000);
+    }, function(){ showErr('Copy did not work in this browser. Select the resume text and copy it.'); });
+  });
+
+})();
+</script>
