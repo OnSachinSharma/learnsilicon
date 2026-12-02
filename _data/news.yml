@@ -1,6 +1,30 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-02
+  region: Global
+  title: "Commerce Secretary pulls out of Senate chip-export session, prompting subpoena talk"
+  summary: "US Commerce Secretary Howard Lutnick has reportedly withdrawn from a 10 December appearance before the Senate Banking Committee, where he was due to answer questions on how advanced Nvidia chips kept reaching Chinese users. Senator John Kennedy said on 1 December that he would vote to subpoena him. Congress is examining whether Commerce delayed closing export-control loopholes."
+  source: "ANI via The Tribune"
+  url: "https://tribuneindia.com/news/usa-news/us-commerce-secretary-howard-lutnick-faces-senate-subpoena-threat-over-nvidia-china-chip-exports-after-skipping-hearing"
+- date: 2026-12-01
+  region: Global
+  title: "AWS splits AI inference across two chips with new SRAM-based Trainium3SR"
+  summary: "At re:Invent, Amazon introduced Trainium3SR, which pairs Trainium3 for the prompt-processing (prefill) stage with a new SRAM-based chip for token generation (decode), on one network and one SDK. Amazon says its Ergo coding model jumps from just over 400 to as many as 2,200 output tokens per second on the combined system. It is in limited preview, with more capacity due over the coming months."
+  source: "Amazon"
+  url: "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+- date: 2026-12-01
+  region: Global
+  title: "Trainium4 targets raised to 10x Trainium3 compute, but it slips to late 2027"
+  summary: "AWS now says Trainium4 is on track for ten times the FP4 compute, five times the memory bandwidth and twice the memory capacity of Trainium3, up from goals of 6x and 4x set a year ago. The chip is due in the second half of 2027, and The Register reports it will use a mix of UALink and Nvidia NVLink Fusion interconnects. AWS also plans to add 2 million more Nvidia GPUs over two years."
+  source: "The Register"
+  url: "https://www.theregister.com/systems/2026/12/01/the-trainium4-choo-choo-is-still-rolling-down-the-track-with-bigger-promises-than-before/5313830"
+- date: 2026-12-01
+  region: India
+  title: "NIELIT-Infineon centre in Ahmedabad opens five-day chip packaging course"
+  summary: "The NIELIT-Infineon Centre of Excellence at the Chandkheda ITI campus will run a 30-hour hands-on programme on semiconductor assembly, test and packaging from 14 to 18 December, covering die attach, wire bonding, moulding, inspection and cleanroom practice. ITI, diploma, B.E. and B.Sc. students and early-career professionals can apply until 11 December, and completers receive a certificate."
+  source: "ANI via Devdiscourse"
+  url: "https://www.devdiscourse.com/article/headlines/4014625-gujarat-students-to-receive-specialised-semiconductor-training-at-chandkheda-iti-from-december-14"
 - date: 2026-12-01
   region: Global
   title: "WSTS lifts its 2026 chip market outlook to $1.8 trillion as memory sales soar"
