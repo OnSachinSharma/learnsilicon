@@ -5,7 +5,7 @@ permalink: /terms/
 description: Terms for using LearnSilicon and buying Exclusive PDFs.
 ---
 
-_Last updated: December 1, 2026_
+_Last updated: December 3, 2026_
 
 These terms apply to learnsilicon.com and to the Exclusive courses and interview kits sold on it. By using the site or buying an Exclusive PDF, you agree to them.
 
@@ -19,8 +19,8 @@ All lessons, learning paths and question banks on LearnSilicon are free to read.
 - After a successful payment you get a Google Drive download link. See the [Delivery Policy]({{ '/delivery-policy/' | relative_url }}).
 - Each PDF is licensed to you for personal study only. Please do not resell, re-upload or share the PDF or its link.
 
-## Refunds
-See the [Refund and Cancellation Policy]({{ '/refund-policy/' | relative_url }}).
+## No returns, refunds or cancellations
+All paid items, including the Exclusive PDFs and the Resume Builder, are digital products delivered as soon as payment succeeds. They cannot be returned, refunded or cancelled after purchase, so please check the free sample for each item before you buy. The only exceptions are a duplicate charge, or an item we cannot deliver or fix within 48 hours. Full details are in the [Refund, Return and Cancellation Policy]({{ '/refund-policy/' | relative_url }}).
 
 ## Content and copyright
 All content on LearnSilicon, including the Exclusive PDFs, belongs to LearnSilicon. Product and tool names belong to their owners. We work to keep content accurate, but it may contain mistakes; write to us and we will fix them.
