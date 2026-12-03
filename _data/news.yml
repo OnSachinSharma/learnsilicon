@@ -3,6 +3,24 @@
 # Also follow the DAILY RUN RULES at the top of README.md.
 - date: 2026-12-02
   region: Global
+  title: "High-NA EUV scanner at Albany exposes its first wafers"
+  summary: "NY Creates and its partners have run the first wafers through an ASML TWINSCAN EXE:5200B at the Albany NanoTech Complex, the first publicly owned High-NA EUV centre in North America. IBM Research says it is the first time the installed 0.55-NA system has worked as a whole. The tool still has to pass qualification before partners can book research time, and the surrounding NanoFab Reflection building is due to be finished in early 2027."
+  source: "IBM Research"
+  url: "https://research.ibm.com/blog/first-light-brings-high-na-euv-research-to-albany"
+- date: 2026-12-02
+  region: Global
+  title: "Tencent, Alibaba and ByteDance move part of 2027 AI chip budgets to domestic suppliers"
+  summary: "Reuters, citing four people familiar with the plans, reports that the three Chinese cloud companies are shifting some 2027 spending on Nvidia chips and rented computing towards local options after the US tightened remote access to advanced GPUs in overseas data centres in November. Tencent may move up to half of that budget, Alibaba plans more work with its T-Head chip unit, and ByteDance will lean more on its own chips plus Huawei and Cambricon. Sources say limited domestic manufacturing capacity is likely to slow overall Chinese AI investment."
+  source: "Reuters via Yahoo Finance"
+  url: "https://finance.yahoo.com/technology/ai/articles/exclusive-tencent-alibaba-bytedance-shift-041900551.html"
+- date: 2026-12-02
+  region: Global
+  title: "Nvidia's general counsel answers House committees behind closed doors"
+  summary: "A day after chief executive Jensen Huang's session, Nvidia general counsel Tim Teter, who leads the company's export compliance, was interviewed privately by the House Foreign Affairs Committee and the House Select Committee on China. Bloomberg reports that the Justice Department has subpoenaed Nvidia as a witness in chip-smuggling cases, not as a target, and that the company has complied."
+  source: "The Next Web"
+  url: "https://thenextweb.com/news/tim-teter-nvidia-house-interview-export-compliance"
+- date: 2026-12-02
+  region: Global
   title: "Commerce Secretary pulls out of Senate chip-export session, prompting subpoena talk"
   summary: "US Commerce Secretary Howard Lutnick has reportedly withdrawn from a 10 December appearance before the Senate Banking Committee, where he was due to answer questions on how advanced Nvidia chips kept reaching Chinese users. Senator John Kennedy said on 1 December that he would vote to subpoena him. Congress is examining whether Commerce delayed closing export-control loopholes."
   source: "ANI via The Tribune"
