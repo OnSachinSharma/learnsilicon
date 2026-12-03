@@ -15,7 +15,7 @@ robots: noindex
     <p class="ex-get-price" id="exPrice" hidden></p>
   </header>
 
-  <ol class="ex-progress" aria-label="Steps"><li class="is-on" id="st1">Your details</li><li id="st2">Payment</li><li id="st3">Download link by email</li></ol>
+  <ol class="ex-progress" aria-label="Steps"><li class="is-on" id="st1">Your details</li><li id="st2">Payment</li><li id="st3">{% if site.shop_api != "" %}Download{% else %}Download link by email{% endif %}</li></ol>
 
   <form class="ex-form" id="exForm" hidden novalidate>
     <div class="ex-row">
@@ -23,7 +23,7 @@ robots: noindex
       <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"><small>The Google Drive link is sent here.</small></label>
     </div>
     <div class="ex-row">
-      <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ ()-]{8,16}" maxlength="16"></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ ()\-]{8,16}" maxlength="16"></label>
       <label>I am a
         <select name="profile" required>
           <option value="">Choose one</option>
@@ -40,6 +40,7 @@ robots: noindex
     <p class="ex-err" id="exErr" role="alert" hidden></p>
     <button class="btn ex-btn" type="submit" id="exSubmit">Continue</button>
   </form>
+  <p class="ex-again" id="exAgain" hidden>Already paid for this on this device? <button class="btn btn-ghost" type="button" id="exAgainBtn">Get my download again</button></p>
 
   <section class="ex-done" id="exDone" hidden aria-live="polite">
     <h2 id="exDoneTitle">Thanks! Your details are saved.</h2>
@@ -48,6 +49,17 @@ robots: noindex
       <a class="btn ex-btn" id="exPayBtn" href="#" target="_blank" rel="noopener">Pay now</a>
       <p class="ex-note">Right after you pay, the Google Drive download link appears on the payment screen. Keep that tab open until you have saved it. We also email it to <b class="exMail"></b> (check your spam folder too).</p>
     </div>
+    <div id="exCheckout" hidden>
+      <p>Next, pay <strong class="exAmt"></strong> securely with UPI, card or net banking. Your PDF download appears on this page as soon as the payment is done.</p>
+      <button class="btn ex-btn" type="button" id="exCheckoutBtn">Pay</button>
+      <p class="ex-note">Secure payment by Razorpay. Please keep this page open until your download starts.</p>
+    </div>
+    <div id="exFiles" hidden>
+      <p><strong>Payment received. Thank you!</strong> Download your PDF now. Each download button works for <span id="exMins">30</span> minutes; if it stops working, come back to this page on the same device and press <em>Get my download again</em>.</p>
+      <ul class="ex-files" id="exFileList"></ul>
+      <p class="ex-note">Payment ID: <b id="exPayId"></b>. Keep it in case you need help. Lost the file later? Write to <a href="mailto:way2learnsilicon@gmail.com">way2learnsilicon@gmail.com</a> with your payment ID.</p>
+    </div>
+    <p class="ex-err" id="exPayErr" role="alert" hidden></p>
     <div id="exSoon" hidden>
       <p>Online payment is opening very soon. We have your request and will email <b class="exMail"></b> with the payment link and then your Google Drive download link.</p>
       <p class="ex-note">Questions? Write to <a href="mailto:way2learnsilicon@gmail.com">way2learnsilicon@gmail.com</a>.</p>
@@ -58,6 +70,7 @@ robots: noindex
 (function(){
   var ITEMS = {{ ex_json }};
   var ENDPOINT = {{ site.exclusive_form | jsonify }};
+  var SHOP = ({{ site.shop_api | jsonify }} || '').replace(/\/$/, '');
   var id = new URLSearchParams(location.search).get('item');
   var it = ITEMS[id];
   if(!it) return;
@@ -79,6 +92,89 @@ robots: noindex
   $('exPrice').hidden = false;
   document.title = it.title + ' · Exclusive · LearnSilicon';
   var f = $('exForm'); f.hidden = false;
+
+  // ---------- online checkout (Razorpay Standard Checkout through the shop server) ----------
+  var buyer = null;
+  var SAVED_KEY = 'ls_ex_' + id;
+  function savedPayment(){ try { return JSON.parse(localStorage.getItem(SAVED_KEY) || 'null'); } catch(e){ return null; } }
+  function savePayment(p){ try { localStorage.setItem(SAVED_KEY, JSON.stringify(p)); } catch(e){} }
+  function payErr(msg){ var e = $('exPayErr'); e.textContent = msg || ''; e.hidden = !msg; }
+  function post(path, body){
+    return fetch(SHOP + path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }); });
+  }
+  function loadCheckout(){
+    if(window.Razorpay) return Promise.resolve();
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = resolve; s.onerror = function(){ reject('Could not load the payment window. Check your internet and try again.'); };
+      document.head.appendChild(s);
+    });
+  }
+  function showFiles(r){
+    var ul = $('exFileList'); ul.innerHTML = '';
+    var names = {};
+    Object.keys(ITEMS).forEach(function(k){ names[k] = ITEMS[k].title; });
+    r.links.forEach(function(l){
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.className = 'btn ex-btn'; a.href = l.url; a.rel = 'noopener';
+      a.textContent = 'Download: ' + (names[l.file] || l.file);
+      li.appendChild(a); ul.appendChild(li);
+    });
+    $('exMins').textContent = r.expires_in_minutes || 30;
+    $('exPayId').textContent = r.payment_id || '';
+    f.hidden = true; $('exAgain').hidden = true; $('exDone').hidden = false;
+    $('exCheckout').hidden = true; $('exPay').hidden = true; $('exSoon').hidden = true; $('exFiles').hidden = false;
+    $('exDoneTitle').textContent = 'Your PDF is ready';
+    ['st1','st2'].forEach(function(s){ $(s).classList.remove('is-on'); $(s).classList.add('is-done'); });
+    $('st3').classList.add('is-on');
+  }
+  function verify(payment){
+    payErr('');
+    return post('/shop/verify', {item: id, payment: payment}).then(function(r){
+      if(!r.links) throw (r.error || 'We could not confirm the payment. Please press Get my download again.');
+      showFiles(r);
+    }, function(){ throw 'Network problem. Your payment is safe: press Get my download again.'; });
+  }
+  function checkout(){
+    payErr('');
+    var btn = $('exCheckoutBtn'); btn.disabled = true;
+    Promise.all([post('/shop/order', {item: id, email: buyer ? buyer.email : ''}), loadCheckout()]).then(function(res){
+      var o = res[0];
+      if(!o.order_id) throw (o.error || 'Could not start the payment. Please try again.');
+      if(window.gtag) gtag('event', 'begin_checkout', {value: it.price, currency: 'INR', items: [{item_id: id}]});
+      return new Promise(function(resolve, reject){
+        var rp = new window.Razorpay({
+          key: o.key_id, amount: o.amount, currency: o.currency, order_id: o.order_id,
+          name: 'LearnSilicon', description: it.title,
+          prefill: buyer ? {name: buyer.name, email: buyer.email, contact: buyer.phone} : {},
+          notes: {item: id},
+          theme: {color: '#0f766e'},
+          handler: function(resp){
+            savePayment(resp);
+            if(window.gtag) gtag('event', 'purchase', {value: it.price, currency: 'INR', transaction_id: resp.razorpay_payment_id, items: [{item_id: id}]});
+            resolve(resp);
+          },
+          modal: {ondismiss: function(){ reject('Payment was cancelled. You have not been charged.'); }}
+        });
+        rp.on('payment.failed', function(r){ reject((r && r.error && r.error.description) || 'Payment failed. You have not been charged.'); });
+        rp.open();
+      });
+    }).then(verify).catch(function(m){
+      if(savedPayment()) $('exAgain').hidden = false;
+      payErr(String(m));
+    }).then(function(){ btn.disabled = false; });
+  }
+  if(SHOP){
+    $('exCheckoutBtn').addEventListener('click', checkout);
+    $('exAgainBtn').addEventListener('click', function(){
+      var p = savedPayment(); if(!p) return;
+      $('exDone').hidden = false; $('exDoneTitle').textContent = 'Getting your download…'; $('exAgainBtn').disabled = true;
+      verify(p).catch(function(m){ payErr(String(m)); }).then(function(){ $('exAgainBtn').disabled = false; });
+    });
+    if(savedPayment()) $('exAgain').hidden = false;
+  }
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var err = $('exErr'); err.hidden = true;
@@ -95,14 +191,19 @@ robots: noindex
       _replyto: d.email
     };
     var btn = $('exSubmit'); btn.disabled = true; btn.textContent = 'Sending…';
-    fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(body)})
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'failed'); }); })
+    var lead = fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'failed'); }); });
+    // With online checkout on, a slow or failed details email must not stop the buyer from paying.
+    if(SHOP) lead = lead.catch(function(){});
+    buyer = d;
+    lead
       .then(function(){
         f.hidden = true; $('exDone').hidden = false;
         $('st1').classList.remove('is-on'); $('st1').classList.add('is-done'); $('st2').classList.add('is-on');
         document.querySelectorAll('.exMail').forEach(function(x){ x.textContent = d.email; });
         $('exDoneTitle').textContent = 'Thanks, ' + d.name.split(' ')[0] + '! Your details are saved.';
-        if(it.pay){ $('exPay').hidden = false; $('exPayAmt').textContent = '₹' + it.price; $('exPayBtn').href = payUrl(it.pay, d); $('exPayBtn').textContent = 'Pay ₹' + it.price; }
+        if(SHOP){ $('exCheckout').hidden = false; document.querySelectorAll('.exAmt').forEach(function(x){ x.textContent = '₹' + it.price; }); $('exCheckoutBtn').textContent = 'Pay ₹' + it.price; $('exAgain').hidden = true; }
+        else if(it.pay){ $('exPay').hidden = false; $('exPayAmt').textContent = '₹' + it.price; $('exPayBtn').href = payUrl(it.pay, d); $('exPayBtn').textContent = 'Pay ₹' + it.price; }
         else { $('exSoon').hidden = false; }
         if(window.gtag) gtag('event', 'exclusive_request', {item_id: id, value: it.price, currency: 'INR'});
       })

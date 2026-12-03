@@ -474,6 +474,8 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 .ex-done{padding:24px;border:1px solid #f3d9a4;border-radius:14px;background:linear-gradient(135deg,#fffaf0,#fff4dd)}
 @media (prefers-color-scheme:dark){.ex-done{border-color:#5a4520;background:linear-gradient(135deg,#221b10,#2a2112)}}
 .ex-done h2{margin-top:0}
+.ex-files{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ex-again{margin-top:14px}
 .ex-form[hidden],.ex-done[hidden],.ex-get [hidden]{display:none!important}
 .exclusive .ex-steps li::marker{content:counter(list-item) ".  ";font-size:inherit;font-weight:700;color:#b45309}
 @media (max-width:640px){.nav{max-width:100%;gap:16px}}
