@@ -1,6 +1,7 @@
 // LearnSilicon resume builder: the small server piece.
 //
-// It runs on Cloudflare Workers (free plan). It does three jobs:
+// It runs on Cloudflare Workers (free plan). It also sells the Exclusive PDFs (see "shop" below).
+// For the resume builder it does three jobs:
 //   1. POST /order     makes a Rs 17 Razorpay order for the payment popup.
 //   2. POST /generate  checks the payment is real, then asks Claude to write the resume.
 //   3. Keeps the Claude API key and the Razorpay secret away from the public website.
@@ -309,15 +310,174 @@ async function generate(env, body) {
   return { status: 200, body: { resume: out.resume } };
 }
 
+
+// =====================================================================
+// Exclusive PDF shop (learnsilicon.com/exclusive/get/)
+//   POST /shop/order    {item}            makes a Razorpay order at the price below
+//   POST /shop/verify   {item, payment}   checks the payment, returns short-lived download links
+//   GET  /shop/file?t=…                   streams one PDF while the link is valid
+//
+// Prices live HERE (in paise), so nobody can change them in the browser.
+// Keep them the same as _data/exclusive.yml.
+// The PDFs stay in Google Drive. Their file ids are in the SHOP_FILES secret, never on the website:
+//   SHOP_FILES   secret   {"rtl-design-kit":"<drive file id>", "vlsi-tools":"<drive file id>", ...}
+//   LINK_SECRET  secret   optional: any long random text used to sign download links
+//                         (if missing, RAZORPAY_KEY_SECRET is used)
+// =====================================================================
+const KIT_IDS = ["rtl-design-kit", "design-verification-kit", "physical-design-kit", "dft-kit", "analog-design-kit", "analog-layout-kit"];
+const COURSE_IDS = ["vlsi-career-roadmap", "rtl-to-gdsii", "vlsi-tools", "layout-basics", "analog-design-flow"];
+const SHOP = {};
+KIT_IDS.forEach((id) => (SHOP[id] = { paise: 3500, files: [id] }));
+COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 5300, files: [id] }));
+SHOP["placement-bundle"] = { paise: 12900, files: KIT_IDS };
+
+const LINK_MINUTES = 30;        // how long one download link works
+const REDOWNLOAD_DAYS = 30;     // how long after paying a buyer can get fresh links
+
+function rzpAuth(env) {
+  return "Basic " + btoa(env.RAZORPAY_KEY_ID + ":" + env.RAZORPAY_KEY_SECRET);
+}
+
+function b64url(text) {
+  return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function unb64url(text) {
+  return atob(text.replace(/-/g, "+").replace(/_/g, "/"));
+}
+
+async function shopOrder(env, body) {
+  if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) {
+    return { status: 503, body: { error: "Payments are not switched on yet." } };
+  }
+  const item = SHOP[body.item];
+  if (!item) return { status: 400, body: { error: "Unknown item." } };
+  const res = await fetch("https://api.razorpay.com/v1/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: rzpAuth(env) },
+    body: JSON.stringify({
+      amount: item.paise,
+      currency: "INR",
+      receipt: ("ex_" + body.item).slice(0, 26) + "_" + Date.now().toString(36),
+      notes: { item: body.item, email: clip(body.email, 120) },
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    console.log("razorpay auth failed");
+    return { status: 401, body: { error: "Payments are not set up correctly yet. Please try again later." } };
+  }
+  if (!res.ok || !data.id) {
+    console.log("shop order failed", res.status, JSON.stringify(data).slice(0, 300));
+    return { status: 500, body: { error: "Could not start the payment. Please try again." } };
+  }
+  return { status: 200, body: { order_id: data.id, key_id: env.RAZORPAY_KEY_ID, amount: item.paise, currency: "INR" } };
+}
+
+async function shopVerify(env, body, origin) {
+  if (!env.RAZORPAY_KEY_SECRET) return { status: 503, body: { error: "Payments are not switched on yet." } };
+  const p = body.payment || {};
+  const orderId = p.razorpay_order_id, paymentId = p.razorpay_payment_id, signature = p.razorpay_signature;
+  if (!orderId || !paymentId || !signature) return { status: 400, body: { error: "Payment details are missing." } };
+
+  // 1. The signature proves this payment id belongs to this order.
+  const expected = await hmacHex(env.RAZORPAY_KEY_SECRET, orderId + "|" + paymentId);
+  if (!sameText(expected, String(signature))) {
+    return { status: 400, body: { error: "We could not confirm this payment." } };
+  }
+  // 2. Ask Razorpay what the order was for and whether it is fully paid.
+  const res = await fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(orderId), {
+    headers: { Authorization: rzpAuth(env) },
+  });
+  const order = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    console.log("shop order lookup failed", res.status);
+    return { status: 500, body: { error: "Could not check the payment right now. Please press Try again.", retry: true } };
+  }
+  const itemId = order.notes && order.notes.item;
+  const item = SHOP[itemId];
+  if (!item || order.status !== "paid" || order.amount_paid < item.paise) {
+    return { status: 400, body: { error: "This payment is not complete yet. If money was taken, write to us with your payment ID." } };
+  }
+  if (Date.now() / 1000 - order.created_at > REDOWNLOAD_DAYS * 86400) {
+    return { status: 410, body: { error: "This download has expired. Write to us with your payment ID and we will help." } };
+  }
+
+  // 3. Make one short-lived signed link per PDF.
+  let files = {};
+  try { files = JSON.parse(env.SHOP_FILES || "{}"); } catch (e) { console.log("SHOP_FILES is not valid JSON"); }
+  const secret = env.LINK_SECRET || env.RAZORPAY_KEY_SECRET;
+  const exp = Math.floor(Date.now() / 1000) + LINK_MINUTES * 60;
+  const links = [];
+  for (const f of item.files) {
+    if (!files[f]) {
+      console.log("SHOP_FILES has no entry for", f);
+      return { status: 500, body: { error: "Your payment is confirmed, but the file is not ready. Please write to us with your payment ID.", paid: true } };
+    }
+    const payload = b64url(JSON.stringify({ f, o: orderId, e: exp }));
+    const sig = await hmacHex(secret, "file|" + payload);
+    links.push({ file: f, url: origin + "/shop/file?t=" + payload + "." + sig });
+  }
+  return { status: 200, body: { item: itemId, payment_id: paymentId, expires_in_minutes: LINK_MINUTES, links } };
+}
+
+async function shopFile(env, url) {
+  const t = url.searchParams.get("t") || "";
+  const [payload, sig] = t.split(".");
+  const secret = env.LINK_SECRET || env.RAZORPAY_KEY_SECRET;
+  const text = (msg, status) => new Response(msg, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  if (!payload || !sig || !secret) return text("This download link is not valid.", 400);
+  if (!sameText(await hmacHex(secret, "file|" + payload), sig)) return text("This download link is not valid.", 403);
+  let data;
+  try { data = JSON.parse(unb64url(payload)); } catch (e) { return text("This download link is not valid.", 400); }
+  if (Date.now() / 1000 > data.e) {
+    return text("This download link has expired. Go back to the LearnSilicon page where you paid and press Download again.", 410);
+  }
+  let files = {};
+  try { files = JSON.parse(env.SHOP_FILES || "{}"); } catch (e) {}
+  const driveId = files[data.f];
+  if (!driveId) return text("File not found. Please write to way2learnsilicon@gmail.com.", 404);
+  const res = await fetch(
+    "https://drive.usercontent.google.com/download?id=" + encodeURIComponent(driveId) + "&export=download&confirm=t"
+  );
+  const type = res.headers.get("Content-Type") || "";
+  if (!res.ok || type.includes("text/html")) {
+    console.log("drive download failed", data.f, res.status, type);
+    return text("Sorry, the file could not be fetched right now. Please try again in a minute.", 502);
+  }
+  return new Response(res.body, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": 'attachment; filename="learnsilicon-' + data.f + '.pdf"',
+      "Cache-Control": "private, no-store",
+    },
+  });
+}
+
 // ---------- router ----------
 export default {
   async fetch(req, env) {
     const headers = cors(env, req);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
     const path = new URL(req.url).pathname.replace(/\/+$/, "");
+    if (req.method === "GET" && path === "/shop/file") {
+      try {
+        return await shopFile(env, new URL(req.url));
+      } catch (e) {
+        console.log("shop file error", e && e.stack);
+        return new Response("Something went wrong. Please try again.", { status: 500 });
+      }
+    }
     if (req.method === "GET" && (path === "" || path === "/health")) {
       return json(
-        { ok: true, payments: !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET), ai: !!env.ANTHROPIC_API_KEY },
+        {
+          ok: true,
+          payments: !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET),
+          ai: !!env.ANTHROPIC_API_KEY,
+          shop_files: Object.keys(SHOP).filter((k) => !k.endsWith("bundle")).every((k) => {
+            try { return !!JSON.parse(env.SHOP_FILES || "{}")[k]; } catch (e) { return false; }
+          }),
+        },
         200,
         headers
       );
@@ -333,6 +493,14 @@ export default {
     try {
       if (path === "/order") {
         const r = await createOrder(env);
+        return json(r.body, r.status, headers);
+      }
+      if (path === "/shop/order") {
+        const r = await shopOrder(env, body);
+        return json(r.body, r.status, headers);
+      }
+      if (path === "/shop/verify") {
+        const r = await shopVerify(env, body, new URL(req.url).origin);
         return json(r.body, r.status, headers);
       }
       if (path === "/generate") {

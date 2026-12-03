@@ -63,3 +63,58 @@ Commit. After GitHub Pages rebuilds, try it free with your test password:
 - **Cost check:** see spending any time at <https://console.anthropic.com> > Usage.
 - **Analytics:** the page sends `resume_start`, `begin_checkout`, `purchase`, `resume_ready`
   and `resume_download` events to Google Analytics.
+
+---
+
+# Exclusive PDF shop: switching on Razorpay checkout
+
+The same Worker also sells the Exclusive PDFs on `learnsilicon.com/exclusive/`. The buyer pays in a
+Razorpay pop-up on your site, the Worker checks the payment with Razorpay, and the page shows download
+buttons that work for 30 minutes. The PDFs stay in your Google Drive, and nobody ever sees the Drive links.
+
+**Never put any key, secret or Drive link in the website files.** They go only into the Worker's
+**Variables and Secrets** in Cloudflare.
+
+## Step A. Put the Worker on Cloudflare
+If you already did Step 2 above, just paste the newest `worker.js` again and click **Deploy**.
+Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
+
+## Step B. Add the Razorpay keys (test keys first)
+1. Razorpay dashboard: switch to **Test mode**, then **Account & Settings** > **API Keys** > **Generate Key**.
+2. In the Worker, add two **Secrets**: `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.
+3. Add one more **Secret** `LINK_SECRET`: type any long random text (it signs the download links).
+4. Make sure `ALLOWED_ORIGIN` (Text) is `https://learnsilicon.com`.
+
+## Step C. Tell the Worker where the PDFs are
+1. In Google Drive, share each PDF as **Anyone with the link** > **Viewer**.
+2. Each link looks like `https://drive.google.com/file/d/FILE_ID/view`. Copy the `FILE_ID` part.
+3. Add a **Secret** called `SHOP_FILES` and paste this, with your 11 file ids filled in:
+
+```json
+{"rtl-design-kit":"FILE_ID","design-verification-kit":"FILE_ID","physical-design-kit":"FILE_ID",
+ "dft-kit":"FILE_ID","analog-design-kit":"FILE_ID","analog-layout-kit":"FILE_ID",
+ "vlsi-career-roadmap":"FILE_ID","rtl-to-gdsii":"FILE_ID","vlsi-tools":"FILE_ID",
+ "layout-basics":"FILE_ID","analog-design-flow":"FILE_ID"}
+```
+
+   The Placement Bundle uses the six kit files, so it needs no line of its own.
+4. Open the Worker address in your browser. It should say `"payments":true` and `"shop_files":true`.
+
+## Step D. Connect the website and test
+1. In `_config.yml`, set `shop_api:` to the Worker address (the same one as `resume_api`).
+2. After GitHub Pages rebuilds, open a kit page, fill in the form and press **Pay**.
+   In test mode no real money moves: choose UPI and use `success@razorpay`, or a test card from
+   Razorpay's docs.
+3. You should see the download buttons, and the PDF should download.
+
+## Step E. Go live (after KYC is approved)
+1. In Razorpay switch to **Live mode** and generate Live API keys.
+2. Replace `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in the Worker with the Live ones.
+3. Buy the cheapest kit (₹35) once yourself to check.
+
+## Good to know (shop)
+- **Prices** are set at the top of the shop part of `worker.js` (in paise: 3500 = ₹35). If you change a price,
+  change it there **and** in `_data/exclusive.yml`.
+- **Re-downloads:** a buyer can press *Get my download again* on the same device for 30 days after paying.
+  On another device, they email you their payment ID and you send the PDF.
+- **Where to see sales:** Razorpay dashboard > **Transactions**. Each order shows the item and the buyer's email in its notes.
