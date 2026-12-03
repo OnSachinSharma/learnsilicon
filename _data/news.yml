@@ -1,6 +1,18 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-03
+  region: Global
+  title: "Dutch parliament writes to US Congress against the MATCH Act on chip tools"
+  summary: "The Dutch House of Representatives has sent a letter asking US lawmakers not to pass the MATCH Act in its current form, saying it replaces partnership with coercion. The bill would give allies such as the Netherlands and Japan 150 days to match US limits on selling and servicing chipmaking tools in China, including immersion DUV systems, or face US controls on their equipment. JPMorgan analysts estimate it could cut ASML's 2028 revenue by about 10 percent."
+  source: "NL Times"
+  url: "https://nltimes.nl/2026/12/03/dutch-lawmakers-urge-us-congress-reject-law-cut-asmls-revenue-10"
+- date: 2026-12-03
+  region: Global
+  title: "STMicroelectronics to buy Portuguese photonics design firm PICadvanced"
+  summary: "ST has agreed to acquire PICadvanced, an Aveiro-based company founded in 2014 that designs photonic and electronic integrated circuits and handles electro-optical testing, optical packaging and prototyping. ST says the deal adds design and lab capacity around its silicon photonics platforms, made on 300 mm wafers in Crolles, for optical links in AI data centres. Financial terms were not disclosed, and closing is expected by the end of 2026."
+  source: "STMicroelectronics"
+  url: "https://www.globenewswire.com/news-release/2026/12/03/3414474/0/en/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced.html"
 - date: 2026-12-02
   region: Global
   title: "High-NA EUV scanner at Albany exposes its first wafers"

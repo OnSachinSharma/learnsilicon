@@ -7,7 +7,7 @@ free:
   - title: "Analog IC essentials"
     level: "Beginner to intermediate"
     description: "From the CMOS inverter to the references and regulators that power every chip."
-    posts: [cmos-inverter-switching-threshold, how-bandgap-reference-works, ldo-regulator-explained]
+    posts: [cmos-inverter-switching-threshold, current-buffer-common-gate, how-bandgap-reference-works, ldo-regulator-explained]
   - title: "The semiconductor industry"
     level: "For everyone"
     description: "Why chips matter, how the industry is changing, and what it means for India."
