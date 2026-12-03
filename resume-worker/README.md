@@ -110,7 +110,9 @@ Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
 ## Step E. Go live (after KYC is approved)
 1. In Razorpay switch to **Live mode** and generate Live API keys.
 2. Replace `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in the Worker with the Live ones.
-3. Buy the cheapest kit (₹35) once yourself to check.
+3. Do a ₹1 check: add two **Text** variables to the Worker, `TEST_PRICE_ITEM` = `dft-kit` and
+   `TEST_PRICE_PAISE` = `100`. Buy the DFT kit (the pop-up says ₹1), check the download works,
+   then **delete both variables** straight away. Refund yourself from Razorpay > Transactions if you like.
 
 ## Good to know (shop)
 - **Prices** are set at the top of the shop part of `worker.js` (in paise: 3500 = ₹35). If you change a price,
