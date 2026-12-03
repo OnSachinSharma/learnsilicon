@@ -20,7 +20,7 @@ robots: noindex
   <form class="ex-form" id="exForm" hidden novalidate>
     <div class="ex-row">
       <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
-      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"><small>The Google Drive link is sent here.</small></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"><small>{% if site.shop_api != "" %}Your receipt is sent here.{% else %}The Google Drive link is sent here.{% endif %}</small></label>
     </div>
     <div class="ex-row">
       <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ ()\-]{8,16}" maxlength="16"></label>
@@ -194,7 +194,7 @@ robots: noindex
     var lead = fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(body)})
       .then(function(r){ return r.json().then(function(j){ if(!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'failed'); }); });
     // With online checkout on, a slow or failed details email must not stop the buyer from paying.
-    if(SHOP) lead = lead.catch(function(){});
+    if(SHOP) lead = Promise.race([lead.catch(function(){}), new Promise(function(r){ setTimeout(r, 2500); })]);
     buyer = d;
     lead
       .then(function(){
