@@ -334,6 +334,16 @@ SHOP["placement-bundle"] = { paise: 12900, files: KIT_IDS };
 const LINK_MINUTES = 30;        // how long one download link works
 const REDOWNLOAD_DAYS = 30;     // how long after paying a buyer can get fresh links
 
+// One-off live test: set TEST_PRICE_ITEM (e.g. dft-kit) and TEST_PRICE_PAISE (e.g. 100 = Rs 1)
+// in the Worker, buy that item once, then DELETE both variables.
+function shopPrice(env, id) {
+  if (env.TEST_PRICE_ITEM && env.TEST_PRICE_ITEM === id) {
+    const p = parseInt(env.TEST_PRICE_PAISE || "100", 10);
+    if (p >= 100) return p;
+  }
+  return SHOP[id].paise;
+}
+
 function rzpAuth(env) {
   return "Basic " + btoa(env.RAZORPAY_KEY_ID + ":" + env.RAZORPAY_KEY_SECRET);
 }
@@ -355,7 +365,7 @@ async function shopOrder(env, body) {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: rzpAuth(env) },
     body: JSON.stringify({
-      amount: item.paise,
+      amount: shopPrice(env, body.item),
       currency: "INR",
       receipt: ("ex_" + body.item).slice(0, 26) + "_" + Date.now().toString(36),
       notes: { item: body.item, email: clip(body.email, 120) },
@@ -370,7 +380,7 @@ async function shopOrder(env, body) {
     console.log("shop order failed", res.status, JSON.stringify(data).slice(0, 300));
     return { status: 500, body: { error: "Could not start the payment. Please try again." } };
   }
-  return { status: 200, body: { order_id: data.id, key_id: env.RAZORPAY_KEY_ID, amount: item.paise, currency: "INR" } };
+  return { status: 200, body: { order_id: data.id, key_id: env.RAZORPAY_KEY_ID, amount: data.amount, currency: "INR" } };
 }
 
 async function shopVerify(env, body, origin) {
@@ -395,7 +405,7 @@ async function shopVerify(env, body, origin) {
   }
   const itemId = order.notes && order.notes.item;
   const item = SHOP[itemId];
-  if (!item || order.status !== "paid" || order.amount_paid < item.paise) {
+  if (!item || order.status !== "paid" || order.amount_paid < shopPrice(env, itemId)) {
     return { status: 400, body: { error: "This payment is not complete yet. If money was taken, write to us with your payment ID." } };
   }
   if (Date.now() / 1000 - order.created_at > REDOWNLOAD_DAYS * 86400) {
