@@ -29,7 +29,7 @@ exclusive_form: "https://formsubmit.co/ajax/way2learnsilicon@gmail.com"
 # Resume builder (/resume/). Paste the Cloudflare Worker address here when it is set up,
 # e.g. "https://learnsilicon-resume.yourname.workers.dev". Leave "" to show "opening soon".
 resume_api: ""
-shop_api: ""     # Exclusive PDF checkout server: the same Cloudflare Worker address as resume_api (see resume-worker/README.md). Empty = use pay_url links instead.
+shop_api: "https://learnsilicon-api.sachinsharmace.workers.dev"     # Exclusive PDF checkout server: the same Cloudflare Worker address as resume_api (see resume-worker/README.md). Empty = use pay_url links instead.
 resume_price: 17
 google_tag: ""   # optional Google Tag Manager container ID (not used now)
 
