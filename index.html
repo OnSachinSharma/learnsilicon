@@ -40,28 +40,36 @@ title: Home
   </div>
 </section>
 
-{% assign featured = site.posts | where: "featured", true | first %}
+{% comment %}The lead slot always shows the newest article, so the home page moves with every daily run.{% endcomment %}
+{% assign featured = site.posts | first %}
+{% assign news_sorted = site.data.news | sort: "date" | reverse %}
+{% assign latest_news = news_sorted | first %}
+{% assign post_day = featured.date | date: "%Y%m%d" | plus: 0 %}
+{% assign news_day = latest_news.date | date: "%Y%m%d" | plus: 0 %}
+{% if news_day > post_day %}{% assign updated_on = latest_news.date %}{% else %}{% assign updated_on = featured.date %}{% endif %}
 <section class="block">
-  <div class="section-row"><h2 class="section-title">Featured</h2></div>
+  <div class="section-row">
+    <h2 class="section-title">Latest on LearnSilicon</h2>
+    <span class="updated">Updated <time datetime="{{ updated_on | date: '%Y-%m-%d' }}">{{ updated_on | date: "%-d %b %Y" }}</time></span>
+  </div>
   <div class="feature-grid">
     {% if featured %}
     <a class="feature-main" href="{{ featured.url | relative_url }}">
       {% assign fcat = featured.categories | first %}
-      <span class="pill">{% for c in site.nav_categories %}{% if c.slug == fcat %}{{ c.name }}{% endif %}{% endfor %}</span>
+      <span class="pill">{% for c in site.nav_categories %}{% if c.slug == fcat %}{{ c.name }}{% endif %}{% endfor %} · {{ featured.date | date: "%-d %b %Y" }}</span>
       <h3>{{ featured.title }}</h3>
       <p>{{ featured.description | strip_html | truncatewords: 36 }}</p>
       <span class="more">Read the article →</span>
     </a>
     {% endif %}
     <div class="feature-side">
-      {% assign shown = 0 %}
-      {% for p in site.posts %}{% if p.url != featured.url and shown < 3 %}{% assign shown = shown | plus: 1 %}{% assign pc = p.categories | first %}
+      {% for p in site.posts limit:3 offset:1 %}{% assign pc = p.categories | first %}
       <a class="feature-mini" href="{{ p.url | relative_url }}">
         <span class="pill">{% for c in site.nav_categories %}{% if c.slug == pc %}{{ c.name }}{% endif %}{% endfor %}</span>
         <h4>{{ p.title }}</h4>
-        <span class="meta">{% include read-time.html content=p.content %}</span>
+        <span class="meta">{{ p.date | date: "%-d %b" }} · {% include read-time.html content=p.content %}</span>
       </a>
-      {% endif %}{% endfor %}
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -94,8 +102,7 @@ title: Home
     <h2 class="section-title">News highlights</h2>
     <a class="more" href="{{ '/news/' | relative_url }}">All news →</a>
   </div>
-  {% assign items = site.data.news | sort: "date" | reverse %}
-  {% for n in items limit:5 %}{% include news-item.html item=n compact=true %}{% endfor %}
+  {% for n in news_sorted limit:5 %}{% include news-item.html item=n compact=true %}{% endfor %}
   {% include whatsapp.html id="home" compact=true %}
 </aside>
 </div>
