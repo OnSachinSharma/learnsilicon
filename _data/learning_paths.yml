@@ -6,6 +6,11 @@
   pages: 8
   description: The chip industry map, the five main job tracks, a six-month plan, a project ladder and an interview checklist.
   exclusive: "The complete career guide, 31 pages in 12 chapters: how the chip industry is organised, what each VLSI role does every day, the skills and tools each role needs, six-month plans for six tracks, portfolio projects, a resume formula with examples, the interview rounds, higher studies and programmes, and how careers grow. Includes readiness checklists and cited sources."
+- slug: vlsi-basic-preparation-notes
+  title: "VLSI Basic Preparation Notes"
+  level: Placement prep
+  pages: 65
+  description: Handwritten-style short notes across 17 chapters, from network theory, RC delay and devices to CMOS, Verilog, UVM, STA, physical design, DFT and low power. Each topic explains why it matters on a real chip, with worked examples, interview traps, 9 diagrams and 45 interview questions.
 - slug: rtl-to-gdsii
   title: "RTL to GDSII: How a Chip Is Made"
   level: Beginner
