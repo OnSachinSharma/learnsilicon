@@ -17,6 +17,17 @@ Anyone, human or automated, doing the daily update must follow these:
 5. **End every article with** `*Visit us: [learnsilicon.com](https://learnsilicon.com)*`.
 6. **Mention no prices** (no product prices, share prices or price targets).
 7. No personal details about the site owner anywhere on the site.
+8. **Refresh the home page every day.** The home page fills itself from the data: the
+   "Latest on LearnSilicon" lead card is always the newest post, the next three sit beside it,
+   "News highlights" shows the five newest news items, and the "Updated" label takes the newest
+   article or news date. So do not hand-edit `index.html` for daily content, and do not use
+   `featured: true`. Write the article's `description` so it works as the home page teaser:
+   concrete and specific, no clickbait.
+9. **Check the home page before pushing.** After the build, open `/tmp/site/index.html` and
+   confirm the lead card is today's article with today's date (Asia/Kolkata), the "Updated"
+   label shows today, and the first News highlights item is one added today. If not (for example
+   Jekyll skipped a post dated in the future), fix the cause and rebuild. Say in the run's
+   final message that the home page was checked.
 
 A clean, fast technical blog built with Jekyll. It runs on GitHub Pages for free.
 
