@@ -3,6 +3,24 @@
 # Also follow the DAILY RUN RULES at the top of README.md.
 - date: 2026-12-03
   region: Global
+  title: "At Senate hearing, Huang concedes Nvidia-based servers are being smuggled into China"
+  summary: "In more than three hours before the Senate Banking Committee, Nvidia's chief executive accepted that computers built with Nvidia chips are being smuggled into China, but said the company had not knowingly allowed it and that no single firm can police a global supply chain alone. He pointed to a new chief compliance officer, a board committee on national security and export controls, and chip-tracking technology. The committee also authorised a subpoena for Commerce Secretary Howard Lutnick if he does not appear on 17 December."
+  source: "Al Jazeera"
+  url: "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways"
+- date: 2026-12-03
+  region: Global
+  title: "Senators try to attach three chip-export bills to the defence authorisation act"
+  summary: "A Senate amendment to the NDAA bundles the AI Overwatch Act, which would give Congress 30 days to review and block exports of top AI chips to adversaries, the MATCH Act on chipmaking-equipment sales, and the Chip Security Act, which would have Commerce require location-verification mechanisms on chips before export. The House passed its NDAA in July without these controls, the White House has not publicly backed the amendment, and the timing of a Senate vote is unclear."
+  source: "The Washington Sun"
+  url: "https://www.washingtonsun.com/congress/senate-export-controls-ai-chips-bill-trump-huang-nvidia"
+- date: 2026-12-03
+  region: India
+  title: "Materials, equipment and logistics partners named for Tata's Dholera fab"
+  summary: "Tata Electronics, building India's first commercial 300 mm fab at Dholera with Taiwan's PSMC as technology partner, has listed suppliers and collaborators around the site, ANI reports. They include a phased Fujifilm materials plant of about ₹700 crore, Sumitomo Chemical for photoresists and high-purity chemicals, Nexperia for MOSFET production, L&T Semiconductor, and a 363-acre vendor park by Ascendas Firstspace. The company says the fab is in advanced construction and on track."
+  source: "ANI via Awaz The Voice"
+  url: "https://www.awazthevoice.in/india-news/global-partners-join-tata-electronics-dholera-semiconductor-fab-71955.html"
+- date: 2026-12-03
+  region: Global
   title: "Dutch parliament writes to US Congress against the MATCH Act on chip tools"
   summary: "The Dutch House of Representatives has sent a letter asking US lawmakers not to pass the MATCH Act in its current form, saying it replaces partnership with coercion. The bill would give allies such as the Netherlands and Japan 150 days to match US limits on selling and servicing chipmaking tools in China, including immersion DUV systems, or face US controls on their equipment. JPMorgan analysts estimate it could cut ASML's 2028 revenue by about 10 percent."
   source: "NL Times"
