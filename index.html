@@ -6,39 +6,25 @@ title: Home
   <div class="hero-text">
     <p class="eyebrow">VLSI · Chip design · Electronics</p>
     <h1>{{ site.tagline }}</h1>
-    <p class="lede">Clear, first-principles tutorials on VLSI, Verilog and analog design, plus daily chip and semiconductor news from India and the world.</p>
+    <p class="lede">First-principles articles on VLSI, Verilog and analog design, free PDF guides and interview question banks for every major chip-design role, and daily semiconductor news from India and the world.</p>
     <div class="hero-row">
     <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ '/learning/' | relative_url }}">Start learning</a>
-      <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      <a class="btn btn-primary" href="{{ '/learning/' | relative_url }}">Get the free PDFs</a>
+      <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the articles</a>
       {% if site.social.whatsapp_channel != "" %}<a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join on WhatsApp</a>{% endif %}
     </div>
     <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search articles and news…" aria-label="Search"></form>
     </div>
     <ul class="hero-stats">
       <li><strong>{{ site.posts.size }}</strong> in-depth articles</li>
-      <li><strong>{{ site.data.learning.free.size }}</strong> free learning paths</li>
+      <li><strong>{{ site.data.learning_paths.size }}</strong> free PDF guides</li>
+      {% assign live_banks = site.data.qbank_roles | where: "live", true %}<li><strong>{{ live_banks.size | times: 100 }}</strong> free interview questions</li>
       <li><strong>Daily</strong> chip news</li>
     </ul>
   </div>
   <div class="hero-visual">{% include hero-art.svg.html %}</div>
 </section>
 
-<section class="block">
-  <div class="section-row">
-    <h2 class="section-title">🔥 Hot topics</h2>
-    <a class="more" href="{{ '/topics/' | relative_url }}">All topics →</a>
-  </div>
-  <div class="topic-grid">
-    {% for t in site.data.hot_topics %}{% assign n = site.tags[t.tag] | size %}
-    <a class="topic-card" href="{{ '/topics/' | relative_url }}#{{ t.tag }}">
-      <strong>{{ t.name }}</strong>
-      <span>{{ t.blurb }}</span>
-      <em>{{ n }} article{% if n != 1 %}s{% endif %}</em>
-    </a>
-    {% endfor %}
-  </div>
-</section>
 
 {% comment %}The lead slot always shows the newest article, so the home page moves with every daily run.{% endcomment %}
 {% assign featured = site.posts | first %}
@@ -74,16 +60,24 @@ title: Home
   </div>
 </section>
 
+
 <section class="block">
-  <div class="section-row"><h2 class="section-title">Explore by category</h2></div>
-  <div class="cat-grid">
-    {% for c in site.nav_categories %}{% assign cp = site.pages | where: "slug", c.slug | first %}{% assign n = site.categories[c.slug] | size %}
-    <a class="cat-card cat-{{ c.slug }}" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">
-      <strong>{{ c.name }}</strong>
-      <span>{{ cp.description }}</span>
-      <em>{{ n }} article{% if n != 1 %}s{% endif %} →</em>
+  <div class="section-row">
+    <h2 class="section-title">Free to learn</h2>
+    <a class="more" href="{{ '/learning/' | relative_url }}">All learning →</a>
+  </div>
+  <div class="guide-grid">
+    {% for lp in site.data.learning_paths %}
+    <a class="guide-card" href="{{ '/assets/learning-paths/' | append: lp.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of {{ lp.title }}" width="800" height="566" loading="lazy">
+      <strong>{{ lp.title }}</strong>
+      <span>Free PDF · {{ lp.pages }} pages</span>
     </a>
     {% endfor %}
+  </div>
+  <div class="qb-strip">
+    <p><strong>Interview question banks.</strong> 100 questions with answers for each role, free. Also free: the <a href="{{ '/learning/verilog-fundamentals/' | relative_url }}">Verilog Fundamentals course</a>.</p>
+    <div class="qb-links">{% for r in live_banks %}<a href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}">{{ r.title }}</a>{% endfor %}</div>
   </div>
 </section>
 
@@ -106,13 +100,48 @@ title: Home
   {% include whatsapp.html id="home" compact=true %}
 </aside>
 </div>
-<div class="block">{% include subscribe.html id="home" %}</div>
 
+{% assign X = site.data.exclusive %}
 <section class="learn-band">
   <div>
-    <p class="eyebrow">Learning</p>
-    <h2>Go from basics to industry-ready</h2>
-    <p>Free visual PDF guides like the VLSI Career Roadmap and RTL to GDSII, plus the free Verilog Fundamentals course.</p>
+    <p class="eyebrow">Placement prep</p>
+    <h2>Interview kits for six chip-design roles</h2>
+    <p>Questions candidates report from chip companies, with model answers, follow-ups and common traps. ₹{{ X.prices.kit }} per kit, or all six for ₹{{ X.prices.bundle }}. Everything else on the site stays free.</p>
   </div>
-  <a class="btn btn-light" href="{{ '/learning/' | relative_url }}">Explore learning paths →</a>
+  <div class="band-actions">
+    <a class="btn btn-light" href="{{ '/exclusive/' | relative_url }}">See the kits →</a>
+    <a class="band-link" href="{{ '/assets/free/rtl-interview-kit-free-sample.pdf' | relative_url }}" target="_blank" rel="noopener">Free 4-page sample</a>
+  </div>
 </section>
+
+<section class="block">
+  <div class="section-row">
+    <h2 class="section-title">🔥 Hot topics</h2>
+    <a class="more" href="{{ '/topics/' | relative_url }}">All topics →</a>
+  </div>
+  <div class="topic-grid">
+    {% for t in site.data.hot_topics %}{% assign n = site.tags[t.tag] | size %}
+    <a class="topic-card" href="{{ '/topics/' | relative_url }}#{{ t.tag }}">
+      <strong>{{ t.name }}</strong>
+      <span>{{ t.blurb }}</span>
+      <em>{{ n }} article{% if n != 1 %}s{% endif %}</em>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block">
+  <div class="section-row"><h2 class="section-title">Explore by category</h2></div>
+  <div class="cat-grid">
+    {% for c in site.nav_categories %}{% assign cp = site.pages | where: "slug", c.slug | first %}{% assign n = site.categories[c.slug] | size %}
+    <a class="cat-card cat-{{ c.slug }}" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">
+      <strong>{{ c.name }}</strong>
+      <span>{{ cp.description }}</span>
+      <em>{{ n }} article{% if n != 1 %}s{% endif %} →</em>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+
+<div class="block">{% include subscribe.html id="home" %}</div>
