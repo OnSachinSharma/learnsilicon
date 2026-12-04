@@ -42,10 +42,18 @@ title: Home
     {% if featured %}
     <a class="feature-main" href="{{ featured.url | relative_url }}">
       {% assign fcat = featured.categories | first %}
-      <span class="pill">{% for c in site.nav_categories %}{% if c.slug == fcat %}{{ c.name }}{% endif %}{% endfor %} · {{ featured.date | date: "%-d %b %Y" }}</span>
-      <h3>{{ featured.title }}</h3>
-      <p>{{ featured.description | strip_html | truncatewords: 36 }}</p>
-      <span class="more">Read the article →</span>
+      <div class="fm-top">
+        <span class="pill">{% for c in site.nav_categories %}{% if c.slug == fcat %}{{ c.name }}{% endif %}{% endfor %}</span>
+        <span class="fm-meta">{{ featured.date | date: "%-d %b %Y" }} · {% include read-time.html content=featured.content %}</span>
+      </div>
+      <div class="fm-body">
+        <h3>{{ featured.title }}</h3>
+        <p>{{ featured.description | strip_html }}</p>
+        {% assign h2s = featured.content | split: '<h2' %}{% assign shown_h = 0 %}
+        {% capture inside %}{% for part in h2s offset:1 %}{% assign htext = part | split: '</h2>' | first | split: '>' | last | strip %}{% if htext != "Sources" and htext != "Key takeaways" and shown_h < 4 %}{% assign shown_h = shown_h | plus: 1 %}<li>{{ htext }}</li>{% endif %}{% endfor %}{% endcapture %}
+        {% if shown_h > 1 %}<p class="fm-inside-label">Inside this article</p><ul class="fm-inside">{{ inside }}</ul>{% endif %}
+        <span class="more">Read the article →</span>
+      </div>
     </a>
     {% endif %}
     <div class="feature-side">
