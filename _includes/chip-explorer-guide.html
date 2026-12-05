@@ -1,0 +1,246 @@
+<!-- Written guide for /learning/chip-explorer/.
+     Each <section data-part> is shown in the 3D viewer's side panel when that part is clicked,
+     and is also the readable, searchable text of the page. Keep ids in step with assets/js/chip-explorer.js.
+     No Liquid in this file: the GIF/MP4 renderer reads it as plain HTML. -->
+
+<h2 id="digital">The digital chip</h2>
+<p>Our digital example is a typical microcontroller or small processor in a wire-bonded ball grid array (BGA) package. The 3D model has three views. <em>Package</em> shows what you would find if you could lift the chip apart layer by layer. <em>Die floorplan</em> shows the top of the silicon as a layout engineer sees it. <em>Metal stack</em> cuts a thin slice through the die to show how transistors are wired together. Sizes are not to scale: a real die is thinner than a sheet of paper compared with its width, and the metal stack is a few micrometres tall.</p>
+
+<h3 id="digital-package">View 1: the package</h3>
+
+<section class="cx-part" data-part="d-mold" data-short="Black epoxy shell that seals and protects the die and wires.">
+<h4>Mold compound</h4>
+<p>The black body you see on a circuit board is not the chip. It is epoxy resin, heavily filled with fine silica particles, moulded around the die and its wires after bonding. It keeps out moisture, light and dust, holds the bond wires in place, and takes the knocks that bare silicon could not.</p>
+<p>The silica filler is there for a reason: it makes the compound stiffer and brings its thermal expansion closer to that of silicon, so the die is stressed less as the part heats and cools. The compound also absorbs a little moisture from the air. If a damp package is soldered, that water turns to steam and can crack the body from inside, which is why parts carry a moisture sensitivity level (JEDEC J-STD-020) and are kept dry or baked before assembly.</p>
+</section>
+
+<section class="cx-part" data-part="d-die" data-short="The silicon itself: all the circuits live in its top few micrometres.">
+<h4>Silicon die</h4>
+<p>The die is the real chip: a rectangle cut from a processed wafer. A small microcontroller die can be a few square millimetres. A large processor die can be several hundred. All of the transistors and wiring sit in the top few micrometres. The rest of the thickness is there only to hold it up and is usually ground down before dicing so the die fits a thin package.</p>
+<p>The die photo on top of the model is the floorplan from the next view. Click <em>Die floorplan</em> to see it in 3D.</p>
+</section>
+
+<section class="cx-part" data-part="d-wires" data-short="Fine gold or copper wires linking each die pad to the package.">
+<h4>Bond wires</h4>
+<p>Each pad on the die is joined to a bond finger on the package by a wire typically 15 to 30 micrometres across, thinner than a human hair. Gold was the classic choice. Copper, often palladium-coated, has largely taken over in high-volume parts because it is cheaper. The bonder forms a ball on the die pad and a flattened stitch on the package, using heat, force and ultrasonic energy together (thermosonic bonding).</p>
+<p>A wire is not a perfect connection. A common rule of thumb is about 1 nH of inductance per millimetre of length, which matters for fast signals and for supply pins that switch large currents. That is why power pins often get several wires in parallel, and why high-speed chips move to flip-chip bumps, which remove the wires altogether.</p>
+</section>
+
+<section class="cx-part" data-part="d-attach" data-short="Glue layer that bonds the die down and carries heat away.">
+<h4>Die-attach layer</h4>
+<p>The die is glued to the substrate with a thin layer of epoxy, often silver-filled, or with solder. Besides holding the die, this layer is the first step in the path that carries heat out of the chip. Voids (air pockets) trapped in it are a known reliability problem: heat cannot cross them, so the silicon above runs hotter.</p>
+</section>
+
+<section class="cx-part" data-part="d-substrate" data-short="A tiny multilayer circuit board that fans the die pads out to the balls.">
+<h4>Package substrate</h4>
+<p>The substrate is a small multilayer printed circuit board, usually BT resin laminate with copper layers. Its job is to fan out connections: the pads on the die are tens of micrometres apart, while the balls underneath are close to a millimetre apart. Traces and vias inside the substrate make that jump. Inner layers usually carry power and ground planes, and some packages place decoupling capacitors on the substrate as well.</p>
+</section>
+
+<section class="cx-part" data-part="d-balls" data-short="Grid of solder balls that connect the package to the PCB.">
+<h4>Solder balls</h4>
+<p>A BGA uses its whole underside for connections, so it fits far more pins than a package with leads only around its edge. Common ball pitches run from 1.27 mm down to 0.4 mm. During assembly the board is heated, the balls melt, and surface tension pulls the package into alignment with its pads.</p>
+<p>The package and the board expand at different rates as they heat and cool. The outermost balls see the largest strain, so corner joints are usually the first to crack in temperature-cycling tests. Some designs add underfill epoxy beneath the package to share that load.</p>
+</section>
+
+<h3 id="digital-floorplan">View 2: the die floorplan</h3>
+
+<section class="cx-part" data-part="d-seal" data-short="Metal wall around the die edge that stops cracks and moisture.">
+<h4>Seal ring</h4>
+<p>Around the very edge of the die runs a continuous wall made of every metal and via layer stacked together. When the wafer is sawn into dies, the saw leaves micro-cracks in the brittle dielectric at the cut edge. The seal ring stops those cracks from spreading inward, and it blocks moisture and mobile ions from creeping in along the layer interfaces. Outside it is the scribe line, where the foundry places its test structures; they are destroyed when the wafer is cut.</p>
+</section>
+
+<section class="cx-part" data-part="d-io" data-short="Pads where wires land, plus I/O drivers and ESD protection.">
+<h4>I/O ring and bond pads</h4>
+<p>The ring around the edge is made of I/O cells, each with a bond pad on top. An I/O cell holds the output driver, the input receiver, level shifters between the core voltage and the higher I/O voltage, and ESD protection. Corner cells keep the supply rails of the ring continuous.</p>
+<p>ESD protection deserves a mention because every pad needs it. A person touching a pin can discharge several kilovolts. The human body model test puts about 1.3 A through a pin at 2 kV, while a core transistor's gate oxide breaks down at a few volts. Each pad therefore has diodes to the supply rails, and a large clamp between the rails, to steer that current away from the core. Supply and ground pads are spread around the ring so that no part of the chip is far from a power connection.</p>
+</section>
+
+<section class="cx-part" data-part="d-core" data-short="Rows of standard cells: the synthesised logic.">
+<h4>Standard-cell core</h4>
+<p>Most of the logic comes from RTL that synthesis has turned into a netlist of standard cells: NAND and NOR gates, multiplexers, flip-flops, buffers and so on. Every cell in a library has the same height, so the cells drop into rows like books on a shelf. VDD and VSS run along the top and bottom of each row, and alternate rows are flipped so that neighbouring rows share a rail.</p>
+<p>Placement tools put the cells in, and routing tools wire them up. The rows are not packed full. Free space is left for routing and for buffers added during optimisation. Whatever space is still empty at the end is filled with filler cells, which keep the rows continuous, and decap cells, which put capacitance between VDD and VSS to steady the supply.</p>
+</section>
+
+<section class="cx-part" data-part="d-sram" data-short="Dense memory blocks built from 6-transistor bitcells.">
+<h4>SRAM macros</h4>
+<p>On-chip memory is not built from standard cells. A memory compiler generates each SRAM as a hard macro: a dense array of bitcells with row decoders, sense amplifiers and write drivers around it. The usual bitcell has six transistors, two cross-coupled inverters that hold the bit and two access transistors that connect it to the bit lines.</p>
+<p>Bitcells are drawn with special rules that pack them tighter than ordinary logic is allowed, which is why memory is so dense. Floorplanners usually push the macros towards the edges and corners, so that the standard-cell area stays in one open block and routing does not have to squeeze around them.</p>
+</section>
+
+<section class="cx-part" data-part="d-pll" data-short="Analog block that makes the fast internal clock.">
+<h4>PLL (phase-locked loop)</h4>
+<p>A crystal on the board provides a slow, stable reference such as 24 MHz. The PLL multiplies it up to the fast core clock. It has a phase-frequency detector, a charge pump, a loop filter, a voltage-controlled oscillator (VCO) and a divider in the feedback path.</p>
+<p>The PLL is an analog circuit living inside a digital chip, and it is very sensitive to noise. Supply noise on the VCO turns directly into clock jitter. It usually gets its own supply pads, guard rings and a keep-out zone around it where noisy logic is not placed.</p>
+</section>
+
+<section class="cx-part" data-part="d-cts" data-short="Buffered network that delivers the clock to every flip-flop.">
+<h4>Clock tree</h4>
+<p>Every flip-flop must see the clock edge at almost the same moment. The difference in arrival time is called skew, and any skew eats into the timing budget. Clock tree synthesis (CTS) builds a balanced network of buffers and wires from the PLL to every flop. The model shows an H-tree, the textbook ideal in which each branch is an exact copy of its neighbour. Real trees are less tidy, but the goal is the same.</p>
+<p>The clock switches every single cycle, so its network is one of the largest consumers of dynamic power on many chips. Clock nets are routed on good metal layers, often with extra spacing or shielding to protect them from crosstalk.</p>
+</section>
+
+<section class="cx-part" data-part="d-pg" data-short="Mesh of wide metal straps that carries VDD and VSS to every cell.">
+<h4>Power grid</h4>
+<p>Current enters at the supply pads and has to reach millions of cells. A mesh of wide straps on the upper metal layers carries it across the die, and stacks of vias bring it down to the rails of each cell row. The model lifts the mesh off the die so you can see it.</p>
+<p>Two problems drive power grid design. IR drop is the voltage lost across the resistance of the grid: a cell that sees a lower VDD switches more slowly and can fail timing. Electromigration is the slow movement of metal atoms under high current density, which can eventually open or short a wire. Sign-off checks both before tape-out.</p>
+</section>
+
+<h3 id="digital-stack">View 3: the metal stack</h3>
+
+<section class="cx-part" data-part="d-sub" data-short="The wafer base, with wells and isolation trenches.">
+<h4>Substrate, wells and STI</h4>
+<p>The base is a lightly doped p-type silicon wafer. NMOS transistors sit in p-type regions and PMOS transistors in n-wells. Shallow trench isolation (STI), trenches etched into the silicon and filled with oxide, separates neighbouring transistors. Well taps tie each well to its supply. Without them the parasitic bipolar structure formed by the wells can latch up and short VDD to ground.</p>
+</section>
+
+<section class="cx-part" data-part="d-fet" data-short="The transistors: front-end-of-line.">
+<h4>Transistors (front end of line)</h4>
+<p>Each transistor has a gate over a channel, with a source and a drain on either side. The model draws them as simple planar devices to keep the picture clear. Advanced nodes use FinFETs, where the gate wraps three sides of a thin silicon fin, or gate-all-around nanosheets, where it wraps the channel completely. The layers above exist only to connect these transistors to each other and to the outside world.</p>
+</section>
+
+<section class="cx-part" data-part="d-contact" data-short="Tiny metal plugs from transistors up to metal 1.">
+<h4>Contacts</h4>
+<p>Contacts are small metal plugs, traditionally tungsten, that connect the source, drain and gate to the first metal layer. This zone is often called the middle of line. As transistors shrink, contacts shrink too, and their resistance becomes a growing share of a transistor's total resistance. That is one reason some advanced processes have changed the contact metal.</p>
+</section>
+
+<section class="cx-part" data-part="d-lowmetal" data-short="Thin, tightly packed wires for local connections.">
+<h4>Lower metals (M1 to M3)</h4>
+<p>The lowest copper layers are the thinnest and most tightly packed. They wire up the inside of each standard cell and connect nearby cells. At the tightest pitches, a copper wire is so narrow that electrons scatter off its surfaces and grain boundaries, so its resistance climbs much faster than its shrinking size alone would suggest. Advanced nodes also need multiple patterning to print lines this close together.</p>
+</section>
+
+<section class="cx-part" data-part="d-vias" data-short="Vertical links between neighbouring metal layers.">
+<h4>Vias</h4>
+<p>Vias join one metal layer to the next. In copper processes each via and the wire above it are formed together in one step, called dual damascene. A single via is a weak point: it can be poorly formed or wear out under current. Routers add redundant double vias wherever there is room, which improves both manufacturing yield and electromigration lifetime.</p>
+</section>
+
+<section class="cx-part" data-part="d-midmetal" data-short="Wider wires for routing across blocks.">
+<h4>Intermediate metals</h4>
+<p>Higher up, the wires get wider and thicker, so they can carry signals further with less delay. These layers handle routing across a block and between blocks. Each layer has a preferred direction, and the directions alternate (horizontal, then vertical, then horizontal), which makes routing regular and limits coupling between layers.</p>
+</section>
+
+<section class="cx-part" data-part="d-topmetal" data-short="Thick top layers for power, clock trunks and inductors.">
+<h4>Top thick metals</h4>
+<p>The top one or two copper layers are much thicker than the rest. Their low resistance makes them the natural home for the power grid and the main clock trunks. In RF chips, on-chip inductors are drawn in these layers for the same reason: a thicker conductor loses less energy.</p>
+</section>
+
+<section class="cx-part" data-part="d-passiv" data-short="Protective top coating, opened only above the pads.">
+<h4>Pad metal and passivation</h4>
+<p>Many processes finish with an aluminium pad layer, because bond wires attach reliably to aluminium. The chip is then sealed under hard passivation, usually silicon nitride over oxide, which keeps out moisture and scratches. Openings are etched in the passivation only above the bond pads.</p>
+</section>
+
+<h2 id="analog">The analog chip</h2>
+<p>Our analog example is a general mixed-signal die, the kind you find inside a sensor interface or a power-management chip. It contains the blocks that most analog chips share: a bandgap voltage reference, op-amps, bias current mirrors, an LDO regulator, an ADC, precision resistors and capacitors, a small digital control block, and trim. The package is a QFN with an exposed pad. The third view zooms into a matched transistor pair, because matching is the skill that separates analog layout from digital layout.</p>
+
+<h3 id="analog-package">View 1: the package</h3>
+
+<section class="cx-part" data-part="a-mold" data-short="Epoxy body of the QFN package.">
+<h4>Mold compound</h4>
+<p>This does the same job as on the digital chip. A QFN body is thin, often under a millimetre, so the mold compound sits close to the die surface. For precision analog parts that matters: as the epoxy cures and later as temperature changes, it presses on the die, and that mechanical stress shifts transistor and resistor values slightly. Precision references are sometimes placed near the centre of the die, where stress is more even, for this reason.</p>
+</section>
+
+<section class="cx-part" data-part="a-die" data-short="The analog die, often in an older, high-voltage-capable process.">
+<h4>Silicon die</h4>
+<p>Analog dies are often built in older process nodes, such as 180 nm or 130 nm, long after digital chips have moved on. Analog circuits gain less from smaller transistors. Older processes handle higher supply voltages, their devices are thoroughly characterised, and they offer extras like high-value resistors, precision capacitors and bipolar transistors. Masks also cost far less.</p>
+</section>
+
+<section class="cx-part" data-part="a-wires" data-short="Bond wires, doubled where large currents flow.">
+<h4>Bond wires</h4>
+<p>Look closely and some pads have two wires. Each wire has resistance and inductance and can only carry so much current, so high-current pins such as the regulator input and output get wires in parallel. Precision designs also use a separate sense wire. The feedback loop measures the output voltage through a wire that carries almost no current, so the voltage drop in the main power wire does not show up as an error.</p>
+</section>
+
+<section class="cx-part" data-part="a-epad" data-short="Metal pad under the die: the main path for heat.">
+<h4>Exposed pad</h4>
+<p>The die sits on a metal paddle that is exposed on the underside of the package and soldered to the PCB. That paddle is the main path for heat to leave the chip. A regulator dropping 5 V to 3.3 V at 500 mA turns (5 &minus; 3.3) &times; 0.5 = 0.85 W into heat, and the copper area and thermal vias under the pad decide how hot the die gets. The pad is usually tied to ground as well.</p>
+</section>
+
+<section class="cx-part" data-part="a-leads" data-short="Flat leads flush with the bottom of the package.">
+<h4>QFN leads</h4>
+<p>A QFN (quad flat no-lead) has flat contacts flush with the bottom and edges of the body instead of legs. Short leads mean low inductance and a small footprint. The trade-off is that the solder joints sit underneath the package, so assembly is checked with X-ray rather than by eye.</p>
+</section>
+
+<h3 id="analog-floorplan">View 2: the die floorplan</h3>
+
+<section class="cx-part" data-part="a-pads" data-short="Bond pads with ESD clamps sized for each pin's voltage.">
+<h4>Pads and ESD clamps</h4>
+<p>Analog pads need ESD protection just like digital ones, but the design is more delicate. A clamp on a pin rated for a higher supply must not turn on during normal operation. A protection diode on a sensitive input adds capacitance and leakage, and both can spoil a precision measurement. ESD design for analog pins is therefore usually done pin by pin rather than copied from a library.</p>
+</section>
+
+<section class="cx-part" data-part="a-bgr" data-short="Temperature-stable voltage reference, about 1.2 V.">
+<h4>Bandgap reference</h4>
+<p>Nearly every analog chip needs a voltage it can trust, and the bandgap reference provides it. It combines two effects that cancel. The base-emitter voltage of a bipolar transistor falls by roughly 2 mV for each degree Celsius. The difference between two base-emitter voltages, taken at different current densities, rises in proportion to absolute temperature (kT/q &middot; ln n). Add the right amount of the second to the first and the sum, close to 1.2 V, barely moves with temperature.</p>
+<p>The layout shows why bandgaps are drawn so carefully. In the model a 3 &times; 3 array of bipolar transistors has one unit in the centre (ratio 1) and eight around it (ratio 8). Because both groups share the same centre point, a temperature or process gradient across the array affects them equally.</p>
+</section>
+
+<section class="cx-part" data-part="a-opamp" data-short="Amplifiers built around a matched differential pair.">
+<h4>Op-amps</h4>
+<p>Op-amps buffer the reference, drive the ADC input and close the feedback loops of the chip. At the heart of each one is a differential input pair. Any mismatch between its two transistors appears as input offset voltage, an error that the rest of the circuit cannot tell apart from a real signal. The <em>Matched pair</em> view zooms into exactly this structure.</p>
+</section>
+
+<section class="cx-part" data-part="a-mirror" data-short="Current mirrors that copy bias currents to every block.">
+<h4>Bias and current mirrors</h4>
+<p>One master bias current is generated, often from the bandgap, and copied to every block through current mirrors. A mirror copies a current only as well as its transistors match, so the mirror devices are drawn with longer channels than minimum, placed side by side, and given the same orientation. A copy error here shifts the speed, gain and power of every block it feeds.</p>
+</section>
+
+<section class="cx-part" data-part="a-ldo" data-short="On-chip regulator: a large pass transistor controlled by an amplifier.">
+<h4>LDO regulator</h4>
+<p>A low-dropout regulator turns a noisy input supply into a clean, steady one. An error amplifier compares a fraction of the output with the bandgap voltage and drives the gate of a pass transistor until the two are equal. The pass device is the largest transistor on the die: a PMOS with a total width of thousands of micrometres, split into many parallel fingers, as the model shows.</p>
+<p>The minimum input-to-output voltage, the dropout, is roughly the load current times the on-resistance of the pass device. That is why the pass device is so big and sits right next to its input and output pads with wide metal and many vias. It is also the hottest spot on the die, so it is kept away from the bandgap and other temperature-sensitive circuits.</p>
+</section>
+
+<section class="cx-part" data-part="a-adc" data-short="Converts analog voltages to digital codes; this one uses a capacitor DAC.">
+<h4>ADC</h4>
+<p>The analog-to-digital converter turns a measured voltage into a number. The model shows a successive-approximation (SAR) ADC, a very common type. Its largest structure is the capacitor DAC, an array of unit capacitors wired in binary-weighted groups. A comparator and a small block of control logic test one bit per step, from the most significant bit down.</p>
+<p>The ADC's accuracy depends on how well those unit capacitors match, so the array is drawn as a regular grid with the groups spread across it in a common-centroid pattern and dummy capacitors around the edge.</p>
+</section>
+
+<section class="cx-part" data-part="a-res" data-short="Precision poly resistors, laid out as matched units.">
+<h4>Precision resistors</h4>
+<p>Feedback dividers and bias resistors are made from polysilicon strips with the silicide blocked off, which raises their resistance. The absolute value of an integrated resistor can be off by 10 to 20 percent, but the ratio between two well-drawn resistors can be far tighter. Good circuits depend on ratios, not absolute values. So resistors are built from identical unit strips, interleaved so both resistors share the same surroundings, with a dummy strip at each end.</p>
+</section>
+
+<section class="cx-part" data-part="a-cap" data-short="MIM capacitors for compensation and filtering.">
+<h4>MIM capacitors</h4>
+<p>A metal-insulator-metal (MIM) capacitor is a thin dielectric sandwiched between two upper metal plates. Its value hardly changes with voltage, which makes it well suited to amplifier compensation, filters and switched-capacitor circuits. MIM capacitors take a lot of area for the capacitance they give, so they are a large part of many analog floorplans.</p>
+</section>
+
+<section class="cx-part" data-part="a-gr" data-short="Rings that shield sensitive blocks from substrate noise.">
+<h4>Guard rings</h4>
+<p>All blocks share one silicon substrate, so noise injected by one block can travel through it to another. A guard ring is a continuous strip of substrate or well contact around a block: a p+ ring tied to ground, or an n-well ring tied to the supply. It collects stray carriers before they reach the sensitive circuit inside. Guard rings also lower the risk of latch-up near large or high-current devices.</p>
+</section>
+
+<section class="cx-part" data-part="a-dig" data-short="Small digital control block on its own supply.">
+<h4>Digital control</h4>
+<p>Almost every analog chip has some digital logic: configuration registers, a serial interface such as I<sup>2</sup>C or SPI, and the SAR logic for the ADC. Logic switches sharply and injects noise into the supply and substrate. It therefore gets its own supply and ground pads, and sits as far from the reference and amplifiers as the floorplan allows.</p>
+</section>
+
+<section class="cx-part" data-part="a-trim" data-short="Fuses that tune the chip after it is tested.">
+<h4>Trim fuses</h4>
+<p>No layout is perfect, so precision chips are corrected after manufacture. At wafer test the reference voltage or the offset is measured, and fuses or one-time-programmable bits are set to select resistor taps or capacitor values that bring it back on target. Trimming is how a part's datasheet can promise an initial accuracy that raw silicon could not meet.</p>
+</section>
+
+<section class="cx-part" data-part="a-seal" data-short="Same protective wall as on the digital chip.">
+<h4>Seal ring</h4>
+<p>This is the same metal wall described for the digital die. It protects the die edge from saw cracks and moisture. Some analog designs also take care over how the seal ring is grounded, because a large conductive loop around the die can carry noise between pads.</p>
+</section>
+
+<h3 id="analog-match">View 3: a matched pair, close up</h3>
+
+<section class="cx-part" data-part="a-cc" data-short="Common-centroid layout: A and B share one centre point.">
+<h4>Common-centroid placement</h4>
+<p>Two transistors that must match, A and B, are each split into four identical units, and the units are arranged A B B A over B A A B. The average position, or centroid, of the A units is exactly the same as that of the B units. If oxide thickness, doping or temperature changes steadily across the array, A and B both see the same average value, so the gradient cancels to first order.</p>
+<p>Layout can cancel gradients, but not random variation. Random mismatch between two identical transistors falls only with their area, a result known as Pelgrom's law: &sigma;(&Delta;V<sub>T</sub>) = A<sub>VT</sub>/&radic;(WL). To halve random mismatch, a designer needs four times the gate area.</p>
+</section>
+
+<section class="cx-part" data-part="a-dummy" data-short="Unused devices at the ends so every real device has the same neighbours.">
+<h4>Dummy devices</h4>
+<p>The units at the end of a row see different surroundings from those in the middle. Etching, lithography and the stress from nearby isolation trenches all depend on what is next door. Dummy units at each end, identical in shape but not used in the circuit, make sure every working unit has the same neighbours. Their gates are tied off so they cannot turn on.</p>
+</section>
+
+<section class="cx-part" data-part="a-route" data-short="Mirror-image wiring so neither device gets extra resistance or coupling.">
+<h4>Symmetric routing</h4>
+<p>Matching does not stop at the transistors. If A's wire is longer than B's, or crosses a noisy line that B's does not, the pair is no longer balanced. The routing is drawn as a mirror image, with the same lengths, the same number of vias and the same neighbours. All units also face the same direction, because some process effects depend on which way current flows across the silicon.</p>
+</section>
+
+<section class="cx-part" data-part="a-gr2" data-short="A local guard ring around the pair.">
+<h4>Local guard ring</h4>
+<p>A continuous ring of substrate contacts around the pair gives it a quiet local ground and collects carriers injected by nearby circuits. Designers also keep the well edge a safe distance from the devices, since transistors near a well edge shift threshold voltage (the well proximity effect).</p>
+</section>

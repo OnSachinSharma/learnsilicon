@@ -1,0 +1,76 @@
+---
+layout: default
+title: "Inside a chip: interactive 3D explainer of digital and analog ICs"
+permalink: /learning/chip-explorer/
+description: Rotate, explode and click through 3D models of a digital chip and an analog chip. Every part, from bond wires and the metal stack to bandgaps and matched pairs, is explained.
+image: /assets/img/chip-explorer/og.png
+---
+<header class="section-head">
+  <p class="eyebrow">Learning · Interactive 3D</p>
+  <h1>Inside a chip, part by part</h1>
+  <p class="lede">Two 3D models, one digital chip and one analog chip. Rotate them, pull them apart, and click any part to see what it does and why it is built that way.</p>
+</header>
+
+<section class="cx" id="chip-explorer" aria-label="Interactive 3D chip explorer">
+  <div class="cx-bar">
+    <div class="cx-seg cx-chips" role="group" aria-label="Chip">
+      <button type="button" data-chip="digital" aria-pressed="true">Digital chip</button>
+      <button type="button" data-chip="analog" aria-pressed="false">Analog chip</button>
+    </div>
+    <div class="cx-seg cx-views" role="group" aria-label="View"></div>
+  </div>
+  <div class="cx-main">
+    <div class="cx-stage">
+      <canvas aria-label="3D model of the selected chip. The same parts are listed beside it and described in the guide below."></canvas>
+      <div class="cx-labels"></div>
+      <div class="cx-tools">
+        <button type="button" class="btn btn-primary" data-act="explode">Explode</button>
+        <label class="cx-slider"><span>Assembled</span><input class="cx-explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Explode amount"><span>Exploded</span></label>
+        <button type="button" class="cx-icon" data-act="rotate" aria-pressed="false" title="Auto-rotate">⟳</button>
+        <button type="button" class="cx-icon" data-act="labels" aria-pressed="true" title="Show labels">#</button>
+        <button type="button" class="cx-icon" data-act="reset" title="Reset view">⌂</button>
+      </div>
+      <p class="cx-nogl-msg">Your browser could not start 3D graphics (WebGL). Everything the model shows is written out in the guide below.</p>
+    </div>
+    <aside class="cx-panel">
+      <ol class="cx-list"></ol>
+      <div class="cx-detail" aria-live="polite"></div>
+    </aside>
+  </div>
+  <p class="cx-note">Models are illustrative and not to scale. They show the arrangement of real chips, not any specific product.</p>
+</section>
+
+<article class="prose cx-guide">
+<p>A chip on a circuit board looks like a plain black rectangle. Inside, there is a package that connects a fingernail-sized piece of silicon to the outside world. On that silicon sit millions or billions of transistors wired together through a dozen or more metal layers. This guide goes through each part in the order you meet it, from the outside in. Every section below matches a numbered part in the 3D viewer above.</p>
+<p class="note">Quick tour: <a href="#digital-package" data-open="digital/package/d-wires">bond wires</a>, <a href="#digital-floorplan" data-open="digital/floorplan/d-cts">clock tree</a>, <a href="#digital-stack" data-open="digital/stack/d-lowmetal">metal stack</a>, <a href="#analog-floorplan" data-open="analog/floorplan/a-bgr">bandgap reference</a>, <a href="#analog-match" data-open="analog/match/a-cc">common-centroid pair</a>.</p>
+
+{% include chip-explorer-guide.html %}
+
+<h2 id="digital-vs-analog">Digital and analog layout, side by side</h2>
+<table>
+<thead><tr><th></th><th>Digital</th><th>Analog</th></tr></thead>
+<tbody>
+<tr><td>Built from</td><td>Standard cells placed and routed by tools</td><td>Transistors, resistors and capacitors drawn largely by hand</td></tr>
+<tr><td>What matters most</td><td>Timing, power and area across millions of cells</td><td>Matching, noise and accuracy in a few critical devices</td></tr>
+<tr><td>Typical process</td><td>Newest node the budget allows</td><td>Mature node with high-voltage and precision devices</td></tr>
+<tr><td>Main layout tools</td><td>Floorplan, CTS, power grid, sign-off checks</td><td>Common centroid, dummies, symmetry, guard rings</td></tr>
+<tr><td>Typical failure</td><td>Setup or hold violation, IR drop</td><td>Offset, drift with temperature, noise coupling</td></tr>
+</tbody>
+</table>
+
+<div class="sources">
+<h2>Sources and further reading</h2>
+<ul>
+<li>N. H. E. Weste and D. M. Harris, <em>CMOS VLSI Design: A Circuits and Systems Perspective</em>, 4th ed., Pearson, 2011. Interconnect, standard cells, clocking, power distribution and I/O.</li>
+<li>B. Razavi, <em>Design of Analog CMOS Integrated Circuits</em>, 2nd ed., McGraw-Hill, 2017. Differential pairs, current mirrors, references and layout.</li>
+<li>A. Hastings, <em>The Art of Analog Layout</em>, 2nd ed., Prentice Hall, 2006. Matching, common-centroid arrays, dummies, guard rings and resistor layout.</li>
+<li>M. J. M. Pelgrom, A. C. J. Duinmaijer and A. P. G. Welbers, "Matching properties of MOS transistors," <em>IEEE J. Solid-State Circuits</em>, vol. 24, no. 5, pp. 1433–1440, Oct. 1989.</li>
+<li>B. Razavi, "The Bandgap Reference [A Circuit for All Seasons]," <em>IEEE Solid-State Circuits Magazine</em>, vol. 8, no. 3, 2016.</li>
+<li>B. Razavi, "<a href="https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2019.pdf" rel="noopener">The Low Dropout Regulator [A Circuit for All Seasons]</a>," <em>IEEE Solid-State Circuits Magazine</em>, vol. 11, no. 2, 2019.</li>
+<li>JEDEC J-STD-020, <em>Moisture/Reflow Sensitivity Classification for Nonhermetic Surface Mount Devices</em>.</li>
+<li>"<a href="https://en.wikipedia.org/wiki/Wire_bonding" rel="noopener">Wire bonding</a>," Wikipedia. A starting point for wire materials, sizes and ball and wedge bonding.</li>
+</ul>
+</div>
+</article>
+
+<script src="{{ '/assets/js/chip-explorer.js' | relative_url }}" defer></script>
