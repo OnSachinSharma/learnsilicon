@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-04
+  region: Global
+  title: "TSMC starts work on a fifth Arizona fab and a new South Campus"
+  summary: "TSMC broke ground on Phase 5 of its Phoenix site and dedicated a South Campus, taking the combined footprint to about 2,000 acres. The company says Arizona will run its N4, N3 and N2 processes, with A14 planned later and advanced packaging on site, and expects more than 18,000 on-site employees. At the event the US President quoted a $365 billion total, but a TSMC spokesperson told local media the published figure remains $265 billion."
+  source: "TSMC"
+  url: "https://pr.tsmc.com/english/news/3358"
+- date: 2026-12-03
+  region: Global
+  title: "SiPearl and Axelera AI pair European chips in an AI inference server"
+  summary: "Two European fabless firms, France's SiPearl and the Netherlands' Axelera AI, have launched a server that combines SiPearl's 80-core Arm-based Rhea1 processor with four of Axelera's Europa accelerator cards. The Register notes each 45 W Europa card is roughly comparable to an older Nvidia A100 in compute but has far less memory bandwidth, so the system suits vision and classic machine-learning work best. First units ship within days, with wider sales from 2027."
+  source: "The Register"
+  url: "https://www.theregister.com/systems/2026/12/03/cpu-collab-releases-sovereign-server-for-european-ai/5314408"
+- date: 2026-12-01
+  region: Global
+  title: "Waymo picks AMD x86 embedded processors for its self-driving computer"
+  summary: "Waymo has signed a multiyear agreement to use AMD's x86 embedded processors in the onboard computer of its driverless cars. The chips will run parts of the perception, planning and real-time vehicle-control software. Waymo did not name the processor models or give a timeline, and says its robotaxi service now operates in 15 US cities."
+  source: "Waymo"
+  url: "https://waymo.com/blog/2026/12/waymoxamd/"
 - date: 2026-12-03
   region: Global
   title: "At Senate hearing, Huang concedes Nvidia-based servers are being smuggled into China"
