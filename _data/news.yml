@@ -1,6 +1,12 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-05
+  region: India
+  title: "Four of Gujarat's approved chip units are now in commercial production"
+  summary: "Gujarat hosts six of the 12 projects approved under the India Semiconductor Mission, with committed investment above ₹1.24 lakh crore, and four of them have now started commercial output: Micron's memory assembly and test plant at Sanand, the Kaynes Semicon and CG Semi OSAT units, and Suchi Semicon's OSAT at Palsana near Surat. Micron is shipping DRAM and NAND products, and Suchi says it has made its first consumer shipment. Tata Electronics' Dholera fab and Crystal Matrix's display project are the two still being built."
+  source: "The Blunt Times"
+  url: "https://theblunttimes.in/gujarat-emerges-as-semiconductor-hub-four-chip-plants-begin-production/78535/"
 - date: 2026-12-04
   region: Global
   title: "TSMC starts work on a fifth Arizona fab and a new South Campus"
@@ -13,12 +19,6 @@
   summary: "Two European fabless firms, France's SiPearl and the Netherlands' Axelera AI, have launched a server that combines SiPearl's 80-core Arm-based Rhea1 processor with four of Axelera's Europa accelerator cards. The Register notes each 45 W Europa card is roughly comparable to an older Nvidia A100 in compute but has far less memory bandwidth, so the system suits vision and classic machine-learning work best. First units ship within days, with wider sales from 2027."
   source: "The Register"
   url: "https://www.theregister.com/systems/2026/12/03/cpu-collab-releases-sovereign-server-for-european-ai/5314408"
-- date: 2026-12-01
-  region: Global
-  title: "Waymo picks AMD x86 embedded processors for its self-driving computer"
-  summary: "Waymo has signed a multiyear agreement to use AMD's x86 embedded processors in the onboard computer of its driverless cars. The chips will run parts of the perception, planning and real-time vehicle-control software. Waymo did not name the processor models or give a timeline, and says its robotaxi service now operates in 15 US cities."
-  source: "Waymo"
-  url: "https://waymo.com/blog/2026/12/waymoxamd/"
 - date: 2026-12-03
   region: Global
   title: "At Senate hearing, Huang concedes Nvidia-based servers are being smuggled into China"
@@ -51,6 +51,12 @@
   url: "https://www.globenewswire.com/news-release/2026/12/03/3414474/0/en/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced.html"
 - date: 2026-12-02
   region: Global
+  title: "Ayar Labs and MediaTek tape out optical engines on TSMC's COUPE process"
+  summary: "The two companies have taped out a family of optical engines built on TSMC's COUPE platform, which hybrid-bonds an electronic die to a photonic die. The set covers both generations of the OCI-MSA optical scale-up specification and a 200 Gb/s-per-wavelength PAM4 variant aimed at IEEE P802.3dj Ethernet. The engines are meant for near-packaged and co-packaged optics, and first silicon will go to customers for evaluation."
+  source: "Ayar Labs"
+  url: "https://ayarlabs.com/news/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform/"
+- date: 2026-12-02
+  region: Global
   title: "High-NA EUV scanner at Albany exposes its first wafers"
   summary: "NY Creates and its partners have run the first wafers through an ASML TWINSCAN EXE:5200B at the Albany NanoTech Complex, the first publicly owned High-NA EUV centre in North America. IBM Research says it is the first time the installed 0.55-NA system has worked as a whole. The tool still has to pass qualification before partners can book research time, and the surrounding NanoFab Reflection building is due to be finished in early 2027."
   source: "IBM Research"
@@ -73,6 +79,24 @@
   summary: "US Commerce Secretary Howard Lutnick has reportedly withdrawn from a 10 December appearance before the Senate Banking Committee, where he was due to answer questions on how advanced Nvidia chips kept reaching Chinese users. Senator John Kennedy said on 1 December that he would vote to subpoena him. Congress is examining whether Commerce delayed closing export-control loopholes."
   source: "ANI via The Tribune"
   url: "https://tribuneindia.com/news/usa-news/us-commerce-secretary-howard-lutnick-faces-senate-subpoena-threat-over-nvidia-china-chip-exports-after-skipping-hearing"
+- date: 2026-12-01
+  region: Global
+  title: "Cerebras and Nvidia agree to build split prefill-and-decode inference systems together"
+  summary: "In a multiyear collaboration, Nvidia GB300 NVL72 racks will process prompts while Cerebras CS-3 wafer-scale systems generate the output tokens, with Nvidia's Dynamo software routing requests and moving the key-value cache between them over RDMA. The companies say the split gives more throughput per megawatt, and plan to extend the design to Vera Rubin NVL72 and Cerebras CS-4 and CS-5 systems in 2027. Service through Cerebras Cloud is expected in 2026, and some on-premises installations have begun."
+  source: "Nvidia"
+  url: "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference"
+- date: 2026-12-01
+  region: Global
+  title: "Entegris to more than double its CMP pad output in Oregon and Taiwan"
+  summary: "Entegris is enlarging its polishing-pad plant in Hillsboro, Oregon and adding a new line at its Kaohsiung campus, which together will more than double its worldwide capacity for chemical mechanical planarization pads. Both sites will make the same NexPlanar pads for leading-edge logic, HBM4 and later memory, and advanced packaging steps such as through-silicon vias. First output is planned for the second half of 2027, with full ramp in the first half of 2028."
+  source: "Entegris"
+  url: "https://investor.entegris.com/news/news-details/2026/Entegris-Announces-Major-Expansion-of-CMP-Pad-Manufacturing-Capacity-in-the-U-S--and-Taiwan/default.aspx"
+- date: 2026-12-01
+  region: Global
+  title: "Waymo picks AMD x86 embedded processors for its self-driving computer"
+  summary: "Waymo has signed a multiyear agreement to use AMD's x86 embedded processors in the onboard computer of its driverless cars. The chips will run parts of the perception, planning and real-time vehicle-control software. Waymo did not name the processor models or give a timeline, and says its robotaxi service now operates in 15 US cities."
+  source: "Waymo"
+  url: "https://waymo.com/blog/2026/12/waymoxamd/"
 - date: 2026-12-01
   region: Global
   title: "AWS splits AI inference across two chips with new SRAM-based Trainium3SR"
