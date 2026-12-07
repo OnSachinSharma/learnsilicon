@@ -9,6 +9,18 @@
   url: "https://theblunttimes.in/gujarat-emerges-as-semiconductor-hub-four-chip-plants-begin-production/78535/"
 - date: 2026-12-04
   region: Global
+  title: "Solidigm walks away from its planned NAND fabs in upstate New York"
+  summary: "SK hynix's US flash-memory arm Solidigm has dropped a plan for two NAND plants at Marcy, New York, worth about $45 billion at first, Reuters reported, and a spokesperson for Governor Kathy Hochul confirmed the decision. The project had been tied to US approval for shipping American tools to SK hynix's Dalian plant in China, and those licences had not been granted; a softer NAND market was also cited. Solidigm says it is still looking at possible fab sites worldwide."
+  source: "Reuters via The Korea Times"
+  url: "https://www.koreatimes.co.kr/business/20261204/sk-hynix-drops-45-billion-plus-new-york-chip-factory-sources-say"
+- date: 2026-12-04
+  region: Global
+  title: "Intel Foundry says HBM from all three memory makers is qualified for its largest packages"
+  summary: "At an advanced-packaging briefing for Asia-Pacific media, Intel Foundry senior vice president Lee Seok-hee said HBM stacks from all three major suppliers have been validated for packages about nine times the lithography reticle size, and that first customer volumes at that scale are in production. He said Intel is also developing packages around 40 times the reticle, with the number of EMIB bridges rising from about 12 to more than 200."
+  source: "Seoul Economic Daily"
+  url: "https://en.sedaily.com/business/2026/12/04/intel-foundrys-lee-all-three-hbm-makers-chips-validated-for"
+- date: 2026-12-04
+  region: Global
   title: "TSMC starts work on a fifth Arizona fab and a new South Campus"
   summary: "TSMC broke ground on Phase 5 of its Phoenix site and dedicated a South Campus, taking the combined footprint to about 2,000 acres. The company says Arizona will run its N4, N3 and N2 processes, with A14 planned later and advanced packaging on site, and expects more than 18,000 on-site employees. At the event the US President quoted a $365 billion total, but a TSMC spokesperson told local media the published figure remains $265 billion."
   source: "TSMC"
@@ -79,6 +91,12 @@
   summary: "US Commerce Secretary Howard Lutnick has reportedly withdrawn from a 10 December appearance before the Senate Banking Committee, where he was due to answer questions on how advanced Nvidia chips kept reaching Chinese users. Senator John Kennedy said on 1 December that he would vote to subpoena him. Congress is examining whether Commerce delayed closing export-control loopholes."
   source: "ANI via The Tribune"
   url: "https://tribuneindia.com/news/usa-news/us-commerce-secretary-howard-lutnick-faces-senate-subpoena-threat-over-nvidia-china-chip-exports-after-skipping-hearing"
+- date: 2026-12-02
+  region: Global
+  title: "EU leaders and eight large firms launch joint chip and industrial-AI projects"
+  summary: "At a tech summit in Paris, European Commission President Ursula von der Leyen backed eight projects led by the heads of ASML, Airbus, BMW, Ericsson, Mistral, Nokia, SAP and Siemens. One is an industry-funded chip design company that aims to have its first designs by 2028 for carmakers, aerospace, defence and robotics. Funding has not been disclosed, and the Commission plans to consider next steps in March 2027."
+  source: "The Decoder"
+  url: "https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china"
 - date: 2026-12-01
   region: Global
   title: "Cerebras and Nvidia agree to build split prefill-and-decode inference systems together"
