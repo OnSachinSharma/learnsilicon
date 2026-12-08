@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-08
+  region: Global
+  title: "Taiwan's chip design service firms feel the new US foundry rule as TSMC holds some China orders"
+  summary: "TSMC has stopped shipping to some Chinese customers until US export licences come through, and could freeze wafer starts for affected orders as early as the first quarter of 2027, Taiwan's Commercial Times reports via TrendForce. The November rule brings logic chips at 16/14nm or below, or with non-planar transistors, under review unless the designer is on an approved or authorised list. Design-service house Progate said its November revenue fell 48.6 percent from a year earlier; TSMC has made no public comment."
+  source: "TrendForce"
+  url: "https://www.trendforce.com/news/2026/12/08/news-new-u-s-curbs-hit-taiwans-asic-design-houses-as-tsmc-reportedly-pauses-chinese-shipments-wafer-starts-at-risk-in-1q27"
+- date: 2026-12-07
+  region: India
+  title: "Surat firm signs Gujarat MoU to make copper-alloy leadframes for chip packaging"
+  summary: "Suvarna Innovations has signed a memorandum of understanding worth about ₹300 crore with the Gujarat government for a plant making copper-alloy leadframes, the metal frames that carry a die and link it to the board in many packages. The company expects around 450 jobs, and the state has promised help with land and single-window approvals. No construction or production dates have been given."
+  source: "Convergence Now"
+  url: "https://www.convergence-now.com/embedded-tech/suvarna-innovations-signs-rs-300-crore-mou-with-gujarat-for-semiconductor-manufacturing-facility/"
+- date: 2026-12-07
+  region: Global
+  title: "MediaTek patent filing mixes TSMC's CoWoS-L with Intel-style EMIB bridges"
+  summary: "A MediaTek US patent application published in October describes a package in which EMIB silicon bridges sit inside the organic substrate under a CoWoS-L interposer, so some HBM stacks can move off the interposer and leave room for more compute dies, Commercial Times reports via TrendForce. Separate reports say Google is looking for a similar bridge-based option from TSMC for 2028-29, mainly to cut packaging cost. A patent filing is not a product commitment."
+  source: "TrendForce"
+  url: "https://www.trendforce.com/news/2026/12/07/news-mediatek-patent-combines-tsmc-cowos-l-intel-emib-google-reportedly-eyes-emib-like-tech-for-2028-29/"
 - date: 2026-12-05
   region: India
   title: "Four of Gujarat's approved chip units are now in commercial production"
@@ -25,6 +43,12 @@
   summary: "TSMC broke ground on Phase 5 of its Phoenix site and dedicated a South Campus, taking the combined footprint to about 2,000 acres. The company says Arizona will run its N4, N3 and N2 processes, with A14 planned later and advanced packaging on site, and expects more than 18,000 on-site employees. At the event the US President quoted a $365 billion total, but a TSMC spokesperson told local media the published figure remains $265 billion."
   source: "TSMC"
   url: "https://pr.tsmc.com/english/news/3358"
+- date: 2026-12-03
+  region: India
+  title: "MeitY secretary says government will help Indian chip startups find buyers"
+  summary: "Speaking at TiEcon Delhi-NCR, MeitY Secretary S Krishnan said the government will help startups win market access for chips designed in India, alongside the support already available under ISM 2.0. He noted that more than a fifth of the world's chip design workforce is in India and said the priority now is real products and home-grown IP. He also offered to take startups' tax concerns to the Finance Ministry."
+  source: "NewsBytes"
+  url: "https://www.newsbytesapp.com/news/business/s-krishnan-says-meity-will-help-startups-market-semiconductors/tldr"
 - date: 2026-12-03
   region: Global
   title: "SiPearl and Axelera AI pair European chips in an AI inference server"
