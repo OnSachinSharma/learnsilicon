@@ -1,12 +1,30 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-09
+  region: India
+  title: "Vaishnaw says Japanese tool makers will back India's first fab"
+  summary: "Writing on X from Tokyo, Electronics and IT Minister Ashwini Vaishnaw said Screen Holdings will support India's first chip fab and has offered to train Indian students on its machines, and that Tokyo Electron is already supporting the project. Japan's HTL plans a facility to serve Tata Electronics' Dholera fab in Gujarat. He asked the companies to consider building equipment in India; no investment figures or timelines were given."
+  source: "IANS via Social News XYZ"
+  url: "https://www.socialnews.xyz/2026/12/08/indias-1st-semiconductor-fab-gets-backing-from-global-equipment-makers-ashwini-vaishnaw/"
+- date: 2026-12-08
+  region: Global
+  title: "Nikon and Deca agree to explore licensing die-shift-correcting patterning for chiplet packages"
+  summary: "Nikon has signed a memorandum of understanding with US packaging firm Deca Technologies to discuss licensing Deca's Adaptive Patterning, which measures where each die actually landed and redraws its redistribution-layer wiring to match. The patterns would be written by Nikon's maskless digital lithography tools, which reach 1.0 µm line and space. No licence has been signed yet."
+  source: "Nikon"
+  url: "https://www.nikon.com/company/news/2026/1207_01/"
 - date: 2026-12-08
   region: Global
   title: "Taiwan's chip design service firms feel the new US foundry rule as TSMC holds some China orders"
   summary: "TSMC has stopped shipping to some Chinese customers until US export licences come through, and could freeze wafer starts for affected orders as early as the first quarter of 2027, Taiwan's Commercial Times reports via TrendForce. The November rule brings logic chips at 16/14nm or below, or with non-planar transistors, under review unless the designer is on an approved or authorised list. Design-service house Progate said its November revenue fell 48.6 percent from a year earlier; TSMC has made no public comment."
   source: "TrendForce"
   url: "https://www.trendforce.com/news/2026/12/08/news-new-u-s-curbs-hit-taiwans-asic-design-houses-as-tsmc-reportedly-pauses-chinese-shipments-wafer-starts-at-risk-in-1q27"
+- date: 2026-12-07
+  region: Global
+  title: "China's draft export list could cover the wafer bonding used in new 3D NAND"
+  summary: "A draft revision of China's list of restricted export technologies, released in October, would cover 3D NAND design know-how with density of 8 Gb/mm² or more, I/O above 1.5 Gbps, or any wafer bonding, Korea's Economy Tribune reports via TrendForce. Samsung and SK hynix are said to hold cross-licences to YMTC's Xtacking bonding patents, and Chinese rules treat patent licensing as a technology export. The catalogue is not final, and it is unclear whether existing deals would be affected."
+  source: "TrendForce"
+  url: "https://www.trendforce.com/news/2026/12/07/news-china-weighs-3d-nand-bonding-tech-export-curbs-potentially-affecting-samsung-sk-hynixs-ymtc-patent-deals/"
 - date: 2026-12-07
   region: India
   title: "Surat firm signs Gujarat MoU to make copper-alloy leadframes for chip packaging"
