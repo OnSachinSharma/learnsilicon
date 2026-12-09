@@ -186,6 +186,18 @@ Only when `sel` is 1 bit. For a 4-bit `sel = 4'b0100`, `!sel` is `1'b0` and `~se
 
 For more practice, try the Verilog and datapath sections of the [RTL Design question bank](/learning/questions/rtl-design/).
 
+## Using AI for this work
+
+**Let AI draft the tests and explain the warnings; let the simulator decide who is right.**
+
+AI assistants such as ChatGPT, Claude and GitHub Copilot write plausible Verilog quickly, but they get width and sign rules wrong often enough that you must check. In a 2024 NVIDIA and Cornell study, the best model tested passed about 63% of specification-to-RTL problems, and common failures included mixing up combinational and sequential logic and declaring a `reg` as a `wire` ([Pinckney et al.](https://arxiv.org/html/2408.11053v2)). Use AI where it saves time and a tool can confirm the answer:
+
+1. **Generate edge cases.** Ask: *"List input pairs that would expose a width or overflow bug in `assign avg = (a + b) >> 1;` with 8-bit a and b."* Paste the pairs into your testbench and run it.
+2. **Explain a lint warning.** Run `verilator --lint-only -Wall` on your module, paste one warning into the assistant, and ask what it means and which line causes it. Then fix the line yourself.
+3. **Predict, then verify.** Ask the assistant for the width and signedness of an expression. Write down its answer, simulate, and compare. When they differ, the simulator is right; ask the assistant to explain its mistake against IEEE 1800 clause 11.6.
+
+Do not paste company code or unreleased designs into public AI tools. Most employers forbid it.
+
 ## Key takeaways
 
 - `assign` describes combinational logic that updates whenever an input changes. Order does not matter.
@@ -199,4 +211,5 @@ For more practice, try the Verilog and datapath sections of the [RTL Design ques
 
 - IEEE Std 1800-2017, *IEEE Standard for SystemVerilog*, clause 11.3 (operators), 11.6 (expression bit lengths) and 11.8.1 (rules for expression types). The same rules appear in IEEE Std 1364-2005 for Verilog.
 - S. Sutherland and D. Mills, *Verilog and SystemVerilog Gotchas*, Springer, 2007: chapter on expression sizing and signed arithmetic.
+- N. Pinckney, C. Batten, M. Liu, H. Ren and B. Khailany, [Revisiting VerilogEval: A Year of Improvements in Large-Language Models for Hardware Code Generation](https://arxiv.org/html/2408.11053v2), arXiv:2408.11053, 2024.
 - [Icarus Verilog](https://steveicarus.github.io/iverilog/) 12.0, used to check every number in this lesson.
