@@ -1,0 +1,213 @@
+---
+layout: default
+title: "Power grid planner: size power stripes, rails and the core ring"
+permalink: /learning/power-grid-planner/
+description: An interactive tutorial on power planning in physical design. Estimate power and current, set an IR-drop budget, then choose stripe count, width, pitch, layers and core ring width, and see the IR-drop map and electromigration check update as you go.
+math: true
+---
+<header class="section-head">
+  <p class="eyebrow">Learning · Interactive tool · Physical design</p>
+  <h1>Power grid planner</h1>
+  <p class="lede">How many power stripes does a block need, how wide should they be, and how big should the core ring be? Work it out by hand below, then change the inputs and watch the IR-drop map and the electromigration check respond.</p>
+</header>
+
+<section class="pg" id="pg-planner" aria-label="Interactive power grid planner">
+  <noscript><p class="pg-err">The planner needs JavaScript. The method and every formula are written out in the tutorial below.</p></noscript>
+  <div class="pg-bar">
+    <div class="cx-seg" role="group" aria-label="Example designs">
+      <button type="button" data-scenario="base" data-note="A 2 mm × 2 mm SKY130 block drawing about 200 mA, with thin stripes and a narrow ring. It misses the budget: try the ring width and pad count first.">2 mm block</button>
+      <button type="button" data-scenario="hotspot" data-note="Same block, but one region draws three times the average current density. The average is unchanged; the worst point moves and gets deeper.">Add a hotspot</button>
+      <button type="button" data-scenario="pads" data-note="Only one VDD pad per side. Every milliamp now crowds through four entry points: look at the ring drop and the EM table.">One pad per side</button>
+      <button type="button" data-scenario="sensor" data-note="A small, slow sensor chip using a few milliwatts. Almost any grid passes IR drop here, so the minimum widths and routing cost decide the design.">Low-power chip</button>
+    </div>
+    <div class="pg-actions">
+      <button type="button" class="btn btn-primary" data-act="suggest">Size it for me</button>
+      <button type="button" class="btn btn-ghost" data-act="reset">Reset</button>
+    </div>
+  </div>
+  <p class="pg-note" aria-live="polite"></p>
+
+  <div class="pg-main">
+    <form class="pg-form" autocomplete="off">
+      <fieldset>
+        <legend>1 · Power</legend>
+        <div class="pg-radio">
+          <label><input type="radio" name="pg-mode" value="estimate" checked> Estimate from the design</label>
+          <label><input type="radio" name="pg-mode" value="direct"> I know the total power</label>
+        </div>
+        <div class="pg-est">
+          <label>Standard cells<input id="pg-cells" type="number" min="1" step="1000"></label>
+          <label>Switched cap per cell <span>fF, gate + wire</span><input id="pg-capFF" type="number" min="0.1" step="0.5"></label>
+          <label>Activity factor α <span>0 to 1</span><input id="pg-alpha" type="number" min="0.001" max="1" step="0.01"></label>
+          <label>Clock frequency <span>MHz</span><input id="pg-fMHz" type="number" min="1" step="10"></label>
+          <label>Leakage per cell <span>nA</span><input id="pg-leakNA" type="number" min="0" step="0.5"></label>
+        </div>
+        <div class="pg-direct" hidden>
+          <label>Total power <span>mW</span><input id="pg-pmW" type="number" min="0.01" step="1"></label>
+        </div>
+        <label>Supply VDD <span>V</span><input id="pg-vdd" type="number" min="0.3" step="0.05"></label>
+        <label>Peak / average current <span>for the dynamic bound</span><input id="pg-peakRatio" type="number" min="1" step="0.5"></label>
+      </fieldset>
+      <fieldset>
+        <legend>2 · Core and budget</legend>
+        <label>Core width <span>µm</span><input id="pg-W" type="number" min="10" step="50"></label>
+        <label>Core height <span>µm</span><input id="pg-H" type="number" min="10" step="50"></label>
+        <label>Cell row height <span>µm</span><input id="pg-rowH" type="number" min="0.5" step="0.01"></label>
+        <label>Current hotspot <select id="pg-hotspot"><option value="1">None: uniform</option><option value="2">One block at 2×</option><option value="3">One block at 3×</option><option value="5">One block at 5×</option></select></label>
+        <label>Static IR budget <span>% of VDD, VDD drop + VSS bounce</span><input id="pg-irPct" type="number" min="0.5" max="20" step="0.5"></label>
+      </fieldset>
+      <fieldset>
+        <legend>3 · Follow-pin rails</legend>
+        <label>Layer <select id="pg-railLayer"><option>met1</option><option>met2</option><option value="custom">custom</option></select></label>
+        <label>Rail width <span>µm</span><input id="pg-railW" type="number" min="0.05" step="0.01"></label>
+        <label>Sheet resistance <span>Ω/□</span><input id="pg-railRs" type="number" min="0.001" step="0.005"></label>
+        <label>EM limit <span>mA/µm</span><input id="pg-railEm" type="number" min="0.01" step="0.1"></label>
+      </fieldset>
+      <fieldset>
+        <legend>4 · Vertical stripes</legend>
+        <label>Layer <select id="pg-vLayer"><option>met2</option><option>met3</option><option>met4</option><option>met5</option><option value="custom">custom</option></select></label>
+        <label>Width <span>µm</span><input id="pg-vW" type="number" min="0.05" step="0.1"></label>
+        <label>Pitch <span>µm, VDD to next VDD</span><input id="pg-vPitch" type="number" min="1" step="5"></label>
+        <label>Sheet resistance <span>Ω/□</span><input id="pg-vRs" type="number" min="0.001" step="0.005"></label>
+        <label>EM limit <span>mA/µm</span><input id="pg-vEm" type="number" min="0.01" step="0.1"></label>
+      </fieldset>
+      <fieldset>
+        <legend>5 · Horizontal stripes</legend>
+        <label>Layer <select id="pg-hLayer"><option>met2</option><option>met3</option><option>met4</option><option>met5</option><option value="custom">custom</option></select></label>
+        <label>Width <span>µm</span><input id="pg-hW" type="number" min="0.05" step="0.1"></label>
+        <label>Pitch <span>µm, VDD to next VDD</span><input id="pg-hPitch" type="number" min="1" step="5"></label>
+        <label>Sheet resistance <span>Ω/□</span><input id="pg-hRs" type="number" min="0.001" step="0.005"></label>
+        <label>EM limit <span>mA/µm</span><input id="pg-hEm" type="number" min="0.01" step="0.1"></label>
+      </fieldset>
+      <fieldset>
+        <legend>6 · Core ring and pads</legend>
+        <label>Ring width <span>µm, each of VDD and VSS</span><input id="pg-ringW" type="number" min="0.1" step="1"></label>
+        <label>VDD pads per side<input id="pg-pads" type="number" min="1" max="200" step="1"></label>
+        <p class="pg-hint">The ring's top and bottom sides use the horizontal-stripe layer, its left and right sides the vertical one.</p>
+      </fieldset>
+    </form>
+
+    <div class="pg-out">
+      <div class="pg-map">
+        <div class="pg-maptools" role="group" aria-label="Map layers">
+          <button type="button" class="cx-icon pg-tog" data-layer="heat" aria-pressed="true">IR map</button>
+          <button type="button" class="cx-icon pg-tog" data-layer="grid" aria-pressed="true">Grid</button>
+        </div>
+        <canvas role="img" aria-label="Map of the core showing the VDD stripes, the ring, the supply pads and the IR drop at every point. The same numbers are in the tables beside it."></canvas>
+        <div class="pg-tip" hidden></div>
+        <div class="pg-legend"></div>
+        <p class="pg-cap">VDD net only. The VSS grid is its mirror image, interleaved with it, and is hidden for clarity. Hover for the drop at any point.</p>
+      </div>
+      <div class="pg-results" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="cx-note">Layer values are from the open SKY130 PDK's standard-cell technology LEF (nominal corner). A teaching model, not a sign-off tool: it ignores vias, the package and decoupling capacitance; the section on limits below explains what that means.</p>
+</section>
+
+<article class="prose pg-guide">
+<p>Every standard cell on a chip takes its current from a pair of metal-1 rails that run along its row. Those rails are fed from a mesh of wider stripes on the upper metal layers, the mesh is fed from a ring around the core, and the ring is fed from supply pads or bumps. Each piece is a resistor. The current that flows through them lowers the voltage the cells actually see, and if any wire carries too much current for its width it slowly fails from electromigration.</p>
+<p>Power planning is choosing that structure early, at floorplan time, before you have a routed design to analyse. You need a defensible number of stripes, a width and pitch for each layer, a ring size and a pad count. This page walks through the hand calculation in the order a designer would do it, using the default 2&nbsp;mm block in the planner above as the running example. Every number in the text can be reproduced there.</p>
+
+<h2 id="power">1. Start from power and current</h2>
+<p>The grid's job is to deliver current, so first find the current. For CMOS logic the switching (dynamic) power and the leakage power are</p>
+\[ P_{\text{dyn}} = \alpha\, C\, V_{DD}^{2}\, f, \qquad P_{\text{leak}} = I_{\text{leak}}\, V_{DD}, \qquad I_{\text{avg}} = \frac{P_{\text{dyn}} + P_{\text{leak}}}{V_{DD}} \]
+<p>Here \(C\) is the total capacitance that can switch (gate inputs plus wire), \(f\) the clock frequency and \(\alpha\) the activity factor. Be careful with \(\alpha\): Weste and Harris define it as the probability that a node goes from 0 to 1 in a cycle, so a clock net, which rises once every cycle, has \(\alpha = 1\), and typical logic sits around 0.1. A third term, short-circuit power while both transistors conduct during an edge, is usually small and is folded into the dynamic number in a first estimate.</p>
+<p>For the example block, 500,000 cells with 10&nbsp;fF each, \(\alpha = 0.15\) at 150&nbsp;MHz and 1.8&nbsp;V:</p>
+\[ P_{\text{dyn}} = 0.15 \times (5\times10^{5} \times 10\,\text{fF}) \times 1.8^{2} \times 150\,\text{MHz} = 364.5\ \text{mW} \]
+<p>Leakage at 2&nbsp;nA per cell adds 1.8&nbsp;mW, so the total is 366.3&nbsp;mW and the average current is \(366.3 / 1.8 = 203.5\) mA. In a real flow this number comes from a power tool reading the netlist, the parasitics and switching activity from simulation (a VCD or SAIF file) or from assumed toggle rates. Early in a project you rarely have that, which is why a hand estimate with a margin is the normal starting point.</p>
+<p>The planner sizes the grid for the <em>average</em> current. That is the static, or DC, IR-drop problem. Current is not smooth in time: it spikes at every clock edge. The "drop at peak current" line multiplies the static result by your peak-to-average ratio, which is the drop you would see if the spike lasted long enough to fully reach the grid. On-chip decoupling capacitance supplies most of a short spike locally, so the real dynamic drop is usually lower, but it also depends on package inductance and on which cells switch together. That needs a time-domain tool, not a hand formula.</p>
+
+<h2 id="budget">2. Set the IR-drop budget</h2>
+<p>A cell sitting at \(V_{DD} - \Delta V\) is slower than the library says, so the budget comes from timing: the library or the sign-off flow is characterised, or derated, for a minimum supply, and the grid must keep every cell above it. Note that the cell sees the drop on VDD <em>and</em> the rise (ground bounce) on VSS, so the two add:</p>
+\[ \Delta V_{VDD} + \Delta V_{VSS} \le \beta\, V_{DD} \]
+<p>The planner splits \(\beta V_{DD}\) equally, assuming the VSS grid mirrors the VDD grid. With the default 5% at 1.8&nbsp;V the total allowance is 90&nbsp;mV, so each net gets 45&nbsp;mV. Budgets differ between companies, nodes and block types; treat the default as an example, not a rule.</p>
+<div class="pg-voice" id="practitioner-note">
+  <p class="pg-voice-h">From practice</p>
+  <p><em>[Placeholder for Sachin's own notes: how budgets are set in the teams he has worked with, which layers carry the stripes and ring, and a PDN mistake worth learning from. This box is not published until it is filled in.]</em></p>
+</div>
+
+<h2 id="wire">3. The resistance of one stripe</h2>
+<p>A metal layer of uniform thickness is described by its sheet resistance \(R_s\) in ohms per square. A wire of length \(L\) and width \(w\) is \(L/w\) squares long:</p>
+\[ R = R_s \frac{L}{w} \]
+<p>The SKY130 values the planner uses come straight from the PDK's standard-cell technology LEF:</p>
+<table>
+<thead><tr><th>Layer</th><th>Thickness</th><th>\(R_s\) (Ω/□)</th><th>Min. width</th><th>DC EM limit, \(T_j\) = 90&nbsp;°C</th><th>Typical power use</th></tr></thead>
+<tbody>
+<tr><td>met1</td><td>0.35&nbsp;µm</td><td>0.125</td><td>0.14&nbsp;µm</td><td>2.8&nbsp;mA/µm</td><td>Follow-pin rails</td></tr>
+<tr><td>met2, met3</td><td>0.35, 0.8&nbsp;µm</td><td>0.125, 0.047</td><td>0.14, 0.30&nbsp;µm</td><td>2.8, 6.8&nbsp;mA/µm</td><td>Local straps, mostly signals</td></tr>
+<tr><td>met4</td><td>0.8&nbsp;µm</td><td>0.047</td><td>0.30&nbsp;µm</td><td>6.8&nbsp;mA/µm</td><td>Vertical stripes</td></tr>
+<tr><td>met5</td><td>1.2&nbsp;µm</td><td>0.0285</td><td>1.60&nbsp;µm</td><td>10.17&nbsp;mA/µm</td><td>Horizontal stripes</td></tr>
+</tbody>
+</table>
+<p>Upper metals are thicker, so their sheet resistance is lower and their EM limit higher. That is the whole reason global power goes on the top layers. One 1.6&nbsp;µm met4 stripe running the full 2,000&nbsp;µm of the example core is \(0.047 \times 2000/1.6 = 58.8\ \Omega\). If it alone carried the block's 203.5&nbsp;mA the drop would be about 12&nbsp;V, which is why power is spread over a mesh of many stripes rather than a few large wires.</p>
+<p>For sign-off, use the worst-case (maximum resistance, highest temperature) corner of your PDK, not the nominal values used here.</p>
+
+<h2 id="rails">4. The rails set the stripe pitch</h2>
+<p>Start at the bottom. A rail between two vertical stripes is a wire fed from both ends with current drawn evenly along its length. If it carries current \(\lambda\) per unit length over a length \(s\) with resistance \(r\) per unit length, the voltage along it is \(\lambda r\, x(s - x)/2\), largest at the middle:</p>
+\[ \Delta V_{\max} = \frac{\lambda r s^{2}}{8} = \frac{I R}{8} \]
+<p>where \(I = \lambda s\) is the total current the segment delivers and \(R = r s\) its end-to-end resistance. The same result would be \(IR/2\) if the wire were fed from one end only, four times worse, which is why stripes are always tied to the ring at both ends.</p>
+<p>Rows are flipped so neighbours share rails. Each VDD rail therefore feeds half of the row above it and half of the row below, one full row height \(h\) of cells on each side, so \(\lambda = 2Jh\) for a current density \(J\). With a rail of width \(w_1\) on a layer with sheet resistance \(R_{s1}\):</p>
+\[ \Delta V_{\text{rail}} = \frac{2 J h\, s^{2} R_{s1}}{8\, w_1} \qquad\Rightarrow\qquad s_{\max} = \sqrt{\frac{8\, w_1\, \Delta V_{\text{rail}}}{2 J h\, R_{s1}}} \]
+<p>In the example \(J = 203.5\ \text{mA} / 4\ \text{mm}^2 = 5.1\times10^{-8}\) A/µm², \(h = 2.72\) µm and the met1 rail is 0.48&nbsp;µm wide. At a stripe spacing of 154&nbsp;µm the rail drop is only 0.21&nbsp;mV. Spread the stripes to 1,000&nbsp;µm and it becomes 9.0&nbsp;mV, because it grows with the square of the spacing. The rail drop is what limits the stripe <em>pitch</em>; the mesh drop, next, is what limits stripe <em>width</em>.</p>
+
+<h2 id="mesh">5. The mesh and the 0.0737 rule</h2>
+<p>From a distance, a grid of stripes of width \(w\) at pitch \(p\) behaves like a continuous sheet with an effective sheet resistance</p>
+\[ R_{s,\text{eff}} = R_s\, \frac{p}{w} \]
+<p>because each square of the "sheet", \(p\) wide, contains one stripe \(w\) wide. With current drawn uniformly over the core and the ring held at full VDD, the drop \(V\) obeys Poisson's equation, \(\nabla^2 V = R_{s,\text{eff}}\, J\). Shakeri and Meindl solved it for a square core fed from all four edges. The worst point is the centre, with</p>
+\[ \Delta V_{\text{mesh}} \approx 0.0737\, R_{s,\text{eff}}\, J\, a^{2} = 0.0737\, R_{s,\text{eff}}\, I_{\text{total}} \]
+<p>The second form is the useful one. For a square, ring-fed core, the drop depends on the total current and on how strong the mesh is, <em>not</em> on how big the core is. A larger core at the same power spreads the current over a longer path, but at a lower density, and the two effects cancel. (For comparison, a single wire fed from both ends gives the factor 1/8 = 0.125. A square fed from four sides does better because current arrives from two directions.)</p>
+<p>When the two layers differ, horizontal stripes give \(R_{s,x}\) and vertical stripes \(R_{s,y}\). Stretching the coordinates by \(\sqrt{R_{s,x}}\) and \(\sqrt{R_{s,y}}\) turns this back into the uniform problem on a rectangle, which the planner solves as a Fourier series. In the example, met5 at 1.6&nbsp;µm every 154&nbsp;µm gives \(R_{s,x} = 2.74\) Ω/□ and met4 gives \(R_{s,y} = 4.52\) Ω/□, and the hand estimate is 50.9&nbsp;mV. The planner's full mesh solver, given an ideal ring, gets 51.4&nbsp;mV; the 1% difference is the discrete mesh compared with a smooth sheet.</p>
+<p>Turned around, the rule sizes the stripes. If the mesh may use \(\Delta V_{\text{mesh}}\) of the budget,</p>
+\[ R_{s,\text{eff}} \le \frac{\Delta V_{\text{mesh}}}{0.0737\, I_{\text{total}}} \qquad\Rightarrow\qquad w \ge \frac{R_s\, p}{R_{s,\text{eff}}} \]
+<p>Give the example mesh 30&nbsp;mV and you need \(R_{s,\text{eff}} \le 2.0\) Ω/□: met5 stripes 2.2&nbsp;µm wide and met4 stripes 3.6&nbsp;µm wide at the 154&nbsp;µm pitch. The number of stripes is then just the core size over the pitch: 13 in each direction here, each paired with a VSS stripe.</p>
+
+<h2 id="ring">6. The ring and the pads</h2>
+<p>Step 5 assumed a perfect ring. A real one is a wire too, and all the core current flows along it from the pads to the stripe ends. With the default 5&nbsp;µm met5/met4 ring and two VDD pads per side, the planner shows 32&nbsp;mV of drop on the ring alone, almost half of the 68.6&nbsp;mV worst case. Doubling the stripe widths only brings the total to 40&nbsp;mV, because the ring is untouched. Widening the ring to 20&nbsp;µm and using four pads per side brings the ring drop down to about 3&nbsp;mV.</p>
+<p>So size the ring for two things. For EM, its worst segment must carry the current between a pad and the stripes it feeds: in the example each pad supplies about 25&nbsp;mA, which splits both ways along the ring. For IR drop, the ring's share should be small compared with the mesh, and the cheap fix is usually more pads, which shortens every path, rather than ever wider metal. Each pad also has a current rating in the I/O library, so the pad count has a floor of \(I_{\text{total}}\) divided by that rating, plus margin.</p>
+<p>Large chips skip the ring-only scheme: in flip-chip packages, bumps sit in an array over the whole die and feed the top metal directly, so the longest path shrinks from half the die to half the bump pitch. Shakeri and Meindl give a separate model for that case.</p>
+
+<h2 id="em">7. Electromigration</h2>
+<p>Electrons pushing on metal atoms slowly move them; voids grow, the wire's resistance rises and eventually it opens. Black's equation describes the median time to failure:</p>
+\[ \text{MTTF} = A\, J^{-n}\, e^{E_a / k T} \]
+<p>Lifetime falls with current density \(J\) and falls very fast with temperature \(T\). Foundries turn this into a maximum current per micrometre of drawn width at a stated temperature and lifetime. GlobalFoundries' open 180&nbsp;nm design manual shows the temperature effect plainly: for its lower metals the DC limit is 2.09&nbsp;mA/µm at 85&nbsp;°C, 1.0 at 110&nbsp;°C and 0.67 at 125&nbsp;°C. A power grid carries current in one direction all the time, so it is held to the stricter unidirectional (DC) limit, not the bidirectional limit that applies to most signals.</p>
+<p>The planner checks every stripe segment, every ring segment and the rails against \(I \le J_{\max}\, w\). Vias need the same check. SKY130's LEF allows only 0.29&nbsp;mA through one met1-to-met2 via and 2.49&nbsp;mA through one met4-to-met5 via, so a stripe crossing that hands over 20&nbsp;mA needs a via array, not a single cut. Power tools insert via arrays at every crossing for this reason.</p>
+
+<h2 id="method">8. Putting it together</h2>
+<ol>
+<li><strong>Current.</strong> Estimate \(P\) and \(I = P/V_{DD}\); note any block that will run much denser than average.</li>
+<li><strong>Budget.</strong> Split \(\beta V_{DD}\) between VDD and VSS, then between ring, mesh and rails. The "Size it for me" button gives the rails a quarter.</li>
+<li><strong>Layers.</strong> Rails on met1 following the cell rows; stripes on the thickest top layers, one direction each; ring on the same two layers.</li>
+<li><strong>Pitch.</strong> No wider than \(s_{\max}\) from the rail formula and the rail EM limit. Macros, hotspots and the need for a nearby stripe during dynamic events usually push it tighter. Stripe count = core size / pitch.</li>
+<li><strong>Width.</strong> From the 0.0737 rule for the mesh's share of the budget, at least the layer's minimum width.</li>
+<li><strong>Ring and pads.</strong> Enough pads for their current rating and a short path; ring wide enough for EM with margin and for its share of IR.</li>
+<li><strong>Check.</strong> EM on every element including vias, and the routing cost: each layer loses \(2w/p\) of its tracks to VDD plus VSS.</li>
+<li><strong>Verify.</strong> Hand the numbers to the PDN generator (the planner prints OpenROAD <code>pdngen</code> commands), then run static and dynamic IR analysis on the placed and routed design. Iterate there, not on paper.</li>
+</ol>
+<p>"Size it for me" follows steps 2, 4, 5 and 6 automatically. It keeps your pitch unless the rails need it tighter, finds the smallest stripe widths that meet the budget with the full solver, and widens the ring and stripes to pass EM with 20% margin. It is a transparent hand method, not what a commercial tool does, and it is meant to be argued with.</p>
+
+<h2 id="limits">9. What this model leaves out</h2>
+<ul>
+<li><strong>Vias and via stacks.</strong> Their resistance adds to every stripe crossing and every rail connection; on a dense grid it can be a large part of the drop.</li>
+<li><strong>The package.</strong> Bond wires, package traces and board planes add resistance and inductance before the pad; here the pad is an ideal source.</li>
+<li><strong>Time.</strong> Static drop only. Decap, package inductance and simultaneous switching decide dynamic drop, which is often the harder sign-off check.</li>
+<li><strong>Real placement.</strong> Current density is uniform except for one optional hotspot. Macros block stripes, memories have their own rings, and clock buffers cluster current.</li>
+<li><strong>Temperature and corners.</strong> One sheet resistance and one EM limit per layer; real sign-off sweeps corners and uses the EM limit for the actual junction temperature.</li>
+</ul>
+
+<div class="sources">
+<h2>Sources and further reading</h2>
+<ul>
+<li>N. H. E. Weste and D. M. Harris, <em>CMOS VLSI Design: A Circuits and Systems Perspective</em>, 4th ed., Pearson, 2011. Ch. 5 (power, including the activity factor convention), Ch. 6 (interconnect resistance) and Ch. 7 (robustness and reliability, including electromigration).</li>
+<li>J. M. Rabaey, A. Chandrakasan and B. Nikolić, <em>Digital Integrated Circuits: A Design Perspective</em>, 2nd ed., Prentice Hall, 2003. The wire model, CMOS power dissipation, and IR drop and electromigration in supply networks.</li>
+<li>K. Shakeri and J. D. Meindl, "Compact physical IR-drop models for chip/package co-design of gigascale integration (GSI)," <em>IEEE Trans. Electron Devices</em>, vol. 52, no. 6, pp. 1087–1096, Jun. 2005, doi:10.1109/TED.2005.848125. The derivation is also in K. Shakeri, <a href="https://repository.gatech.edu/entities/publication/45518fc2-a477-41e5-ae64-83bc6f58fa46" rel="noopener"><em>Power Distribution in Gigascale Integration (GSI)</em></a>, Ph.D. thesis, Georgia Institute of Technology, 2004.</li>
+<li>J. R. Black, "Electromigration—A brief survey and some recent results," <em>IEEE Trans. Electron Devices</em>, vol. 16, no. 4, pp. 338–347, Apr. 1969.</li>
+<li>M. Popovich, A. V. Mezhiba and E. G. Friedman, <em>Power Distribution Networks with On-Chip Decoupling Capacitors</em>, Springer, 2008. Grid structures, decap placement and dynamic noise.</li>
+<li>A. B. Kahng, J. Lienig, I. L. Markov and J. Hu, <em>VLSI Physical Design: From Graph Partitioning to Timing Closure</em>, 2nd ed., Springer, 2022. Power and ground routing within chip planning.</li>
+<li>SkyWater and Google, <a href="https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/main/tech/sky130_fd_sc_hd.tlef" rel="noopener">sky130_fd_sc_hd technology LEF</a>: sheet resistance, thickness, minimum width and DC current density (Iavg_max at T<sub>j</sub> = 90&nbsp;°C) for every layer and via.</li>
+<li>GlobalFoundries, <a href="https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_2.html" rel="noopener">GF180MCU design manual, section 14.2: Electro-migration</a>. DC current limits by layer and temperature, and the temperature scaling formula.</li>
+<li>The OpenROAD Project, <a href="https://openroad.readthedocs.io/en/latest/main/src/pdn/README.html" rel="noopener">Power Distribution Network Generator (pdngen)</a> documentation: rings, follow-pin rails, stripes and connections.</li>
+</ul>
+</div>
+</article>
+
+<script src="{{ '/assets/js/power-grid-planner.js' | relative_url }}" defer></script>
