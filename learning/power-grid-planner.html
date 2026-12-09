@@ -107,6 +107,7 @@ math: true
 <article class="prose pg-guide">
 <p>Every standard cell on a chip takes its current from a pair of metal-1 rails that run along its row. Those rails are fed from a mesh of wider stripes on the upper metal layers, the mesh is fed from a ring around the core, and the ring is fed from supply pads or bumps. Each piece is a resistor. The current that flows through them lowers the voltage the cells actually see, and if any wire carries too much current for its width it slowly fails from electromigration.</p>
 <p>Power planning is choosing that structure early, at floorplan time, before you have a routed design to analyse. You need a defensible number of stripes, a width and pitch for each layer, a ring size and a pad count. This page walks through the hand calculation in the order a designer would do it, using the default 2&nbsp;mm block in the planner above as the running example. Every number in the text can be reproduced there.</p>
+<p>For an offline version with more figures, dynamic drop and decap, an OpenROAD script, must-know points and practice problems, download the free <a href="{{ '/assets/learning-paths/power-planning.pdf' | relative_url }}">Power Planning guide (PDF, 29 pages)</a>.</p>
 
 <h2 id="power">1. Start from power and current</h2>
 <p>The grid's job is to deliver current, so first find the current. For CMOS logic the switching (dynamic) power and the leakage power are</p>

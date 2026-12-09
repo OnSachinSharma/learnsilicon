@@ -29,6 +29,11 @@
   pages: 8
   description: Layers, a CMOS inverter drawn as layout and in cross-section, standard cells, design rules, analog matching and layout checks.
   exclusive: "The complete course, 83 pages in 14 chapters: process and layers, SKY130 design rules with real values, device layout, matching and common centroid, current mirrors and op-amp layout, routing, EM and IR with worked numbers, latch-up, isolation, reliability, verification, standard cells, floorplanning and hands-on labs. Includes 62 practice problems with solutions, interview questions and 15 references."
+- slug: power-planning
+  title: "Power Planning: Sizing a Power Grid"
+  level: Intermediate
+  pages: 29
+  description: How to turn an activity estimate into current, set an IR-drop budget, and choose the width, pitch and layers of power stripes, rails and the core ring. Covers EM, vias and decap, with heat maps from a grid solver, 16 must-know points, 12 problems with solutions and interview questions.
 - slug: analog-design-flow
   title: The Analog Design Flow
   level: Beginner to intermediate
