@@ -121,10 +121,6 @@ math: true
 <p>A cell sitting at \(V_{DD} - \Delta V\) is slower than the library says, so the budget comes from timing: the library or the sign-off flow is characterised, or derated, for a minimum supply, and the grid must keep every cell above it. Note that the cell sees the drop on VDD <em>and</em> the rise (ground bounce) on VSS, so the two add:</p>
 \[ \Delta V_{VDD} + \Delta V_{VSS} \le \beta\, V_{DD} \]
 <p>The planner splits \(\beta V_{DD}\) equally, assuming the VSS grid mirrors the VDD grid. With the default 5% at 1.8&nbsp;V the total allowance is 90&nbsp;mV, so each net gets 45&nbsp;mV. Budgets differ between companies, nodes and block types; treat the default as an example, not a rule.</p>
-<div class="pg-voice" id="practitioner-note">
-  <p class="pg-voice-h">From practice</p>
-  <p><em>[Placeholder for Sachin's own notes: how budgets are set in the teams he has worked with, which layers carry the stripes and ring, and a PDN mistake worth learning from. This box is not published until it is filled in.]</em></p>
-</div>
 
 <h2 id="wire">3. The resistance of one stripe</h2>
 <p>A metal layer of uniform thickness is described by its sheet resistance \(R_s\) in ohms per square. A wire of length \(L\) and width \(w\) is \(L/w\) squares long:</p>
