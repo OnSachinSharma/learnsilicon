@@ -718,3 +718,18 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 .prose .pg-voice-h{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 @media (max-width:1100px){.pg-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.pg-main{grid-template-columns:1fr}.pg-out{order:-1}.pg-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+
+/* Home: keep "Free to learn" on the first screen (it sits right under the hero) */
+.hero + .block{margin-top:20px}
+.hero-stats{margin-top:16px}
+@media (max-width:560px){
+  .hero{padding-top:20px}
+  .hero h1{font-size:32px;margin:6px 0 10px}
+  .hero .lede{font-size:16px;line-height:1.55}
+  .hero-row{margin-top:16px;gap:10px}
+  .hero-actions{gap:8px}
+  .hero-actions .btn{padding:9px 14px;font-size:14px}
+  .hero-row .hero-search input{padding:10px 14px}
+  .hero-stats{display:none}
+  .hero + .block .guide-grid{margin-top:14px;gap:12px}
+}
