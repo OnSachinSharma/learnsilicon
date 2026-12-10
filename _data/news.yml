@@ -7,6 +7,24 @@
   summary: "Writing on X from Tokyo, Electronics and IT Minister Ashwini Vaishnaw said Screen Holdings will support India's first chip fab and has offered to train Indian students on its machines, and that Tokyo Electron is already supporting the project. Japan's HTL plans a facility to serve Tata Electronics' Dholera fab in Gujarat. He asked the companies to consider building equipment in India; no investment figures or timelines were given."
   source: "IANS via Social News XYZ"
   url: "https://www.socialnews.xyz/2026/12/08/indias-1st-semiconductor-fab-gets-backing-from-global-equipment-makers-ashwini-vaishnaw/"
+- date: 2026-12-09
+  region: Global
+  title: "Defence bill drafts carry a curb on servicing chip tools in China, and the Dutch push back"
+  summary: "House and Senate drafts of the US defence authorisation bill released on 8 December include the MATCH Act, which would give allies 150 days to align with US limits on advanced chipmaking equipment for China and would require a licence to service such tools at Chinese fabs. ASML told the AP it is concerned about unintended consequences, and the Dutch trade minister flew to Washington on 9 December to lobby against the measure. A vote has not yet taken place."
+  source: "AP via ABC News"
+  url: "https://abcnews.com/Technology/wireStory/dutch-minister-heads-washington-ditch-bid-halt-ban-138781159"
+- date: 2026-12-08
+  region: Global
+  title: "US prosecutors add a Megaspeed-linked executive to the Nvidia server diversion case"
+  summary: "A superseding indictment unsealed in New York charges Chinese businessman Shuwei Shao, alongside two former staff of an unnamed US server maker, with conspiring to evade export controls by routing servers built with Nvidia GPUs to China. Prosecutors say Shao placed orders through front companies on behalf of Singapore's Megaspeed after the server maker put it on a compliance hold in early 2025. The charges are allegations, and Shao and one co-defendant are described as fugitives."
+  source: "US Department of Justice"
+  url: "https://www.justice.gov/usao-sdny/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
+- date: 2026-12-08
+  region: India
+  title: "Cyient Semiconductors will test its power and analog chips at CG Semi's Sanand plant"
+  summary: "Hyderabad-based Cyient Semiconductors has signed an MoU with CG Semi under which final test of its chips will begin at CG Semi's assembly and test site in Sanand, Gujarat. CG Semi plans to add dedicated power and analog test platforms and automated handlers for the work, which covers products for data centres, industry, edge AI and cars. No volumes were disclosed."
+  source: "PR Newswire"
+  url: "https://www.prnewswire.com/news-releases/cyient-semiconductors-and-cg-semi-take-made-in-india-silicon-global-302960637.html"
 - date: 2026-12-08
   region: Global
   title: "Nikon and Deca agree to explore licensing die-shift-correcting patterning for chiplet packages"
@@ -343,9 +361,3 @@
   summary: "MeitY opened the Semicon 2.0 portal for applications on chip-making equipment and materials, new fabs, and ATMP/OSAT units. It also approved 12 projects under the Electronics Components Manufacturing Scheme worth ₹7,503 crore of investment and about 7,100 direct jobs across seven states. ECMS now totals 118 approved applications and ₹77,051 crore of expected investment."
   source: "PIB"
   url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&reg=48&lang=2"
-- date: 2026-05-05
-  region: India
-  title: "Two new approvals bring India's chip mission to 12 projects"
-  summary: "The Union Cabinet cleared a compound-semiconductor fab with assembly and test by Crystal Matrix in Dholera, and a chip packaging (OSAT) plant by Suchi Semicon in Surat. That takes the India Semiconductor Mission to 12 approved projects worth about ₹1.64 lakh crore, two of which are already shipping products."
-  source: "PIB"
-  url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258116&reg=3&lang=1"
