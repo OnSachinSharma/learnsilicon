@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-10
+  region: India
+  title: "India asks Dai Nippon Printing to look at making photomasks locally"
+  summary: "On a visit to Japan around SEMICON Japan 2026, Electronics and IT Minister Ashwini Vaishnaw said Dai Nippon Printing is exploring partnerships to support India's first fab, and he asked it to consider producing lithography photomasks in India. He also met Fuji Corporation, Canon and vacuum-equipment maker ULVAC, inviting them to build or source more of their products in India. No investments or timelines were announced."
+  source: "IANS via Social News XYZ"
+  url: "https://www.socialnews.xyz/2026/12/10/ashwini-vaishnaw-urges-japanese-firms-to-explore-manufacturing-more-products-in-india/"
+- date: 2026-12-10
+  region: Global
+  title: "TSMC's November revenue eases from October's record but stays far above last year"
+  summary: "TSMC reported consolidated revenue of NT$561.91 billion for November 2026, 4.3 percent below October and 63.5 percent above November 2025. Revenue for January to November reached NT$5,047.52 billion, up 45.3 percent on the same period last year. The monthly report gives no split by node or platform; that comes with fourth-quarter results."
+  source: "TSMC filing (SEC)"
+  url: "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm"
+- date: 2026-12-09
+  region: Global
+  title: "SEMI lifts its equipment outlook again, now seeing five record years through 2028"
+  summary: "In its year-end forecast at SEMICON Japan, SEMI expects global chipmaking equipment sales of $182 billion in 2026, up 35.1 percent, rising to $240 billion in 2027 and $279 billion in 2028. DRAM tools lead 2026 growth at 65 percent on HBM demand, and test equipment grows 50.8 percent. In July, SEMI had put 2028 at $229.5 billion."
+  source: "SEMI"
+  url: "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports"
 - date: 2026-12-09
   region: India
   title: "Vaishnaw says Japanese tool makers will back India's first fab"
@@ -343,21 +361,3 @@
   summary: "The Tribune reports, citing unnamed sources, that Qualcomm has started a phased round of job cuts in India beginning in Bengaluru, with around 1,000 roles possibly affected as part of a global restructuring. Qualcomm has not given an on-record figure for India."
   source: "The Tribune"
   url: "https://www.tribuneindia.com/news/business/semiconductor-firm-qualcomm-begins-layoffs-in-india-around-1000-jobs-may-be-at-risk/"
-- date: 2026-11-10
-  region: Global
-  title: "Infineon makes working power chips on 300 mm silicon carbide wafers"
-  summary: "Infineon says it has processed the first 300 mm silicon carbide (SiC) wafers into working power devices at its Villach fab in Austria, using existing silicon equipment. A 300 mm wafer holds about 2.3 times as many chips as a 200 mm one, which could cut the cost of SiC used in EVs and power supplies."
-  source: "electrive"
-  url: "https://www.electrive.com/2026/11/10/infineon-processes-sic-on-300-mm-wafers-for-the-first-time/"
-- date: 2026-11-06
-  region: Global
-  title: "Chip sales jump 24% in the third quarter"
-  summary: "SIA/WSTS data put global semiconductor sales at about $518 billion for July to September 2026, a 24% rise over the previous quarter. Memory was a big driver: Counterpoint estimates DRAM revenue alone came close to $200 billion as AI servers soaked up supply and pushed prices up."
-  source: "Semiconductor Engineering"
-  url: "https://semiengineering.com/chip-industry-week-in-review-163/"
-- date: 2026-11-06
-  region: India
-  title: "Semicon 2.0 application portal opens; 12 more ECMS projects cleared"
-  summary: "MeitY opened the Semicon 2.0 portal for applications on chip-making equipment and materials, new fabs, and ATMP/OSAT units. It also approved 12 projects under the Electronics Components Manufacturing Scheme worth ₹7,503 crore of investment and about 7,100 direct jobs across seven states. ECMS now totals 118 approved applications and ₹77,051 crore of expected investment."
-  source: "PIB"
-  url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&reg=48&lang=2"
