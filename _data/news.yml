@@ -13,6 +13,24 @@
   summary: "A Commerce Department interim final rule, filed on 11 December and due to take effect on publication on 15 December, adds worldwide licence requirements for EDA software and technology used to build chips with backside power delivery, along with large 4.5 K helium refrigerators, cryogenic chip design software and ultra-stable optical cavities used in quantum systems. Finished chips that already use backside power are not newly controlled. Public comments are open for 60 days after publication."
   source: "Federal Register (BIS)"
   url: "https://www.federalregister.gov/d/2026-25447"
+- date: 2026-12-11
+  region: Global
+  title: "Volkswagen will design its own car chips, under the name Lambda 51°"
+  summary: "Volkswagen Group plans a family of system-on-chips called Lambda 51°, developed with unnamed technology partners for driver assistance, infotainment, telematics and AI in its future vehicles. Chip research and development will move to its Transparent Factory in Dresden, which may also host prototype production, while external partners will handle series manufacturing. The first cars using the chips are planned for the first half of the 2030s."
+  source: "electrive"
+  url: "https://www.electrive.com/2026/12/11/vw-plant-in-dresden-to-develop-its-own-chips-for-software-defined-vehicles/"
+- date: 2026-12-10
+  region: Global
+  title: "IDC expects custom AI chips to outnumber GPUs in 2027 shipments"
+  summary: "In its 2027 outlook, IDC forecasts that shipments of custom AI accelerators will nearly double to about 14.4 million units, or 59 percent of all accelerators, passing GPUs for the first time; Google's TPU makes up close to 60 percent of that custom total. GPUs are still expected to earn more than half of accelerator revenue. IDC also sees CoWoS-type packaging capacity growing 79 percent to about 2.6 million wafers and warns of a possible market correction in 2028."
+  source: "IDC"
+  url: "https://www.idc.com/resource-center/press-releases/idc-2027-global-semiconductor-trends-2/"
+- date: 2026-12-10
+  region: Global
+  title: "Broadcom's AI chip revenue more than triples as custom accelerators gain ground"
+  summary: "Broadcom reported AI semiconductor revenue of $22.3 billion for its fiscal fourth quarter, up 245 percent from a year earlier, with custom accelerators (XPUs) making up about three quarters of it. The company expects $26.0 billion of AI revenue next quarter and raised its fiscal 2027 AI revenue target to $125 billion. Its chief executive said XPUs are taking share from merchant GPUs and that four customers will have XPUs in volume production in 2027."
+  source: "Broadcom"
+  url: "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"
 - date: 2026-12-10
   region: Global
   title: "Synopsys launches Sentaurus II, adding AI agents and GPU solvers to device simulation"
@@ -343,21 +361,3 @@
   summary: "Siemens has agreed to take over Breker Verification Systems, a San Jose firm whose tools automatically generate tests for full systems-on-chip, adding them to its EDA verification line-up. Closing is expected in December 2026, and the price has not been made public."
   source: "Siemens"
   url: "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/"
-- date: 2026-11-17
-  region: Global
-  title: "Nvidia posts $115.8 billion quarter as AI data-centre demand doubles"
-  summary: "Nvidia reported third-quarter fiscal 2027 revenue of $115.8 billion, up 103% year on year, with data-centre revenue of $107.6 billion. It guided to about $130 billion next quarter and assumes no data-centre compute revenue from China."
-  source: "NVIDIA Newsroom"
-  url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
-- date: 2026-11-13
-  region: Global
-  title: "GlobalFoundries starts building a new fab in New York"
-  summary: "Construction has begun on a new 300mm fab at GlobalFoundries' Malta, New York campus, the first of two fabs backed by a US-Japan programme worth up to $21 billion. The first fab, costing around $10 billion, is due to start production in 2029 and could add roughly 900,000 wafers a year once fully ramped."
-  source: "GlobalFoundries"
-  url: "https://investors.gf.com/news-releases/news-release-details/globalfoundries-breaks-ground-first-new-semiconductor-fab-under"
-- date: 2026-11-13
-  region: India
-  title: "Visakhapatnam gets a special economic zone for chipmaking"
-  summary: "On 10 November the Commerce Ministry approved a 12.14-hectare semiconductor SEZ in Visakhapatnam, Andhra Pradesh. It will be developed by Advanced System in Package Technologies (ASIP), a company whose unit is already approved under the India Semiconductor Mission."
-  source: "India Briefing"
-  url: "https://www.india-briefing.com/news/india-notifies-semiconductor-sez-visakhapatnam-andhra-pradesh-47868.html/"
