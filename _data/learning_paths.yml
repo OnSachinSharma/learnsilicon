@@ -34,6 +34,13 @@
   level: Intermediate
   pages: 29
   description: How to turn an activity estimate into current, set an IR-drop budget, and choose the width, pitch and layers of power stripes, rails and the core ring. Covers EM, vias and decap, with heat maps from a grid solver, 16 must-know points, 12 problems with solutions and interview questions.
+- slug: cmos-inverter
+  title: "The CMOS Inverter"
+  level: Beginner to advanced
+  pages: 9
+  kind: guide
+  description: "A free 9-page preview of the 44-page guide: the circuit, the two SKY130 transistors, load lines, noise margins and how to use AI tools for inverter work. Every graph is an ngspice simulation with the open SKY130 models."
+  exclusive: "The complete guide, 44 pages in 10 chapters: the VTC and its five regions, V<sub>M</sub>, noise margins, FO4 delay, R<sub>eff</sub>, sizing, corners and temperature, Miller and junction capacitance, Elmore delay and repeaters, dynamic, short-circuit and leakage power, logical effort and NAND vs NOR, scaling and FinFETs, layout, reliability, Schmitt, tristate, level shifter and Monte Carlo. 28 SKY130 simulations, a worked design checked against SPICE, an index of 98 key points, practice problems with solutions, interview questions and 21 references."
 - slug: analog-design-flow
   title: The Analog Design Flow
   level: Beginner to intermediate

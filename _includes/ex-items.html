@@ -6,6 +6,9 @@
 "{{ k.bank }}-kit":{"kind":"Interview kit","title":{{ b.title | append: " Interview Kit" | jsonify }},"desc":{{ b.exclusive | jsonify }},"price":{{ X.prices.kit }},"pay":{{ k.pay_url | jsonify }},"back":{{ '/learning/questions/' | append: k.bank | append: '/' | relative_url | jsonify }}},
 {%- endfor -%}
 {%- for c in X.courses -%}{%- assign lp = site.data.learning_paths | where: "slug", c.slug | first -%}
-"{{ c.slug }}":{"kind":"Course","title":{{ c.title | jsonify }},"desc":{{ lp.exclusive | jsonify }},"price":{{ X.prices.course }},"pay":{{ c.pay_url | jsonify }},"back":{{ '/learning/' | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+"{{ c.slug }}":{"kind":"Course","title":{{ c.title | jsonify }},"desc":{{ lp.exclusive | jsonify }},"price":{{ X.prices.course }},"pay":{{ c.pay_url | jsonify }},"back":{{ '/learning/' | relative_url | jsonify }}}{% unless forloop.last and X.guides.size == 0 %},{% endunless %}
+{%- endfor -%}
+{%- for g in X.guides -%}{%- assign lp = site.data.learning_paths | where: "slug", g.slug | first -%}
+"{{ g.slug }}":{"kind":"Topic guide","title":{{ g.title | jsonify }},"desc":{{ lp.exclusive | strip_html | jsonify }},"price":{{ X.prices.guide }},"pay":{{ g.pay_url | jsonify }},"back":{{ '/learning/' | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 }{%- endcapture -%}
