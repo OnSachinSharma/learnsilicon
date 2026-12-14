@@ -6,8 +6,6 @@ level: "Beginner"
 planned: 8
 permalink: /learning/verilog-fundamentals/
 description: "A free, hands-on introduction to Verilog for VLSI and FPGA design. Learn to describe real hardware, write testbenches and simulate your designs, step by step."
-upcoming:
-  - "Testbenches and simulation in depth"
 ---
 
 Verilog is the language most digital chips and FPGA designs are written in. This free course teaches it the way hardware engineers use it: as a way to **describe circuits**, not as a programming language.
@@ -34,4 +32,4 @@ You only need basic digital logic: gates, truth tables and flip-flops.
 
 ## How the course works
 
-Each lesson takes 10–15 minutes and ends with a short exercise. Tick **"Mark this lesson as complete"** at the bottom of a lesson to track your progress. It's saved in your browser, so no account is needed.
+Lessons 1 to 3 take 10 to 15 minutes each. Lessons 4 to 8 take about 20 minutes with the exercises: each has a worked example, an exercise with a hidden answer, a short self-check and a section on using AI tools for that topic. Tick **"Mark this lesson as complete"** at the bottom of a lesson to track your progress. It's saved in your browser, so no account is needed.
