@@ -323,6 +323,9 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
 .ln-soon{color:var(--muted)!important}
 .prose .try{font:15px/1.6 var(--sans);background:#fff8eb;border-left:4px solid #d97706;border-radius:10px;padding:14px 18px;margin:1.6em 0}
 @media (prefers-color-scheme:dark){.prose .try{background:#2a2112}}
+.prose details{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 16px;margin:.8em 0}
+.prose details summary{cursor:pointer;font:500 15px/1.5 var(--sans);color:var(--accent)}
+.prose details[open] summary{margin-bottom:.5em}
 @media (max-width:900px){.course-layout{grid-template-columns:1fr;gap:20px}.course-side{position:static;max-height:none}}
 
 /* Exclusive (paid) blocks */
