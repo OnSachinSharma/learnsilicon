@@ -329,6 +329,8 @@ const COURSE_IDS = ["vlsi-career-roadmap", "rtl-to-gdsii", "vlsi-tools", "layout
 const SHOP = {};
 KIT_IDS.forEach((id) => (SHOP[id] = { paise: 3500, files: [id] }));
 COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 5300, files: [id] }));
+const GUIDE_IDS = ["cmos-inverter"];
+GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 6400, files: [id] }));
 SHOP["placement-bundle"] = { paise: 12900, files: KIT_IDS };
 
 const LINK_MINUTES = 30;        // how long one download link works

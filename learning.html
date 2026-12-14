@@ -50,7 +50,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
         <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
         {% if lp.exclusive %}<div class="path-ex">
           <p><span class="ex-badge">★ Exclusive edition</span> {{ lp.exclusive }}</p>
-          <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">Get the course for ₹{{ site.data.exclusive.prices.course }}</a>
+          <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide for ₹{{ site.data.exclusive.prices.guide }}{% else %}Get the course for ₹{{ site.data.exclusive.prices.course }}{% endif %}</a>
         </div>{% endif %}
       </div>
     </article>
@@ -118,6 +118,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
     <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>What's in the Exclusive PDFs?</strong></div>
     <ul>
       <li>Five complete courses (31 to 83 pages): Layout, RTL to GDSII, VLSI Tools, Analog Design Flow and the Career Roadmap, at ₹{{ site.data.exclusive.prices.course }} each</li>
+      <li>Deep topic guides with SPICE-simulated graphs, starting with the 44-page CMOS Inverter, at ₹{{ site.data.exclusive.prices.guide }} each</li>
       <li>Six interview kits built from real reported interview questions, each with what is being tested, a model answer, follow-ups and the trap, at ₹{{ site.data.exclusive.prices.kit }} each</li>
       <li>Worked examples checked by hand, practice problems with solutions and cited references</li>
     </ul>
