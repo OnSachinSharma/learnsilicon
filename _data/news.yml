@@ -1,6 +1,30 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-14
+  region: Global
+  title: "SK hynix shows a 176-layer ferroelectric NAND that reads at half the usual pass voltage"
+  summary: "At IEDM 2026, SK hynix is presenting a 176-layer 4D NAND built with ferroelectric cells on a conventional polysilicon channel, which keeps it close to today's 3D NAND process. Halving the read pass voltage from 6 V to 3 V is projected to lower read energy per bit by about 32 percent. Endurance and retention data, which decide whether the approach can reach products, have not been made public."
+  source: "IEEE IEDM 2026 tip sheet"
+  url: "https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2026-Tipsheet-FINAL.pdf"
+- date: 2026-12-14
+  region: Global
+  title: "TSMC details its A14 node at IEDM, claiming the smallest SRAM cell reported so far"
+  summary: "TSMC's IEDM paper on its 1.4nm-class A14 platform, scheduled for 14 December in San Francisco, reports a high-density SRAM bitcell under 0.017 square microns, the first clear cut below the roughly 0.021 square micron cell used on recent nodes. Against N2, TSMC cites 10 to 15 percent more speed or 25 to 30 percent less power and about 20 percent higher chip density, plus packaging features such as a 4.5 micron SoIC bond pitch. Volume production remains planned for 2028."
+  source: "IEEE IEDM 2026 programme"
+  url: "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf"
+- date: 2026-12-11
+  region: Global
+  title: "South Korea's chip exports more than triple in the first ten days of December"
+  summary: "Korea Customs Service data show semiconductor exports of $18.1 billion for 1 to 10 December, up 243.8 percent from a year earlier. Chips made up 48.1 percent of the country's total exports of $37.7 billion over the period, a share 22.4 points higher than a year ago. Ten-day figures are early indicators and can swing with the number of working days."
+  source: "The Korea Times (Yonhap)"
+  url: "https://www.koreatimes.co.kr/economy/others/20261211/exports-up-83-in-first-10-days-of-dec"
+- date: 2026-12-11
+  region: Global
+  title: "SK hynix board backs a memory packaging and test plant in Malaysia"
+  summary: "SK hynix's board has approved plans for a back-end facility in Malaysia to package and test conventional memory chips, industry sources said. A company official said the aim is more efficient back-end operations and a supply chain that adapts faster to swings in memory demand. The site and the size of the investment have not been decided."
+  source: "The Korea Herald"
+  url: "https://www.koreaherald.com/article/10966733"
 - date: 2026-12-11
   region: India
   title: "CUMI and Infineon plan a silicon carbide substrate plant in India"
@@ -337,27 +361,3 @@
   summary: "JEDEC shared an early look at DDR6: higher data rates, a wider bus, a pseudo-channel architecture, optimisations for stacked dies and low-power modes for data centres. The specification is still a draft and details may change before release."
   source: "Semiconductor Engineering"
   url: "https://semiengineering.com/chip-industry-week-in-review-165/"
-- date: 2026-11-20
-  region: Global
-  title: "EU says more than 20 Chips Act projects are now approved"
-  summary: "The European Commission says over 20 semiconductor projects have been approved under the EU Chips Act, adding up to more than €33 billion of public and private investment in European chip supply."
-  source: "Semiconductor Engineering"
-  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
-- date: 2026-11-19
-  region: India
-  title: "DRDO widens its work on chips and quantum technology"
-  summary: "At ESTIC 2026 in New Delhi, DRDO displayed chip components developed in India. It has also partnered with the startup Zero mK India to build a dilution refrigerator able to reach 20 millikelvin, a key piece of equipment for quantum computing research."
-  source: "Indian Defence News"
-  url: "https://www.indiandefensenews.in/2026/11/drdo-accelerates-indias-semiconductor.html"
-- date: 2026-11-18
-  region: Global
-  title: "Microsoft picks Intel's EMIB packaging for Azure custom chips"
-  summary: "Microsoft is the first company to announce it will use Intel Foundry's EMIB advanced packaging for its own Azure silicon. The multi-year deal also covers supply of next-generation Xeon server CPUs (Diamond Rapids) and joint work on CXL memory and confidential computing."
-  source: "Intel Newsroom"
-  url: "https://www.intel.com/content/www/us/en/newsroom/news/corporate/microsoft-azure-infrastructure-collaboration.html"
-- date: 2026-11-17
-  region: Global
-  title: "Siemens is buying verification specialist Breker"
-  summary: "Siemens has agreed to take over Breker Verification Systems, a San Jose firm whose tools automatically generate tests for full systems-on-chip, adding them to its EDA verification line-up. Closing is expected in December 2026, and the price has not been made public."
-  source: "Siemens"
-  url: "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/"
