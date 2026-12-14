@@ -13,7 +13,7 @@ prices:
   kit: 35       # interview kits (₹)
   course: 53    # courses (₹)
   bundle: 129   # Placement bundle: all 6 interview kits (₹)
-  guide: 64     # topic guides (₹)
+  guide: 64     # topic guides and complete editions (₹)
 bundle:   # all six interview kits in one purchase; id = placement-bundle
   title: "Placement Bundle: all 6 interview kits"
   pay_url: ""
@@ -32,3 +32,11 @@ courses:   # one per learning path; id = slug
   - { slug: analog-design-flow,  title: "Analog Design Flow: the complete course",  pay_url: "" }
 guides:   # deep topic guides; id = slug (also listed in learning_paths.yml with kind: guide)
   - { slug: cmos-inverter, title: "The CMOS Inverter: the complete guide", pay_url: "" }
+complete:   # complete editions of free web courses: lessons stay free online, the full PDF uses prices.guide; id = id
+  - id: verilog-fundamentals-complete
+    course: verilog-fundamentals
+    title: "Verilog Fundamentals: the complete edition"
+    pages: 53
+    sample: /assets/free/verilog-complete-edition-free-sample.pdf
+    desc: "All 8 lessons in one 53-page PDF with every answer printed, plus what the web course does not have: full solutions to lessons 1 to 3 (ripple-carry and carry-lookahead adders with self-checking testbenches), 8 extra problems with solutions, 10 interview questions on HDLs, simulation and synthesis, 8 x/z and sizing puzzles, an AI prompt pack with a tested prompt and a check for each lesson, and a one-page reference. Every code example simulated in Icarus Verilog and checked in Yosys and Verilator."
+    pay_url: ""

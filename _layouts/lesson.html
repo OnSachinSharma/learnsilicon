@@ -28,7 +28,16 @@ layout: default
     {% endif %}
     <div class="post-body prose">{{ content }}</div>
 
-    {% if page.exclusive %}{% include exclusive.html ex=page.exclusive %}{% endif %}
+    {% assign ce = site.data.exclusive.complete | where: "course", cid | first %}
+    {% if ce %}
+    <aside class="exclusive">
+      <div class="ex-head"><span class="ex-badge">★ Complete edition</span><strong>{{ ce.title }} (PDF, {{ ce.pages }} pages)</strong><span class="ex-price">₹{{ site.data.exclusive.prices.guide }}</span></div>
+      <p class="ex-note" style="margin-top:0">{{ ce.desc }}</p>
+      <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: ce.id | relative_url }}">Get the complete edition</a>
+      <a class="ex-free" href="{{ ce.sample | relative_url }}" target="_blank" rel="noopener">See 5 free sample pages →</a>
+      <p class="ex-note">Every lesson stays free on this site. The PDF is for those who want the solutions, extra practice and a printable copy.</p>
+    </aside>
+    {% elsif page.exclusive %}{% include exclusive.html ex=page.exclusive %}{% endif %}
     {% if page.kind == "lesson" %}
     <div class="lesson-done"><label><input type="checkbox" id="lesson-done-box"> Mark this lesson as complete</label></div>
     {% endif %}

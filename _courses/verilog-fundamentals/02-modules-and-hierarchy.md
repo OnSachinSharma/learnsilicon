@@ -5,12 +5,6 @@ kind: lesson
 lesson: 2
 permalink: /learning/verilog-fundamentals/modules-and-hierarchy/
 description: "Build a half adder, then connect two of them into a full adder, the way real chips are built from smaller blocks."
-exclusive:
-  title: "Lesson 2 Exclusive pack"
-  items:
-    - "Full solution: 4-bit ripple-carry adder + self-checking testbench"
-    - "Carry-lookahead adder in Verilog, explained"
-    - "Interview questions on hierarchy and port connections"
 objectives:
   - "Write modules with multiple inputs and outputs"
   - "Instantiate one module inside another"

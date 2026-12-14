@@ -5,12 +5,6 @@ kind: lesson
 lesson: 3
 permalink: /learning/verilog-fundamentals/data-types-and-numbers/
 description: "Nets vs variables, four-state logic, multi-bit vectors and how to write numbers in Verilog, including the classic 'reg is not a register' trap."
-exclusive:
-  title: "Lesson 3 Exclusive pack"
-  items:
-    - "Solution to the nibble-swap exercise"
-    - "Tricky x/z and sizing puzzles asked in interviews"
-    - "Printable data-types and number-format reference (PDF)"
 objectives:
   - "Know when to use wire and when to use reg"
   - "Understand Verilog's four logic values: 0, 1, x and z"

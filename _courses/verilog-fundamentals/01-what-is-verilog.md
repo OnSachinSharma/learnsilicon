@@ -5,12 +5,6 @@ kind: lesson
 lesson: 1
 permalink: /learning/verilog-fundamentals/what-is-verilog/
 description: "What a hardware description language is, why Verilog looks like code but behaves like a circuit, and how to run your first design."
-exclusive:
-  title: "Lesson 1 Exclusive pack"
-  items:
-    - "Worked solution to the XOR exercise, with waveforms"
-    - "10 interview questions on HDLs, simulation and synthesis"
-    - "One-page Verilog syntax cheat sheet (PDF)"
 objectives:
   - "Understand what a hardware description language (HDL) is"
   - "See why Verilog code runs in parallel, unlike software"
