@@ -7,7 +7,6 @@ planned: 8
 permalink: /learning/verilog-fundamentals/
 description: "A free, hands-on introduction to Verilog for VLSI and FPGA design. Learn to describe real hardware, write testbenches and simulate your designs, step by step."
 upcoming:
-  - "Combinational logic with always blocks"
   - "Sequential logic: flip-flops, resets and counters"
   - "Finite state machines"
   - "Testbenches and simulation in depth"
