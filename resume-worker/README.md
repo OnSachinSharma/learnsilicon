@@ -88,14 +88,15 @@ Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
 ## Step C. Tell the Worker where the PDFs are
 1. In Google Drive, share each PDF as **Anyone with the link** > **Viewer**.
 2. Each link looks like `https://drive.google.com/file/d/FILE_ID/view`. Copy the `FILE_ID` part.
-3. Add a **Secret** called `SHOP_FILES` and paste this, with your 14 file ids filled in:
+3. Add a **Secret** called `SHOP_FILES` and paste this, with your 15 file ids filled in:
 
 ```json
 {"rtl-design-kit":"FILE_ID","design-verification-kit":"FILE_ID","physical-design-kit":"FILE_ID",
  "dft-kit":"FILE_ID","analog-design-kit":"FILE_ID","analog-layout-kit":"FILE_ID",
  "vlsi-career-roadmap":"FILE_ID","rtl-to-gdsii":"FILE_ID","vlsi-tools":"FILE_ID",
  "layout-basics":"FILE_ID","analog-design-flow":"FILE_ID","cmos-inverter":"FILE_ID",
- "design-verification":"FILE_ID","verilog-fundamentals-complete":"FILE_ID"}
+ "design-verification":"FILE_ID","verilog-fundamentals-complete":"FILE_ID",
+ "static-timing-analysis":"FILE_ID"}
 ```
 
    The Placement Bundle uses the six kit files, so it needs no line of its own.

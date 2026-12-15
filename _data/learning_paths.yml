@@ -49,6 +49,13 @@
   kind: guide
   description: "A free 9-page preview of the 44-page guide: the circuit, the two SKY130 transistors, load lines, noise margins and how to use AI tools for inverter work. Every graph is an ngspice simulation with the open SKY130 models."
   exclusive: "The complete guide, 44 pages in 10 chapters: the VTC and its five regions, V<sub>M</sub>, noise margins, FO4 delay, R<sub>eff</sub>, sizing, corners and temperature, Miller and junction capacitance, Elmore delay and repeaters, dynamic, short-circuit and leakage power, logical effort and NAND vs NOR, scaling and FinFETs, layout, reliability, Schmitt, tristate, level shifter and Monte Carlo. 28 SKY130 simulations, a worked design checked against SPICE, an index of 98 key points, practice problems with solutions, interview questions and 21 references."
+- slug: static-timing-analysis
+  title: "Static Timing Analysis"
+  level: Intermediate
+  pages: 8
+  kind: guide
+  description: "A free 8-page preview of the 22-page guide: timing paths, the setup and hold equations, a real OpenSTA report read line by line, and how to use AI tools for timing work. Every number comes from OpenSTA on SKY130 cells."
+  exclusive: "The complete guide, 22 pages in 8 chapters: setup and hold, Liberty delay tables with interpolation worked by hand, slew and unateness, propagated clocks and skew, a hold violation fixed with delay cells, SDC constraints, multicycle paths and the hold trap, false paths and clock groups, OCV derates and CRPR, setup and hold fixes and other checks. Every slack printed by OpenSTA, with 16 must-know points, 12 practice problems with solutions, 16 interview questions and 10 references."
 - slug: design-verification
   title: "Design Verification"
   level: Intermediate
