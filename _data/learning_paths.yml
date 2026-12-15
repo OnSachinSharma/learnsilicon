@@ -1,40 +1,48 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
+# "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
 - slug: vlsi-career-roadmap
+  added: "2026-11-29 08:57"
   title: The VLSI Career Roadmap
   level: Start here
   pages: 8
   description: The chip industry map, the five main job tracks, a six-month plan, a project ladder and an interview checklist.
   exclusive: "The complete career guide, 31 pages in 12 chapters: how the chip industry is organised, what each VLSI role does every day, the skills and tools each role needs, six-month plans for six tracks, portfolio projects, a resume formula with examples, the interview rounds, higher studies and programmes, and how careers grow. Includes readiness checklists and cited sources."
 - slug: vlsi-basic-preparation-notes
+  added: "2026-12-04 17:47"
   title: "VLSI Basic Preparation Notes"
   level: Placement prep
   pages: 65
   description: Handwritten-style short notes across 17 chapters, from network theory, RC delay and devices to CMOS, Verilog, UVM, STA, physical design, DFT and low power. Each topic explains why it matters on a real chip, with worked examples, interview traps, 9 diagrams and 45 interview questions.
 - slug: rtl-to-gdsii
+  added: "2026-11-29 08:58"
   title: "RTL to GDSII: How a Chip Is Made"
   level: Beginner
   pages: 9
   description: All 12 steps from Verilog code to a layout ready for the fab, from synthesis and floorplanning to routing and signoff, drawn step by step.
   exclusive: "The complete course, 49 pages in 13 chapters: one 4-bit counter followed from specification to GDSII, covering Verilog, testbenches, synthesis and SDC, STA with worked slack numbers, DFT, floorplan and power, placement, CTS, routing, sign-off, CDC, resets and low power, and a hands-on open-source lab. Includes practice problems with solutions, interview questions, a glossary and references."
 - slug: vlsi-tools
+  added: "2026-11-29 09:32"
   title: "VLSI Tools: Which Tool for Which Job"
   level: Beginner
   pages: 8
   description: Every EDA tool family, grouped by the question it answers, with the industry tools and a free tool to practise on for each.
   exclusive: "The complete course, 34 pages in 9 chapters: Linux, Tcl, Python, Make and Git for chip work, then simulators, synthesis, STA, place and route, physical verification and analog tools. Each stage shows real commands for an open-source tool next to its industry equivalent, plus an install guide. Includes practice problems with solutions, interview questions and references."
 - slug: layout-basics
+  added: "2026-11-29 09:33"
   title: "Layout: From Transistors to Polygons"
   level: Beginner
   pages: 8
   description: Layers, a CMOS inverter drawn as layout and in cross-section, standard cells, design rules, analog matching and layout checks.
   exclusive: "The complete course, 83 pages in 14 chapters: process and layers, SKY130 design rules with real values, device layout, matching and common centroid, current mirrors and op-amp layout, routing, EM and IR with worked numbers, latch-up, isolation, reliability, verification, standard cells, floorplanning and hands-on labs. Includes 62 practice problems with solutions, interview questions and 15 references."
 - slug: power-planning
+  added: "2026-12-09 18:06"
   title: "Power Planning: Sizing a Power Grid"
   level: Intermediate
   pages: 29
   description: How to turn an activity estimate into current, set an IR-drop budget, and choose the width, pitch and layers of power stripes, rails and the core ring. Covers EM, vias and decap, with heat maps from a grid solver, 16 must-know points, 12 problems with solutions and interview questions.
 - slug: cmos-inverter
+  added: "2026-12-14 20:05"
   title: "The CMOS Inverter"
   level: Beginner to advanced
   pages: 9
@@ -42,6 +50,7 @@
   description: "A free 9-page preview of the 44-page guide: the circuit, the two SKY130 transistors, load lines, noise margins and how to use AI tools for inverter work. Every graph is an ngspice simulation with the open SKY130 models."
   exclusive: "The complete guide, 44 pages in 10 chapters: the VTC and its five regions, V<sub>M</sub>, noise margins, FO4 delay, R<sub>eff</sub>, sizing, corners and temperature, Miller and junction capacitance, Elmore delay and repeaters, dynamic, short-circuit and leakage power, logical effort and NAND vs NOR, scaling and FinFETs, layout, reliability, Schmitt, tristate, level shifter and Monte Carlo. 28 SKY130 simulations, a worked design checked against SPICE, an index of 98 key points, practice problems with solutions, interview questions and 21 references."
 - slug: analog-design-flow
+  added: "2026-11-29 09:34"
   title: The Analog Design Flow
   level: Beginner to intermediate
   pages: 8
