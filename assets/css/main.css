@@ -776,3 +776,46 @@ button.chip.is-active{border-color:var(--accent);color:var(--accent)}
   .tp-item em{font-size:10px;line-height:1.2}
 }
 @media (max-width:640px){.learn-main .path-grid,.learn-main .qb-roles{grid-template-columns:1fr}}
+
+/* Home: Free to learn in an always-visible side panel */
+.home-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;margin-top:12px}
+.home-main{grid-column:1;grid-row:1;min-width:0}
+.home-main>.block:first-of-type{margin-top:0}
+.home-panel{grid-column:2;grid-row:1;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);scrollbar-width:thin}
+.hp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hp-head h2{font:600 20px/1.2 var(--serif);margin:0}
+.hp-head .more{font-size:14px}
+.hp-sub{margin:4px 0 12px;font-size:13px;color:var(--muted)}
+.hp-guides{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.hp-guide{display:flex;gap:12px;align-items:center;padding:6px;margin:0 -6px;border-radius:10px;color:var(--text);transition:background .15s}
+.hp-guide:hover{text-decoration:none;background:var(--accent-soft)}
+.hp-guide img{width:76px;height:auto;aspect-ratio:800/566;object-fit:cover;border:1px solid var(--line);border-radius:6px;flex:none}
+.hp-guide>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hp-guide strong{font:600 14px/1.3 var(--serif)}
+.hp-guide small{font-size:12px;color:var(--muted)}
+.hp-group{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.hp-group h3{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.home-panel .qb-links a{font-size:12px;padding:5px 10px}
+.hp-also{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.hp-also a{color:var(--text);display:flex;align-items:baseline;gap:8px}
+.hp-also a:hover{color:var(--accent);text-decoration:none}
+.hp-also em{font:normal 700 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);min-width:74px}
+/* The main column is narrower now, so the grids inside it step down a size */
+.home-main .home-grid{grid-template-columns:minmax(0,1fr) 280px;gap:32px}
+.home-main .topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-main .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-main .learn-band{margin-top:48px}
+@media (max-width:1100px){.home-main .home-grid{grid-template-columns:1fr;gap:24px}}
+/* Phones and small tablets: the panel sits under the hero, guides scroll sideways */
+@media (max-width:900px){
+  .home-layout{display:flex;flex-direction:column;align-items:stretch;gap:28px;margin-top:4px}
+  .home-panel{position:static;max-height:none;overflow:hidden;padding:16px;min-width:0}
+  .home-layout>*{min-width:0}
+  .hp-guides{flex-direction:row;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+  .hp-guides li{flex:none;width:136px;scroll-snap-align:start}
+  .hp-guide{flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:0}
+  .hp-guide:hover{background:none}
+  .hp-guide img{width:100%}
+  .home-main .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.home-main .cat-grid{grid-template-columns:1fr}}
