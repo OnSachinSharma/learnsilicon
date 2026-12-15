@@ -25,28 +25,37 @@ title: Home
   <div class="hero-visual">{% include hero-art.svg.html %}</div>
 </section>
 
-{% comment %}Free to learn sits right under the hero so the free PDFs show on first screen, on desktop and phones.{% endcomment %}
-<section class="block">
-  <div class="section-row">
-    <h2 class="section-title">Free to learn</h2>
-    <a class="more" href="{{ '/learning/' | relative_url }}">All learning →</a>
+{% comment %}Free to learn lives in a side panel that stays in view on desktop (sticky, newest guide first). On phones it sits right under the hero as a sideways-scrolling row, so the free PDFs are still on the first screen.{% endcomment %}
+<div class="home-layout">
+<aside class="home-panel" aria-labelledby="free-panel-title">
+  <div class="hp-head">
+    <h2 id="free-panel-title">Free to learn</h2>
+    <a class="more" href="{{ '/learning/' | relative_url }}">All →</a>
   </div>
-  <div class="guide-grid">
-    {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
-    {% for lp in paths %}
-    <a class="guide-card" href="{{ '/assets/learning-paths/' | append: lp.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">
-      <img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of {{ lp.title }}" width="800" height="566">
-      <strong>{{ lp.title }}</strong>
-      <span>Free PDF · {{ lp.pages }} pages</span>
-    </a>
+  <p class="hp-sub">Free PDF guides, newest first</p>
+  {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
+  {% assign new_after = site.time | date: '%s' | minus: 604800 %}
+  <ul class="hp-guides">
+    {% for lp in paths %}{% assign added_s = lp.added | date: '%s' | plus: 0 %}
+    <li><a class="hp-guide" href="{{ '/assets/learning-paths/' | append: lp.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="" width="800" height="566"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
+      <span><strong>{{ lp.title }}</strong><small>{% if lp.added == nil or added_s > new_after %}<span class="tag-new">New</span> {% endif %}{{ lp.pages }} pages</small></span>
+    </a></li>
     {% endfor %}
-  </div>
-  <div class="qb-strip">
-    <p><strong>Interview question banks.</strong> 100 questions with answers for each role, free. Also free: the <a href="{{ '/learning/verilog-fundamentals/' | relative_url }}">Verilog Fundamentals course</a>.</p>
+  </ul>
+  <div class="hp-group">
+    <h3>Interview question banks</h3>
     <div class="qb-links">{% for r in live_banks %}<a href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}">{{ r.title }}</a>{% endfor %}</div>
   </div>
-</section>
-
+  <div class="hp-group">
+    <h3>Also free</h3>
+    <ul class="hp-also">
+      <li><a href="{{ '/learning/verilog-fundamentals/' | relative_url }}"><em>Course</em>Verilog Fundamentals</a></li>
+      {% for t in site.data.learning_tools %}<li><a href="{{ t.url | relative_url }}"><em>{{ t.kind }}</em>{{ t.short | default: t.title }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</aside>
+<div class="home-main">
 
 {% comment %}The lead slot always shows the newest article, so the home page moves with every daily run.{% endcomment %}
 {% assign featured = site.posts | first %}
@@ -156,3 +165,6 @@ title: Home
 
 
 <div class="block">{% include subscribe.html id="home" %}</div>
+
+</div>
+</div>
