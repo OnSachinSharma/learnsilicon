@@ -49,6 +49,13 @@
   kind: guide
   description: "A free 9-page preview of the 44-page guide: the circuit, the two SKY130 transistors, load lines, noise margins and how to use AI tools for inverter work. Every graph is an ngspice simulation with the open SKY130 models."
   exclusive: "The complete guide, 44 pages in 10 chapters: the VTC and its five regions, V<sub>M</sub>, noise margins, FO4 delay, R<sub>eff</sub>, sizing, corners and temperature, Miller and junction capacitance, Elmore delay and repeaters, dynamic, short-circuit and leakage power, logical effort and NAND vs NOR, scaling and FinFETs, layout, reliability, Schmitt, tristate, level shifter and Monte Carlo. 28 SKY130 simulations, a worked design checked against SPICE, an index of 98 key points, practice problems with solutions, interview questions and 21 references."
+- slug: design-verification
+  title: "Design Verification"
+  level: Intermediate
+  pages: 9
+  kind: guide
+  description: "A free 9-page preview of the 33-page guide: why most chips need more than one try, one FIFO bug that a directed test misses and random stimulus finds, the verification plan, the language of SystemVerilog assertions and how to use AI tools for DV work. Every result comes from a real simulation."
+  exclusive: "The complete guide, 33 pages in 11 chapters: the verification plan and sign-off, testbench data types, interfaces and clocking blocks, classes and polymorphism, constrained random with four measured surprises, covergroups and crosses, SVA with bind, a full layered testbench, the same testbench in UVM 2020-3.2, formal and emulation, regressions and debug. Every listing compiled and run in Verilator 5.054, with 16 must-know points, 12 practice problems with checked solutions, 16 interview questions and 16 references."
 - slug: analog-design-flow
   added: "2026-11-29 09:34"
   title: The Analog Design Flow
