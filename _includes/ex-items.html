@@ -9,6 +9,9 @@
 "{{ c.slug }}":{"kind":"Course","title":{{ c.title | jsonify }},"desc":{{ lp.exclusive | jsonify }},"price":{{ X.prices.course }},"pay":{{ c.pay_url | jsonify }},"back":{{ '/learning/' | relative_url | jsonify }}}{% unless forloop.last and X.guides.size == 0 %},{% endunless %}
 {%- endfor -%}
 {%- for g in X.guides -%}{%- assign lp = site.data.learning_paths | where: "slug", g.slug | first -%}
-"{{ g.slug }}":{"kind":"Topic guide","title":{{ g.title | jsonify }},"desc":{{ lp.exclusive | strip_html | jsonify }},"price":{{ X.prices.guide }},"pay":{{ g.pay_url | jsonify }},"back":{{ '/learning/' | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+"{{ g.slug }}":{"kind":"Topic guide","title":{{ g.title | jsonify }},"desc":{{ lp.exclusive | strip_html | jsonify }},"price":{{ X.prices.guide }},"pay":{{ g.pay_url | jsonify }},"back":{{ '/learning/' | relative_url | jsonify }}}{% unless forloop.last and X.complete.size == 0 %},{% endunless %}
+{%- endfor -%}
+{%- for e in X.complete -%}
+"{{ e.id }}":{"kind":"Complete edition","title":{{ e.title | jsonify }},"desc":{{ e.desc | jsonify }},"price":{{ X.prices.guide }},"pay":{{ e.pay_url | jsonify }},"back":{{ '/learning/' | append: e.course | append: '/' | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 }{%- endcapture -%}
