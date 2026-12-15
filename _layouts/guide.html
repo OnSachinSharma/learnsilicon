@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{% comment %}One shareable page per free PDF guide. Each page is a tiny stub in learning/guides/<slug>.md;
+everything shown here comes from that guide's entry in _data/learning_paths.yml.{% endcomment %}
+{% assign lp = site.data.learning_paths | where: "slug", page.guide | first %}
+{% capture pdf %}/assets/learning-paths/{{ lp.slug }}.pdf{% endcapture %}
+{% assign page_url = page.url | absolute_url %}
+<div class="guide-page">
+  <a class="course-back" href="{{ '/learning/' | relative_url }}">← All free guides</a>
+  <div class="guide-hero">
+    <a class="guide-cover" href="{{ pdf | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of {{ lp.title }}" width="800" height="566"></a>
+    <div class="guide-info">
+      <p class="eyebrow">{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
+      <h1>{{ lp.title }}</h1>
+      <p class="lede">{{ lp.description }}</p>
+      <p class="guide-free"><span class="tag-free">Free</span> No sign-up. Opens in your browser.</p>
+      <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
+      <div class="guide-share" data-url="{{ page_url }}" data-title="{{ lp.title | escape }}">
+        <span>Share this guide:</span>
+        <a class="share-wa" href="https://wa.me/?text={{ lp.title | append: ' (free PDF) ' | append: page_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page_url | url_encode }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://t.me/share/url?url={{ page_url | url_encode }}&amp;text={{ lp.title | url_encode }}" target="_blank" rel="noopener">Telegram</a>
+        <button type="button" class="share-copy">Copy link</button>
+      </div>
+    </div>
+  </div>
+
+  {% if lp.exclusive %}
+  <aside class="exclusive">
+    <div class="ex-head"><span class="ex-badge">★ Exclusive edition</span><strong>{{ lp.title }}</strong><span class="ex-price">₹{% if lp.kind == 'guide' %}{{ site.data.exclusive.prices.guide }}{% else %}{{ site.data.exclusive.prices.course }}{% endif %}</span></div>
+    <p style="margin:0 0 14px">{{ lp.exclusive }}</p>
+    <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide{% else %}Get the course{% endif %}</a>
+    <p class="ex-note">The PDF above stays free, always.</p>
+  </aside>
+  {% endif %}
+
+  <section class="learn-section">
+    <div class="section-row"><h2 class="section-title">More free guides</h2><a class="more" href="{{ '/learning/' | relative_url }}">All →</a></div>
+    <ul class="guide-more">
+      {% assign others = site.data.learning_paths | sort: "added", "last" | reverse %}
+      {% for o in others %}{% if o.slug != lp.slug %}
+      <li><a class="gm-item" href="{{ '/learning/guides/' | append: o.slug | append: '/' | relative_url }}">
+        <img src="{{ '/assets/learning-paths/' | append: o.slug | append: '.jpg' | relative_url }}" alt="" width="800" height="566" loading="lazy">
+        <span><strong>{{ o.title }}</strong><small>{{ o.pages }} pages</small></span>
+      </a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+</div>
+<script>
+(function(){
+  var box=document.querySelector('.guide-share'); if(!box) return;
+  var btn=box.querySelector('.share-copy'), url=box.dataset.url;
+  if(navigator.share){var n=document.createElement('button');n.type='button';n.textContent='Share…';n.addEventListener('click',function(){navigator.share({title:box.dataset.title,text:box.dataset.title+' (free PDF)',url:url}).catch(function(){})});box.insertBefore(n,btn);}
+  btn.addEventListener('click',function(){
+    function done(){btn.textContent='Link copied';setTimeout(function(){btn.textContent='Copy link'},2000)}
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('Copy this link',url)})}else{prompt('Copy this link',url)}
+  });
+})();
+</script>

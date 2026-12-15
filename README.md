@@ -59,6 +59,15 @@ category pages, privacy policy (needed for AdSense) and ready-made ad slots.
 `url: "https://onsachinsharma.github.io"` and `baseurl: "/learnsilicon"` (your repo name).
 Put both back once the domain is ready.
 
+## Add a free PDF guide
+
+1. Put the PDF and its cover at `assets/learning-paths/<slug>.pdf` and `<slug>.jpg`.
+2. Add an entry to `_data/learning_paths.yml` (with `added: "YYYY-MM-DD HH:MM"`).
+3. Copy any file in `learning/guides/` to `learning/guides/<slug>.md` and change the slug,
+   title, description, image and permalink. That gives the guide its own shareable page at
+   `/learning/guides/<slug>/`, which is the link to send people (it shows the cover, an
+   "Open free PDF" button and share buttons). Cards on the home and Learning pages link to it.
+
 ## Write a new post
 
 1. Copy `_drafts/post-template.md` into `_posts/` and rename it `YYYY-MM-DD-short-title.md`.

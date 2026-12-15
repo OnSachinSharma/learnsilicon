@@ -34,13 +34,14 @@ description: Free courses and learning paths for VLSI and chip design, with opti
     {% for lp in paths %}
     {% assign added_s = lp.added | date: '%s' | plus: 0 %}
     {% capture pdf %}/assets/learning-paths/{{ lp.slug }}.pdf{% endcapture %}
+    {% capture gpage %}/learning/guides/{{ lp.slug }}/{% endcapture %}
     <article class="path-card">
-      <a class="path-thumb" href="{{ pdf | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of the {{ lp.title }} visual guide" width="800" height="566" loading="lazy"></a>
+      <a class="path-thumb" href="{{ gpage | relative_url }}"><img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of the {{ lp.title }} visual guide" width="800" height="566" loading="lazy"></a>
       <div class="path-body">
         <p class="eyebrow">{% if lp.added == nil or added_s > new_after %}<span class="tag-new">New</span> {% endif %}{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
-        <h3><a href="{{ pdf | relative_url }}" target="_blank" rel="noopener">{{ lp.title }}</a></h3>
+        <h3><a href="{{ gpage | relative_url }}">{{ lp.title }}</a></h3>
         <p>{{ lp.description }}</p>
-        <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
+        <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a><button type="button" class="btn btn-ghost path-share" data-url="{{ gpage | absolute_url }}" title="Copy a link to this guide's page">Copy link</button></div>
         {% if lp.exclusive %}<div class="path-ex">
           <p><span class="ex-badge">★ Exclusive edition</span> {{ lp.exclusive }}</p>
           <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide for ₹{{ site.data.exclusive.prices.guide }}{% else %}Get the course for ₹{{ site.data.exclusive.prices.course }}{% endif %}</a>
@@ -122,3 +123,9 @@ description: Free courses and learning paths for VLSI and chip design, with opti
 </section>
 </div>
 </div>
+<script>
+document.querySelectorAll('.path-share').forEach(function(b){b.addEventListener('click',function(){
+  var u=b.dataset.url;function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},2000)}
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)})}else{prompt('Copy this link',u)}
+})});
+</script>
