@@ -1,6 +1,30 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-15
+  region: Global
+  title: "SK hynix weighs a memory packaging and test plant in Japan's Miyagi Prefecture"
+  summary: "Nikkei reports that SK hynix is in talks with the Korean and Japanese governments about a back-end plant in Miyagi that would dice, package and test memory chips, with an investment of several hundred billion yen and an announcement possible next year. SK hynix says it is reviewing options for additional production bases and that nothing has been decided. The report follows the company's board approval last week of a back-end site in Malaysia."
+  source: "Nocut News (citing Nikkei)"
+  url: "https://en.nocutnews.co.kr/news/6621673"
+- date: 2026-12-15
+  region: Global
+  title: "Solidigm takes its floating-gate penta-level NAND to 240 layers"
+  summary: "In an IEDM paper co-authored with SK hynix, Solidigm describes a five-bits-per-cell (PLC) floating-gate NAND platform that moves from 192 to 240 layers and reaches an areal density of 30.9 Gb per square millimetre through a tighter pillar layout. A digitally timed programming scheme narrows the stored voltage states, and the recovered margin can go to lower bit error rates or faster programming. The paper is presented on 15 December in San Francisco."
+  source: "IEEE IEDM 2026 session listing"
+  url: "https://iedm26.mapyourshow.com/8_0/sessions/session-details.cfm?scheduleid=212"
+- date: 2026-12-15
+  region: Global
+  title: "Samsung details a 16-tier vertically stacked DRAM at IEDM"
+  summary: "Samsung's IEDM paper on vertically stacked DRAM, scheduled for the morning of 15 December, covers a fabricated 16-tier array, a gate-all-around access transistor with a floating body, and peripheral circuits bonded on top of the cells. The company says bit-line shielding cuts coupling noise and that its fixes improve all four retention failure modes it studied. The abstract gives no retention figures or product schedule."
+  source: "vlsi.kr"
+  url: "https://www.vlsi.kr/en/samsung-vs-dram-en/"
+- date: 2026-12-15
+  region: Global
+  title: "SK hynix reports a capacitor-less 4F² DRAM cell that keeps data for 170 seconds at 85 °C"
+  summary: "SK hynix opens IEDM's DRAM session on 15 December with a floating-body memory cell built in its 4F² vertical-gate pillar, which stores a bit as charge in the transistor body instead of in a capacitor. The abstract claims retention of 170 seconds at 85 °C and 8,000 seconds at 25 °C, helped by an asymmetric double gate and a junction designed to limit gate-induced drain leakage. Array-level data and write performance will only be known once the full paper is out."
+  source: "Newsfarm"
+  url: "https://newsfarm101.co.kr/en/archives/4550"
 - date: 2026-12-14
   region: Global
   title: "SK hynix shows a 176-layer ferroelectric NAND that reads at half the usual pass voltage"
@@ -337,27 +361,3 @@
   summary: "From 19 November, the US Commerce Department requires a licence before chips built with American technology can be sold to Chinese customers, and an earlier exemption for some advanced chips has been dropped. TSMC and Samsung are reported to have held back certain orders until licences come through."
   source: "Seoul Economic Daily"
   url: "https://en.sedaily.com/world/2026/11/20/tsmc-samsung-halt-some-chip-shipments-to-china-as-us-rules"
-- date: 2026-11-20
-  region: Global
-  title: "Intel Foundry reportedly lands its first outside customer for 18A-P"
-  summary: "Intel executives say the foundry business has signed its first external customer for 18A-P, the performance version of its 18A process. The customer has not been named and no production date has been given, so treat this as an early signal rather than a confirmed ramp."
-  source: "Semiconductor Engineering"
-  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
-- date: 2026-11-20
-  region: Global
-  title: "US rule targets remote access to advanced AI compute"
-  summary: "The US Commerce Department issued a rule covering remote access to advanced American AI computing through data centres abroad, and added licence requirements that affect Singapore, Malaysia, Thailand, Indonesia and Brazil. Separately released US data show licence requests for 3.4 million Nvidia and AMD AI chips for China, of which more than 879,000 were approved."
-  source: "Semiconductor Engineering"
-  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
-- date: 2026-11-20
-  region: Global
-  title: "Nvidia widens packaging and substrate deals; SPIL to triple CoWoS-class capacity"
-  summary: "Nvidia expanded supply agreements with Amkor, Samsung Electro-Mechanics, SPIL, TSMC and others for substrates, advanced packaging and wafers. SPIL signed a multibillion-dollar deal to triple its advanced packaging capacity in Taiwan by mid-2029, a sign that packaging, not just wafers, is now the bottleneck for AI chips."
-  source: "Semiconductor Engineering"
-  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
-- date: 2026-11-20
-  region: Global
-  title: "DDR6 takes shape as JEDEC shares an early draft"
-  summary: "JEDEC shared an early look at DDR6: higher data rates, a wider bus, a pseudo-channel architecture, optimisations for stacked dies and low-power modes for data centres. The specification is still a draft and details may change before release."
-  source: "Semiconductor Engineering"
-  url: "https://semiengineering.com/chip-industry-week-in-review-165/"
