@@ -32,7 +32,8 @@ title: Home
     <a class="more" href="{{ '/learning/' | relative_url }}">All learning →</a>
   </div>
   <div class="guide-grid">
-    {% for lp in site.data.learning_paths %}
+    {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
+    {% for lp in paths %}
     <a class="guide-card" href="{{ '/assets/learning-paths/' | append: lp.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">
       <img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of {{ lp.title }}" width="800" height="566">
       <strong>{{ lp.title }}</strong>

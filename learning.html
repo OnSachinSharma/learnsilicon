@@ -10,41 +10,34 @@ description: Free courses and learning paths for VLSI and chip design, with opti
   <p class="lede">Every course and lesson is free. Optional <span class="ex-badge">★ Exclusive</span> packs add worked solutions, interview questions and downloadable notes.</p>
 </header>
 
-<section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Interactive 3D</h2><span class="tag-free">Free</span></div>
-  <a class="cx-teaser" href="{{ '/learning/chip-explorer/' | relative_url }}">
-    <video src="{{ '/assets/img/chip-explorer/teaser.mp4' | relative_url }}" poster="{{ '/assets/img/chip-explorer/teaser.jpg' | relative_url }}" autoplay muted loop playsinline preload="none" width="640" height="640" aria-hidden="true"></video>
-    <div>
-      <p class="eyebrow">Digital and analog · 6 views · 42 parts</p>
-      <h3>Inside a chip, part by part</h3>
-      <p>Rotate, explode and click through 3D models of a digital chip and an analog chip, from the package and bond wires down to the metal stack, the bandgap reference and a common-centroid pair. Every part comes with a short explanation.</p>
-      <span class="more">Open the 3D explorer →</span>
-    </div>
-  </a>
-</section>
+{% comment %}Two columns: content on the left, newest first; the tools panel on the right stays in view while you scroll (a bottom bar on phones). Tools come from _data/learning_tools.yml.{% endcomment %}
+<div class="learn-layout">
+<aside class="tool-panel" aria-labelledby="tool-panel-title">
+  <div class="tp-head"><h2 id="tool-panel-title"><span class="tp-full">3D and interactive tools</span><span class="tp-short" aria-hidden="true">Tools</span></h2><span class="tag-free">Free</span></div>
+  <ul class="tp-list">
+    {% for t in site.data.learning_tools %}
+    <li><a class="tp-item" href="{{ t.url | relative_url }}">
+      <img src="{{ t.thumb | relative_url }}" alt="" width="72" height="72" loading="lazy">
+      <span><em>{{ t.kind }}</em><strong><span class="tp-full">{{ t.title }}</span><span class="tp-short" aria-hidden="true">{{ t.short | default: t.title }}</span></strong><small>{{ t.blurb }}</small></span>
+    </a></li>
+    {% endfor %}
+  </ul>
+  <p class="tp-note">Runs in your browser. Nothing to install.</p>
+</aside>
+<div class="learn-main">
 
-<section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Interactive tools</h2><span class="tag-free">Free</span></div>
-  <a class="cx-teaser" href="{{ '/learning/power-grid-planner/' | relative_url }}">
-    <img src="{{ '/assets/img/power-grid-planner/teaser.png' | relative_url }}" alt="" width="640" height="640" loading="lazy">
-    <div>
-      <p class="eyebrow">Physical design · Power planning</p>
-      <h3>Power grid planner</h3>
-      <p>Estimate a block's power, set an IR-drop budget, then choose stripe count, width, pitch, layers and core ring size. The IR-drop map and electromigration check update as you change each input, and every formula is worked through by hand.</p>
-      <span class="more">Open the planner →</span>
-    </div>
-  </a>
-</section>
-
-<section class="learn-section">
-  <div class="section-row"><h2 class="section-title">VLSI learning paths</h2><span class="tag-free">Free PDF</span></div>
+<section class="learn-section learn-first">
+  <div class="section-row"><h2 class="section-title">VLSI learning paths</h2><span class="sr-right"><span class="updated">Newest first</span> <span class="tag-free">Free PDF</span></span></div>
   <div class="path-grid">
-    {% for lp in site.data.learning_paths %}
+    {% assign new_after = site.time | date: '%s' | minus: 604800 %}
+    {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
+    {% for lp in paths %}
+    {% assign added_s = lp.added | date: '%s' | plus: 0 %}
     {% capture pdf %}/assets/learning-paths/{{ lp.slug }}.pdf{% endcapture %}
     <article class="path-card">
       <a class="path-thumb" href="{{ pdf | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of the {{ lp.title }} visual guide" width="800" height="566" loading="lazy"></a>
       <div class="path-body">
-        <p class="eyebrow">{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
+        <p class="eyebrow">{% if lp.added == nil or added_s > new_after %}<span class="tag-new">New</span> {% endif %}{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
         <h3><a href="{{ pdf | relative_url }}" target="_blank" rel="noopener">{{ lp.title }}</a></h3>
         <p>{{ lp.description }}</p>
         <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
@@ -106,7 +99,8 @@ description: Free courses and learning paths for VLSI and chip design, with opti
       <h3>{{ path.title }}</h3>
       <p>{{ path.description }}</p>
       <ol>
-        {% for slug in path.posts %}{% for p in site.posts %}{% if p.slug == slug %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}{% endfor %}
+        {% if path.order == "newest" %}{% for p in site.posts %}{% if path.posts contains p.slug %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}
+        {% else %}{% for slug in path.posts %}{% for p in site.posts %}{% if p.slug == slug %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}{% endfor %}{% endif %}
       </ol>
     </article>
     {% endfor %}
@@ -126,3 +120,5 @@ description: Free courses and learning paths for VLSI and chip design, with opti
     <p class="ex-note">The lessons, learning paths and 100-question banks are always free.</p>
   </div>
 </section>
+</div>
+</div>

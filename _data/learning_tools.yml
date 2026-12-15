@@ -1,0 +1,14 @@
+# Interactive tools shown in the always-visible side panel on /learning/.
+# short: label used in the phone bottom bar. kind: "3D", "Interactive" or "Calculator". Add new tools at the TOP (newest first).
+- title: Power grid planner
+  short: Power grid planner
+  url: /learning/power-grid-planner/
+  kind: Calculator
+  thumb: /assets/img/power-grid-planner/teaser.png
+  blurb: Size power stripes, rails and the core ring. IR-drop map and EM check update as you type.
+- title: Inside a chip, part by part
+  short: 3D chip explorer
+  url: /learning/chip-explorer/
+  kind: 3D
+  thumb: /assets/img/chip-explorer/teaser.jpg
+  blurb: Rotate and explode a digital and an analog chip. Click any of 42 parts to see what it does.
