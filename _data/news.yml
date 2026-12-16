@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-16
+  region: Global
+  title: "imec puts a lifetime number on 300 mm monolayer WSe₂ p-type transistors"
+  summary: "In an IEDM paper scheduled for the afternoon of 16 December, imec reports what it calls the first bias temperature instability study of monolayer WSe₂ pFETs made on 300 mm wafers at a 50 nm contacted gate pitch. For a ten-year life it extrapolates a maximum overdrive of 1.1 V at 25 °C, falling to 0.41 V at 125 °C. Hole trapping in the gate dielectric, which partly recovers, dominates at low bias, while permanent trap generation appears at higher stress."
+  source: "IEEE IEDM 2026 tip sheet"
+  url: "https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2026-Tipsheet-FINAL.pdf#imec-wse2"
+- date: 2026-12-16
+  region: Global
+  title: "Intel builds germanium nanoribbon PMOS with a sub-nanometre gate stack"
+  summary: "Intel's IEDM paper 33.1, in the 16 December morning session, pairs germanium nanoribbon p-channel transistors with an ultra-thin germanium oxynitride interface under hafnium oxide. The company reports an equivalent oxide thickness of 0.64 nm in nanoribbon devices against 1.00 nm for its silicon reference, hole mobility near 230 cm²/V·s, and lower bias temperature instability than silicon at the same oxide field. Intel presents it as a route to germanium PMOS in future stacked CFET transistors."
+  source: "IEEE IEDM 2026 tip sheet; BALD Engineering"
+  url: "https://www.blog.baldengineering.com/2026/12/iedm-2026-intel-demonstrates-germanium.html"
+- date: 2026-12-15
+  region: Global
+  title: "imec and partners print 18 nm pitch metal lines in a single High-NA EUV exposure"
+  summary: "An IEDM paper from imec with Samsung, Lam Research and ASML shows ruthenium lines at 18 nm pitch patterned in one 0.55 NA EUV exposure with metal-oxide resist and dry development, avoiding the pitch walk that comes with multiple patterning. Test structures were defect-free over 1.2 mm line lengths. A design study with curvilinear M0 layouts found 11 percent more M1 routing resource and 9 to 13 percent fewer vias in upper layers."
+  source: "IEEE IEDM 2026 session listing"
+  url: "https://iedm26.mapyourshow.com/8_0/sessions/session-details.cfm?scheduleid=264"
 - date: 2026-12-15
   region: Global
   title: "SK hynix weighs a memory packaging and test plant in Japan's Miyagi Prefecture"
@@ -67,6 +85,12 @@
   summary: "Volkswagen Group plans a family of system-on-chips called Lambda 51°, developed with unnamed technology partners for driver assistance, infotainment, telematics and AI in its future vehicles. Chip research and development will move to its Transparent Factory in Dresden, which may also host prototype production, while external partners will handle series manufacturing. The first cars using the chips are planned for the first half of the 2030s."
   source: "electrive"
   url: "https://www.electrive.com/2026/12/11/vw-plant-in-dresden-to-develop-its-own-chips-for-software-defined-vehicles/"
+- date: 2026-12-10
+  region: India
+  title: "CG Semi orders cleanroom air systems for its second Sanand OSAT plant"
+  summary: "Swedish ventilation maker Systemair has won an order worth about SEK 30 million from CG Semi for air handling and dry cooling coil units for cleanrooms at CG Semi's second assembly and test facility in Sanand, Gujarat. The units will be made at Systemair's Greater Noida factory, with delivery due by the end of March 2027. CG Semi says its two Sanand plants together will handle up to 15 million chips a day."
+  source: "Systemair via PR Newswire"
+  url: "https://www.prnewswire.com/news-releases/systemair-secures-sek-30-million-order-for-indian-semiconductor-facility-302963009.html"
 - date: 2026-12-10
   region: Global
   title: "IDC expects custom AI chips to outnumber GPUs in 2027 shipments"
@@ -337,27 +361,3 @@
   summary: "The US Senate Banking Committee will hold a public session on 3 December at 10 a.m. Eastern (8:30 p.m. IST) on whether advanced AI chips reached China despite export rules, with Nvidia's Jensen Huang as witness. Three House committees hold closed-door interviews with Nvidia on 1 and 2 December."
   source: "TokenPost"
   url: "https://www.tokenpost.com/news/regulation/64442"
-- date: 2026-11-29
-  region: Global
-  title: "Microchip plans a separate company for its data-centre chips"
-  summary: "Microchip will move its data-centre product line into its own company, to be called PMC Solutions, which should begin running independently from 1 April 2027. A public listing is planned in the next year to year and a half, with Microchip holding on to 80% or more. In the same announcement it lifted its sales outlook for the October to December 2026 quarter."
-  source: "Microchip (GlobeNewswire)"
-  url: "https://www.globenewswire.com/news-release/2026/11/29/3411593/0/en/microchip-announces-intention-to-separate-its-data-center-solutions-business-unit-dcs-into-a-standalone-business-and-raises-revenue-guidance-for-december-2026-quarter.html"
-- date: 2026-11-27
-  region: Global
-  title: "TSMC opens its 1.4nm-class A14 node to chip designers"
-  summary: "Customers can now start designing chips on TSMC's A14 process using an early (v0.9) design kit, and the Cadence and Synopsys tool flows are already certified for it. Compared with N2P, TSMC claims up to 14% more speed at equal power or 23% less power at equal speed. Trial production is planned for late 2027."
-  source: "HotHardware"
-  url: "https://hothardware.com/news/tsmc-a14-node-hits-design-milestone"
-- date: 2026-11-26
-  region: India
-  title: "Report: India's chip demand could roughly double by 2030"
-  summary: "CareEdge Advisory estimates India's semiconductor market at $45-50 billion this year and expects it to reach $100-110 billion by 2030, led by networking and telecom chips, which it sees growing to about a third of the total. The report also points out how heavily India still relies on imports, which tripled from $11.9 billion in FY21 to $36.5 billion in FY26."
-  source: "IANS via NationPress"
-  url: "https://www.nationpress.com/all/indias-chip-market-to-hit-dollar100-110-bn-by-2030"
-- date: 2026-11-20
-  region: Global
-  title: "New US export rules slow some TSMC and Samsung shipments to China"
-  summary: "From 19 November, the US Commerce Department requires a licence before chips built with American technology can be sold to Chinese customers, and an earlier exemption for some advanced chips has been dropped. TSMC and Samsung are reported to have held back certain orders until licences come through."
-  source: "Seoul Economic Daily"
-  url: "https://en.sedaily.com/world/2026/11/20/tsmc-samsung-halt-some-chip-shipments-to-china-as-us-rules"
