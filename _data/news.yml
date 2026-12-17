@@ -13,6 +13,12 @@
   summary: "Intel's IEDM paper 33.1, in the 16 December morning session, pairs germanium nanoribbon p-channel transistors with an ultra-thin germanium oxynitride interface under hafnium oxide. The company reports an equivalent oxide thickness of 0.64 nm in nanoribbon devices against 1.00 nm for its silicon reference, hole mobility near 230 cm²/V·s, and lower bias temperature instability than silicon at the same oxide field. Intel presents it as a route to germanium PMOS in future stacked CFET transistors."
   source: "IEEE IEDM 2026 tip sheet; BALD Engineering"
   url: "https://www.blog.baldengineering.com/2026/12/iedm-2026-intel-demonstrates-germanium.html"
+- date: 2026-12-16
+  region: Global
+  title: "SK hynix plans a shared development platform for customer-specific AI memory"
+  summary: "In an IEDM keynote on 14 December, the head of SK hynix's future technology research unit said the company is building a common technology platform for memory tailored to individual customers' AI systems. It rests on bonding separately made cell and peripheral-circuit wafers, design-technology co-optimisation that SK hynix credits with about 15 percent faster data transfer and, with AI help, roughly 35 percent shorter development, and a planned extension of that co-design to packaging and whole systems. No product timeline was given."
+  source: "TheElec"
+  url: "https://www.thelec.net/news/articleView.html?idxno=16480"
 - date: 2026-12-15
   region: Global
   title: "imec and partners print 18 nm pitch metal lines in a single High-NA EUV exposure"
@@ -43,6 +49,18 @@
   summary: "SK hynix opens IEDM's DRAM session on 15 December with a floating-body memory cell built in its 4F² vertical-gate pillar, which stores a bit as charge in the transistor body instead of in a capacitor. The abstract claims retention of 170 seconds at 85 °C and 8,000 seconds at 25 °C, helped by an asymmetric double gate and a junction designed to limit gate-induced drain leakage. Array-level data and write performance will only be known once the full paper is out."
   source: "Newsfarm"
   url: "https://newsfarm101.co.kr/en/archives/4550"
+- date: 2026-12-15
+  region: Global
+  title: "Nvidia reportedly halts China deliveries of the chips US rules still allow"
+  summary: "Citing people familiar with the matter, Reuters reports that Nvidia has paused shipments of its L20, RTX Pro 5000 and RTX Pro 6000D to China, and has dropped planned deliveries of RTX Pro 5500 rack servers that would have exceeded US performance limits. Nvidia has not commented, and the sources did not say how long the pause will last. The company's revenue from customers headquartered in China and Hong Kong was 11.05 billion dollars in its latest quarter."
+  source: "Tom's Hardware (citing Reuters)"
+  url: "https://finance.yahoo.com/technology/ai/articles/nvidia-suspends-china-shipments-ai-115526807.html"
+- date: 2026-12-15
+  region: Global
+  title: "University of Tokyo stands 48 memory dies on edge beside a GPU, with no TSVs"
+  summary: "At IEDM, University of Tokyo researchers presented IntMOSAIC, which mounts memory dies upright on an organic interposer so that every die keeps its own wiring to the processor and its own short heat path, with no through-silicon vias or hybrid bonding. A 48-die test stack built from dummy silicon ran links at up to 6.4 Gb/s and 1.1 pJ per bit. With real memory the team's analysis projects 84 GB and 3.1 TB/s over 1,536 I/Os, figures that still need hardware confirmation."
+  source: "University of Tokyo via EurekAlert; IEDM 2026 tip sheet"
+  url: "https://www.eurekalert.org/news-releases/1149560"
 - date: 2026-12-14
   region: Global
   title: "SK hynix shows a 176-layer ferroelectric NAND that reads at half the usual pass voltage"
@@ -343,21 +361,3 @@
   summary: "Korean media, cited by TrendForce, report that Samsung Foundry could start making Arm-based server processors such as Amazon's Graviton6 and Google's Axion3 from 2028, likely on 2nm, alongside TSMC. The report links the move to tight TSMC 3nm capacity. Neither Amazon nor Google has confirmed the plan."
   source: "TrendForce"
   url: "https://www.trendforce.com/news/2026/11/30/news-samsung-may-be-second-foundry-for-amazon-google-next-gen-server-cpus-from-2028-amid-tsmc-capacity-crunch/"
-- date: 2026-11-30
-  region: Global
-  title: "Nvidia makes GPU location tracking compulsory for overseas cloud renters"
-  summary: "A day before its chief executive faces US lawmakers, Nvidia said its Fleet Intelligence software, which lets customers prove where their GPUs physically sit, will be required for cloud firms outside the US that rent out GPU capacity. The tool already covers over 100,000 data-centre GPUs. Nvidia is also creating a chief compliance officer role that reports to the board, and will keep checking customer sites after delivery."
-  source: "The Next Web"
-  url: "https://thenextweb.com/news/nvidia-export-compliance-fleet-intelligence-huang-congress"
-- date: 2026-11-30
-  region: Global
-  title: "Memory chipmakers rally on HBM demand and Korean market support"
-  summary: "Shares of SK Hynix rose about 9%, Micron about 8% and Sandisk about 5% on 30 November. SK Hynix doubled its daily share buyback and South Korea activated a market stabilisation fund, while KB Securities expects high-bandwidth memory to take 32% of DRAM wafers in 2027, up from 22%."
-  source: "24/7 Wall St."
-  url: "https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/"
-- date: 2026-11-29
-  region: Global
-  title: "Senate Banking schedules a public hearing on AI chip export oversight"
-  summary: "The US Senate Banking Committee will hold a public session on 3 December at 10 a.m. Eastern (8:30 p.m. IST) on whether advanced AI chips reached China despite export rules, with Nvidia's Jensen Huang as witness. Three House committees hold closed-door interviews with Nvidia on 1 and 2 December."
-  source: "TokenPost"
-  url: "https://www.tokenpost.com/news/regulation/64442"
