@@ -37,7 +37,7 @@ title: Home
   {% assign new_after = site.time | date: '%s' | minus: 604800 %}
   <ul class="hp-guides">
     {% for lp in paths %}{% assign added_s = lp.added | date: '%s' | plus: 0 %}
-    <li><a class="hp-guide" href="{{ '/assets/learning-paths/' | append: lp.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <li><a class="hp-guide" href="{{ '/learning/guides/' | append: lp.slug | append: '/' | relative_url }}">
       <img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="" width="800" height="566"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
       <span><strong>{{ lp.title }}</strong><small>{% if lp.added == nil or added_s > new_after %}<span class="tag-new">New</span> {% endif %}{{ lp.pages }} pages</small></span>
     </a></li>

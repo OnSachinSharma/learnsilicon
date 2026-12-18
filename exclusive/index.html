@@ -45,7 +45,7 @@ permalink: /exclusive/
       <h3>{{ g.title }}</h3>
       <p>{{ lp.exclusive }}</p>
       <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.guide }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: g.slug | relative_url }}">Get the guide</a></div>
-      <a class="ex-free" href="{{ '/assets/learning-paths/' | append: g.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">Free: the {{ lp.pages }}-page preview →</a>
+      <a class="ex-free" href="{{ '/learning/guides/' | append: g.slug | append: '/' | relative_url }}">Free: the {{ lp.pages }}-page preview →</a>
     </article>
     {% endfor %}
     {% for e in X.complete %}
@@ -70,7 +70,7 @@ permalink: /exclusive/
       <h3>{{ c.title }}</h3>
       <p>{{ lp.exclusive }}</p>
       <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.course }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: c.slug | relative_url }}">Get the course</a></div>
-      <a class="ex-free" href="{{ '/assets/learning-paths/' | append: c.slug | append: '.pdf' | relative_url }}" target="_blank" rel="noopener">Free: the {{ lp.pages }}-page visual guide →</a>
+      <a class="ex-free" href="{{ '/learning/guides/' | append: c.slug | append: '/' | relative_url }}">Free: the {{ lp.pages }}-page visual guide →</a>
     </article>
     {% endfor %}
   </div>
