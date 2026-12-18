@@ -1,5 +1,11 @@
 # Interactive tools shown in the always-visible side panel on /learning/.
 # short: label used in the phone bottom bar. kind: "3D", "Interactive" or "Calculator". Add new tools at the TOP (newest first).
+- title: Timing calculator
+  short: Timing calculator
+  url: /learning/timing-calculator/
+  kind: Calculator
+  thumb: /assets/img/timing-calculator/teaser.png
+  blurb: Setup and hold slack, maximum frequency and multicycle paths, worked step by step and checked against OpenSTA.
 - title: Power grid planner
   short: Power grid planner
   url: /learning/power-grid-planner/

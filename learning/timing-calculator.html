@@ -1,0 +1,94 @@
+---
+layout: default
+title: "Timing calculator: setup and hold slack, maximum frequency and multicycle paths"
+permalink: /learning/timing-calculator/
+description: A free static timing calculator. Enter clock-to-Q, logic delay, setup and hold times, clock latencies and uncertainty, and see setup and hold slack, the maximum frequency and how a multicycle path moves each check.
+---
+<header class="section-head">
+  <p class="eyebrow">Learning · Calculator · Static timing analysis</p>
+  <h1>Timing calculator</h1>
+  <p class="lede">Setup and hold slack for one path between two flip-flops, worked out step by step. The equations are the ones a timing tool uses, and the examples are real OpenSTA results on SkyWater SKY130 cells.</p>
+</header>
+
+<style>
+.tc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin:8px 0 32px}
+@media (max-width:820px){.tc{grid-template-columns:1fr}}
+.tc fieldset{border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:12px 16px;margin:0 0 12px}
+.tc legend{font-weight:700;padding:0 6px}
+.tc label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin:6px 0}
+.tc label span{color:var(--muted,#6b7280);font-size:13px;margin-right:auto}
+.tc input[type=number]{width:110px;padding:6px 8px;border:1px solid var(--line,#d1d5db);border-radius:8px;font:inherit;background:transparent;color:inherit}
+.tc-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tc-presets button{font:inherit;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line,#d1d5db);background:transparent;color:inherit;cursor:pointer}
+.tc-presets button:hover{border-color:var(--accent,#0f766e)}
+.tc-card{border-radius:12px;padding:14px 18px;margin:0 0 12px;border:1px solid var(--line,#e5e7eb)}
+.tc-card h3{margin:0 0 6px;font-size:17px}
+.tc-big{font-size:28px;font-weight:800;margin:2px 0 6px}
+.tc-pass{color:#0f766e}.tc-fail{color:#e11d48}
+.tc-steps{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none;font-size:13.5px;line-height:1.6;white-space:pre-wrap;margin:0}
+.tc-note{font-size:14.5px;color:var(--muted,#4b5563);margin:6px 0 0}
+</style>
+
+<section class="tc" id="tc" aria-label="Timing calculator">
+  <noscript><p>The calculator needs JavaScript. The equations are written out below.</p></noscript>
+  <form class="tc-form" autocomplete="off" onsubmit="return false">
+    <div class="tc-presets" role="group" aria-label="Examples">
+      <button type="button" data-preset="top">2-flop path, 2 ns</button>
+      <button type="button" data-preset="fast">Same path at 0.4 ns</button>
+      <button type="button" data-preset="mcp">0.4 ns, multicycle 2</button>
+      <button type="button" data-preset="skew">Clock skew, hold fails</button>
+    </div>
+    <p class="tc-note" id="tc-preset-note" aria-live="polite"></p>
+    <fieldset><legend>Clock</legend>
+      <label>Period <span>ns</span><input id="period" type="number" step="0.01" min="0.01"></label>
+      <label>Launch clock latency <span>ns, at the first flop</span><input id="launchLat" type="number" step="0.001"></label>
+      <label>Capture clock latency <span>ns, at the second flop</span><input id="captureLat" type="number" step="0.001"></label>
+      <label>Setup uncertainty <span>ns</span><input id="uncSetup" type="number" step="0.001" min="0"></label>
+      <label>Hold uncertainty <span>ns</span><input id="uncHold" type="number" step="0.001" min="0"></label>
+    </fieldset>
+    <fieldset><legend>Data path</legend>
+      <label>Clock-to-Q, slowest <span>ns</span><input id="tcqMax" type="number" step="0.001" min="0"></label>
+      <label>Logic delay, slowest <span>ns</span><input id="logicMax" type="number" step="0.001" min="0"></label>
+      <label>Clock-to-Q, fastest <span>ns</span><input id="tcqMin" type="number" step="0.001" min="0"></label>
+      <label>Logic delay, fastest <span>ns</span><input id="logicMin" type="number" step="0.001" min="0"></label>
+    </fieldset>
+    <fieldset><legend>Capture flop and exceptions</legend>
+      <label>Setup time <span>ns</span><input id="setup" type="number" step="0.001"></label>
+      <label>Hold time <span>ns, may be negative</span><input id="hold" type="number" step="0.001"></label>
+      <label>Multicycle (setup) N <span>cycles</span><input id="mcp" type="number" step="1" min="1"></label>
+      <label>Also move hold back (-hold N−1) <input id="holdBack" type="checkbox" checked></label>
+    </fieldset>
+  </form>
+  <div class="tc-out" aria-live="polite">
+    <div class="tc-card"><h3>Setup check</h3><div class="tc-big" id="setupSlack"></div><pre class="tc-steps" id="setupSteps"></pre></div>
+    <div class="tc-card"><h3>Hold check</h3><div class="tc-big" id="holdSlack"></div><pre class="tc-steps" id="holdSteps"></pre><p class="tc-note" id="holdNote"></p></div>
+    <div class="tc-card"><h3>Frequency and skew</h3><pre class="tc-steps" id="freq"></pre></div>
+  </div>
+</section>
+
+<div class="prose" markdown="1">
+
+## The equations
+
+**Setup** (data must arrive before the capture edge):
+arrival = launch latency + clock-to-Q (slowest) + logic (slowest);
+required = N × period + capture latency − setup time − setup uncertainty;
+slack = required − arrival.
+
+**Hold** (data must not change too soon after the capture edge):
+arrival = launch latency + clock-to-Q (fastest) + logic (fastest);
+required = hold edge + capture latency + hold time + hold uncertainty;
+slack = arrival − required. The hold edge is 0, or (N − 1) × period if a multicycle path moves setup without the matching `-hold N−1`.
+
+The period appears only in the setup equation. That is why a slower clock never fixes a hold violation.
+
+## Where the examples come from
+
+The first three examples use the path from `r1` to `r2` in a small SKY130 netlist (two `dfxtp_1` flops with an inverter, a NAND and an inverter between them), timed in OpenSTA with the `sky130_fd_sc_hd` typical library. The calculator reproduces OpenSTA's slacks: 1.488 ns setup and 0.413 ns hold at 2 ns; −0.112 ns setup at 0.4 ns; and with a 2-cycle multicycle path, +0.288 ns setup and a hold check that moves to 0.4 ns (+0.013 ns) unless `-hold 1` is added. The skew example is the hold violation from netlist `top2` in the STA guide: 0.848 ns of clock skew gives −0.478 ns hold slack.
+
+This calculator covers one path with fixed delays. A timing tool looks up each delay from the library for the real input slew and load, finds the worst path through every gate, and applies variation and clock reconvergence corrections. The free Static Timing Analysis guide on the [Learning page](/learning/) explains each of those steps.
+
+</div>
+
+<script src="{{ '/assets/js/timing-calculator-engine.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/timing-calculator.js' | relative_url }}" defer></script>
