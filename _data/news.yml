@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-17
+  region: Global
+  title: "Micron's first fiscal 2027 quarter more than quadruples revenue from a year ago"
+  summary: "Micron reported revenue of $63.61 billion for the quarter that ended on 3 December, against $13.64 billion a year earlier and $54.23 billion in the previous quarter, with GAAP gross margin at 86.7 percent. Its two data centre units together brought in about $41.8 billion, and the company guided to around $68 billion for the next quarter. Net capital spending in the quarter was $11.73 billion, going to sites in Idaho, Virginia and New York, including a new advanced packaging facility in Marcy."
+  source: "Micron Technology (SEC Form 8-K)"
+  url: "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+- date: 2026-12-17
+  region: Global
+  title: "TSMC confirms a 2nm fab in Brazos County, Texas, its third US manufacturing site"
+  summary: "In a filing with the US SEC, TSMC said it will build and run a 2nm fab in Brazos County, Texas, with estimated capital spending of about $22.6 billion and more than 2,000 professional jobs. It has started buying land and has placed orders for custom equipment and long-lead facility parts. TSMC gave no production date; the site would join its fabs in Camas, Washington and Phoenix, Arizona."
+  source: "TSMC (SEC Form 6-K)"
+  url: "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm"
+- date: 2026-12-17
+  region: Global
+  title: "Samsung lifts its Texas chip plan to $133 billion and adds three Taylor fabs"
+  summary: "Samsung says it will raise its investment in Texas from more than $37 billion to $133 billion, with about $75 billion for three more fabs in Taylor that will make logic at 2nm and below, including base dies for advanced HBM and chips for advanced packaging. Taylor's first fab is running with mass production aimed at 2027, and the second, now under construction, is targeted for 2030. No dates were given for the three new fabs."
+  source: "Samsung Austin Semiconductor"
+  url: "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
 - date: 2026-12-16
   region: Global
   title: "imec puts a lifetime number on 300 mm monolayer WSe₂ p-type transistors"
@@ -343,21 +361,3 @@
   summary: "The NIELIT-Infineon Centre of Excellence at the Chandkheda ITI campus will run a 30-hour hands-on programme on semiconductor assembly, test and packaging from 14 to 18 December, covering die attach, wire bonding, moulding, inspection and cleanroom practice. ITI, diploma, B.E. and B.Sc. students and early-career professionals can apply until 11 December, and completers receive a certificate."
   source: "ANI via Devdiscourse"
   url: "https://www.devdiscourse.com/article/headlines/4014625-gujarat-students-to-receive-specialised-semiconductor-training-at-chandkheda-iti-from-december-14"
-- date: 2026-12-01
-  region: Global
-  title: "WSTS lifts its 2026 chip market outlook to $1.8 trillion as memory sales soar"
-  summary: "In its autumn forecast, World Semiconductor Trade Statistics now expects global chip sales to grow 127% in 2026 to about $1.8 trillion, roughly $292 billion more than it projected in the spring. Memory is the main driver, set to grow about 345% and pass $1 trillion for the first time, while logic grows 55%. WSTS sees the market reaching about $2.6 trillion in 2027."
-  source: "WSTS"
-  url: "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027"
-- date: 2026-12-01
-  region: Global
-  title: "TSMC reportedly adds an AI Design Kit so agents can help lay out A14 chips"
-  summary: "According to Taiwan's Economic Daily News, TSMC showed an AI Design Kit for its A14 (1.4nm-class) process at its European OIP forum, packaging design rules, cell heights, routing tracks and other know-how in a form AI agents can use. The kit sits on top of the normal PDK and EDA tools rather than replacing them, and is said to let agents generate place-and-route settings from plain-language prompts. The reported aim is to cut a typical design cycle from about 18 months to 12."
-  source: "Wccftech"
-  url: "https://wccftech.com/tsmc-ai-design-kit-1-4nm-process-33-percent-timeline-reduction/"
-- date: 2026-11-30
-  region: Global
-  title: "Samsung tipped as a second source for Amazon and Google server CPUs"
-  summary: "Korean media, cited by TrendForce, report that Samsung Foundry could start making Arm-based server processors such as Amazon's Graviton6 and Google's Axion3 from 2028, likely on 2nm, alongside TSMC. The report links the move to tight TSMC 3nm capacity. Neither Amazon nor Google has confirmed the plan."
-  source: "TrendForce"
-  url: "https://www.trendforce.com/news/2026/11/30/news-samsung-may-be-second-foundry-for-amazon-google-next-gen-server-cpus-from-2028-amid-tsmc-capacity-crunch/"
