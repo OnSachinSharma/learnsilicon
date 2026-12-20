@@ -1,6 +1,18 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-18
+  region: Global
+  title: "Texas backs Tesla's $8 billion chip research fab at its Austin Gigafactory"
+  summary: "The Texas governor's office awarded Tesla a $40 million grant from the state's Semiconductor Innovation Fund for a chip research and fabrication learning facility. It will occupy a 2 million sq ft expansion of Gigafactory Texas, with $8 billion of capital investment and about 500 new jobs. The state says the site will cover chip design, prototyping, process development, testing and validation."
+  source: "Office of the Texas Governor"
+  url: "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"
+- date: 2026-12-18
+  region: India
+  title: "India opens applications for the chip design pillar of Semicon 2.0"
+  summary: "MeitY released the design guidelines of Semicon 2.0 in New Delhi, with three routes: chips for strategic needs, commercial chips, and an incentive of 9 percent of net sales for five years, capped at Rs 30 crore per application and Rs 120 crore per company. Startups and MSMEs can get milestone-linked advances of up to half the project cost or Rs 15 crore, and established firms owned by Indian citizens or OCIs are now eligible too. Ten startups supported in the first phase showed their chips at the launch."
+  source: "IANS via Gulf News; Dataquest"
+  url: "https://www.dqindia.com/news/meity-launches-semicon-20-design-pillar-to-boost-indigenous-chips-12928667"
 - date: 2026-12-17
   region: Global
   title: "Micron's first fiscal 2027 quarter more than quadruples revenue from a year ago"
@@ -55,6 +67,12 @@
   summary: "In an IEDM keynote on 14 December, the head of SK hynix's future technology research unit said the company is building a common technology platform for memory tailored to individual customers' AI systems. It rests on bonding separately made cell and peripheral-circuit wafers, design-technology co-optimisation that SK hynix credits with about 15 percent faster data transfer and, with AI help, roughly 35 percent shorter development, and a planned extension of that co-design to packaging and whole systems. No product timeline was given."
   source: "TheElec"
   url: "https://www.thelec.net/news/articleView.html?idxno=16480"
+- date: 2026-12-15
+  region: Global
+  title: "Renesas to buy a former Sharp LCD plant and convert it for 300mm power chips"
+  summary: "Renesas has agreed to buy the land, buildings and equipment of Sharp's Kameyama Plant No. 2 in Mie Prefecture for 85 billion yen, with the handover planned for April 2027. It intends to make power MOSFETs and analog chips such as memory interfaces there on 300mm wafers, aimed first at AI data centres. No start date for production was given."
+  source: "Renesas Electronics"
+  url: "https://www.renesas.com/en/about/newsroom/renesas-and-sharp-enter-agreement-renesas-acquire-sharp-s-kameyama-plant-no-2-and-begin-exploring"
 - date: 2026-12-15
   region: Global
   title: "imec and partners print 18 nm pitch metal lines in a single High-NA EUV exposure"
@@ -343,21 +361,3 @@
   summary: "At a tech summit in Paris, European Commission President Ursula von der Leyen backed eight projects led by the heads of ASML, Airbus, BMW, Ericsson, Mistral, Nokia, SAP and Siemens. One is an industry-funded chip design company that aims to have its first designs by 2028 for carmakers, aerospace, defence and robotics. Funding has not been disclosed, and the Commission plans to consider next steps in March 2027."
   source: "The Decoder"
   url: "https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china"
-- date: 2026-12-01
-  region: Global
-  title: "Cerebras and Nvidia agree to build split prefill-and-decode inference systems together"
-  summary: "In a multiyear collaboration, Nvidia GB300 NVL72 racks will process prompts while Cerebras CS-3 wafer-scale systems generate the output tokens, with Nvidia's Dynamo software routing requests and moving the key-value cache between them over RDMA. The companies say the split gives more throughput per megawatt, and plan to extend the design to Vera Rubin NVL72 and Cerebras CS-4 and CS-5 systems in 2027. Service through Cerebras Cloud is expected in 2026, and some on-premises installations have begun."
-  source: "Nvidia"
-  url: "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference"
-- date: 2026-12-01
-  region: Global
-  title: "Entegris to more than double its CMP pad output in Oregon and Taiwan"
-  summary: "Entegris is enlarging its polishing-pad plant in Hillsboro, Oregon and adding a new line at its Kaohsiung campus, which together will more than double its worldwide capacity for chemical mechanical planarization pads. Both sites will make the same NexPlanar pads for leading-edge logic, HBM4 and later memory, and advanced packaging steps such as through-silicon vias. First output is planned for the second half of 2027, with full ramp in the first half of 2028."
-  source: "Entegris"
-  url: "https://investor.entegris.com/news/news-details/2026/Entegris-Announces-Major-Expansion-of-CMP-Pad-Manufacturing-Capacity-in-the-U-S--and-Taiwan/default.aspx"
-- date: 2026-12-01
-  region: Global
-  title: "Waymo picks AMD x86 embedded processors for its self-driving computer"
-  summary: "Waymo has signed a multiyear agreement to use AMD's x86 embedded processors in the onboard computer of its driverless cars. The chips will run parts of the perception, planning and real-time vehicle-control software. Waymo did not name the processor models or give a timeline, and says its robotaxi service now operates in 15 US cities."
-  source: "Waymo"
-  url: "https://waymo.com/blog/2026/12/waymoxamd/"
