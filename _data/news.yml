@@ -1,6 +1,18 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-20
+  region: Global
+  title: "US adds 47 companies to the Entity List, most of them over AI chip diversion"
+  summary: "A Commerce Department rule effective 18 December puts 47 entities in 12 destinations, among them Taiwan, Singapore, Malaysia, Japan and China, on the Entity List, with licences for all items under the export rules reviewed on a presumption of denial. The Japanese firms named include Ubitus KK, Visual Technology and NHP Solution, and an Indonesian Megaspeed affiliate is also listed. Goods already in transit on 18 December can still ship if the export is completed by 19 January 2027."
+  source: "Federal Register (BIS public inspection, document 2026-26009)"
+  url: "https://public-inspection.federalregister.gov/2026-26009.pdf"
+- date: 2026-12-20
+  region: Global
+  title: "US Senate clears a three-part chip export package by unanimous consent; House vote next"
+  summary: "On Sunday the Senate passed the Export Controls Modernization Act, which joins the AI Overwatch Act on licensing and congressional control of advanced AI chip exports, the Chip Security Act on location verification for exported chips, and the MATCH Act on aligning allied curbs on chipmaking tools and their servicing. The measures had been meant to ride on the defence authorisation bill, which stalled in the Senate. The House was due to take the package up on 21 December under a fast-track procedure that needs a two-thirds majority."
+  source: "Office of Sen. Jim Banks; Reuters via Arab News; Bloomberg via Spokesman-Review"
+  url: "https://banks.senate.gov/news/press-releases/banks-overwatch-act-passes-the-senate"
 - date: 2026-12-18
   region: Global
   title: "Texas backs Tesla's $8 billion chip research fab at its Austin Gigafactory"
@@ -349,15 +361,3 @@
   summary: "A day after chief executive Jensen Huang's session, Nvidia general counsel Tim Teter, who leads the company's export compliance, was interviewed privately by the House Foreign Affairs Committee and the House Select Committee on China. Bloomberg reports that the Justice Department has subpoenaed Nvidia as a witness in chip-smuggling cases, not as a target, and that the company has complied."
   source: "The Next Web"
   url: "https://thenextweb.com/news/tim-teter-nvidia-house-interview-export-compliance"
-- date: 2026-12-02
-  region: Global
-  title: "Commerce Secretary pulls out of Senate chip-export session, prompting subpoena talk"
-  summary: "US Commerce Secretary Howard Lutnick has reportedly withdrawn from a 10 December appearance before the Senate Banking Committee, where he was due to answer questions on how advanced Nvidia chips kept reaching Chinese users. Senator John Kennedy said on 1 December that he would vote to subpoena him. Congress is examining whether Commerce delayed closing export-control loopholes."
-  source: "ANI via The Tribune"
-  url: "https://tribuneindia.com/news/usa-news/us-commerce-secretary-howard-lutnick-faces-senate-subpoena-threat-over-nvidia-china-chip-exports-after-skipping-hearing"
-- date: 2026-12-02
-  region: Global
-  title: "EU leaders and eight large firms launch joint chip and industrial-AI projects"
-  summary: "At a tech summit in Paris, European Commission President Ursula von der Leyen backed eight projects led by the heads of ASML, Airbus, BMW, Ericsson, Mistral, Nokia, SAP and Siemens. One is an industry-funded chip design company that aims to have its first designs by 2028 for carmakers, aerospace, defence and robotics. Funding has not been disclosed, and the Commission plans to consider next steps in March 2027."
-  source: "The Decoder"
-  url: "https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china"
