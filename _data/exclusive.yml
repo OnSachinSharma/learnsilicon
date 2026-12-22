@@ -34,6 +34,7 @@ guides:   # deep topic guides; id = slug (also listed in learning_paths.yml with
   - { slug: cmos-inverter, title: "The CMOS Inverter: the complete guide", pay_url: "" }
   - { slug: design-verification, title: "Design Verification: the complete guide", pay_url: "" }
   - { slug: static-timing-analysis, title: "Static Timing Analysis: the complete guide", pay_url: "" }
+  - { slug: 6t-sram, title: "The 6T SRAM Cell: the complete guide", pay_url: "" }
 complete:   # complete editions of free web courses: lessons stay free online, the full PDF uses prices.guide; id = id
   - id: verilog-fundamentals-complete
     course: verilog-fundamentals
