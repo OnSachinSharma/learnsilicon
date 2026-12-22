@@ -1,6 +1,18 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-21
+  region: Global
+  title: "Singapore appoints a Companies Act inspector to examine Megaspeed and three other firms"
+  summary: "The Ministry of Finance named chartered accountant Nicky Tan Ng Kuang to look into the business activities, finances and management of Megaspeed, a buyer of Nvidia servers, and three other companies. The ministry said a sharp rise in Megaspeed's reported revenue and assets raised questions about what it does. The review runs alongside a police and customs investigation, open since February 2025, into whether false declarations were made when servers were bought."
+  source: "AsiaOne via Malay Mail"
+  url: "https://www.malaymail.com/news/singapore/2026/12/21/revenue-surge-raises-questions-as-singapore-steps-up-megaspeed-investigation/247956"
+- date: 2026-12-21
+  region: Global
+  title: "US chip export bill clears Congress with a 331-0 House vote"
+  summary: "The House of Representatives approved the Export Controls Modernization Act on Monday, a day after the Senate, and it now goes to the President for signature. It combines location verification for advanced chips, statutory licensing rules for AI chip exports and pressure on allies to match US curbs on chipmaking tools. ABC News reports that it sorts chips into two performance tiers, with Nvidia's Blackwell parts in the stricter one and the older H200 in the other."
+  source: "ABC News; House Select Committee on the CCP"
+  url: "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation"
 - date: 2026-12-20
   region: Global
   title: "US adds 47 companies to the Entity List, most of them over AI chip diversion"
@@ -13,6 +25,12 @@
   summary: "On Sunday the Senate passed the Export Controls Modernization Act, which joins the AI Overwatch Act on licensing and congressional control of advanced AI chip exports, the Chip Security Act on location verification for exported chips, and the MATCH Act on aligning allied curbs on chipmaking tools and their servicing. The measures had been meant to ride on the defence authorisation bill, which stalled in the Senate. The House was due to take the package up on 21 December under a fast-track procedure that needs a two-thirds majority."
   source: "Office of Sen. Jim Banks; Reuters via Arab News; Bloomberg via Spokesman-Review"
   url: "https://banks.senate.gov/news/press-releases/banks-overwatch-act-passes-the-senate"
+- date: 2026-12-18
+  region: India
+  title: "India says two Japanese chip materials makers will manufacture in the country"
+  summary: "IT minister Ashwini Vaishnaw said two Japanese producers of semiconductor materials have committed to plants in India, out of five the government hopes to attract. He gave no names, investment figures or dates, saying the companies would be identified once they apply. Materials and machinery form one of the pillars of Semicon 2.0, which the Cabinet approved in July."
+  source: "ThePrint; ANI via The Tribune"
+  url: "https://theprint.in/tech/two-japanese-chip-material-makers-commit-to-india-vaishnaw-govt-vcs-to-co-invest-in-design-startups/3130368/"
 - date: 2026-12-18
   region: Global
   title: "Texas backs Tesla's $8 billion chip research fab at its Austin Gigafactory"
@@ -49,6 +67,12 @@
   summary: "Micron will build a high-bandwidth memory assembly site at the Marcy Nanocenter in Oneida County, with about 300,000 sq ft of cleanroom and HBM output planned from 2031. Until then it will run packaging R&D and a small pilot line from 2028 in cleanroom space leased from Wolfspeed, which also gets a $200 million equity investment and a joint silicon carbide and gallium nitride programme. New York is offering up to $1.2 billion in tax credits tied to 3,000 direct jobs."
   source: "Micron Technology; Office of the Governor of New York"
   url: "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx"
+- date: 2026-12-16
+  region: Global
+  title: "ST to supply AWS with indium phosphide lasers for AI data centre links"
+  summary: "STMicroelectronics signed a multi-year, multi-billion-dollar agreement to supply Amazon Web Services with continuous-wave indium phosphide lasers for optical interconnect, and issued AWS warrants that vest as it buys. Through a separate deal with France's Almae Technologies, ST gains laser engineers, a sole technology licence and existing capacity, and plans volume production at Tours. On 21 December it also closed its purchase of photonics design firm PICadvanced."
+  source: "STMicroelectronics"
+  url: "https://www.globenewswire.com/news-release/2026/12/16/3422337/0/en/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers.html"
 - date: 2026-12-16
   region: Global
   title: "Samsung executive sketches a DDR6 and LPDDR7 shift by 2030 and memory stacked on accelerators"
@@ -337,27 +361,3 @@
   summary: "ST has agreed to acquire PICadvanced, an Aveiro-based company founded in 2014 that designs photonic and electronic integrated circuits and handles electro-optical testing, optical packaging and prototyping. ST says the deal adds design and lab capacity around its silicon photonics platforms, made on 300 mm wafers in Crolles, for optical links in AI data centres. Financial terms were not disclosed, and closing is expected by the end of 2026."
   source: "STMicroelectronics"
   url: "https://www.globenewswire.com/news-release/2026/12/03/3414474/0/en/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced.html"
-- date: 2026-12-02
-  region: Global
-  title: "Ayar Labs and MediaTek tape out optical engines on TSMC's COUPE process"
-  summary: "The two companies have taped out a family of optical engines built on TSMC's COUPE platform, which hybrid-bonds an electronic die to a photonic die. The set covers both generations of the OCI-MSA optical scale-up specification and a 200 Gb/s-per-wavelength PAM4 variant aimed at IEEE P802.3dj Ethernet. The engines are meant for near-packaged and co-packaged optics, and first silicon will go to customers for evaluation."
-  source: "Ayar Labs"
-  url: "https://ayarlabs.com/news/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform/"
-- date: 2026-12-02
-  region: Global
-  title: "High-NA EUV scanner at Albany exposes its first wafers"
-  summary: "NY Creates and its partners have run the first wafers through an ASML TWINSCAN EXE:5200B at the Albany NanoTech Complex, the first publicly owned High-NA EUV centre in North America. IBM Research says it is the first time the installed 0.55-NA system has worked as a whole. The tool still has to pass qualification before partners can book research time, and the surrounding NanoFab Reflection building is due to be finished in early 2027."
-  source: "IBM Research"
-  url: "https://research.ibm.com/blog/first-light-brings-high-na-euv-research-to-albany"
-- date: 2026-12-02
-  region: Global
-  title: "Tencent, Alibaba and ByteDance move part of 2027 AI chip budgets to domestic suppliers"
-  summary: "Reuters, citing four people familiar with the plans, reports that the three Chinese cloud companies are shifting some 2027 spending on Nvidia chips and rented computing towards local options after the US tightened remote access to advanced GPUs in overseas data centres in November. Tencent may move up to half of that budget, Alibaba plans more work with its T-Head chip unit, and ByteDance will lean more on its own chips plus Huawei and Cambricon. Sources say limited domestic manufacturing capacity is likely to slow overall Chinese AI investment."
-  source: "Reuters via Yahoo Finance"
-  url: "https://finance.yahoo.com/technology/ai/articles/exclusive-tencent-alibaba-bytedance-shift-041900551.html"
-- date: 2026-12-02
-  region: Global
-  title: "Nvidia's general counsel answers House committees behind closed doors"
-  summary: "A day after chief executive Jensen Huang's session, Nvidia general counsel Tim Teter, who leads the company's export compliance, was interviewed privately by the House Foreign Affairs Committee and the House Select Committee on China. Bloomberg reports that the Justice Department has subpoenaed Nvidia as a witness in chip-smuggling cases, not as a target, and that the company has complied."
-  source: "The Next Web"
-  url: "https://thenextweb.com/news/tim-teter-nvidia-house-interview-export-compliance"
