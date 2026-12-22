@@ -49,6 +49,14 @@
   kind: guide
   description: "A free 9-page preview of the 44-page guide: the circuit, the two SKY130 transistors, load lines, noise margins and how to use AI tools for inverter work. Every graph is an ngspice simulation with the open SKY130 models."
   exclusive: "The complete guide, 44 pages in 10 chapters: the VTC and its five regions, V<sub>M</sub>, noise margins, FO4 delay, R<sub>eff</sub>, sizing, corners and temperature, Miller and junction capacitance, Elmore delay and repeaters, dynamic, short-circuit and leakage power, logical effort and NAND vs NOR, scaling and FinFETs, layout, reliability, Schmitt, tristate, level shifter and Monte Carlo. 28 SKY130 simulations, a worked design checked against SPICE, an index of 98 key points, practice problems with solutions, interview questions and 21 references."
+- slug: 6t-sram
+  added: "2026-12-22 12:45"
+  title: "The 6T SRAM Cell"
+  level: Intermediate to advanced
+  pages: 12
+  kind: guide
+  description: "A free 12-page preview of the 57-page guide: the 6T circuit, the butterfly curve and static noise margin, how to use AI tools for SRAM work, a list of everything the complete guide covers, and a sample of its parameter table. Every curve is an ngspice simulation of SkyWater's own SKY130 SRAM transistors."
+  exclusive: "The complete guide, 57 pages in 15 chapters: hold, read and write margins (SNM by two methods, N-curve, write trip point, word-line margin, write time), data-retention voltage, read current and leakage, cell sizing, 2,000-cell Monte Carlo and 6σ yield, corners and temperature, the array and its periphery (decoders, sense amplifier offset, replica timing, bit-line timing, power modes), assists, 8T and multiport cells, test, repair, ECC and soft errors, memory compilers, a worked 16 kb read-path design checked against SPICE, and a Cadence lab manual with a Spectre netlist for every testbench. Includes a 108-point index, practice problems with solutions, interview questions and 18 references."
 - slug: static-timing-analysis
   title: "Static Timing Analysis"
   level: Intermediate
