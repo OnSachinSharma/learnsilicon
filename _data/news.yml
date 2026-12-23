@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-22
+  region: Global
+  title: "Trump has not committed to signing the chip export bill, and China threatens to respond"
+  summary: "Asked on Tuesday whether he would sign the export control package that Congress passed without opposition, President Trump said he had just received it and was looking at it. China's Ministry of Commerce said the same day that it would take countermeasures if Washington goes ahead with the curbs. The bill would bar licences for the most capable AI chips to companies in China and require 15 days' notice to Congress before older parts are licensed."
+  source: "ABC News; ANI via Asianet Newsable"
+  url: "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170"
+- date: 2026-12-22
+  region: Global
+  title: "Murata says AI data centres want far more ceramic capacitors than it can make"
+  summary: "Murata's chief executive told Reuters that requests for multilayer ceramic capacitors are well above its production capacity, which stands at about 1.5 trillion units a year. The company holds roughly 40 percent of the market and plans to invest about 1 trillion yen by fiscal 2030, aiming to more than double its sales of these parts from the fiscal 2025 level. Samsung Electro-Mechanics is its largest rival."
+  source: "Reuters via WTVB"
+  url: "https://wtvbam.com/2026/12/21/worlds-top-capacitor-maker-murata-races-to-meet-ai-data-centre-demand-ceo-says/"
+- date: 2026-12-21
+  region: India
+  title: "Gujarat brings in a second semiconductor policy, covering design as well as fabs"
+  summary: "Chief Minister Bhupendra Patel launched the Viksit Gujarat Semiconductor Policy 2.0 on Monday, aligned with the Centre's Semicon 2.0 and spanning design, fabrication, materials, research and skills. Dholera is to be developed for wafer and display fabs and Sanand for packaging, and eligible design projects can receive up to 75 percent of their cost. The state says four of the six projects approved under its earlier policy are already in production."
+  source: "PTI via The Hans India; IANS"
+  url: "https://www.thehansindia.com/news/national/gujarat-launches-semiconductor-policy-20-to-build-end-to-end-chip-ecosystem-1154106"
 - date: 2026-12-21
   region: Global
   title: "Singapore appoints a Companies Act inspector to examine Megaspeed and three other firms"
@@ -15,6 +33,12 @@
   url: "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation"
 - date: 2026-12-20
   region: Global
+  title: "China sends gallium to the US for the first time in more than three years"
+  summary: "Chinese customs data show 505 kg of gallium shipped to the United States in November, the first since June 2023, Reuters reported. That is about 2 percent of what the US imported in 2025, so it eases little on its own. China's gallium exports to all destinations rose to about 7.5 tonnes in the month; the metal is used in gallium arsenide and gallium nitride chips."
+  source: "Reuters and USGS data via TrendForce"
+  url: "https://www.trendforce.com/news/2026/12/21/news-china-ships-505-kg-of-gallium-to-u-s-for-first-time-since-2023-worldwide-exports-jump-783-mom/"
+- date: 2026-12-20
+  region: Global
   title: "US adds 47 companies to the Entity List, most of them over AI chip diversion"
   summary: "A Commerce Department rule effective 18 December puts 47 entities in 12 destinations, among them Taiwan, Singapore, Malaysia, Japan and China, on the Entity List, with licences for all items under the export rules reviewed on a presumption of denial. The Japanese firms named include Ubitus KK, Visual Technology and NHP Solution, and an Indonesian Megaspeed affiliate is also listed. Goods already in transit on 18 December can still ship if the export is completed by 19 January 2027."
   source: "Federal Register (BIS public inspection, document 2026-26009)"
@@ -25,6 +49,12 @@
   summary: "On Sunday the Senate passed the Export Controls Modernization Act, which joins the AI Overwatch Act on licensing and congressional control of advanced AI chip exports, the Chip Security Act on location verification for exported chips, and the MATCH Act on aligning allied curbs on chipmaking tools and their servicing. The measures had been meant to ride on the defence authorisation bill, which stalled in the Senate. The House was due to take the package up on 21 December under a fast-track procedure that needs a two-thirds majority."
   source: "Office of Sen. Jim Banks; Reuters via Arab News; Bloomberg via Spokesman-Review"
   url: "https://banks.senate.gov/news/press-releases/banks-overwatch-act-passes-the-senate"
+- date: 2026-12-18
+  region: Global
+  title: "Amkor opens a large chip test building in Songdo, South Korea"
+  summary: "Amkor Technology opened the first phase of its K5 test facility in Incheon on 18 December, with about 46,200 square metres of floor area for wafer probing and final test. The company says it also makes room for more advanced packaging capacity in the country, where it already packages Nvidia products in volume. AI, high-performance computing and automotive chips are the main targets."
+  source: "Amkor Technology"
+  url: "https://amkor.com/blog/amkor-k5-test-facility-grand-opening/"
 - date: 2026-12-18
   region: India
   title: "India says two Japanese chip materials makers will manufacture in the country"
@@ -331,33 +361,3 @@
   summary: "Two European fabless firms, France's SiPearl and the Netherlands' Axelera AI, have launched a server that combines SiPearl's 80-core Arm-based Rhea1 processor with four of Axelera's Europa accelerator cards. The Register notes each 45 W Europa card is roughly comparable to an older Nvidia A100 in compute but has far less memory bandwidth, so the system suits vision and classic machine-learning work best. First units ship within days, with wider sales from 2027."
   source: "The Register"
   url: "https://www.theregister.com/systems/2026/12/03/cpu-collab-releases-sovereign-server-for-european-ai/5314408"
-- date: 2026-12-03
-  region: Global
-  title: "At Senate hearing, Huang concedes Nvidia-based servers are being smuggled into China"
-  summary: "In more than three hours before the Senate Banking Committee, Nvidia's chief executive accepted that computers built with Nvidia chips are being smuggled into China, but said the company had not knowingly allowed it and that no single firm can police a global supply chain alone. He pointed to a new chief compliance officer, a board committee on national security and export controls, and chip-tracking technology. The committee also authorised a subpoena for Commerce Secretary Howard Lutnick if he does not appear on 17 December."
-  source: "Al Jazeera"
-  url: "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways"
-- date: 2026-12-03
-  region: Global
-  title: "Senators try to attach three chip-export bills to the defence authorisation act"
-  summary: "A Senate amendment to the NDAA bundles the AI Overwatch Act, which would give Congress 30 days to review and block exports of top AI chips to adversaries, the MATCH Act on chipmaking-equipment sales, and the Chip Security Act, which would have Commerce require location-verification mechanisms on chips before export. The House passed its NDAA in July without these controls, the White House has not publicly backed the amendment, and the timing of a Senate vote is unclear."
-  source: "The Washington Sun"
-  url: "https://www.washingtonsun.com/congress/senate-export-controls-ai-chips-bill-trump-huang-nvidia"
-- date: 2026-12-03
-  region: India
-  title: "Materials, equipment and logistics partners named for Tata's Dholera fab"
-  summary: "Tata Electronics, building India's first commercial 300 mm fab at Dholera with Taiwan's PSMC as technology partner, has listed suppliers and collaborators around the site, ANI reports. They include a phased Fujifilm materials plant of about ₹700 crore, Sumitomo Chemical for photoresists and high-purity chemicals, Nexperia for MOSFET production, L&T Semiconductor, and a 363-acre vendor park by Ascendas Firstspace. The company says the fab is in advanced construction and on track."
-  source: "ANI via Awaz The Voice"
-  url: "https://www.awazthevoice.in/india-news/global-partners-join-tata-electronics-dholera-semiconductor-fab-71955.html"
-- date: 2026-12-03
-  region: Global
-  title: "Dutch parliament writes to US Congress against the MATCH Act on chip tools"
-  summary: "The Dutch House of Representatives has sent a letter asking US lawmakers not to pass the MATCH Act in its current form, saying it replaces partnership with coercion. The bill would give allies such as the Netherlands and Japan 150 days to match US limits on selling and servicing chipmaking tools in China, including immersion DUV systems, or face US controls on their equipment. JPMorgan analysts estimate it could cut ASML's 2028 revenue by about 10 percent."
-  source: "NL Times"
-  url: "https://nltimes.nl/2026/12/03/dutch-lawmakers-urge-us-congress-reject-law-cut-asmls-revenue-10"
-- date: 2026-12-03
-  region: Global
-  title: "STMicroelectronics to buy Portuguese photonics design firm PICadvanced"
-  summary: "ST has agreed to acquire PICadvanced, an Aveiro-based company founded in 2014 that designs photonic and electronic integrated circuits and handles electro-optical testing, optical packaging and prototyping. ST says the deal adds design and lab capacity around its silicon photonics platforms, made on 300 mm wafers in Crolles, for optical links in AI data centres. Financial terms were not disclosed, and closing is expected by the end of 2026."
-  source: "STMicroelectronics"
-  url: "https://www.globenewswire.com/news-release/2026/12/03/3414474/0/en/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced.html"
