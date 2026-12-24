@@ -49,6 +49,14 @@
   kind: guide
   description: "A free 9-page preview of the 44-page guide: the circuit, the two SKY130 transistors, load lines, noise margins and how to use AI tools for inverter work. Every graph is an ngspice simulation with the open SKY130 models."
   exclusive: "The complete guide, 44 pages in 10 chapters: the VTC and its five regions, V<sub>M</sub>, noise margins, FO4 delay, R<sub>eff</sub>, sizing, corners and temperature, Miller and junction capacitance, Elmore delay and repeaters, dynamic, short-circuit and leakage power, logical effort and NAND vs NOR, scaling and FinFETs, layout, reliability, Schmitt, tristate, level shifter and Monte Carlo. 28 SKY130 simulations, a worked design checked against SPICE, an index of 98 key points, practice problems with solutions, interview questions and 21 references."
+- slug: rram
+  added: "2026-12-25 02:30"
+  title: "RRAM: the 1T1R Resistive Memory"
+  level: Intermediate to advanced
+  pages: 12
+  kind: guide
+  description: "A free 12-page preview of the 65-page guide: the filament, how the word line sets the compliance current and the low resistance, AI tools for RRAM work, a list of everything the complete guide covers, and a sample of its parameter table. Every curve is an ngspice simulation with SkyWater's open ReRAM model."
+  exclusive: "The complete guide, 65 pages in 17 chapters: why embedded memory needs RRAM and who ships it, SkyWater's compact model equation by equation, the 1T1R cell and its I–V loop, forming and the forming spread of an array, SET and compliance, RESET depth and transistor sizing, pulse maps, the voltage–time dilemma and read disturb, temperature from −40 to 125 °C, a 240-cell Monte Carlo with write-verify and two bits per cell, the clamped read, sneak paths and selectors, retention and endurance qualification, compute-in-memory and NeuRRAM, a worked cell design checked against SPICE, and a Cadence lab manual with Spectre netlists, a Monte Carlo setup and a write-verify controller. Includes an 86-point index, practice problems with solutions, interview questions and 19 references."
 - slug: dram
   added: "2026-12-23 16:00"
   title: "DRAM: the 1T1C Cell and Array"
