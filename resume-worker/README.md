@@ -96,7 +96,7 @@ Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
  "vlsi-career-roadmap":"FILE_ID","rtl-to-gdsii":"FILE_ID","vlsi-tools":"FILE_ID",
  "layout-basics":"FILE_ID","analog-design-flow":"FILE_ID","cmos-inverter":"FILE_ID",
  "design-verification":"FILE_ID","verilog-fundamentals-complete":"FILE_ID",
- "static-timing-analysis":"FILE_ID","6t-sram":"FILE_ID","dram":"FILE_ID"}
+ "static-timing-analysis":"FILE_ID","6t-sram":"FILE_ID","dram":"FILE_ID","rram":"FILE_ID"}
 ```
 
    The Placement Bundle uses the six kit files, so it needs no line of its own.
