@@ -1,6 +1,18 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-23
+  region: Global
+  title: "China's car chip alliance signs a cooperation deal with RISC-V International"
+  summary: "The China Automotive Chip Industry Innovation Strategic Alliance said on 23 December that it had signed a strategic agreement with RISC-V International at its general assembly in Shanghai on 17 December. RISC-V International's chief executive, Andrea Gallo, also held closed-door talks on using open instruction sets in automotive-grade chips with companies including FAW, Dongfeng, Changan, Great Wall, Li Auto, Xiaomi Auto and BMW."
+  source: "Alliance statement via Shanghai Metals Market"
+  url: "https://news.metal.com/newscontent/NPVMKEULUQKR6R3WW3VLI4ZC5BHFXFH3JHXCSYY-caam-and-risc-v-international-sign-strategic-cooperation-agreement"
+- date: 2026-12-23
+  region: Global
+  title: "TrendForce trims its 2027 AI server growth forecast to 28-29 percent"
+  summary: "The research firm lowered its estimate for growth in global AI server shipments next year and expects the pace to slow to about 8 percent in 2028. It points to tighter US rules, including November's curbs on remote access to computing leased to Chinese customers, and to continuing shortages of HBM, CPUs, IC substrates and high-end ceramic capacitors."
+  source: "TrendForce"
+  url: "https://www.trendforce.com/presscenter/news/20261223-13370.html"
 - date: 2026-12-22
   region: Global
   title: "Trump has not committed to signing the chip export bill, and China threatens to respond"
@@ -13,6 +25,18 @@
   summary: "Murata's chief executive told Reuters that requests for multilayer ceramic capacitors are well above its production capacity, which stands at about 1.5 trillion units a year. The company holds roughly 40 percent of the market and plans to invest about 1 trillion yen by fiscal 2030, aiming to more than double its sales of these parts from the fiscal 2025 level. Samsung Electro-Mechanics is its largest rival."
   source: "Reuters via WTVB"
   url: "https://wtvbam.com/2026/12/21/worlds-top-capacitor-maker-murata-races-to-meet-ai-data-centre-demand-ceo-says/"
+- date: 2026-12-22
+  region: Global
+  title: "ASML keeps its immersion scanner expansion plans after the MATCH Act vote"
+  summary: "ASML said the vote in Congress does not by itself change its operations and that much depends on talks between governments. It still intends to raise capacity for DUV immersion systems by 30 percent in 2027 and is studying a further increase for 2028. The company warned that the Act could limit its ability to service machines in China and put pressure on chip supply chains."
+  source: "ASML"
+  url: "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act"
+- date: 2026-12-22
+  region: India
+  title: "India's 2026 chip review: 12 approved projects, five units in commercial production"
+  summary: "MeitY's year-end review says 12 projects in six states are approved, with commitments above Rs 1.64 lakh crore, and that Micron, Kaynes, CG Semi, CDIL and Suchi Semicon are producing commercially. Tata Electronics' Dholera fab is expected to be commissioned in 2028. The government's Semiconductor Laboratory also received 362 designs for its first shared wafer run on open 1.2 and 0.8 micron process kits."
+  source: "PIB / MeitY"
+  url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353332&reg=48&lang=2"
 - date: 2026-12-21
   region: India
   title: "Gujarat brings in a second semiconductor policy, covering design as well as fabs"
@@ -337,27 +361,3 @@
   summary: "SK hynix's US flash-memory arm Solidigm has dropped a plan for two NAND plants at Marcy, New York, worth about $45 billion at first, Reuters reported, and a spokesperson for Governor Kathy Hochul confirmed the decision. The project had been tied to US approval for shipping American tools to SK hynix's Dalian plant in China, and those licences had not been granted; a softer NAND market was also cited. Solidigm says it is still looking at possible fab sites worldwide."
   source: "Reuters via The Korea Times"
   url: "https://www.koreatimes.co.kr/business/20261204/sk-hynix-drops-45-billion-plus-new-york-chip-factory-sources-say"
-- date: 2026-12-04
-  region: Global
-  title: "Intel Foundry says HBM from all three memory makers is qualified for its largest packages"
-  summary: "At an advanced-packaging briefing for Asia-Pacific media, Intel Foundry senior vice president Lee Seok-hee said HBM stacks from all three major suppliers have been validated for packages about nine times the lithography reticle size, and that first customer volumes at that scale are in production. He said Intel is also developing packages around 40 times the reticle, with the number of EMIB bridges rising from about 12 to more than 200."
-  source: "Seoul Economic Daily"
-  url: "https://en.sedaily.com/business/2026/12/04/intel-foundrys-lee-all-three-hbm-makers-chips-validated-for"
-- date: 2026-12-04
-  region: Global
-  title: "TSMC starts work on a fifth Arizona fab and a new South Campus"
-  summary: "TSMC broke ground on Phase 5 of its Phoenix site and dedicated a South Campus, taking the combined footprint to about 2,000 acres. The company says Arizona will run its N4, N3 and N2 processes, with A14 planned later and advanced packaging on site, and expects more than 18,000 on-site employees. At the event the US President quoted a $365 billion total, but a TSMC spokesperson told local media the published figure remains $265 billion."
-  source: "TSMC"
-  url: "https://pr.tsmc.com/english/news/3358"
-- date: 2026-12-03
-  region: India
-  title: "MeitY secretary says government will help Indian chip startups find buyers"
-  summary: "Speaking at TiEcon Delhi-NCR, MeitY Secretary S Krishnan said the government will help startups win market access for chips designed in India, alongside the support already available under ISM 2.0. He noted that more than a fifth of the world's chip design workforce is in India and said the priority now is real products and home-grown IP. He also offered to take startups' tax concerns to the Finance Ministry."
-  source: "NewsBytes"
-  url: "https://www.newsbytesapp.com/news/business/s-krishnan-says-meity-will-help-startups-market-semiconductors/tldr"
-- date: 2026-12-03
-  region: Global
-  title: "SiPearl and Axelera AI pair European chips in an AI inference server"
-  summary: "Two European fabless firms, France's SiPearl and the Netherlands' Axelera AI, have launched a server that combines SiPearl's 80-core Arm-based Rhea1 processor with four of Axelera's Europa accelerator cards. The Register notes each 45 W Europa card is roughly comparable to an older Nvidia A100 in compute but has far less memory bandwidth, so the system suits vision and classic machine-learning work best. First units ship within days, with wider sales from 2027."
-  source: "The Register"
-  url: "https://www.theregister.com/systems/2026/12/03/cpu-collab-releases-sovereign-server-for-european-ai/5314408"
