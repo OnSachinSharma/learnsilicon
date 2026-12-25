@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-24
+  region: Global
+  title: "Trump says he will sign the chip export bill despite his doubts"
+  summary: "In a phone interview with NBC News on Thursday, President Trump said the Export Controls Modernization Act could create many problems but that he would sign it. No signing date has been given; he has until 1 January to act. The final text bars licences to countries of concern for data-centre chips at or above a total processing performance of 21,000 or 6,500 GB/s of memory bandwidth, and China's embassy in Washington has promised a firm response."
+  source: "Reuters via Arab News; bill text (GPO)"
+  url: "https://www.arabnews.com/world/trump-to-sign-bill-restricting-chinas-access-to-ai-chips-beijing-warns-of-countermeasures-3017718"
+- date: 2026-12-23
+  region: Global
+  title: "China fines two Japanese-owned firms over unlicensed gallium exports"
+  summary: "China's commerce ministry fined Shin-Etsu (Changting) Technology about 445 million yuan and Ganzhou Santoku Rare Earth 73.55 million yuan for exporting gallium without licences, and confiscated the proceeds. The investigations began in June and July. The ministry said the cases concern individual companies and should not affect trade with Japan; gallium has been under Chinese export control since 2023."
+  source: "Reuters via Devdiscourse"
+  url: "https://www.devdiscourse.com/article/international/4024928-china-fines-two-japanese-firms-over-gallium-exports"
+- date: 2026-12-23
+  region: Global
+  title: "Ibiden says its chip package substrates are almost fully booked to 2035"
+  summary: "Ibiden president Koji Kawashima told Bloomberg that nearly all of the company's present and planned substrate capacity is committed through 2035, including four plants due after 2030. He expects demand to reach about 3.5 times today's level by 2030 while Ibiden's own capacity doubles. He also put volume production of glass-core substrates more than five years away, because cracks in the glass are hard to prevent and detect."
+  source: "Bloomberg via TrendForce"
+  url: "https://www.trendforce.com/news/2026/12/23/news-ibidens-substrate-capacity-reportedly-nearly-sold-out-through-2035-leaving-no-room-for-chinese-customers/"
 - date: 2026-12-23
   region: Global
   title: "China's car chip alliance signs a cooperation deal with RISC-V International"
@@ -37,6 +55,12 @@
   summary: "MeitY's year-end review says 12 projects in six states are approved, with commitments above Rs 1.64 lakh crore, and that Micron, Kaynes, CG Semi, CDIL and Suchi Semicon are producing commercially. Tata Electronics' Dholera fab is expected to be commissioned in 2028. The government's Semiconductor Laboratory also received 362 designs for its first shared wafer run on open 1.2 and 0.8 micron process kits."
   source: "PIB / MeitY"
   url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353332&reg=48&lang=2"
+- date: 2026-12-21
+  region: India
+  title: "Bengaluru's Morphing Machines gets its first many-core test chip running"
+  summary: "Morphing Machines, which grew out of research at IISc, has working silicon of MuDRA-I, a test chip with 16 RISC-V cores and 2 MB of L2 memory made on TSMC's 28 nm process and clocked at 800 MHz. Its investor Speciale Invest says bring-up took two days and that the chip has run AI inference, LDPC decoding, homomorphic encryption and driver-assistance vision workloads. Measured performance figures have not been published yet."
+  source: "Speciale Invest"
+  url: "https://www.specialeinvest.com/post/first-silicon-first-take-morphing-machines-brings-up-mudra-i"
 - date: 2026-12-21
   region: India
   title: "Gujarat brings in a second semiconductor policy, covering design as well as fabs"
@@ -337,27 +361,3 @@
   summary: "A draft revision of China's list of restricted export technologies, released in October, would cover 3D NAND design know-how with density of 8 Gb/mm² or more, I/O above 1.5 Gbps, or any wafer bonding, Korea's Economy Tribune reports via TrendForce. Samsung and SK hynix are said to hold cross-licences to YMTC's Xtacking bonding patents, and Chinese rules treat patent licensing as a technology export. The catalogue is not final, and it is unclear whether existing deals would be affected."
   source: "TrendForce"
   url: "https://www.trendforce.com/news/2026/12/07/news-china-weighs-3d-nand-bonding-tech-export-curbs-potentially-affecting-samsung-sk-hynixs-ymtc-patent-deals/"
-- date: 2026-12-07
-  region: India
-  title: "Surat firm signs Gujarat MoU to make copper-alloy leadframes for chip packaging"
-  summary: "Suvarna Innovations has signed a memorandum of understanding worth about ₹300 crore with the Gujarat government for a plant making copper-alloy leadframes, the metal frames that carry a die and link it to the board in many packages. The company expects around 450 jobs, and the state has promised help with land and single-window approvals. No construction or production dates have been given."
-  source: "Convergence Now"
-  url: "https://www.convergence-now.com/embedded-tech/suvarna-innovations-signs-rs-300-crore-mou-with-gujarat-for-semiconductor-manufacturing-facility/"
-- date: 2026-12-07
-  region: Global
-  title: "MediaTek patent filing mixes TSMC's CoWoS-L with Intel-style EMIB bridges"
-  summary: "A MediaTek US patent application published in October describes a package in which EMIB silicon bridges sit inside the organic substrate under a CoWoS-L interposer, so some HBM stacks can move off the interposer and leave room for more compute dies, Commercial Times reports via TrendForce. Separate reports say Google is looking for a similar bridge-based option from TSMC for 2028-29, mainly to cut packaging cost. A patent filing is not a product commitment."
-  source: "TrendForce"
-  url: "https://www.trendforce.com/news/2026/12/07/news-mediatek-patent-combines-tsmc-cowos-l-intel-emib-google-reportedly-eyes-emib-like-tech-for-2028-29/"
-- date: 2026-12-05
-  region: India
-  title: "Four of Gujarat's approved chip units are now in commercial production"
-  summary: "Gujarat hosts six of the 12 projects approved under the India Semiconductor Mission, with committed investment above ₹1.24 lakh crore, and four of them have now started commercial output: Micron's memory assembly and test plant at Sanand, the Kaynes Semicon and CG Semi OSAT units, and Suchi Semicon's OSAT at Palsana near Surat. Micron is shipping DRAM and NAND products, and Suchi says it has made its first consumer shipment. Tata Electronics' Dholera fab and Crystal Matrix's display project are the two still being built."
-  source: "The Blunt Times"
-  url: "https://theblunttimes.in/gujarat-emerges-as-semiconductor-hub-four-chip-plants-begin-production/78535/"
-- date: 2026-12-04
-  region: Global
-  title: "Solidigm walks away from its planned NAND fabs in upstate New York"
-  summary: "SK hynix's US flash-memory arm Solidigm has dropped a plan for two NAND plants at Marcy, New York, worth about $45 billion at first, Reuters reported, and a spokesperson for Governor Kathy Hochul confirmed the decision. The project had been tied to US approval for shipping American tools to SK hynix's Dalian plant in China, and those licences had not been granted; a softer NAND market was also cited. Solidigm says it is still looking at possible fab sites worldwide."
-  source: "Reuters via The Korea Times"
-  url: "https://www.koreatimes.co.kr/business/20261204/sk-hynix-drops-45-billion-plus-new-york-chip-factory-sources-say"
