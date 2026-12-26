@@ -121,6 +121,8 @@ Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
 ## Good to know (shop)
 - **Prices** are set at the top of the shop part of `worker.js` (in paise: 3500 = ₹35). If you change a price,
   change it there **and** in `_data/exclusive.yml`.
+  When you raise a price, put the old one in `earlierPaise` so earlier buyers can still re-download.
+  Publish the website first, then paste `worker.js` into Cloudflare and deploy, so nobody is charged more than the page shows.
 - **Re-downloads:** a buyer can press *Get my download again* on the same device for 30 days after paying.
   On another device, they email you their payment ID and you send the PDF.
 - **Where to see sales:** Razorpay dashboard > **Transactions**. Each order shows the item and the buyer's email in its notes.
