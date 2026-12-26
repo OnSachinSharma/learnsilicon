@@ -11,7 +11,7 @@
 # Never put Google Drive links in this file: the repository is public.
 prices:
   kit: 35       # interview kits (₹)
-  course: 53    # courses (₹)
+  course: 67    # courses (₹)
   bundle: 129   # Placement bundle: all 6 interview kits (₹)
   guide: 64     # topic guides and complete editions (₹)
 bundle:   # all six interview kits in one purchase; id = placement-bundle

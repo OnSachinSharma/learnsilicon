@@ -319,6 +319,8 @@ async function generate(env, body) {
 //
 // Prices live HERE (in paise), so nobody can change them in the browser.
 // Keep them the same as _data/exclusive.yml.
+// When you raise a price, put the old one in earlierPaise. New orders use paise; buyers who
+// already paid the old price can still get fresh download links.
 // The PDFs stay in Google Drive. Their file ids are in the SHOP_FILES secret, never on the website:
 //   SHOP_FILES   secret   {"rtl-design-kit":"<drive file id>", "vlsi-tools":"<drive file id>", ...}
 //   LINK_SECRET  secret   optional: any long random text used to sign download links
@@ -328,7 +330,7 @@ const KIT_IDS = ["rtl-design-kit", "design-verification-kit", "physical-design-k
 const COURSE_IDS = ["vlsi-career-roadmap", "rtl-to-gdsii", "vlsi-tools", "layout-basics", "analog-design-flow"];
 const SHOP = {};
 KIT_IDS.forEach((id) => (SHOP[id] = { paise: 3500, files: [id] }));
-COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 5300, files: [id] }));
+COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 6700, earlierPaise: 5300, files: [id] }));
 const GUIDE_IDS = ["cmos-inverter", "design-verification", "verilog-fundamentals-complete", "static-timing-analysis", "6t-sram", "dram", "rram", "ai-hardware-foundations", "computer-architecture-riscv"];
 GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 6400, files: [id] }));
 SHOP["placement-bundle"] = { paise: 12900, files: KIT_IDS };
@@ -344,6 +346,11 @@ function shopPrice(env, id) {
     if (p >= 100) return p;
   }
   return SHOP[id].paise;
+}
+
+// The least a paid order may have cost for its download to be allowed.
+function shopMinPaid(env, id) {
+  return Math.min(shopPrice(env, id), SHOP[id].earlierPaise || Infinity);
 }
 
 function rzpAuth(env) {
@@ -407,7 +414,7 @@ async function shopVerify(env, body, origin) {
   }
   const itemId = order.notes && order.notes.item;
   const item = SHOP[itemId];
-  if (!item || order.status !== "paid" || order.amount_paid < shopPrice(env, itemId)) {
+  if (!item || order.status !== "paid" || order.amount_paid < shopMinPaid(env, itemId)) {
     return { status: 400, body: { error: "This payment is not complete yet. If money was taken, write to us with your payment ID." } };
   }
   if (Date.now() / 1000 - order.created_at > REDOWNLOAD_DAYS * 86400) {
