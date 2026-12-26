@@ -20,8 +20,9 @@
 //   MAX_USES             text     optional, resumes per payment, default 2
 // Binding (optional but recommended): a KV namespace bound as USES.
 //
-// It is one plain file with no packages so it can be pasted into the Cloudflare
-// dashboard editor. That is why it calls the Claude API with fetch().
+// Cloudflare deploys this file by itself after every merge to main (settings: wrangler.jsonc).
+// It is one plain file with no packages, so it can also be pasted into the Cloudflare
+// dashboard editor in an emergency. That is why it calls the Claude API with fetch().
 
 const ROLES = {
   rtl: "RTL Design Engineer",
@@ -321,18 +322,28 @@ async function generate(env, body) {
 // Keep them the same as _data/exclusive.yml.
 // When you raise a price, put the old one in earlierPaise. New orders use paise; buyers who
 // already paid the old price can still get fresh download links.
-// The PDFs stay in Google Drive. Their file ids are in the SHOP_FILES secret, never on the website:
-//   SHOP_FILES   secret   {"rtl-design-kit":"<drive file id>", "vlsi-tools":"<drive file id>", ...}
+// The PDFs stay in Google Drive, in the folder named by DRIVE_FOLDER below. The Worker finds each
+// one by its file name (the `pdf` of each item), so a new PDF needs no id. No PDF, no sale: an
+// order is refused before any payment when a file cannot be found.
+//   GOOGLE_DRIVE_KEY  secret   the whole JSON key file of a Google service account that the
+//                              folder is shared with (Viewer)
+//   SHOP_FILES   secret   optional, older way, used first when it has the item:
+//                         {"rtl-design-kit":"<drive file id>", "vlsi-tools":"<drive file id>", ...}
 //   LINK_SECRET  secret   optional: any long random text used to sign download links
 //                         (if missing, RAZORPAY_KEY_SECRET is used)
 // =====================================================================
 const KIT_IDS = ["rtl-design-kit", "design-verification-kit", "physical-design-kit", "dft-kit", "analog-design-kit", "analog-layout-kit"];
 const COURSE_IDS = ["vlsi-career-roadmap", "rtl-to-gdsii", "vlsi-tools", "layout-basics", "analog-design-flow"];
-const SHOP = {};
-KIT_IDS.forEach((id) => (SHOP[id] = { paise: 3500, files: [id] }));
-COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 6700, earlierPaise: 5300, files: [id] }));
 const GUIDE_IDS = ["cmos-inverter", "design-verification", "verilog-fundamentals-complete", "static-timing-analysis", "6t-sram", "dram", "rram", "ai-hardware-foundations", "computer-architecture-riscv", "digital-logic-arithmetic"];
-GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 6400, files: [id] }));
+// Each PDF's file name in Drive follows its id, except the ones listed here.
+const PDF_NAMES = {
+  "layout-basics": "layout-course-exclusive.pdf",
+  "verilog-fundamentals-complete": "verilog-fundamentals-guide-exclusive.pdf",
+};
+const SHOP = {};
+KIT_IDS.forEach((id) => (SHOP[id] = { paise: 3500, files: [id], pdf: id.replace(/-kit$/, "-interview-kit-exclusive.pdf") }));
+COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 6700, earlierPaise: 5300, files: [id], pdf: PDF_NAMES[id] || id + "-course-exclusive.pdf" }));
+GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 6400, files: [id], pdf: PDF_NAMES[id] || id + "-guide-exclusive.pdf" }));
 SHOP["placement-bundle"] = { paise: 12900, files: KIT_IDS };
 
 const LINK_MINUTES = 30;        // how long one download link works
@@ -364,12 +375,159 @@ function unb64url(text) {
   return atob(text.replace(/-/g, "+").replace(/_/g, "/"));
 }
 
+// ---------- finding the PDFs in Google Drive ----------
+const DRIVE_FOLDER = "01-PAID-current";
+const DRIVE_API = "https://www.googleapis.com/drive/v3/files";
+const LIST_KEEP_MS = 5 * 60 * 1000;   // reuse the folder listing for this long
+const LIST_RETRY_MS = 15 * 1000;      // but look again after this long when a PDF is missing
+let driveToken = null;                // { key, value, until }
+let driveList = null;                 // { key, at, ids: Map(file name -> id) or null if Drive failed }
+
+function shopFileIds(env) {
+  try {
+    return JSON.parse(env.SHOP_FILES || "{}") || {};
+  } catch (e) {
+    console.log("SHOP_FILES is not valid JSON");
+    return {};
+  }
+}
+
+// Google's service account sign-in: a JWT signed with the key, swapped for a one-hour token.
+async function googleToken(env) {
+  if (driveToken && driveToken.key === env.GOOGLE_DRIVE_KEY && Date.now() < driveToken.until) return driveToken.value;
+  const acct = JSON.parse(env.GOOGLE_DRIVE_KEY);
+  const pem = acct.private_key.replace(/-----[^-]+-----|\s/g, "");
+  const key = await crypto.subtle.importKey(
+    "pkcs8",
+    Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)),
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const now = Math.floor(Date.now() / 1000);
+  const unsigned =
+    b64url(JSON.stringify({ alg: "RS256", typ: "JWT" })) + "." +
+    b64url(JSON.stringify({
+      iss: acct.client_email,
+      scope: "https://www.googleapis.com/auth/drive.readonly",
+      aud: "https://oauth2.googleapis.com/token",
+      iat: now,
+      exp: now + 3600,
+    }));
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(unsigned));
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: unsigned + "." + b64url(String.fromCharCode(...new Uint8Array(sig))),
+    }).toString(),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) throw new Error("google sign-in failed " + res.status + " " + (data.error || ""));
+  driveToken = { key: env.GOOGLE_DRIVE_KEY, value: data.access_token, until: Date.now() + 50 * 60 * 1000 };
+  return driveToken.value;
+}
+
+async function driveQuery(token, q) {
+  const files = [];
+  let page = "";
+  do {
+    const params = new URLSearchParams({ q, pageSize: "1000", fields: "nextPageToken,files(id,name,mimeType)", orderBy: "modifiedTime desc" });
+    if (page) params.set("pageToken", page);
+    const res = await fetch(DRIVE_API + "?" + params, { headers: { Authorization: "Bearer " + token } });
+    if (!res.ok) throw new Error("drive list failed " + res.status);
+    const data = await res.json();
+    files.push(...(data.files || []));
+    page = data.nextPageToken || "";
+  } while (page);
+  return files;
+}
+
+// Every PDF in DRIVE_FOLDER and the folders inside it, as a Map of file name -> Drive id.
+async function readDriveFolder(env) {
+  const token = await googleToken(env);
+  const folderType = "application/vnd.google-apps.folder";
+  const roots = await driveQuery(token, "sharedWithMe and trashed = false and mimeType = '" + folderType + "' and name = '" + DRIVE_FOLDER + "'");
+  // Exactly one, so a folder of the same name shared by somebody else is never used.
+  if (roots.length !== 1) throw new Error("expected one shared " + DRIVE_FOLDER + " folder, found " + roots.length);
+  const ids = new Map();
+  let level = roots;
+  for (let depth = 0; depth < 4 && level.length; depth++) {
+    const inside = level.map((f) => "'" + f.id + "' in parents").join(" or ");
+    const found = await driveQuery(token, "trashed = false and (" + inside + ")");
+    // Newest first, so if two files share a name the latest one is kept.
+    for (const f of found) if (f.mimeType === "application/pdf" && !ids.has(f.name)) ids.set(f.name, f.id);
+    level = found.filter((f) => f.mimeType === folderType);
+  }
+  return ids;
+}
+
+// The folder listing, or null when Drive is not set up or not answering.
+async function drivePdfs(env, maxAgeMs) {
+  if (!env.GOOGLE_DRIVE_KEY) return null;
+  if (driveList && driveList.key === env.GOOGLE_DRIVE_KEY && Date.now() - driveList.at < maxAgeMs) return driveList.ids;
+  let ids = null;
+  try {
+    ids = await readDriveFolder(env);
+  } catch (e) {
+    console.log("drive folder not read:", e && e.message);
+  }
+  driveList = { key: env.GOOGLE_DRIVE_KEY, at: Date.now(), ids };
+  return ids;
+}
+
+async function driveIdByName(env, id) {
+  const pdf = SHOP[id] && SHOP[id].pdf;
+  if (!pdf) return "";
+  for (const age of [LIST_KEEP_MS, LIST_RETRY_MS]) {
+    const ids = await drivePdfs(env, age);
+    if (ids && ids.has(pdf)) return ids.get(pdf);
+  }
+  return "";
+}
+
+// Which of these PDFs cannot be found anywhere?
+async function missingPdfs(env, ids) {
+  const listed = shopFileIds(env);
+  const missing = [];
+  for (const id of ids) if (!listed[id] && !(await driveIdByName(env, id))) missing.push(id);
+  return missing;
+}
+
+// The PDF itself: by its SHOP_FILES id if it has one, otherwise (or if that fails) by its name.
+async function fetchPdf(env, id) {
+  const good = (res) => res.ok && !(res.headers.get("Content-Type") || "").includes("text/html");
+  const listedId = shopFileIds(env)[id];
+  if (listedId) {
+    const res = await fetch(
+      "https://drive.usercontent.google.com/download?id=" + encodeURIComponent(listedId) + "&export=download&confirm=t"
+    );
+    if (good(res)) return res;
+    console.log("drive download failed", id, res.status, res.headers.get("Content-Type"));
+  }
+  const driveId = await driveIdByName(env, id);
+  if (driveId) {
+    const res = await fetch(DRIVE_API + "/" + encodeURIComponent(driveId) + "?alt=media", {
+      headers: { Authorization: "Bearer " + (await googleToken(env)) },
+    });
+    if (good(res)) return res;
+    console.log("drive api download failed", id, res.status);
+  }
+  return null;
+}
+
 async function shopOrder(env, body) {
   if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) {
     return { status: 503, body: { error: "Payments are not switched on yet." } };
   }
   const item = SHOP[body.item];
   if (!item) return { status: 400, body: { error: "Unknown item." } };
+  const missing = await missingPdfs(env, item.files);
+  if (missing.length) {
+    console.log("order refused, no PDF for", missing.join(", "));
+    return { status: 503, body: { error: "This PDF is not available right now, so we have not taken any payment. Please try again later." } };
+  }
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: rzpAuth(env) },
@@ -422,16 +580,15 @@ async function shopVerify(env, body, origin) {
   }
 
   // 3. Make one short-lived signed link per PDF.
-  let files = {};
-  try { files = JSON.parse(env.SHOP_FILES || "{}"); } catch (e) { console.log("SHOP_FILES is not valid JSON"); }
+  const missing = await missingPdfs(env, item.files);
+  if (missing.length) {
+    console.log("paid, but no PDF for", missing.join(", "));
+    return { status: 500, body: { error: "Your payment is confirmed, but the file is not ready. Please press Get my download again in a few minutes, or write to us with your payment ID.", paid: true } };
+  }
   const secret = env.LINK_SECRET || env.RAZORPAY_KEY_SECRET;
   const exp = Math.floor(Date.now() / 1000) + LINK_MINUTES * 60;
   const links = [];
   for (const f of item.files) {
-    if (!files[f]) {
-      console.log("SHOP_FILES has no entry for", f);
-      return { status: 500, body: { error: "Your payment is confirmed, but the file is not ready. Please write to us with your payment ID.", paid: true } };
-    }
     const payload = b64url(JSON.stringify({ f, o: orderId, e: exp }));
     const sig = await hmacHex(secret, "file|" + payload);
     links.push({ file: f, url: origin + "/shop/file?t=" + payload + "." + sig });
@@ -451,18 +608,8 @@ async function shopFile(env, url) {
   if (Date.now() / 1000 > data.e) {
     return text("This download link has expired. Go back to the LearnSilicon page where you paid and press Download again.", 410);
   }
-  let files = {};
-  try { files = JSON.parse(env.SHOP_FILES || "{}"); } catch (e) {}
-  const driveId = files[data.f];
-  if (!driveId) return text("File not found. Please write to way2learnsilicon@gmail.com.", 404);
-  const res = await fetch(
-    "https://drive.usercontent.google.com/download?id=" + encodeURIComponent(driveId) + "&export=download&confirm=t"
-  );
-  const type = res.headers.get("Content-Type") || "";
-  if (!res.ok || type.includes("text/html")) {
-    console.log("drive download failed", data.f, res.status, type);
-    return text("Sorry, the file could not be fetched right now. Please try again in a minute.", 502);
-  }
+  const res = await fetchPdf(env, data.f);
+  if (!res) return text("Sorry, the file could not be fetched right now. Please try again in a minute, or write to way2learnsilicon@gmail.com.", 502);
   return new Response(res.body, {
     status: 200,
     headers: {
@@ -488,14 +635,16 @@ export default {
       }
     }
     if (req.method === "GET" && (path === "" || path === "/health")) {
+      const missing = await missingPdfs(env, Object.keys(SHOP).filter((k) => SHOP[k].pdf));
+      const drive = !env.GOOGLE_DRIVE_KEY ? "off" : (await drivePdfs(env, LIST_KEEP_MS)) ? "on" : "error";
       return json(
         {
           ok: true,
           payments: !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET),
           ai: !!env.ANTHROPIC_API_KEY,
-          shop_files: Object.keys(SHOP).filter((k) => !k.endsWith("bundle")).every((k) => {
-            try { return !!JSON.parse(env.SHOP_FILES || "{}")[k]; } catch (e) { return false; }
-          }),
+          shop_files: missing.length === 0,
+          missing,   // items on sale whose PDF cannot be found; buyers cannot pay for these
+          drive,     // finding PDFs by name in Google Drive: on, off (no key) or error
         },
         200,
         headers

@@ -4,3 +4,5 @@ _site/
 Gemfile.lock
 vendor/
 __pycache__/
+.wrangler/
+.dev.vars
