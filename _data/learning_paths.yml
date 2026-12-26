@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: ai-hardware-foundations
+  added: "2026-12-25 18:00"
+  title: "AI Hardware Foundations"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of the 30-page guide: why neural networks are matrix multiplication, the roofline model, the idea of a systolic array, AI tools for accelerator work, a list of everything the complete guide covers and a short self-test. Every number comes from a simulation, a synthesis run or a cited specification."
+  exclusive: "The complete guide, 30 pages in 9 chapters: GEMM and counting the work of a 7B LLM, the roofline and why batch-1 decode is memory bound, TPU v1 checked against its paper, number formats from FP32 to INT4, the energy of arithmetic against data movement, multiplier and PE area synthesised in SKY130, a working N×N int8 systolic array in Verilog with its testbench and 100 random tests against NumPy, the skew bug measured, dataflows and Eyeriss, tiled GEMM traffic and energy, quantisation with measured error and accumulator width, HBM bandwidth and the LLM KV cache, the Cadence flow and commands to rerun everything. Includes 16 must-know points, practice problems with solutions, interview questions and 18 references."
 - slug: vlsi-career-roadmap
   added: "2026-11-29 08:57"
   title: The VLSI Career Roadmap
