@@ -75,9 +75,18 @@ buttons that work for 30 minutes. The PDFs stay in your Google Drive, and nobody
 **Never put any key, secret or Drive link in the website files.** They go only into the Worker's
 **Variables and Secrets** in Cloudflare.
 
-## Step A. Put the Worker on Cloudflare
-If you already did Step 2 above, just paste the newest `worker.js` again and click **Deploy**.
-Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
+## Step A. Let Cloudflare deploy the Worker from GitHub
+Cloudflare can publish `worker.js` by itself after every merge to `main`. `wrangler.jsonc` in this folder
+holds the settings; its `name` must match the Worker's name in Cloudflare (`learnsilicon-api`).
+
+1. In Cloudflare open **Workers & Pages** > **learnsilicon-api** > **Settings** > **Bindings**. If anything is
+   listed there (such as a KV store called `USES`), add it to `wrangler.jsonc` first. A deploy from GitHub
+   keeps your secrets and text variables, but removes bindings that are not in the file.
+2. Open **Settings** > **Build** > **Connect**. Choose GitHub and the `learnsilicon` repository.
+3. Production branch: `main`. Root directory: `resume-worker`. Build command: leave empty.
+   Deploy command: `npx wrangler deploy`. Switch off preview builds for other branches.
+4. The next merge to `main` deploys the Worker. After this, change `worker.js` only on GitHub: a change made
+   in Cloudflare's **Edit code** is overwritten by the next merge.
 
 ## Step B. Add the Razorpay keys (test keys first)
 1. Razorpay dashboard: switch to **Test mode**, then **Account & Settings** > **API Keys** > **Generate Key**.
@@ -85,25 +94,26 @@ Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
 3. Add one more **Secret** `LINK_SECRET`: type any long random text (it signs the download links).
 4. Make sure `ALLOWED_ORIGIN` (Text) is `https://learnsilicon.com`.
 
-## Step C. Tell the Worker where the PDFs are
-1. In Google Drive, share each PDF as **Anyone with the link** > **Viewer**.
-2. Each link looks like `https://drive.google.com/file/d/FILE_ID/view`. Copy the `FILE_ID` part.
-3. Add a **Secret** called `SHOP_FILES` and paste this, with your 21 file ids filled in:
+## Step C. Let the Worker find the PDFs
+The Worker looks for each PDF by file name in the Drive folder `01-PAID-current` and the folders inside it.
+It signs in as a Google "service account", a robot user that can only see what you share with it.
 
-```json
-{"rtl-design-kit":"FILE_ID","design-verification-kit":"FILE_ID","physical-design-kit":"FILE_ID",
- "dft-kit":"FILE_ID","analog-design-kit":"FILE_ID","analog-layout-kit":"FILE_ID",
- "vlsi-career-roadmap":"FILE_ID","rtl-to-gdsii":"FILE_ID","vlsi-tools":"FILE_ID",
- "layout-basics":"FILE_ID","analog-design-flow":"FILE_ID","cmos-inverter":"FILE_ID",
- "design-verification":"FILE_ID","verilog-fundamentals-complete":"FILE_ID",
- "static-timing-analysis":"FILE_ID","6t-sram":"FILE_ID","dram":"FILE_ID","rram":"FILE_ID",
- "ai-hardware-foundations":"FILE_ID",
- "computer-architecture-riscv":"FILE_ID",
- "digital-logic-arithmetic":"FILE_ID"}
-```
+1. In <https://console.cloud.google.com> create a project, then enable the **Google Drive API** for it.
+2. Open **IAM & Admin** > **Service Accounts** > **Create service account**. Give it a name and no roles.
+3. Open the new account > **Keys** > **Add key** > **Create new key** > **JSON**. A file downloads.
+4. In Google Drive, share the `01-PAID-current` folder with the service account's email as **Viewer**.
+5. In the Worker, add a **Secret** called `GOOGLE_DRIVE_KEY` and paste everything in the JSON file.
+   Then delete the file. Never put it in the repository.
 
-   The Placement Bundle uses the six kit files, so it needs no line of its own.
-4. Open the Worker address in your browser. It should say `"payments":true` and `"shop_files":true`.
+File names follow the item's id: `<id>-guide-exclusive.pdf`, `<id>-course-exclusive.pdf` and
+`<bank>-interview-kit-exclusive.pdf`. The two exceptions are in `PDF_NAMES` in `worker.js`.
+If a PDF cannot be found, the shop refuses the order before any payment.
+
+`SHOP_FILES` is the older way and still works: a secret like `{"dram":"FILE_ID"}` with the ids of PDFs shared as
+**Anyone with the link**. An id listed there is used first, and the name is the fallback. New PDFs do not need it.
+
+Open the Worker address in your browser. It should say `"payments":true`, `"shop_files":true` and `"drive":"on"`.
+Any PDF it cannot find is named in `"missing"`.
 
 ## Step D. Connect the website and test
 1. In `_config.yml`, set `shop_api:` to the Worker address (the same one as `resume_api`).
@@ -123,7 +133,9 @@ Otherwise do Step 2 (you can skip the `ANTHROPIC_API_KEY` for now).
 - **Prices** are set at the top of the shop part of `worker.js` (in paise: 3500 = ₹35). If you change a price,
   change it there **and** in `_data/exclusive.yml`.
   When you raise a price, put the old one in `earlierPaise` so earlier buyers can still re-download.
-  Publish the website first, then paste `worker.js` into Cloudflare and deploy, so nobody is charged more than the page shows.
+  Both go live from the same merge, a minute or two apart.
+- **Checks:** `node resume-worker/test.mjs` tests the shop with Google and Razorpay faked, and that every item in
+  `_data/exclusive.yml` is in `worker.js` at the same price. Run it after changing either file.
 - **Re-downloads:** a buyer can press *Get my download again* on the same device for 30 days after paying.
   On another device, they email you their payment ID and you send the PDF.
 - **Where to see sales:** Razorpay dashboard > **Transactions**. Each order shows the item and the buyer's email in its notes.

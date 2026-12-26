@@ -1,0 +1,13 @@
+// Cloudflare reads this file when it deploys worker.js after a merge to main.
+// "name" must stay the same as the Worker's name in the Cloudflare dashboard.
+{
+  "name": "learnsilicon-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Keep the Text variables set in the dashboard. Secrets are always kept.
+  // Bindings (such as a KV store) are NOT kept: add any you use to this file.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
