@@ -331,7 +331,7 @@ const COURSE_IDS = ["vlsi-career-roadmap", "rtl-to-gdsii", "vlsi-tools", "layout
 const SHOP = {};
 KIT_IDS.forEach((id) => (SHOP[id] = { paise: 3500, files: [id] }));
 COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 6700, earlierPaise: 5300, files: [id] }));
-const GUIDE_IDS = ["cmos-inverter", "design-verification", "verilog-fundamentals-complete", "static-timing-analysis", "6t-sram", "dram", "rram", "ai-hardware-foundations", "computer-architecture-riscv"];
+const GUIDE_IDS = ["cmos-inverter", "design-verification", "verilog-fundamentals-complete", "static-timing-analysis", "6t-sram", "dram", "rram", "ai-hardware-foundations", "computer-architecture-riscv", "digital-logic-arithmetic"];
 GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 6400, files: [id] }));
 SHOP["placement-bundle"] = { paise: 12900, files: KIT_IDS };
 

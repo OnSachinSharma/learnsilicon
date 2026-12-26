@@ -1,0 +1,86 @@
+---
+layout: default
+title: "Adder visualiser: how ripple, lookahead, carry-select, Kogge-Stone and Brent-Kung adders compute their carries"
+permalink: /learning/adder-visualiser/
+description: A free interactive adder visualiser. Pick an adder architecture and two numbers, then step through the carry network level by level to see when each sum bit becomes known.
+---
+<header class="section-head">
+  <p class="eyebrow">Learning · Interactive · Computer arithmetic</p>
+  <h1>Adder visualiser</h1>
+  <p class="lede">Five ways to compute the carries of an adder. Pick one, type two numbers and step through the network level by level: each level is one layer of logic, and a sum bit is known as soon as the carry into it is.</p>
+</header>
+
+<style>
+.av{margin:8px 0 28px}
+.av-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.av-arch button,.av-presets button,#av-play{font:inherit;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line,#d1d5db);background:transparent;color:inherit;cursor:pointer}
+.av-arch button[aria-pressed=true]{background:#0f766e;color:#fff;border-color:#0f766e}
+.av-arch button:hover,.av-presets button:hover{border-color:var(--accent,#0f766e)}
+.av-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:15px;margin:6px 0 10px}
+.av-in input[type=text]{width:110px;padding:6px 8px;border:1px solid var(--line,#d1d5db);border-radius:8px;font:inherit;font-family:'JetBrains Mono',monospace;background:transparent;color:inherit}
+.av-in select{padding:5px 8px;border-radius:8px;border:1px solid var(--line,#d1d5db);font:inherit;background:transparent;color:inherit}
+.av-card{border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:12px 16px;background:#fff;color:#1c1f23}
+.av-card h3{margin:0 0 4px;font-size:17px}
+.av-note{font-size:14.5px;color:#4b5563;margin:4px 0}
+.av-sum{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none;font-size:14px;margin:6px 0}
+.av-step{display:flex;gap:10px;align-items:center;margin:8px 0}
+.av-step input{flex:1}
+#av-svg svg{min-width:560px}
+.av table{border-collapse:collapse;font-size:14.5px;margin:6px 0}
+.av td,.av th{padding:4px 10px;border-bottom:1px solid var(--line,#e5e7eb);text-align:left}
+</style>
+
+<section class="av" aria-label="Adder visualiser">
+  <noscript><p>The visualiser needs JavaScript. The explanation below works without it.</p></noscript>
+  <div class="av-bar av-arch" role="group" aria-label="Architecture">
+    <button type="button" data-arch="ripple">Ripple carry</button>
+    <button type="button" data-arch="cla">Carry lookahead</button>
+    <button type="button" data-arch="csel">Carry select</button>
+    <button type="button" data-arch="bk">Brent-Kung</button>
+    <button type="button" data-arch="ks">Kogge-Stone</button>
+  </div>
+  <div class="av-in">
+    <label>A <input id="av-a" type="text" value="255" aria-label="Operand A"></label>
+    <label>B <input id="av-b" type="text" value="1" aria-label="Operand B"></label>
+    <label><input id="av-cin" type="checkbox"> carry in</label>
+    <label>Width <select id="av-n"><option value="8">8 bits</option><option value="16">16 bits</option></select></label>
+    <span class="av-presets"><button type="button" data-p="long">Longest carry chain</button> <button type="button" data-p="none">No carries</button> <button type="button" data-p="rand">Random</button></span>
+  </div>
+  <div class="av-card">
+    <h3 id="av-title"></h3>
+    <p class="av-note" id="av-desc"></p>
+    <p class="av-sum" id="av-sum"></p>
+    <div class="av-step"><button type="button" id="av-play">Play</button><input id="av-step" type="range" min="0" max="7" value="0" aria-label="Logic level"><span id="av-steplab"></span></div>
+    <div id="av-svg" style="overflow-x:auto"></div>
+    <p class="av-note" id="av-stats"></p>
+  </div>
+</section>
+
+<div class="prose" markdown="1">
+
+## How to read it
+
+Each column is one bit, with the most significant bit on the left. Under each bit, **g** means the bit generates a carry by itself (both inputs 1), **p** means it propagates an incoming carry (one input 1), and **k** means it kills it (both 0). Every node below combines the (generate, propagate) pair of a group of bits with the group just below it: G = G<sub>high</sub> + P<sub>high</sub>·G<sub>low</sub>. A filled node means its group produces a carry. Once a bit's column holds the pair for all the bits below it, the carry into the next bit is known, and so is that sum bit.
+
+Ripple carry needs one level per bit. Kogge-Stone needs log₂N levels: 3 for 8 bits, 5 for 32. Brent-Kung needs about twice as many levels but far fewer nodes. Try **Longest carry chain** (255 + 1) on each one: the ripple adder only finishes at the last level, which is its worst case.
+
+## Measured in silicon
+
+The same five architectures, 32 bits wide, synthesised to the SkyWater SKY130 library and timed in OpenSTA for our Digital Logic and Computer Arithmetic guide:
+
+| Adder | Area (µm²) | Delay (ns) |
+|---|---|---|
+| Ripple carry | 1,268.7 | 4.15 |
+| Carry lookahead | 1,617.8 | 1.88 |
+| Carry select | 1,736.7 | 2.40 |
+| Brent-Kung | 1,258.7 | 2.08 |
+| Kogge-Stone | 2,560.0 | 1.74 |
+
+Smallest cell sizes and no wire load, so the numbers are for comparing architectures, not signoff. The guide also shows what happens when the synthesis tool is free to restructure: it turned all five into the same ripple chain. The free preview is on the [Learning page](/learning/).
+
+This page draws the carry networks only. A real adder also needs the generate/propagate gates at the top and an XOR per bit for the sum, and its delay depends on gate sizes, fanout and wires as well as the number of levels.
+
+</div>
+
+<script src="{{ '/assets/js/adder-visualiser-engine.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/adder-visualiser.js' | relative_url }}" defer></script>
