@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: computer-architecture-riscv
+  added: "2026-12-26 06:00"
+  title: "Computer Architecture with RISC-V"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of the 24-page guide: ISA versus microarchitecture and the performance equation, the six RV32I instruction formats, the five-stage pipeline, AI tools for processor work, a list of everything the complete guide covers and a short self-test. Every number comes from our own Verilog cores running compiled C programs."
+  exclusive: "The complete guide, 24 pages in 10 chapters: RV32I encodings worked by hand and checked with the GNU assembler, a single-cycle core in Verilog, a five-stage pipeline with measured cycles, stalls and flushes, forwarding and the load-use stall, a 2-bit branch predictor with BTB (sort from CPI 2.21 to 1.25), verification against a Python reference simulator with 1,200 random programs and two planted bugs, caches with measured hit rates and a capacity cliff, the industry flow with Cadence Xcelium, Jasper and Spike, and AI tools for CPU work. Includes 16 must-know points, 12 practice problems with solutions, 16 interview questions, a glossary and 15 references."
 - slug: ai-hardware-foundations
   added: "2026-12-25 18:00"
   title: "AI Hardware Foundations"
