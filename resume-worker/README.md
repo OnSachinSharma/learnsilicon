@@ -19,6 +19,7 @@ you finish the steps below. Do them one at a time; each one takes about 5 minute
 2. In the left menu open **Compute (Workers)** > **Workers & Pages** > **Create** > **Start with Hello World**.
    Name it `learnsilicon-resume` and click **Deploy**.
 3. Click **Edit code**. Delete everything in the editor, paste the whole of `worker.js`, and click **Deploy**.
+   This is only for a brand new Worker. The live one, `learnsilicon-api`, deploys from GitHub (see Step A below).
 4. Go back to the Worker, open **Settings** > **Variables and Secrets**, and add:
 
    | Name | Type | Value |
@@ -85,7 +86,7 @@ holds the settings; its `name` must match the Worker's name in Cloudflare (`lear
 2. Open **Settings** > **Build** > **Connect**. Choose GitHub and the `learnsilicon` repository.
 3. Production branch: `main`. Root directory: `resume-worker`. Build command: leave empty.
    Deploy command: `npx wrangler deploy`. Switch off preview builds for other branches.
-4. The next merge to `main` deploys the Worker. After this, change `worker.js` only on GitHub: a change made
+4. Connecting does not deploy anything by itself: the next merge to `main` starts the first build. After this, change `worker.js` only on GitHub: a change made
    in Cloudflare's **Edit code** is overwritten by the next merge.
 
 ## Step B. Add the Razorpay keys (test keys first)
