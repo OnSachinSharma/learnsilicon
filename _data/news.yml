@@ -1,6 +1,30 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-25
+  region: Global
+  title: "China warns Washington again as the chip export bill waits for a signature"
+  summary: "China's government said on Friday that the US would bear full responsibility for the consequences if President Trump signs the Export Controls Modernization Act, and promised decisive countermeasures. By the evening of 25 December he had not signed; his deadline is 1 January. The two countries had extended their trade truce to 10 July 2027 two days earlier, but a US official told Reuters that the deal leaves export controls out."
+  source: "Axios; The Next Web"
+  url: "https://axios.com/2026/12/25/china-us-chips-rare-earths"
+- date: 2026-12-25
+  region: Global
+  title: "Japan approves a five-year growth plan with 39.4 trillion yen for semiconductors"
+  summary: "The Cabinet's plan for fiscal 2027 to 2031 expects about 160 trillion yen of public and private investment in 17 fields, with chips the largest headline item. The state would supply at least 3.9 trillion yen of the semiconductor total. The targets include 2 nm volume production from the second half of fiscal 2027 and 15 trillion yen of domestic chip sales in 2030; parliament must still approve the budget."
+  source: "Unite.AI; The Next Web"
+  url: "https://www.unite.ai/japans-cabinet-approves-five-year-ai-and-chip-investment-plan/"
+- date: 2026-12-24
+  region: Global
+  title: "Singapore to bring criminal charges against server buyer Megaspeed"
+  summary: "Court documents seen on 24 December show that Megaspeed is due to face two charges on Monday, 28 December, both about handling the proceeds of crime. Police and customs have been investigating the company since February 2025 over possible false declarations when servers were bought. The company did not immediately reply to AFP's request for comment."
+  source: "AFP via Malay Mail; CBS News"
+  url: "https://www.malaymail.com/news/singapore/2026/12/24/megaspeed-faces-criminal-proceeds-charges-in-singapore-as-nvidia-chip-scandal-widens/248351"
+- date: 2026-12-24
+  region: Global
+  title: "SK hynix sets aside $10 billion for an outside AI and semiconductor fund"
+  summary: "A regulatory filing on 24 December says SK hynix will contribute about 13.4 trillion won to an externally run fund over one year from 2027, paid in cash every quarter. The company says the size and timing may still change. SK hynix ended the third quarter of 2026 with net cash of 98.7 trillion won."
+  source: "Seoul Economic Daily"
+  url: "https://en.sedaily.com/business/2026/12/24/sk-hynix-to-invest-134-trillion-won-in-ai-chip-fund"
 - date: 2026-12-24
   region: Global
   title: "Trump says he will sign the chip export bill despite his doubts"
@@ -337,27 +361,3 @@
   summary: "A superseding indictment unsealed in New York charges Chinese businessman Shuwei Shao, alongside two former staff of an unnamed US server maker, with conspiring to evade export controls by routing servers built with Nvidia GPUs to China. Prosecutors say Shao placed orders through front companies on behalf of Singapore's Megaspeed after the server maker put it on a compliance hold in early 2025. The charges are allegations, and Shao and one co-defendant are described as fugitives."
   source: "US Department of Justice"
   url: "https://www.justice.gov/usao-sdny/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
-- date: 2026-12-08
-  region: India
-  title: "Cyient Semiconductors will test its power and analog chips at CG Semi's Sanand plant"
-  summary: "Hyderabad-based Cyient Semiconductors has signed an MoU with CG Semi under which final test of its chips will begin at CG Semi's assembly and test site in Sanand, Gujarat. CG Semi plans to add dedicated power and analog test platforms and automated handlers for the work, which covers products for data centres, industry, edge AI and cars. No volumes were disclosed."
-  source: "PR Newswire"
-  url: "https://www.prnewswire.com/news-releases/cyient-semiconductors-and-cg-semi-take-made-in-india-silicon-global-302960637.html"
-- date: 2026-12-08
-  region: Global
-  title: "Nikon and Deca agree to explore licensing die-shift-correcting patterning for chiplet packages"
-  summary: "Nikon has signed a memorandum of understanding with US packaging firm Deca Technologies to discuss licensing Deca's Adaptive Patterning, which measures where each die actually landed and redraws its redistribution-layer wiring to match. The patterns would be written by Nikon's maskless digital lithography tools, which reach 1.0 µm line and space. No licence has been signed yet."
-  source: "Nikon"
-  url: "https://www.nikon.com/company/news/2026/1207_01/"
-- date: 2026-12-08
-  region: Global
-  title: "Taiwan's chip design service firms feel the new US foundry rule as TSMC holds some China orders"
-  summary: "TSMC has stopped shipping to some Chinese customers until US export licences come through, and could freeze wafer starts for affected orders as early as the first quarter of 2027, Taiwan's Commercial Times reports via TrendForce. The November rule brings logic chips at 16/14nm or below, or with non-planar transistors, under review unless the designer is on an approved or authorised list. Design-service house Progate said its November revenue fell 48.6 percent from a year earlier; TSMC has made no public comment."
-  source: "TrendForce"
-  url: "https://www.trendforce.com/news/2026/12/08/news-new-u-s-curbs-hit-taiwans-asic-design-houses-as-tsmc-reportedly-pauses-chinese-shipments-wafer-starts-at-risk-in-1q27"
-- date: 2026-12-07
-  region: Global
-  title: "China's draft export list could cover the wafer bonding used in new 3D NAND"
-  summary: "A draft revision of China's list of restricted export technologies, released in October, would cover 3D NAND design know-how with density of 8 Gb/mm² or more, I/O above 1.5 Gbps, or any wafer bonding, Korea's Economy Tribune reports via TrendForce. Samsung and SK hynix are said to hold cross-licences to YMTC's Xtacking bonding patents, and Chinese rules treat patent licensing as a technology export. The catalogue is not final, and it is unclear whether existing deals would be affected."
-  source: "TrendForce"
-  url: "https://www.trendforce.com/news/2026/12/07/news-china-weighs-3d-nand-bonding-tech-export-curbs-potentially-affecting-samsung-sk-hynixs-ymtc-patent-deals/"
