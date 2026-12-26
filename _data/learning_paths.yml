@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: digital-logic-arithmetic
+  added: "2026-12-26 12:00"
+  title: "Digital Logic and Computer Arithmetic"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of the 26-page guide: two's complement and overflow, the ripple-carry adder measured in SKY130, IEEE 754 and the AI number formats, AI tools for datapath work, a list of everything the complete guide covers and a short self-test. Every number comes from our own Verilog, synthesis and timing runs."
+  exclusive: "The complete guide, 26 pages in 8 chapters: five 32-bit adders (ripple, lookahead, carry-select, Kogge-Stone, Brent-Kung) built, formally proved and measured in SKY130, and what the synthesis tool does to them; array, Dadda and radix-4 Booth multipliers measured; area against width from INT8 to BF16; Q formats and three rounding modes measured, saturation and a tested Q1.15 multiplier; a working bfloat16 multiplier and adder checked on 300,225 vectors and proved equivalent after synthesis; accumulation error; verification methods with planted bugs; the Cadence flow (Xcelium, Genus, Conformal, Tempus) with commands. Includes 16 must-know points, 12 practice problems with solutions, 16 interview questions, a glossary and 20 references."
 - slug: computer-architecture-riscv
   added: "2026-12-26 06:00"
   title: "Computer Architecture with RISC-V"

@@ -39,6 +39,7 @@ guides:   # deep topic guides; id = slug (also listed in learning_paths.yml with
   - { slug: rram, title: "RRAM, the 1T1R Resistive Memory: the complete guide", pay_url: "" }
   - { slug: ai-hardware-foundations, title: "AI Hardware Foundations: the complete guide", pay_url: "" }
   - { slug: computer-architecture-riscv, title: "Computer Architecture with RISC-V: the complete guide", pay_url: "" }
+  - { slug: digital-logic-arithmetic, title: "Digital Logic and Computer Arithmetic: the complete guide", pay_url: "" }
 complete:   # complete editions of free web courses: lessons stay free online, the full PDF uses prices.guide; id = id
   - id: verilog-fundamentals-complete
     course: verilog-fundamentals

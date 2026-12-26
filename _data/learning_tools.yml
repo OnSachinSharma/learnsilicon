@@ -1,5 +1,11 @@
 # Interactive tools shown in the always-visible side panel on /learning/.
 # short: label used in the phone bottom bar. kind: "3D", "Interactive" or "Calculator". Add new tools at the TOP (newest first).
+- title: Adder visualiser
+  short: Adder visualiser
+  url: /learning/adder-visualiser/
+  kind: Interactive
+  thumb: /assets/img/adder-visualiser/teaser.png
+  blurb: Step through ripple, lookahead, carry-select, Kogge-Stone and Brent-Kung carry networks level by level, with your own numbers.
 - title: Timing calculator
   short: Timing calculator
   url: /learning/timing-calculator/
