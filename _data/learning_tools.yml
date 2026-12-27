@@ -1,5 +1,11 @@
 # Interactive tools shown in the always-visible side panel on /learning/.
 # short: label used in the phone bottom bar. kind: "3D", "Interactive" or "Calculator". Add new tools at the TOP (newest first).
+- title: Scan chain animator
+  short: Scan chain
+  url: /learning/scan-chain/
+  kind: Interactive
+  thumb: /assets/img/scan-chain/teaser.png
+  blurb: Inject a stuck-at fault into the s27 benchmark and step through shift and capture cycles until the tester catches it.
 - title: Adder visualiser
   short: Adder visualiser
   url: /learning/adder-visualiser/

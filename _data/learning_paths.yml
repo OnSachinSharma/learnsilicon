@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: design-for-test
+  added: "2026-12-27 21:00"
+  title: "Design for Test"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of the 28-page guide: why chips are tested and what coverage buys in DPPM, fault models with collapsed counts that match the published ISCAS figures, the scan cell and chain with area and test time measured in SKY130, AI tools for DFT work, a list of everything the complete guide covers and a short self-test."
+  exclusive: "The complete guide, 28 pages in 9 chapters: fault simulation and SAT-based ATPG run on the ISCAS-85 and ISCAS-89 benchmarks (coverage, redundant faults, compaction, care bits, low-power X-fill); why sequential test fails without scan, measured; a mux-D scan chain in Verilog with a testbench that injects all 308 faults of s298; DFT design rules and lock-up latches; transition faults with launch-on-capture and launch-on-shift; test compression modelled with a linear decompressor; logic BIST with LFSR and MISR aliasing measured; March tests against 2,704 memory faults and a working March C- BIST controller; an IEEE 1149.1 TAP in Verilog that reads its IDCODE; the Cadence Genus and Modus flow with commands. Includes 16 must-know points, 12 practice problems with solutions, 16 interview questions, a glossary and 25 references."
 - slug: digital-logic-arithmetic
   added: "2026-12-26 12:00"
   title: "Digital Logic and Computer Arithmetic"
@@ -98,6 +106,7 @@
   description: "A free 12-page preview of the 57-page guide: the 6T circuit, the butterfly curve and static noise margin, how to use AI tools for SRAM work, a list of everything the complete guide covers, and a sample of its parameter table. Every curve is an ngspice simulation of SkyWater's own SKY130 SRAM transistors."
   exclusive: "The complete guide, 57 pages in 15 chapters: hold, read and write margins (SNM by two methods, N-curve, write trip point, word-line margin, write time), data-retention voltage, read current and leakage, cell sizing, 2,000-cell Monte Carlo and 6σ yield, corners and temperature, the array and its periphery (decoders, sense amplifier offset, replica timing, bit-line timing, power modes), assists, 8T and multiport cells, test, repair, ECC and soft errors, memory compilers, a worked 16 kb read-path design checked against SPICE, and a Cadence lab manual with a Spectre netlist for every testbench. Includes a 108-point index, practice problems with solutions, interview questions and 18 references."
 - slug: static-timing-analysis
+  added: "2026-12-18 12:00"
   title: "Static Timing Analysis"
   level: Intermediate
   pages: 8
@@ -105,6 +114,7 @@
   description: "A free 8-page preview of the 22-page guide: timing paths, the setup and hold equations, a real OpenSTA report read line by line, and how to use AI tools for timing work. Every number comes from OpenSTA on SKY130 cells."
   exclusive: "The complete guide, 22 pages in 8 chapters: setup and hold, Liberty delay tables with interpolation worked by hand, slew and unateness, propagated clocks and skew, a hold violation fixed with delay cells, SDC constraints, multicycle paths and the hold trap, false paths and clock groups, OCV derates and CRPR, setup and hold fixes and other checks. Every slack printed by OpenSTA, with 16 must-know points, 12 practice problems with solutions, 16 interview questions and 10 references."
 - slug: design-verification
+  added: "2026-12-15 12:00"
   title: "Design Verification"
   level: Intermediate
   pages: 9
