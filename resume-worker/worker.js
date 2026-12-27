@@ -334,7 +334,7 @@ async function generate(env, body) {
 // =====================================================================
 const KIT_IDS = ["rtl-design-kit", "design-verification-kit", "physical-design-kit", "dft-kit", "analog-design-kit", "analog-layout-kit"];
 const COURSE_IDS = ["vlsi-career-roadmap", "rtl-to-gdsii", "vlsi-tools", "layout-basics", "analog-design-flow"];
-const GUIDE_IDS = ["cmos-inverter", "design-verification", "verilog-fundamentals-complete", "static-timing-analysis", "6t-sram", "dram", "rram", "ai-hardware-foundations", "computer-architecture-riscv", "digital-logic-arithmetic"];
+const GUIDE_IDS = ["cmos-inverter", "design-verification", "verilog-fundamentals-complete", "static-timing-analysis", "6t-sram", "dram", "rram", "ai-hardware-foundations", "computer-architecture-riscv", "digital-logic-arithmetic", "design-for-test"];
 // Each PDF's file name in Drive follows its id, except the ones listed here.
 const PDF_NAMES = {
   "layout-basics": "layout-course-exclusive.pdf",
