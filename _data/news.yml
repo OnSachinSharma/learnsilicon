@@ -13,6 +13,12 @@
   summary: "The Cabinet's plan for fiscal 2027 to 2031 expects about 160 trillion yen of public and private investment in 17 fields, with chips the largest headline item. The state would supply at least 3.9 trillion yen of the semiconductor total. The targets include 2 nm volume production from the second half of fiscal 2027 and 15 trillion yen of domestic chip sales in 2030; parliament must still approve the budget."
   source: "Unite.AI; The Next Web"
   url: "https://www.unite.ai/japans-cabinet-approves-five-year-ai-and-chip-investment-plan/"
+- date: 2026-12-25
+  region: Global
+  title: "Korean memory makers near a 31 December deadline on tools for their China fabs"
+  summary: "The annual US licences that let Samsung and SK hynix bring American equipment into their Chinese plants run out at the end of the year, and no renewal has been announced; last year's came on 30 December. Samsung's Xi'an site makes about 40 percent of its NAND. The chip export bill awaiting President Trump's signature exempts fabs owned by non-Chinese companies, but Korean press reports say licences may cover only upkeep of existing tools."
+  source: "TrendForce; Korea JoongAng Daily"
+  url: "https://www.trendforce.com/news/2026/12/25/deep-dive-demand-and-policy-risks-mount-mapping-the-china-footprints-of-samsung-sk-hynix-and-micron/"
 - date: 2026-12-24
   region: Global
   title: "Singapore to bring criminal charges against server buyer Megaspeed"
@@ -31,6 +37,18 @@
   summary: "In a phone interview with NBC News on Thursday, President Trump said the Export Controls Modernization Act could create many problems but that he would sign it. No signing date has been given; he has until 1 January to act. The final text bars licences to countries of concern for data-centre chips at or above a total processing performance of 21,000 or 6,500 GB/s of memory bandwidth, and China's embassy in Washington has promised a firm response."
   source: "Reuters via Arab News; bill text (GPO)"
   url: "https://www.arabnews.com/world/trump-to-sign-bill-restricting-chinas-access-to-ai-chips-beijing-warns-of-countermeasures-3017718"
+- date: 2026-12-24
+  region: Global
+  title: "Memory supply contracts lengthen to seven years"
+  summary: "Micron's latest quarterly report spreads $172 billion of committed sales over as long as seven years, up from about $5 billion of such commitments at the end of May. Industry sources in Korea say Samsung and SK hynix have also lengthened their maximum term from five years to seven, though neither company has announced it. Micron's agreements are take-or-pay and backed by customer deposits."
+  source: "Seoul Economic Daily; Micron 10-Q"
+  url: "https://en.sedaily.com/business/2026/12/24/samsung-sk-hynix-extend-memory-supply-deals-to-seven-years"
+- date: 2026-12-24
+  region: India
+  title: "SCL Mohali delivered about 15,900 devices in 2026, a review of Indian chip work finds"
+  summary: "A year-end survey by AIM lists 13 Indian semiconductor milestones. The government's SCL fab in Mohali also made and booted the Bharat Shakti SoC and taped out an RFID chip on its 180 nm process. Among startups, Netrasemi has its 12 nm A2000 edge-AI chip running, and a Japanese automotive supplier is building a driver-monitoring system on it with production aimed at the end of 2027."
+  source: "Analytics India Magazine"
+  url: "https://analyticsindiamag.com/deep-tech/what-india-actually-shipped-in-2026-13-semiconductor-milestones"
 - date: 2026-12-23
   region: Global
   title: "China fines two Japanese-owned firms over unlicensed gallium exports"
@@ -79,6 +97,12 @@
   summary: "MeitY's year-end review says 12 projects in six states are approved, with commitments above Rs 1.64 lakh crore, and that Micron, Kaynes, CG Semi, CDIL and Suchi Semicon are producing commercially. Tata Electronics' Dholera fab is expected to be commissioned in 2028. The government's Semiconductor Laboratory also received 362 designs for its first shared wafer run on open 1.2 and 0.8 micron process kits."
   source: "PIB / MeitY"
   url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353332&reg=48&lang=2"
+- date: 2026-12-22
+  region: Global
+  title: "Chinese AI developer MiniMax teams up with four domestic EDA companies"
+  summary: "MiniMax will work with Empyrean, Primarius, Giga Design and Xpeedic on AI agents for analog design, digital implementation and advanced packaging. It says its M4 model and Chinese EDA tools have already been used to design an accelerator of about a million gates, which has been checked on two FPGA platforms and is still under test."
+  source: "TrendForce"
+  url: "https://www.trendforce.com/news/2026/12/25/news-minimax-forms-strategic-partnerships-with-four-chinese-eda-companies/"
 - date: 2026-12-21
   region: India
   title: "Bengaluru's Morphing Machines gets its first many-core test chip running"
@@ -103,6 +127,12 @@
   summary: "The House of Representatives approved the Export Controls Modernization Act on Monday, a day after the Senate, and it now goes to the President for signature. It combines location verification for advanced chips, statutory licensing rules for AI chip exports and pressure on allies to match US curbs on chipmaking tools. ABC News reports that it sorts chips into two performance tiers, with Nvidia's Blackwell parts in the stricter one and the older H200 in the other."
   source: "ABC News; House Select Committee on the CCP"
   url: "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation"
+- date: 2026-12-21
+  region: Global
+  title: "Counterpoint expects Samsung to pass SK hynix in HBM shipments in 2027"
+  summary: "The research firm forecasts that Samsung will hold 40 percent of high-bandwidth memory shipments next year, up from 31 percent in 2026, while SK hynix slips from 46 to 37 percent and Micron edges up to 23 percent. All three began earning meaningful HBM4 revenue in the third quarter. Counterpoint expects DRAM supply to stay short of demand."
+  source: "Counterpoint Research"
+  url: "https://counterpointresearch.com/en/insights/hbm-2027-samsung-shipment-share-lead"
 - date: 2026-12-20
   region: Global
   title: "China sends gallium to the US for the first time in more than three years"
@@ -331,33 +361,3 @@
   summary: "TSMC reported consolidated revenue of NT$561.91 billion for November 2026, 4.3 percent below October and 63.5 percent above November 2025. Revenue for January to November reached NT$5,047.52 billion, up 45.3 percent on the same period last year. The monthly report gives no split by node or platform; that comes with fourth-quarter results."
   source: "TSMC filing (SEC)"
   url: "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm"
-- date: 2026-12-09
-  region: Global
-  title: "GlobalFoundries finalises a CHIPS research award of up to $300 million for silicon photonics"
-  summary: "GlobalFoundries and the US Commerce Department's CHIPS R&D Office have finalised an award of up to $300 million, paid over five years against milestones, to set up a US Photonics Technology Center. The work covers silicon photonics, new optical materials and packaging such as 3D hybrid bonding and co-packaged optics for AI data centres. GF is targeting about five times better energy efficiency than current optical links."
-  source: "GlobalFoundries"
-  url: "https://gf.com/news-and-events/news/globalfoundries-and-u-s-department-of-commerce-finalize-300-million-rd-award-to-advance-american-silicon-photonics-leadership/"
-- date: 2026-12-09
-  region: Global
-  title: "SEMI lifts its equipment outlook again, now seeing five record years through 2028"
-  summary: "In its year-end forecast at SEMICON Japan, SEMI expects global chipmaking equipment sales of $182 billion in 2026, up 35.1 percent, rising to $240 billion in 2027 and $279 billion in 2028. DRAM tools lead 2026 growth at 65 percent on HBM demand, and test equipment grows 50.8 percent. In July, SEMI had put 2028 at $229.5 billion."
-  source: "SEMI"
-  url: "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports"
-- date: 2026-12-09
-  region: India
-  title: "Vaishnaw says Japanese tool makers will back India's first fab"
-  summary: "Writing on X from Tokyo, Electronics and IT Minister Ashwini Vaishnaw said Screen Holdings will support India's first chip fab and has offered to train Indian students on its machines, and that Tokyo Electron is already supporting the project. Japan's HTL plans a facility to serve Tata Electronics' Dholera fab in Gujarat. He asked the companies to consider building equipment in India; no investment figures or timelines were given."
-  source: "IANS via Social News XYZ"
-  url: "https://www.socialnews.xyz/2026/12/08/indias-1st-semiconductor-fab-gets-backing-from-global-equipment-makers-ashwini-vaishnaw/"
-- date: 2026-12-09
-  region: Global
-  title: "Defence bill drafts carry a curb on servicing chip tools in China, and the Dutch push back"
-  summary: "House and Senate drafts of the US defence authorisation bill released on 8 December include the MATCH Act, which would give allies 150 days to align with US limits on advanced chipmaking equipment for China and would require a licence to service such tools at Chinese fabs. ASML told the AP it is concerned about unintended consequences, and the Dutch trade minister flew to Washington on 9 December to lobby against the measure. A vote has not yet taken place."
-  source: "AP via ABC News"
-  url: "https://abcnews.com/Technology/wireStory/dutch-minister-heads-washington-ditch-bid-halt-ban-138781159"
-- date: 2026-12-08
-  region: Global
-  title: "US prosecutors add a Megaspeed-linked executive to the Nvidia server diversion case"
-  summary: "A superseding indictment unsealed in New York charges Chinese businessman Shuwei Shao, alongside two former staff of an unnamed US server maker, with conspiring to evade export controls by routing servers built with Nvidia GPUs to China. Prosecutors say Shao placed orders through front companies on behalf of Singapore's Megaspeed after the server maker put it on a compliance hold in early 2025. The charges are allegations, and Shao and one co-defendant are described as fugitives."
-  source: "US Department of Justice"
-  url: "https://www.justice.gov/usao-sdny/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
