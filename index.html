@@ -13,7 +13,7 @@ title: Home
       <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the articles</a>
       {% if site.social.whatsapp_channel != "" %}<a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join on WhatsApp</a>{% endif %}
     </div>
-    <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search articles and news…" aria-label="Search"></form>
+    <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search guides, questions, articles…" autocomplete="off" aria-label="Search"></form>
     </div>
     <ul class="hero-stats">
       <li><strong>{{ site.posts.size }}</strong> in-depth articles</li>

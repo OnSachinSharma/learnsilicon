@@ -68,6 +68,13 @@ Put both back once the domain is ready.
    `/learning/guides/<slug>/`, which is the link to send people (it shows the cover, an
    "Open free PDF" button and share buttons). Cards on the home and Learning pages link to it.
 
+## Search
+
+The search panel (header button, home page box and `/search/`) reads `/search.json`, which is
+rebuilt from the data files on every build. New guides, question banks, tools, lessons, Exclusive
+PDFs, articles and news become searchable by themselves; there is nothing to update by hand.
+Code: `search.json`, `assets/js/search.js`, `_includes/search-panel.html`.
+
 ## Write a new post
 
 1. Copy `_drafts/post-template.md` into `_posts/` and rename it `YYYY-MM-DD-short-title.md`.
