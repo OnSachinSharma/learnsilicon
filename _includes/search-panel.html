@@ -1,0 +1,14 @@
+{%- comment -%}Search panel that opens on top of the current page. Opened by the header search button and the home page box (assets/js/search.js).{%- endcomment -%}
+<dialog class="search-panel" id="search-panel" aria-label="Search LearnSilicon" data-search>
+  <div class="sp-head">
+    <form class="search-form" action="{{ '/search/' | relative_url }}" role="search">
+      <input type="search" name="q" placeholder="Search guides, questions, articles…" autocomplete="off" aria-label="Search LearnSilicon">
+    </form>
+    <button type="button" class="sp-close">Close</button>
+  </div>
+  <div class="sp-body">
+    <p class="search-status" role="status"></p>
+    <ul class="search-results"></ul>
+  </div>
+</dialog>
+<script defer src="{{ '/assets/js/search.js' | relative_url }}" data-index="{{ '/search.json' | relative_url }}"></script>

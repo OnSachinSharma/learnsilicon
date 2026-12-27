@@ -2,4 +2,42 @@
 layout: null
 sitemap: false
 ---
-[{% for p in site.posts %}{% assign cs = p.categories | first %}{% assign c = cs %}{% for x in site.nav_categories %}{% if x.slug == cs %}{% assign c = x.name %}{% endif %}{% endfor %}{"type":"Article","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"desc":{{ p.description | strip_html | jsonify }},"cat":{{ c | jsonify }},"tags":{{ p.tags | join: " " | jsonify }},"date":{{ p.date | date: "%b %-d, %Y" | jsonify }},"body":{{ p.content | strip_html | normalize_whitespace | truncate: 4000 | jsonify }}},{% endfor %}{% assign items = site.data.news | sort: "date" | reverse %}{% for n in items %}{"type":"News","title":{{ n.title | jsonify }},"url":{{ n.url | jsonify }},"desc":{{ n.summary | jsonify }},"cat":{{ n.region | jsonify }},"tags":"","date":{{ n.date | date: "%b %-d, %Y" | jsonify }},"body":""}{% unless forloop.last %},{% endunless %}{% endfor %}]
+{%- comment -%}Search index for the whole site, rebuilt from the data files at every build: free guides, question banks,
+tools, courses, Exclusive PDFs, articles and news. New entries in those files become searchable by themselves.
+"keys" holds extra words a reader may type; "body" is searched but ranks lowest.{%- endcomment -%}
+{%- assign X = site.data.exclusive -%}
+[{"type":"Search","title":"Search LearnSilicon","url":{{ '/search/' | relative_url | jsonify }},"skip":true}
+{%- assign paths = site.data.learning_paths | sort: "added", "last" | reverse -%}
+{%- for g in paths -%}
+,{"type":"Free guide","title":{{ g.title | jsonify }},"url":{{ '/learning/guides/' | append: g.slug | append: '/' | relative_url | jsonify }},"desc":{{ g.description | strip_html | jsonify }},"meta":{{ g.pages | append: "-page PDF" | jsonify }},"keys":{{ g.slug | append: " free pdf guide notes book" | jsonify }}}
+{%- endfor -%}
+{%- for r in site.data.qbank_roles -%}{%- if r.live -%}{%- assign b = site.data.qbank[r.bank] -%}
+,{"type":"Questions","title":{{ r.title | append: " interview questions" | jsonify }},"url":{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url | jsonify }},"desc":{{ r.blurb | jsonify }},"meta":"100 with answers, free","keys":{{ r.bank | append: " question bank free pdf" | jsonify }},"body":{% capture qs %}{% for s in b.sections %}{{ s.name }} {% for q in s.qs %}{{ q.q }} {% endfor %}{% endfor %}{% endcapture %}{{ qs | strip_html | normalize_whitespace | jsonify }}}
+{%- endif -%}{%- endfor -%}
+{%- for t in site.data.learning_tools -%}
+,{"type":"Tool","title":{{ t.title | jsonify }},"url":{{ t.url | relative_url | jsonify }},"desc":{{ t.blurb | jsonify }},"meta":{{ t.kind | jsonify }},"keys":{{ t.short | append: " interactive tool free" | jsonify }}}
+{%- endfor -%}
+{%- for l in site.courses -%}
+,{"type":{% if l.kind == "overview" %}"Course"{% else %}"Lesson"{% endif %},"title":{{ l.title | jsonify }},"url":{{ l.url | relative_url | jsonify }},"desc":{{ l.description | strip_html | jsonify }},"meta":{% if l.lesson %}{{ l.lesson | prepend: "Lesson " | jsonify }}{% else %}"Free online course"{% endif %},"keys":{{ l.course | append: " free course lesson" | jsonify }},"body":{{ l.content | strip_html | normalize_whitespace | truncate: 4000 | jsonify }}}
+{%- endfor -%}
+,{"type":"Exclusive","title":{{ X.bundle.title | jsonify }},"url":{{ '/exclusive/get/?item=placement-bundle' | relative_url | jsonify }},"desc":"RTL Design, Design Verification, Physical Design, DFT, Analog Design and Analog Layout kits in one purchase.","meta":{{ X.prices.bundle | prepend: "₹" | jsonify }},"keys":"exclusive paid pdf"}
+{%- for k in X.kits -%}{%- assign b = site.data.qbank[k.bank] -%}
+,{"type":"Exclusive","title":{{ b.title | append: " interview kit" | jsonify }},"url":{{ '/exclusive/get/?item=' | append: k.bank | append: '-kit' | relative_url | jsonify }},"desc":{{ b.exclusive | strip_html | jsonify }},"meta":{{ X.prices.kit | prepend: "₹" | jsonify }},"keys":{{ k.bank | append: " exclusive paid pdf" | jsonify }}}
+{%- endfor -%}
+{%- for g in X.guides -%}{%- assign lp = site.data.learning_paths | where: "slug", g.slug | first -%}
+,{"type":"Exclusive","title":{{ g.title | jsonify }},"url":{{ '/exclusive/get/?item=' | append: g.slug | relative_url | jsonify }},"desc":{{ lp.exclusive | strip_html | jsonify }},"meta":{{ X.prices.guide | prepend: "₹" | jsonify }},"keys":{{ g.slug | append: " exclusive paid pdf" | jsonify }}}
+{%- endfor -%}
+{%- for e in X.complete -%}
+,{"type":"Exclusive","title":{{ e.title | jsonify }},"url":{{ '/exclusive/get/?item=' | append: e.id | relative_url | jsonify }},"desc":{{ e.desc | jsonify }},"meta":{{ X.prices.guide | prepend: "₹" | jsonify }},"keys":{{ e.id | append: " exclusive paid pdf" | jsonify }}}
+{%- endfor -%}
+{%- for c in X.courses -%}{%- assign lp = site.data.learning_paths | where: "slug", c.slug | first -%}
+,{"type":"Exclusive","title":{{ c.title | jsonify }},"url":{{ '/exclusive/get/?item=' | append: c.slug | relative_url | jsonify }},"desc":{{ lp.exclusive | strip_html | jsonify }},"meta":{{ X.prices.course | prepend: "₹" | jsonify }},"keys":{{ c.slug | append: " exclusive paid pdf" | jsonify }}}
+{%- endfor -%}
+{%- for p in site.posts -%}{%- assign cs = p.categories | first -%}{%- assign c = cs -%}{%- for x in site.nav_categories -%}{%- if x.slug == cs -%}{%- assign c = x.name -%}{%- endif -%}{%- endfor -%}
+,{"type":"Article","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"desc":{{ p.description | strip_html | jsonify }},"meta":{{ p.date | date: "%b %-d, %Y" | prepend: " · " | prepend: c | jsonify }},"keys":{{ p.tags | join: " " | jsonify }},"body":{{ p.content | strip_html | normalize_whitespace | truncate: 4000 | jsonify }}}
+{%- endfor -%}
+{%- assign items = site.data.news | sort: "date" | reverse -%}
+{%- for n in items -%}
+,{"type":"News","title":{{ n.title | jsonify }},"url":{{ n.url | jsonify }},"desc":{{ n.summary | jsonify }},"meta":{{ n.date | date: "%b %-d, %Y" | prepend: " · " | prepend: n.region | jsonify }},"keys":""}
+{%- endfor -%}
+]
