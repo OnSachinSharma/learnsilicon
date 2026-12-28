@@ -4,6 +4,7 @@
 - { url: /learning/guides/dram/, title: "The 1T1C DRAM cell and array (free PDF)", why: "Charge sharing, sensing and refresh, from the first capacitor.", tags: [dram, hbm, hbm4, hbm4e] }
 - { url: /learning/guides/ai-hardware-foundations/, title: "AI hardware foundations (free PDF)", why: "Matrix maths, the roofline and systolic arrays.", tags: [ai-chips, ai-accelerators, ai-hardware, systolic-array] }
 - { url: /learning/guides/cmos-inverter/, title: "The CMOS inverter (free PDF)", why: "The smallest logic gate, measured on SKY130 transistors.", tags: [cmos, inverter, gaa, pmos, finfet, device-physics] }
+- { url: /learning/transistor-fabrication/, title: "How a transistor is made (3D animation)", why: "Eighteen steps from bare silicon to copper wires.", tags: [finfet, gaa, lithography, euv, fabrication, device-physics, process-technology] }
 - { url: /learning/power-grid-planner/, title: "Power grid planner", why: "Size stripes and rails and watch the IR-drop map change.", tags: [ir-drop, power-integrity, pdn, backside-power-delivery, powervia] }
 - { url: /learning/timing-calculator/, title: "Setup and hold calculator", why: "Put in your own delays and see the slack worked out.", tags: [sta, timing, flip-flops, cdc, metastability] }
 - { url: /learning/guides/static-timing-analysis/, title: "Static timing analysis (free PDF)", why: "Timing paths and a real report, read line by line.", tags: [sta, timing, sign-off] }
