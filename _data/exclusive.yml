@@ -41,6 +41,7 @@ guides:   # deep topic guides; id = slug (also listed in learning_paths.yml with
   - { slug: computer-architecture-riscv, title: "Computer Architecture with RISC-V: the complete guide", pay_url: "" }
   - { slug: digital-logic-arithmetic, title: "Digital Logic and Computer Arithmetic: the complete guide", pay_url: "" }
   - { slug: design-for-test, title: "Design for Test: the complete guide", pay_url: "" }
+  - { slug: low-power-design, title: "Low-Power Design: the complete guide", pay_url: "" }
 complete:   # complete editions of free web courses: lessons stay free online, the full PDF uses prices.guide; id = id
   - id: verilog-fundamentals-complete
     course: verilog-fundamentals

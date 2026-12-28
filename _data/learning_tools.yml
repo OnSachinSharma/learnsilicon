@@ -1,5 +1,11 @@
 # Interactive tools shown in the always-visible side panel on /learning/.
 # short: label used in the phone bottom bar. kind: "3D", "Interactive" or "Calculator". Add new tools at the TOP (newest first).
+- title: Power calculator
+  short: Power calculator
+  url: /learning/power-calculator/
+  kind: Calculator
+  thumb: /assets/img/power-calculator/teaser.png
+  blurb: Switching, clock and leakage power, what clock gating saves, voltage scaling measured on SKY130, and the break-even time for power gating.
 - title: Scan chain animator
   short: Scan chain
   url: /learning/scan-chain/

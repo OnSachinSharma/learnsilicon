@@ -1,0 +1,6 @@
+{
+ "wake_nJ": 0.02569647590721951,
+ "on_uW": 0.5846454,
+ "off_uW": 0.022242420000000002,
+ "source": "Low-Power Design guide 5.2: 2,000 SKY130 inverters behind a 400 um standard-Vt header, 27 C, ngspice"
+}
