@@ -64,7 +64,7 @@ let w, worker, env, r;
 
 // Today's setup (ids only, no Google key) behaves as before.
 w = world({ order: { amount_paid: 6400, notes: { item: "dram" } } }); worker = await fresh(); env = { ...base, SHOP_FILES: '{"dram":"D1"}' };
-assert.equal((await post(worker, env, "/shop/order", buy)).body.amount, 6400);
+assert.equal((await post(worker, env, "/shop/order", buy)).body.amount, 7400);
 r = await post(worker, env, "/shop/verify", { payment });
 assert.equal(await (await worker.fetch(new Request(r.body.links[0].url), env)).text(), "PUBLIC");
 assert.deepEqual(w.publicIds, ["D1"]);
@@ -74,9 +74,14 @@ assert.equal(w.queries, 0);
 r = await post(worker, env, "/shop/order", { item: "rram" });
 assert.equal(r.status, 503); assert.equal(w.orders, 1);
 
-// An older buyer who paid the earlier course price can still download.
-w = world({ order: { amount_paid: 5300, notes: { item: "vlsi-tools" } } });
-assert.equal((await post(worker, { ...base, SHOP_FILES: '{"vlsi-tools":"V"}' }, "/shop/verify", { payment })).status, 200);
+// Older buyers who paid an earlier price can still download; anything below it is refused.
+const allKits = JSON.stringify(Object.fromEntries(["rtl-design", "design-verification", "physical-design", "dft", "analog-design", "analog-layout"].map((k) => [k + "-kit", "K"])));
+for (const [item, paid, files] of [["vlsi-tools", 5300, '{"vlsi-tools":"V"}'], ["vlsi-tools", 6700, '{"vlsi-tools":"V"}'], ["dram", 6400, '{"dram":"D1"}'], ["dft-kit", 3500, allKits], ["placement-bundle", 12900, allKits]]) {
+  w = world({ order: { amount_paid: paid, notes: { item } } });
+  assert.equal((await post(worker, { ...base, SHOP_FILES: files }, "/shop/verify", { payment })).status, 200, item + " at " + paid);
+  w = world({ order: { amount_paid: 5299 > paid ? paid - 1 : 5299, notes: { item } } });
+  assert.notEqual((await post(worker, { ...base, SHOP_FILES: files }, "/shop/verify", { payment })).status, 200, item + " underpaid");
+}
 
 // Found by name in Drive, with no SHOP_FILES at all.
 w = world({ guides: [DRAM], order: { amount_paid: 6400, notes: { item: "dram" } } }); worker = await fresh(); env = { ...base, GOOGLE_DRIVE_KEY: KEY };

@@ -131,9 +131,9 @@ Any PDF it cannot find is named in `"missing"`.
    then **delete both variables** straight away. Refund yourself from Razorpay > Transactions if you like.
 
 ## Good to know (shop)
-- **Prices** are set at the top of the shop part of `worker.js` (in paise: 3500 = ₹35). If you change a price,
+- **Prices** are set at the top of the shop part of `worker.js` (in paise: 4300 = ₹43). If you change a price,
   change it there **and** in `_data/exclusive.yml`.
-  When you raise a price, put the old one in `earlierPaise` so earlier buyers can still re-download.
+  When you raise a price, put the lowest price ever charged in `earlierPaise` so earlier buyers can still re-download.
   Both go live from the same merge, a minute or two apart.
 - **Checks:** `node resume-worker/test.mjs` tests the shop with Google and Razorpay faked, and that every item in
   `_data/exclusive.yml` is in `worker.js` at the same price. Run it after changing either file.

@@ -320,8 +320,8 @@ async function generate(env, body) {
 //
 // Prices live HERE (in paise), so nobody can change them in the browser.
 // Keep them the same as _data/exclusive.yml.
-// When you raise a price, put the old one in earlierPaise. New orders use paise; buyers who
-// already paid the old price can still get fresh download links.
+// When you raise a price, put the lowest price ever charged in earlierPaise. New orders use paise; buyers who
+// already paid an older price can still get fresh download links.
 // The PDFs stay in Google Drive, in the folder named by DRIVE_FOLDER below. The Worker finds each
 // one by its file name (the `pdf` of each item), so a new PDF needs no id. No PDF, no sale: an
 // order is refused before any payment when a file cannot be found.
@@ -341,10 +341,10 @@ const PDF_NAMES = {
   "verilog-fundamentals-complete": "verilog-fundamentals-guide-exclusive.pdf",
 };
 const SHOP = {};
-KIT_IDS.forEach((id) => (SHOP[id] = { paise: 3500, files: [id], pdf: id.replace(/-kit$/, "-interview-kit-exclusive.pdf") }));
-COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 6700, earlierPaise: 5300, files: [id], pdf: PDF_NAMES[id] || id + "-course-exclusive.pdf" }));
-GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 6400, files: [id], pdf: PDF_NAMES[id] || id + "-guide-exclusive.pdf" }));
-SHOP["placement-bundle"] = { paise: 12900, files: KIT_IDS };
+KIT_IDS.forEach((id) => (SHOP[id] = { paise: 4300, earlierPaise: 3500, files: [id], pdf: id.replace(/-kit$/, "-interview-kit-exclusive.pdf") }));
+COURSE_IDS.forEach((id) => (SHOP[id] = { paise: 8300, earlierPaise: 5300, files: [id], pdf: PDF_NAMES[id] || id + "-course-exclusive.pdf" }));
+GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 7400, earlierPaise: 6400, files: [id], pdf: PDF_NAMES[id] || id + "-guide-exclusive.pdf" }));
+SHOP["placement-bundle"] = { paise: 20000, earlierPaise: 12900, files: KIT_IDS };
 
 const LINK_MINUTES = 30;        // how long one download link works
 const REDOWNLOAD_DAYS = 30;     // how long after paying a buyer can get fresh links
