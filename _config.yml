@@ -13,7 +13,7 @@ logo: /assets/img/icon-512.png
 # ---------- URLs ----------
 # Custom domain (CNAME file contains learnsilicon.com).
 # Before the domain is set up, the site still works at <user>.github.io/<repo>/ if you
-# temporarily set url to "https://onsachinsharma.github.io" and baseurl to "/<repo>".
+# temporarily set url to "https://<github-user>.github.io" and baseurl to "/<repo>".
 url: "https://learnsilicon.com"
 baseurl: ""
 

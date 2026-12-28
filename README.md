@@ -56,13 +56,13 @@ category pages, privacy policy (needed for AdSense) and ready-made ad slots.
    | A     | @    | 185.199.109.153 |
    | A     | @    | 185.199.110.153 |
    | A     | @    | 185.199.111.153 |
-   | CNAME | www  | onsachinsharma.github.io |
+   | CNAME | www  | <github-user>.github.io |
 
 5. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** in Settings → Pages.
    The site is live at https://learnsilicon.com
 
 **Want it online before buying the domain?** Delete the `CNAME` file and in `_config.yml` set
-`url: "https://onsachinsharma.github.io"` and `baseurl: "/learnsilicon"` (your repo name).
+`url: "https://<github-user>.github.io"` and `baseurl: "/learnsilicon"` (your repo name).
 Put both back once the domain is ready.
 
 ## Add a free PDF guide
