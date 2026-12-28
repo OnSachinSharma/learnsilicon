@@ -74,6 +74,12 @@ Put both back once the domain is ready.
    `/learning/guides/<slug>/`, which is the link to send people (it shows the cover, an
    "Open free PDF" button and share buttons). Cards on the home and Learning pages link to it.
 
+## Placement Preparation page
+
+`placement.html` (`/placement/`, opened by the first button on the home page) gathers all placement material.
+Question banks, kits and prices come from the data files. To add an article to its "Jobs and careers"
+section, give the post the tag `jobs`.
+
 ## Search
 
 The search panel (header button, home page box and `/search/`) reads `/search.json`, which is

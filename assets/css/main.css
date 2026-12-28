@@ -519,6 +519,41 @@ html:has(.search-panel[open]){overflow:hidden;scrollbar-gutter:stable}
 .ex-bundle h2{margin:2px 0 4px;font-size:24px}
 .ex-bundle .ex-price s{font-weight:500;opacity:.6;margin-left:6px}
 .ex-bundle .ex-card-foot{justify-content:flex-start;gap:16px}
+/* Home hero: let the search box share the last row of buttons */
+@media (min-width:901px){.hero-row .hero-actions{display:contents}}
+/* Placement preparation page (/placement/) */
+.pl-steps{list-style:none;counter-reset:pl;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin:28px 0 0;padding:0}
+.pl-steps li{counter-increment:pl;position:relative;display:flex}
+.pl-steps li+li::before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px;line-height:1}
+.pl-steps a{flex:1;display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
+.pl-steps a:hover{text-decoration:none;border-color:var(--accent)}
+.pl-steps strong{line-height:1.3}
+.pl-steps strong::before{content:counter(pl) ". ";color:var(--accent)}
+.pl-steps span{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.pl-steps em{margin-top:auto;padding-top:6px;font:600 12.5px var(--sans);color:var(--accent)}
+.pl-steps em.is-paid,.pl-paid .pl-num{color:#b45309}
+.pl-sec{scroll-margin-top:84px;padding-top:28px;border-top:1px solid var(--line)}
+.pl-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pl-head h2{margin:0;font:600 26px/1.25 var(--serif)}
+.pl-num{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 16px/1 var(--sans)}
+.pl-paid .pl-num{background:#fff4dd}
+.pl-intro{max-width:var(--w);margin:10px 0 20px;color:var(--muted)}
+.pl-guide{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.pl-guide img{display:block;width:100%;border:1px solid var(--line);border-radius:12px}
+.pl-guide h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.pl-guide h3 a{color:var(--text)}
+.pl-guide p{margin:0;color:var(--muted)}
+.pl-actions{margin-top:14px}
+.pl-guide .pl-more{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px}
+.pl-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pl-posts h3{margin:0 0 6px;font:600 18px/1.35 var(--serif)}
+.pl-posts p{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+@media (prefers-color-scheme:dark){.pl-steps em.is-paid,.pl-paid .pl-num{color:#fbbf24}.pl-paid .pl-num{background:#2a2112}}
+@media (max-width:900px){
+  .pl-steps{grid-template-columns:1fr;gap:24px}
+  .pl-steps li+li::before{content:"↓";left:50%;top:-21px;transform:translateX(-50%)}
+}
+@media (max-width:640px){.pl-guide,.pl-posts{grid-template-columns:1fr}.pl-guide{gap:16px}}
 /* WhatsApp channel */
 .btn-wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#0b1f14}
 .btn-wa .wa-icon{flex:none}

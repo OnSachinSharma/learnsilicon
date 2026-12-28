@@ -105,6 +105,8 @@ def main():
         fm = front_matter(p)
         card(fm["permalink"], "Free question bank", fm["title"])
         n += 1
+    card("/placement/", "Roadmap · Notes · Questions · Kits · Jobs", "VLSI Placement Preparation")
+    n += 1
     print(f"{n} cards in {OUT}/")
 
 
