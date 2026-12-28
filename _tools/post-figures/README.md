@@ -1,6 +1,6 @@
 # Article figures
 
-`python3 make.py` redraws the figures used in the setup/hold, CMOS inverter and chiplet articles
+`python3 make.py` redraws the figures used in the basics articles (setup and hold, CMOS inverter, chiplets, blocking vs non-blocking, clock domain crossing)
 into `assets/img/posts/`. Needs `pip install fonttools brotli`.
 
 - `sketch.py`: small hand-drawn style SVG kit (wobbly lines, light and dark colours, embedded letters).

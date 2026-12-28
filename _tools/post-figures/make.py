@@ -179,3 +179,114 @@ for y in (84, 192, 300): f.arrow(170, y, 170, y+42); f.text(184, y+26, "no", 15,
 f.box(20, 346, 300, 56, "org", "orgf"); f.text(170, 380, "Keep it as one die", 18, b=True)
 f.text(280, 440, "Every \"yes\" still has to beat the added cost of\npackaging, die-to-die links and extra testing.", 16)
 f.save(OUT + "chiplet-decision.svg")
+
+# ---------- blocking vs non-blocking ----------
+f = Fig(400, "One clock edge: with blocking assignment the 1 reaches all three registers, with non-blocking it moves one place")
+def row(y, label, vals, c, note):
+    f.text(20, y-14, label, 17, c, "start", True)
+    f.text(30, y+35, "d = 1", 17, a="start")
+    f.arrow(80, y+29, 112, y+29)
+    for i, v in enumerate(vals):
+        x = 116+i*110; f.box(x, y, 74, 58, "teal" if v else "ink", "tealf" if v else "pap")
+        f.text(x+37, y+22, f"q{i+1}", 14, "mut"); f.text(x+37, y+47, str(v), 22, b=True)
+        if i < 2: f.arrow(x+76, y+29, x+106, y+29)
+    f.text(428, y+24, note, 16, c, "start", True)
+row(46, "Before the clock edge", (0, 0, 0), "mut", "all empty")
+row(172, "After one edge, written with  =", (1, 1, 1), "red", "wrong: ran\nstraight through")
+row(298, "After one edge, written with  <=", (1, 0, 0), "teal", "right: moved\none place")
+f.save(OUT + "nba-shift-register.svg")
+
+f = Fig(400, "Inside one time step the simulator first reads and does blocking updates, then does all non-blocking updates")
+f.text(280, 30, "What the simulator does at one clock edge", 18, b=True)
+f.box(40, 50, 480, 118, "org", "orgf"); f.text(60, 78, "Phase 1: read and compute", 18, "org", "start", True)
+f.text(60, 106, "=   works out the value and stores it now", 17, a="start")
+f.text(60, 132, "<=  works out the value and keeps it on a list", 17, a="start")
+f.text(60, 156, "Blocks may run in any order here.", 15, "mut", "start")
+f.arrow(280, 172, 280, 208); f.text(294, 196, "only when phase 1 is completely done", 15, "mut", "start")
+f.box(40, 214, 480, 88, "teal", "tealf"); f.text(60, 242, "Phase 2: update together", 18, "teal", "start", True)
+f.text(60, 270, "<=  every value on the list is stored", 17, a="start"); f.text(60, 292, "Order no longer matters: all reading is over.", 15, "mut", "start")
+f.arrow(280, 306, 280, 340); f.box(150, 346, 260, 38); f.text(280, 371, "time moves on", 17)
+f.save(OUT + "nba-two-phases.svg")
+
+f = Fig(330, "Two clocked blocks run in either order: blocking gives two different answers, non-blocking gives one")
+f.text(280, 28, "Start: d = 1, q1 = 0, q2 = 0. What is q2 after one edge?", 17, b=True)
+for x, t, c in ((250, "written with  =", "red"), (430, "written with  <=", "teal")): f.text(x, 66, t, 17, c, b=True)
+for y, t, a, b in ((82, "q1 block\nruns first", 0, 0), (172, "q2 block\nruns first", 0, 0)):
+    f.text(24, y+34, t, 17, a="start")
+r = D["race"]
+for y, k in ((82, "q1_first"), (172, "q2_first")):
+    f.box(180, y, 140, 72, "red", "redf"); f.text(250, y+46, f"q2 = {r['blocking'][k]}", 22, b=True)
+    f.box(360, y, 140, 72, "teal", "tealf"); f.text(430, y+46, f"q2 = {r['nonblocking'][k]}", 22, b=True)
+f.text(250, 276, "depends on luck", 17, "red", b=True); f.text(430, 276, "always the same", 17, "teal", b=True)
+f.text(280, 312, "results from Icarus Verilog, same code with the two blocks swapped", 14, "mut")
+f.save(OUT + "nba-race.svg")
+
+f = Fig(300, "Flow chart: clocked block uses non-blocking, combinational block uses blocking")
+f.box(130, 16, 300, 56); f.text(280, 40, "Does the always block wait for\na clock edge (posedge)?", 16)
+f.arrow(210, 74, 140, 112); f.arrow(350, 74, 420, 112); f.text(146, 94, "yes", 16, "teal", b=True); f.text(414, 94, "no", 16, "org", b=True)
+f.box(20, 116, 240, 84, "teal", "tealf"); f.text(140, 146, "Use  <=  everywhere in it", 18, b=True); f.text(140, 176, "it builds flip-flops", 16)
+f.box(300, 116, 240, 84, "org", "orgf"); f.text(420, 146, "Use  =  everywhere in it", 18, b=True); f.text(420, 176, "it builds plain logic", 16)
+f.text(280, 240, "In both cases: never mix the two in one block,", 16); f.text(280, 262, "and set each signal from one block only.", 16)
+f.save(OUT + "nba-which-one.svg")
+
+# ---------- clock domain crossing ----------
+f = Fig(290, "A ball balanced on a hill between two valleys marked 0 and 1")
+import math
+pts = [(60+i*4.4, 190-95*math.exp(-((i-50)/13)**2)-0.018*(i-50)**2) for i in range(101)]
+f.curve(pts, "ink", 3); f.raw(f'<circle cx="280" cy="80" r="14" style="fill:var(--orgf);stroke:var(--org);stroke-width:2.5"/>')
+f.arrow(258, 86, 200, 140, "org", dash="5 5"); f.arrow(302, 86, 360, 140, "org", dash="5 5")
+f.text(280, 48, "balanced: neither 0 nor 1 yet", 17, "org", b=True)
+f.text(150, 216, "settles to 0", 18, "teal", b=True); f.text(410, 216, "settles to 1", 18, "teal", b=True)
+f.text(280, 250, "It always falls in the end. You cannot know which side,", 16); f.text(280, 272, "or exactly how long it will take.", 16)
+f.save(OUT + "cdc-ball-on-hill.svg")
+
+f = Fig(400, "Measured: output delay grows steadily each time data lands ten times closer to the tipping point")
+X = lambda d: 90 + (1.3-math.log10(d))*150; Y = lambda v: 320-(v-150)*.72
+for v in (200, 300, 400, 500):
+    f.raw(f'<line x1="84" x2="525" y1="{Y(v)}" y2="{Y(v)}" style="stroke:var(--grid)"/>'); f.text(76, Y(v)+5, str(v), 15, "mut", "end")
+f.line([(84, 52), (84, 320), (525, 320)], wob=.5)
+for d, t in ((10, "10"), (1, "1"), (.1, "0.1")): f.text(X(d), 341, t, 15, "mut")
+f.line([(84, Y(191)), (525, Y(191))], "mut", 2, dash="6 5"); f.text(520, Y(191)+22, "normal delay, 191 ps", 15, "mut", "end")
+pts = [(X(d), Y(v)) for d, v in D["tau"]]; f.curve(pts); [f.dot(x, y, 5, "teal") for x, y in pts]
+f.text(X(.7)-26, Y(425), "each step closer\ncosts more time", 17, "teal", b=True)
+f.text(84, 32, "delay from clock edge to output (ps)", 16, a="start")
+f.text(304, 366, "distance from the tipping point (ps), closer to the right", 16)
+f.text(304, 389, "simulated: SKY130 dfxtp_1, data falling, 1.8 V, 27 °C", 13, "mut")
+f.save(OUT + "cdc-settling-time.svg")
+
+f = Fig(300, "Two-flop synchronizer: a flop in clock domain A feeds two flops in series in clock domain B")
+f.raw('<rect x="14" y="44" width="168" height="196" rx="10" style="fill:var(--orgf)"/><rect x="196" y="44" width="350" height="196" rx="10" style="fill:var(--tealf)"/>')
+f.text(98, 68, "clock A", 17, "org", b=True); f.text(371, 68, "clock B", 17, "teal", b=True)
+for x, n, c in ((64, "FF", "org"), (232, "FF1", "teal"), (400, "FF2", "teal")):
+    f.box(x, 92, 74, 80, c); f.text(x+37, 130, n, 18, b=True); f.line([(x+28, 172), (x+37, 160), (x+46, 172)], wob=.3); f.line([(x+37, 172), (x+37, 208)])
+f.line([(40, 208), (101, 208)], "org"); f.line([(214, 208), (437, 208)], "teal")
+f.arrow(26, 132, 62, 132); f.arrow(140, 132, 230, 132); f.arrow(308, 132, 398, 132, "org", 3); f.arrow(476, 132, 536, 132)
+f.text(269, 232, "may wobble", 15, "org", b=True); f.text(353, 102, "one clock\nto settle", 15, "org", b=True); f.text(437, 232, "safe to use", 15, "teal", b=True)
+f.text(280, 270, "The crossing wire comes straight from a flop,", 16); f.text(280, 291, "with no logic on it.", 16)
+f.save(OUT + "cdc-two-flop.svg")
+
+f = Fig(350, "Counting from 7 to 8 changes four binary bits, so a wrong mix can be captured. Gray code changes one bit")
+f.text(20, 32, "Counting from 7 to 8 in binary: four bits change", 17, "red", "start", True)
+def bits(x, y, s, old, c0="ink"):
+    for i, b in enumerate(s):
+        ch = b != old[i]; f.box(x+i*32, y, 28, 34, "org" if ch else c0, "orgf" if ch else "pap", 1.8); f.text(x+14+i*32, y+24, b, 18, b=True)
+bits(24, 50, "0111", "0111"); f.arrow(158, 67, 196, 67); bits(204, 50, "1000", "0111")
+f.text(20, 112, "Sampled mid-change, each bit may be old or new:", 16, a="start")
+for i, (s, n) in enumerate((("0000", "0"), ("1111", "15"), ("1010", "10"))):
+    x = 24+i*178; f.box(x-6, 124, 138, 66, "red", "redf"); bits(x, 130, s, s); f.text(x+62, 184, f"reads {n}", 14, "red")
+f.line([(20, 212), (540, 212)], "mut", 1.3, dash="4 6")
+f.text(20, 244, "The same step in Gray code: one bit changes", 17, "teal", "start", True)
+bits(24, 262, "0100", "0100"); f.arrow(158, 279, 196, 279); bits(204, 262, "1100", "0100")
+f.text(352, 274, "reads 7 or 8,", 17, "teal", "start", True); f.text(352, 296, "never anything else", 17, "teal", "start", True)
+f.text(280, 334, "orange = the bits that change", 14, "mut")
+f.save(OUT + "cdc-gray-code.svg")
+
+f = Fig(440, "Flow chart for choosing a clock domain crossing method")
+f.box(130, 14, 300, 44); f.text(280, 42, "What are you sending across?", 18, b=True)
+R = (("One slow control bit", "Two-flop\nsynchronizer"), ("One short pulse", "Turn it into a level that\nflips, then synchronize it"), ("A counter value\n(goes up by one)", "Gray code, then a\nsynchronizer on every bit"),
+     ("A whole word,\nnow and then", "Handshake: hold the word,\nsynchronize only \"ready\""), ("A steady stream\nof words", "Asynchronous FIFO"))
+f.line([(30, 36), (130, 36)]); f.line([(30, 36), (30, 396)])
+for i, (a, b) in enumerate(R):
+    y = 74+i*72; f.arrow(30, y+28, 54, y+28); f.box(58, y, 186, 56, "org", "orgf"); f.arrow(248, y+28, 288, y+28, "teal"); f.box(292, y, 254, 56, "teal", "tealf")
+    for x, t in ((151, a), (419, b)): f.text(x, y+(25 if "\n" in t else 34), t, 16)
+f.save(OUT + "cdc-which-method.svg")
