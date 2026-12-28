@@ -21,14 +21,14 @@ class S:
     def save(s,n):open(OUT+n+'.svg','w').write('\n'.join(s.o)+'\n</svg>\n')
 
 # overview
-f=S(760,400,'Which tool to use at each stage of chip work')
+f=S(760,336,'Which tool to use at each stage of chip work')
 f.t(380,34,'Follow your work from left to right',17,b=600)
-cols=[('Run the tools',['Linux','Tcl'],'start jobs, read logs'),('Keep it safe',['Git'],'record every version'),('Automate circuits',['SKILL','OCEAN'],'edit and simulate'),('Work out results',['Python','MATLAB'],'reports and curves'),('Show results',['Origin','Inkscape','draw.io'],'graphs and drawings')]
+cols=[('Run the tools',['Linux','Tcl'],'start jobs, read logs'),('Keep it safe',['Git'],'record every version'),('Automate circuits',['SKILL','OCEAN'],'edit and simulate'),('Work out results',['Python','MATLAB'],'reports and curves'),('Show results',['draw.io'],'block diagrams')]
 for i,(h,bs,su) in enumerate(cols):
     x=16+i*148;f.t(x+68,78,h,14,b=600);f.t(x+68,97,su,11.5,MUT)
     for j,q in enumerate(bs):f.b(x+8,116+j*62,120,48,q,k='o' if i==2 else 't')
     if i<4:f.l((x+131,140),(x+153,140))
-f.b(24,322,712,54,'One practice pack runs through all ten lessons',['a small multiply-accumulate block and a CMOS inverter'],k='g')
+f.b(24,258,712,54,'One practice pack runs through all eight lessons',['a small multiply-accumulate block and a CMOS inverter'],k='g')
 f.save('overview')
 
 f=S(760,250,'A pipeline turns 1008 log lines into three real messages')
@@ -85,12 +85,3 @@ f.b(455,100,200,54,'More widths?',k='o');f.l((555,191),(555,156));f.l((454,127),
 f.b(455,34,200,40,'Close the file',k='g');f.l((555,99),(555,76));f.t(574,92,'no',13,OR,b=600)
 f.t(380,366,'The loop changes one number and repeats the same steps.',13.5,MUT)
 f.save('ocean-loop')
-
-f=S(760,300,'From a CSV file to a saved graph in Origin')
-f.t(380,36,'Set it up once, then reuse it',16,b=600)
-for i,(a,b) in enumerate([('Worksheet','CSV file in columns'),('Graph','lines, axes, legend'),('Page size','3.5 in wide'),('Export','PDF for the paper')]):
-    x=24+i*184;f.b(x,68,158,66,a,b)
-    if i<3:f.l((x+159,101),(x+182,101))
-f.b(208,190,344,56,'Save as a template (.otpu)','fonts, line widths and axis style are kept','o')
-f.l((287,136),(320,188));f.l((552,218),(655,218),(655,136),d=True);f.t(664,190,'next figure',12.5,MUT,a='start');f.t(380,280,'New data plus the same template gives a matching figure.',13.5,MUT)
-f.save('origin-flow')

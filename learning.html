@@ -11,7 +11,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
   <p class="lede">Every course and lesson is free. Optional <span class="ex-badge">★ Exclusive</span> packs add worked solutions, interview questions and downloadable notes.</p>
 </header>
 
-{% comment %}Two columns: content on the left, newest first; the tools panel on the right stays in view while you scroll (a bottom bar on phones). Tools come from _data/learning_tools.yml.{% endcomment %}
+{% comment %}Three columns on wide screens: the "How to use your tools" lessons on the left, content in the middle, newest first, and the 3D tools panel on the right. On smaller screens the lessons sit above the content. The 3D tools panel stays in view while you scroll (a bottom bar on phones). Tools come from _data/learning_tools.yml.{% endcomment %}
 <div class="learn-layout">
 <aside class="tool-panel" aria-labelledby="tool-panel-title">
   <div class="tp-head"><h2 id="tool-panel-title"><span class="tp-full">3D and interactive tools</span><span class="tp-short" aria-hidden="true">Tools</span></h2><span class="tag-free">Free</span></div>
@@ -25,20 +25,19 @@ description: Free courses and learning paths for VLSI and chip design, with opti
   </ul>
   <p class="tp-note">Runs in your browser. Nothing to install.</p>
 </aside>
+<section class="howto-col" aria-labelledby="howto-title">
+  {% assign tools = site.courses | where: "course", "tools" | where: "kind", "lesson" | sort: "lesson" %}
+  {% assign tools_home = site.courses | where: "course", "tools" | where: "kind", "overview" | first %}
+  <div class="tp-head"><h2 id="howto-title"><a href="{{ tools_home.url | relative_url }}">How to use your tools</a></h2><span class="tag-free">Free</span></div>
+  <ul class="howto-list">
+    {% for t in tools %}{% assign parts = t.title | split: ": " %}<li><a href="{{ t.url | relative_url }}"><strong>{{ parts[0] }}</strong><small>{{ parts[1] }}</small></a></li>
+    {% endfor %}
+  </ul>
+  <a class="howto-all" href="{{ tools_home.url | relative_url }}">Where to start →</a>
+</section>
 <div class="learn-main">
 
 <section class="learn-section learn-first">
-  {% assign tools = site.courses | where: "course", "tools" | where: "kind", "lesson" | sort: "lesson" %}
-  {% assign tools_home = site.courses | where: "course", "tools" | where: "kind", "overview" | first %}
-  <div class="section-row"><h2 class="section-title"><a href="{{ tools_home.url | relative_url }}" style="color:inherit">How to use your tools</a></h2><a class="tag-free" href="{{ tools_home.url | relative_url }}">{{ tools.size }} free lessons →</a></div>
-  <p style="color:var(--muted);margin:0 0 16px">Short lessons with exercises on real reports and data. Pick the tool you need today, or start with Linux.</p>
-  <div class="tool-chips">
-    {% for t in tools %}{% assign parts = t.title | split: ": " %}<a href="{{ t.url | relative_url }}"><strong>{{ parts[0] }}</strong><span>{{ parts[1] }}</span></a>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="learn-section">
   <div class="section-row"><h2 class="section-title">VLSI learning paths</h2><span class="sr-right"><span class="updated">Newest first</span> <span class="tag-free">Free PDF</span></span></div>
   <div class="path-grid">
     {% assign new_after = site.time | date: '%s' | minus: 604800 %}

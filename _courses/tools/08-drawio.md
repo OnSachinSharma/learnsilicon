@@ -3,7 +3,7 @@ title: "draw.io: Block Diagrams People Understand"
 seo_title: "draw.io for VLSI: Clear Block Diagrams, Step by Step"
 course: tools
 kind: lesson
-lesson: 10
+lesson: 8
 permalink: /learning/tools/drawio/
 description: "Draw a clean block diagram of a datapath in free draw.io. Learn a simple drawing order, connectors that stay attached, equations, and an export that fits a report."
 objectives:
@@ -100,9 +100,9 @@ The end of the arrow is not attached. Drag it onto the block until the block lig
 </details>
 
 <details markdown="1">
-<summary>2. When should you use Inkscape instead?</summary>
+<summary>2. Which jobs should you not do in draw.io?</summary>
 
-draw.io is best for boxes and arrows that will change. Use [Inkscape](/learning/tools/inkscape/) for free shapes, for combining a plot with a drawing, and for exact sizes in a paper.
+draw.io is best for boxes and arrows that will change. Make graphs from data with a script instead, as in the [MATLAB lesson](/learning/tools/matlab/), so a new result needs only a new run. Draw circuits in your schematic editor, where the tool can check and simulate them.
 </details>
 
 <details markdown="1">
