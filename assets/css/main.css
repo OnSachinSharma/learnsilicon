@@ -861,3 +861,9 @@ html:has(.search-panel[open]){overflow:hidden;scrollbar-gutter:stable}
 .gm-item>span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .gm-item strong{font:600 14px/1.3 var(--serif)}
 .gm-item small{font-size:12px;color:var(--muted)}
+
+/* Figures in articles (drawn by _tools/post-figures) */
+.prose .fig{margin:1.8em 0}
+.prose .fig img{display:block;width:100%;max-width:600px;margin:0 auto;border:1px solid var(--line);border-radius:12px}
+.prose .fig figcaption{font:14px/1.55 var(--sans);color:var(--muted);max-width:600px;margin:10px auto 0}
+@media (max-width:600px){.prose .fig{margin-left:-16px;margin-right:-16px}.prose .fig figcaption{padding:0 16px}}

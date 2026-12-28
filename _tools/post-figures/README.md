@@ -1,0 +1,11 @@
+# Article figures
+
+`python3 make.py` redraws the figures used in the setup/hold, CMOS inverter and chiplet articles
+into `assets/img/posts/`. Needs `pip install fonttools brotli`.
+
+- `sketch.py`: small hand-drawn style SVG kit (wobbly lines, light and dark colours, embedded letters).
+- `data.json`: simulated points (ngspice 42, SKY130, typical, 1.8 V, 27 °C) for the graphs.
+- `patrick-hand.woff2`: Patrick Hand by Patrick Wagesreiter, SIL Open Font License 1.1 (`OFL.txt`).
+
+Use it for a new article: draw at 560 wide, keep text at size 14 or more so it reads on a phone,
+and place it with `<figure class="fig"><img ... alt="..."><figcaption>...</figcaption></figure>`.
