@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "Scan chain animator: watch a scan test shift, capture and catch a stuck-at fault"
+seo_title: "Scan Chain Animator: Shift, Capture, Stuck-at Faults"
 permalink: /learning/scan-chain/
 description: A free interactive scan chain animation on the ISCAS-89 s27 benchmark. Inject any of its 32 stuck-at faults and step through shift and capture cycles to see where the tester catches it.
 ---
@@ -78,3 +79,5 @@ Real chips have hundreds of thousands of flops in hundreds of chains, often behi
 
 <script src="{{ '/assets/js/scan-chain-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/scan-chain.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+{% include share.html label="Share this tool:" suffix=" (free, in the browser)" %}

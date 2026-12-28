@@ -28,6 +28,12 @@ Anyone, human or automated, doing the daily update must follow these:
    label shows today, and the first News highlights item is one added today. If not (for example
    Jekyll skipped a post dated in the future), fix the cause and rebuild. Say in the run's
    final message that the home page was checked.
+10. **Make the article easy to find and share.** Give it a `seo_title:` (under about 55
+   characters, plain words naming the subject, e.g. "SK hynix HBM4E 8-High: Why the Shorter
+   Stack"); the headline itself can stay as creative as you like. Then run
+   `python3 _tools/share-cards/make_cards.py` and commit the new picture in `assets/og/`, so the
+   link shows the article's title on WhatsApp and LinkedIn. Use existing tags where they fit:
+   they choose the free lessons offered under the article (`_data/learn_next.yml`).
 
 A clean, fast technical blog built with Jekyll. It runs on GitHub Pages for free.
 
@@ -74,6 +80,15 @@ The search panel (header button, home page box and `/search/`) reads `/search.js
 rebuilt from the data files on every build. New guides, question banks, tools, lessons, Exclusive
 PDFs, articles and news become searchable by themselves; there is nothing to update by hand.
 Code: `search.json`, `assets/js/search.js`, `_includes/search-panel.html`.
+
+## Being found: search titles, share pictures, IndexNow
+
+- `seo_title:` in any page's front matter sets the search-result title; without it the page title is used.
+- `_tools/share-cards/make_cards.py` draws `assets/og/*.png`, picked up by `_includes/head.html` on its own.
+  Run it after adding or renaming a post, lesson, tool or question bank.
+- `.github/workflows/indexnow.yml` tells Bing and other IndexNow engines about changed pages after each
+  push. The `<key>.txt` file in the root proves the site is ours; do not delete it.
+- `_data/learn_next.yml` maps article tags to free lessons and tools. Add a line for each new guide or tool.
 
 ## Write a new post
 

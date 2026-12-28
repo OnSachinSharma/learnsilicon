@@ -1,5 +1,6 @@
 ---
 title: "Selling the Tool Is Only Half of It: The MATCH Act and the Fight Over Servicing Chipmaking Machines in China"
+seo_title: "The MATCH Act and Servicing Chip Tools in China"
 description: "US defence bill drafts released on 8 December carry the MATCH Act, which would require a licence to service advanced chipmaking tools at Chinese fabs and give allies 150 days to align. We explain why servicing matters as much as sales, why DUV immersion scanners are the focus, and what it means for India."
 categories: [industry]
 tags: [export-controls, match-act, asml, lithography, duv, semiconductor-equipment, china, netherlands, ndaa, india, careers]

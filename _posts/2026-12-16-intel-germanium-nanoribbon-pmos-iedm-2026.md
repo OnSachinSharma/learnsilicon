@@ -1,5 +1,6 @@
 ---
 title: "Germanium Returns for the PMOS: Intel's Nanoribbon Result at IEDM and the Road to Stacked CFETs"
+seo_title: "Intel Germanium Nanoribbon PMOS at IEDM 2026"
 description: "At IEDM 2026 Intel reports germanium nanoribbon p-channel transistors with a 0.64 nm equivalent oxide thickness, about 230 cm²/V·s hole mobility and lower NBTI than silicon. We explain why germanium's gate stack has been the hard part, and why stacked CFETs give it a second chance."
 categories: [vlsi]
 tags: [intel, germanium, nanoribbon, gaa, cfet, pmos, gate-stack, eot, nbti, iedm, careers]

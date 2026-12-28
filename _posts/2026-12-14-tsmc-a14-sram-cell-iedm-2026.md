@@ -1,5 +1,6 @@
 ---
 title: "TSMC's A14 Shrinks the SRAM Cell Again: Why the First Real Cut Since 5nm Matters"
+seo_title: "TSMC A14 SRAM Bitcell: Why the Shrink Matters"
 description: "At IEDM 2026 TSMC reports an A14 SRAM bitcell under 0.017 square microns, the first clear shrink after years stuck near 0.021. We explain why SRAM stopped scaling, how nanosheets helped restart it, and what it means for chip designers in India."
 categories: [vlsi]
 tags: [sram, tsmc, a14, iedm, nanosheet, gaa, dtco, memory-design, india, careers]

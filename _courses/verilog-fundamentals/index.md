@@ -1,5 +1,6 @@
 ---
 title: "Verilog Fundamentals"
+seo_title: "Free Verilog Course for Beginners: 8 Lessons"
 course: verilog-fundamentals
 kind: overview
 level: "Beginner"

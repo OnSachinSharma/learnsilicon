@@ -1,5 +1,6 @@
 ---
 title: "The Current Buffer: Why the Common-Gate Stage Earns Its Place"
+seo_title: "Common-Gate Current Buffer: Worked Example"
 description: "A short guide to the current buffer: what an ideal one does, how a single common-gate transistor comes close, a worked example with real numbers, and where the circuit turns up in cascodes, LNAs and op-amp compensation."
 categories: [electronics]
 tags: [analog, amplifiers, common-gate, cascode]

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "Timing calculator: setup and hold slack, maximum frequency and multicycle paths"
+seo_title: "Setup and Hold Slack Calculator"
 permalink: /learning/timing-calculator/
 description: A free static timing calculator. Enter clock-to-Q, logic delay, setup and hold times, clock latencies and uncertainty, and see setup and hold slack, the maximum frequency and how a multicycle path moves each check.
 ---
@@ -86,9 +87,11 @@ The period appears only in the setup equation. That is why a slower clock never 
 
 The first three examples use the path from `r1` to `r2` in a small SKY130 netlist (two `dfxtp_1` flops with an inverter, a NAND and an inverter between them), timed in OpenSTA with the `sky130_fd_sc_hd` typical library. The calculator reproduces OpenSTA's slacks: 1.488 ns setup and 0.413 ns hold at 2 ns; −0.112 ns setup at 0.4 ns; and with a 2-cycle multicycle path, +0.288 ns setup and a hold check that moves to 0.4 ns (+0.013 ns) unless `-hold 1` is added. The skew example is the hold violation from netlist `top2` in the STA guide: 0.848 ns of clock skew gives −0.478 ns hold slack.
 
-This calculator covers one path with fixed delays. A timing tool looks up each delay from the library for the real input slew and load, finds the worst path through every gate, and applies variation and clock reconvergence corrections. The free Static Timing Analysis guide on the [Learning page](/learning/) explains each of those steps.
+This calculator covers one path with fixed delays. A timing tool looks up each delay from the library for the real input slew and load, finds the worst path through every gate, and applies variation and clock reconvergence corrections. The free Static Timing Analysis guide on the <a href="/learning/">Learning page</a> explains each of those steps.
 
 </div>
 
 <script src="{{ '/assets/js/timing-calculator-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/timing-calculator.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+{% include share.html label="Share this tool:" suffix=" (free, in the browser)" %}

@@ -80,6 +80,9 @@ plugins:
   - jekyll-redirect-from
 
 defaults:
+  # PDFs stay out of the sitemap so search engines send people to the guide page, not a bare file.
+  - scope: { path: "assets" }
+    values: { sitemap: false }
   - scope: { path: "", type: courses }
     values: { layout: lesson, math: false }
   - scope: { path: "" }

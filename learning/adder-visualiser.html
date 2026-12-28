@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "Adder visualiser: how ripple, lookahead, carry-select, Kogge-Stone and Brent-Kung adders compute their carries"
+seo_title: "Adder Visualiser: Ripple, Lookahead, Kogge-Stone"
 permalink: /learning/adder-visualiser/
 description: A free interactive adder visualiser. Pick an adder architecture and two numbers, then step through the carry network level by level to see when each sum bit becomes known.
 ---
@@ -84,3 +85,5 @@ This page draws the carry networks only. A real adder also needs the generate/pr
 
 <script src="{{ '/assets/js/adder-visualiser-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/adder-visualiser.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+{% include share.html label="Share this tool:" suffix=" (free, in the browser)" %}

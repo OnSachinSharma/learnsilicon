@@ -1,5 +1,6 @@
 ---
 title: "LDO Regulators Explained: Dropout, Quiescent Current and Stability"
+seo_title: "LDO Regulator: Dropout, Quiescent Current, Stability"
 description: "How a low-dropout regulator works, what dropout voltage and quiescent current really mean, why stability is the hard part, and why quiescent current matters so much in battery-powered and implantable devices."
 categories: [electronics]
 tags: [analog, ldo, power-management, low-power]

@@ -48,6 +48,7 @@ layout: default
     {% if forloop.index == 3 %}<!--ad-->{% endif %}
   </section>
   {% endfor %}
+  {% include share.html label="Share these questions:" %}
   <aside class="exclusive">
     <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>{{ b.title }} Exclusive interview kit (PDF)</strong><span class="ex-price">₹{{ site.data.exclusive.prices.kit }}</span></div>
     <p style="margin:0 0 14px">{{ b.exclusive }}</p>

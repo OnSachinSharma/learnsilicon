@@ -1,0 +1,22 @@
+{%- comment -%}Breadcrumb data for search engines (Google shows it as "learnsilicon.com > Learning > ..."). Nothing visible on the page.{%- endcomment -%}
+{%- assign bc_name = "" -%}{%- assign bc_url = "" -%}{%- assign bc_name2 = "" -%}{%- assign bc_url2 = "" -%}
+{%- if page.layout == "post" -%}
+  {%- assign bc_cat = page.categories | first -%}
+  {%- for c in site.nav_categories -%}{%- if c.slug == bc_cat -%}{%- assign bc_name = c.name -%}{%- assign bc_url = "/categories/" | append: c.slug | append: "/" -%}{%- endif -%}{%- endfor -%}
+{%- elsif page.url contains "/learning/" and page.url != "/learning/" -%}
+  {%- assign bc_name = "Learning" -%}{%- assign bc_url = "/learning/" -%}
+  {%- if page.layout == "qbank" -%}{%- assign bc_name2 = "Interview questions" -%}{%- assign bc_url2 = "/learning/questions/" -%}
+  {%- elsif page.kind == "lesson" -%}
+    {%- assign bc_course = site.courses | where: "course", page.course | where: "kind", "overview" | first -%}
+    {%- assign bc_name2 = bc_course.title -%}{%- assign bc_url2 = bc_course.url -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if bc_name != "" -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":{{ bc_name | jsonify }},"item":{{ bc_url | absolute_url | jsonify }}},
+{% if bc_name2 != "" %}{"@type":"ListItem","position":2,"name":{{ bc_name2 | jsonify }},"item":{{ bc_url2 | absolute_url | jsonify }}},
+{% endif %}{"@type":"ListItem","position":{% if bc_name2 != "" %}3{% else %}2{% endif %},"name":{{ page.title | jsonify }}}
+]}
+</script>
+{%- endif -%}

@@ -1,5 +1,6 @@
 ---
 title: "Finite State Machines in Verilog: Moore vs Mealy, Worked Through a Sequence Detector"
+seo_title: "Moore vs Mealy FSM in Verilog: Sequence Detector"
 description: "How Moore and Mealy state machines differ, how to code both cleanly in Verilog and SystemVerilog, and how state encoding (binary vs one-hot) changes flip-flop count and timing."
 categories: [vlsi]
 tags: [verilog, systemverilog, fsm, rtl, digital-design]

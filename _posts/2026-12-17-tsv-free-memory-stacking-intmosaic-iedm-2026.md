@@ -1,5 +1,6 @@
 ---
 title: "Memory on Its Edge: Tokyo's TSV-Free Way to Stack 48 Dies Beside a GPU"
+seo_title: "IntMOSAIC: TSV-Free Memory Stacking Explained"
 description: "University of Tokyo researchers stood 48 dies upright on an organic interposer, with no through-silicon vias, and ran 6.4 Gb/s links at 1.1 pJ per bit. We explain how it differs from HBM, check the headline numbers, and list what is still unproven."
 categories: [vlsi]
 tags: [hbm, memory, advanced-packaging, interposer, tsv, 3d-integration, ai-hardware, iedm, careers]

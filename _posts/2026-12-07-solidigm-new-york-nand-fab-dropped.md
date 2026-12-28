@@ -1,5 +1,6 @@
 ---
 title: "Why a $45 Billion Flash Memory Fab in New York Fell Through"
+seo_title: "Why Solidigm Dropped Its New York NAND Fab"
 description: "SK hynix's Solidigm has dropped its planned NAND fabs at Marcy, New York, after US licences for tools bound for its Dalian plant in China did not arrive. We explain the link between the two sites, how 3D NAND is made, and what the episode teaches engineers about how fabs really get built."
 categories: [industry]
 tags: [nand, flash-memory, solidigm, sk-hynix, export-controls, fabs, memory, india, careers]

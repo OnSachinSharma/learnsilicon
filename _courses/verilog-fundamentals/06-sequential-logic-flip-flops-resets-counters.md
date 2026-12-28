@@ -1,5 +1,6 @@
 ---
 title: "Sequential Logic: Flip-Flops, Resets and Counters"
+seo_title: "Verilog Flip-Flops, Resets and Counters"
 course: verilog-fundamentals
 kind: lesson
 lesson: 6
