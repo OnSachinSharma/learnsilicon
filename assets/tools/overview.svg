@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" font-family="Inter,Segoe UI,Roboto,Arial,sans-serif"><title>Which tool to use at each stage of chip work</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6670"/></marker></defs><rect width="760" height="400" rx="14" fill="#fff" stroke="#e7e8ea"/>
+<text x="380" y="34" font-size="17" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Follow your work from left to right</text>
+<text x="84" y="78" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Run the tools</text>
+<text x="84" y="97" font-size="11.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">start jobs, read logs</text>
+<rect x="24" y="116" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="84.0" y="144.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Linux</text>
+<rect x="24" y="178" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="84.0" y="206.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Tcl</text>
+<polyline points="147,140 169,140" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="232" y="78" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Keep it safe</text>
+<text x="232" y="97" font-size="11.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">record every version</text>
+<rect x="172" y="116" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="232.0" y="144.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Git</text>
+<polyline points="295,140 317,140" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="380" y="78" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Automate circuits</text>
+<text x="380" y="97" font-size="11.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">edit and simulate</text>
+<rect x="320" y="116" width="120" height="48" rx="9" fill="#fff8eb" stroke="#d97706" stroke-width="1.5"/>
+<text x="380.0" y="144.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">SKILL</text>
+<rect x="320" y="178" width="120" height="48" rx="9" fill="#fff8eb" stroke="#d97706" stroke-width="1.5"/>
+<text x="380.0" y="206.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">OCEAN</text>
+<polyline points="443,140 465,140" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="528" y="78" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Work out results</text>
+<text x="528" y="97" font-size="11.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">reports and curves</text>
+<rect x="468" y="116" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="528.0" y="144.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Python</text>
+<rect x="468" y="178" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="528.0" y="206.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">MATLAB</text>
+<polyline points="591,140 613,140" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="676" y="78" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Show results</text>
+<text x="676" y="97" font-size="11.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">graphs and drawings</text>
+<rect x="616" y="116" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="676.0" y="144.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Origin</text>
+<rect x="616" y="178" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="676.0" y="206.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Inkscape</text>
+<rect x="616" y="240" width="120" height="48" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="676.0" y="268.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">draw.io</text>
+<rect x="24" y="322" width="712" height="54" rx="9" fill="#f5f6f7" stroke="#c3c8ce" stroke-width="1.5"/>
+<text x="380.0" y="345.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">One practice pack runs through all ten lessons</text>
+<text x="380.0" y="364.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">a small multiply-accumulate block and a CMOS inverter</text>
+</svg>

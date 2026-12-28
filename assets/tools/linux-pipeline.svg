@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" font-family="Inter,Segoe UI,Roboto,Arial,sans-serif"><title>A pipeline turns 1008 log lines into three real messages</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6670"/></marker></defs><rect width="760" height="250" rx="14" fill="#fff" stroke="#e7e8ea"/>
+<rect x="18" y="86" width="124" height="72" rx="9" fill="#f5f6f7" stroke="#c3c8ce" stroke-width="1.5"/>
+<text x="80.0" y="118.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">synth log</text>
+<text x="80.0" y="137.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">1008 lines</text>
+<polyline points="143,122 165,122" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="154" y="112" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">|</text>
+<rect x="166" y="86" width="124" height="72" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="228.0" y="118.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">grep</text>
+<text x="228.0" y="137.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">234 warnings</text>
+<polyline points="291,122 313,122" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="302" y="112" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">|</text>
+<rect x="314" y="86" width="124" height="72" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="376.0" y="118.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">sort</text>
+<text x="376.0" y="137.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">same lines grouped</text>
+<polyline points="439,122 461,122" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="450" y="112" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">|</text>
+<rect x="462" y="86" width="124" height="72" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="524.0" y="118.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">uniq -c</text>
+<text x="524.0" y="137.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">26 different lines</text>
+<polyline points="587,122 609,122" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="598" y="112" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">|</text>
+<rect x="610" y="86" width="124" height="72" rx="9" fill="#fff8eb" stroke="#d97706" stroke-width="1.5"/>
+<text x="672.0" y="118.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">you</text>
+<text x="672.0" y="137.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">3 kinds to read</text>
+<text x="380" y="42" font-size="16" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Each command reads what the one before it printed</text>
+<text x="380" y="206" font-size="13.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">The | sign is the pipe. It joins one command&#x27;s output to the next command&#x27;s input.</text>
+</svg>

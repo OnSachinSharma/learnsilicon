@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" font-family="Inter,Segoe UI,Roboto,Arial,sans-serif"><title>What the comparison script does</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6670"/></marker></defs><rect width="760" height="270" rx="14" fill="#fff" stroke="#e7e8ea"/>
+<text x="380" y="36" font-size="16" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Read, store, summarise, decide</text>
+<rect x="20" y="64" width="150" height="56" rx="9" fill="#f5f6f7" stroke="#c3c8ce" stroke-width="1.5"/>
+<text x="95.0" y="88.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">run 1 report</text>
+<text x="95.0" y="107.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">1792 lines</text>
+<rect x="20" y="146" width="150" height="56" rx="9" fill="#f5f6f7" stroke="#c3c8ce" stroke-width="1.5"/>
+<text x="95.0" y="170.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">run 2 report</text>
+<text x="95.0" y="189.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">2319 lines</text>
+<rect x="222" y="96" width="160" height="74" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="302.0" y="120.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">dictionary</text>
+<text x="302.0" y="139.5" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">endpoint : slack</text>
+<text x="302.0" y="156.5" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">one per report</text>
+<rect x="434" y="96" width="140" height="74" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="504.0" y="120.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">compare</text>
+<text x="504.0" y="139.5" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">worst slack, total,</text>
+<text x="504.0" y="156.5" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">what changed</text>
+<rect x="626" y="64" width="116" height="56" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="684.0" y="88.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">exit 0</text>
+<text x="684.0" y="107.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">timing met</text>
+<rect x="626" y="146" width="116" height="56" rx="9" fill="#fdecea" stroke="#b42318" stroke-width="1.5"/>
+<text x="684.0" y="170.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">exit 1</text>
+<text x="684.0" y="189.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">still failing</text>
+<polyline points="171,92 220,120" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="171,174 220,146" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="383,133 432,133" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="575,120 624,94" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="575,146 624,172" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="380" y="244" font-size="13.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">The exit number lets a flow stop by itself when timing breaks.</text>
+</svg>
