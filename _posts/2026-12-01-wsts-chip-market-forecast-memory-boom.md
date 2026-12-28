@@ -1,5 +1,6 @@
 ---
 title: "A $1.8 Trillion Year: Why Memory Is Now Driving the Whole Chip Industry"
+seo_title: "WSTS 2026 Chip Forecast: Why Memory Drives It"
 description: "WSTS now expects global semiconductor sales to more than double in 2026, with memory alone passing $1 trillion. Here is what the new forecast says, why AI has turned memory into the industry's engine, and what it means for VLSI engineers in India."
 categories: [industry]
 tags: [wsts, market-forecast, memory, hbm, dram, ai-chips, india, careers]

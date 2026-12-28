@@ -1,5 +1,6 @@
 ---
 title: "DRAM Without the Capacitor: SK hynix and Samsung Show Two Ways Past the 6F² Wall at IEDM"
+seo_title: "Capacitor-Less 4F² DRAM: SK hynix, Samsung at IEDM"
 description: "At IEDM 2026 SK hynix reports a capacitor-less 4F² DRAM cell that holds data for 170 seconds at 85 °C, while Samsung shows a 16-tier stacked DRAM. We explain why the storage capacitor has become DRAM's hardest part and what each approach changes."
 categories: [vlsi]
 tags: [dram, memory, sk-hynix, samsung, iedm, 4f2, 3d-dram, floating-body, hbm, careers]

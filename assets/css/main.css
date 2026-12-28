@@ -869,6 +869,12 @@ html:has(.search-panel[open]){overflow:hidden;scrollbar-gutter:stable}
 .guide-page .exclusive{margin-bottom:36px}
 .guide-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}
 @media (max-width:760px){.guide-hero{grid-template-columns:1fr;gap:20px}}
+.post>.guide-share,.lesson>.guide-share,.qb>.guide-share{margin:28px 0}
+.learn-next{margin:28px 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.learn-next h2{font-size:18px;margin:0 0 10px}
+.learn-next ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.learn-next a{font-weight:600}
+.learn-next span{display:block;font-size:14px;color:var(--muted)}
 .gm-item{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);height:100%}
 .gm-item:hover{text-decoration:none;border-color:var(--accent)}
 .gm-item img{width:84px;height:auto;aspect-ratio:800/566;object-fit:cover;border:1px solid var(--line);border-radius:6px;flex:none}

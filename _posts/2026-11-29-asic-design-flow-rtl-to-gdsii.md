@@ -1,5 +1,6 @@
 ---
 title: "The ASIC Design Flow, From RTL to GDSII: A Map for Beginners"
+seo_title: "ASIC Design Flow: RTL to GDSII for Beginners"
 description: "A step-by-step tour of how a digital chip goes from Verilog to a layout file the foundry can manufacture: specification, RTL, verification, synthesis, physical design and sign-off."
 categories: [vlsi]
 tags: [asic-flow, synthesis, physical-design, sta, sign-off]

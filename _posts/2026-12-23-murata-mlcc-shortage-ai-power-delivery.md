@@ -1,5 +1,6 @@
 ---
 title: "Short of the Smallest Part: Why AI Servers Are Straining the Supply of Ceramic Capacitors"
+seo_title: "MLCC Shortage: Why AI Servers Need So Many Capacitors"
 description: "Murata, which makes about 40 percent of the world's multilayer ceramic capacitors, says orders are far beyond what it can build. We work out why one AI processor needs thousands of them, why a 47 µF part is not really 47 µF, and why new factories will not help before 2028."
 categories: [industry]
 tags: [mlcc, capacitors, power-integrity, decoupling, pdn, murata, ai-hardware, india, careers]

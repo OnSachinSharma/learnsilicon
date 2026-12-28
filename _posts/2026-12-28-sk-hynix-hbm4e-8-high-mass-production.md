@@ -1,5 +1,6 @@
 ---
 title: "Eight Dies Instead of Twelve: Why SK hynix's First HBM4E Is the Shorter Stack"
+seo_title: "SK hynix HBM4E 8-High: Why the Shorter Stack"
 description: "SK hynix has begun early mass production of HBM4E, and it chose the 32 GB, 8-high version over the 48 GB, 12-high one. We work out what a shorter stack gives up, what it gains in heat, yield and supply, and what 'mass production' means here."
 categories: [industry]
 tags: [hbm, hbm4e, dram, sk-hynix, samsung, advanced-packaging, thermal, ai-accelerators, india, careers]

@@ -26,6 +26,10 @@ layout: default
   <p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>
   {% endif %}
 
+  {% include share.html label="Share this article:" %}
+
+  {% include learn-next.html %}
+
   {% include ad.html slot=site.adsense_slot_sidebar %}
 
   {% include subscribe.html id="post" %}

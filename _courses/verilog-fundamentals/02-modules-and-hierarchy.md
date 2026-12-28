@@ -1,5 +1,6 @@
 ---
 title: "Modules and Hierarchy: Building a Full Adder"
+seo_title: "Verilog Modules and Hierarchy: Full Adder Example"
 course: verilog-fundamentals
 kind: lesson
 lesson: 2

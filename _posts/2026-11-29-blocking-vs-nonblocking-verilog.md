@@ -1,5 +1,6 @@
 ---
 title: "Blocking vs Non-Blocking Assignments in Verilog: The Rule That Prevents Race Conditions"
+seo_title: "Blocking vs Non-Blocking Assignments in Verilog"
 description: "Why = and <= behave differently in Verilog, how the simulator's event queue explains it, and the two coding rules that keep simulation and synthesis in agreement."
 categories: [vlsi]
 tags: [verilog, rtl, simulation, synthesis]

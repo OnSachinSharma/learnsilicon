@@ -1,5 +1,6 @@
 ---
 title: "Testbenches and Simulation in Depth"
+seo_title: "How to Write a Self-Checking Verilog Testbench"
 course: verilog-fundamentals
 kind: lesson
 lesson: 8

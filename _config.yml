@@ -13,7 +13,7 @@ logo: /assets/img/icon-512.png
 # ---------- URLs ----------
 # Custom domain (CNAME file contains learnsilicon.com).
 # Before the domain is set up, the site still works at <user>.github.io/<repo>/ if you
-# temporarily set url to "https://onsachinsharma.github.io" and baseurl to "/<repo>".
+# temporarily set url to "https://<github-user>.github.io" and baseurl to "/<repo>".
 url: "https://learnsilicon.com"
 baseurl: ""
 
@@ -80,6 +80,9 @@ plugins:
   - jekyll-redirect-from
 
 defaults:
+  # PDFs stay out of the sitemap so search engines send people to the guide page, not a bare file.
+  - scope: { path: "assets" }
+    values: { sitemap: false }
   - scope: { path: "", type: courses }
     values: { layout: lesson, math: false }
   - scope: { path: "" }

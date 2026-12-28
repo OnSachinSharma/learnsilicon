@@ -1,5 +1,6 @@
 ---
 title: "Memory Booked to 2033: How a Seven-Year Chip Contract Works, and Why Buyers Want One"
+seo_title: "Seven-Year Memory Contracts: Take-or-Pay Explained"
 description: "Micron's latest filing stretches its committed memory sales across seven years, and Samsung and SK hynix are reported to be offering the same term. We read the contract terms, work out why HBM shrinks the total supply of DRAM bits, and ask what is left for everyone without a contract."
 categories: [industry]
 tags: [dram, hbm, memory, micron, samsung, sk-hynix, supply-chain, india, careers]

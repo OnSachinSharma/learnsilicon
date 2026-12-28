@@ -1,5 +1,6 @@
 ---
 title: "Combinational Logic with always Blocks"
+seo_title: "Verilog always @(*): Combinational Logic, No Latches"
 course: verilog-fundamentals
 kind: lesson
 lesson: 5

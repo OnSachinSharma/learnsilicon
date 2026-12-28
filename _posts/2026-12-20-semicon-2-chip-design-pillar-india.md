@@ -1,5 +1,6 @@
 ---
 title: "India's New Chip Design Rulebook: What the Semicon 2.0 Design Pillar Offers, and What It Asks"
+seo_title: "Semicon 2.0 Chip Design Scheme: Support and Terms"
 description: "India has opened applications for the chip design pillar of Semicon 2.0: advances of up to Rs 15 crore for startups, 9 percent of net sales for five years on chips that ship, and a door opened to established Indian firms. We explain the terms, work through the numbers, and look at what it means for VLSI engineers."
 categories: [industry]
 tags: [india, semicon-2, india-semiconductor-mission, chip-design, fabless, startups, dli, meity, c-dac, eda, careers]

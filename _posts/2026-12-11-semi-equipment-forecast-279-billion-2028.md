@@ -1,5 +1,6 @@
 ---
 title: "Five Record Years in a Row: What SEMI's New Equipment Forecast Says About Where Fabs Are Spending"
+seo_title: "SEMI Equipment Forecast 2026 to 2028 Explained"
 description: "SEMI now expects chipmaking equipment sales of $182 billion in 2026 and $279 billion in 2028, well above its July outlook. We break down which tools are driving it (DRAM for HBM, gate-all-around logic, and test), why test is growing fastest, and what it means for India."
 categories: [industry]
 tags: [semi, semiconductor-equipment, wafer-fab-equipment, market-forecast, hbm, dram, test, gate-all-around, india, careers]

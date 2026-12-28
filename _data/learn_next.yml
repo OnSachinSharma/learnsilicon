@@ -1,0 +1,16 @@
+# Free learning pages offered under an article ("Learn the basics behind this article").
+# An article shows the first three entries, from the top, that share a tag with it.
+- { url: /learning/guides/6t-sram/, title: "The 6T SRAM cell (free PDF)", why: "How the cell holds, reads and writes a bit, with simulated curves.", tags: [sram, memory-design] }
+- { url: /learning/guides/dram/, title: "The 1T1C DRAM cell and array (free PDF)", why: "Charge sharing, sensing and refresh, from the first capacitor.", tags: [dram, hbm, hbm4, hbm4e] }
+- { url: /learning/guides/ai-hardware-foundations/, title: "AI hardware foundations (free PDF)", why: "Matrix maths, the roofline and systolic arrays.", tags: [ai-chips, ai-accelerators, ai-hardware, systolic-array] }
+- { url: /learning/guides/cmos-inverter/, title: "The CMOS inverter (free PDF)", why: "The smallest logic gate, measured on SKY130 transistors.", tags: [cmos, inverter, gaa, pmos, finfet, device-physics] }
+- { url: /learning/power-grid-planner/, title: "Power grid planner", why: "Size stripes and rails and watch the IR-drop map change.", tags: [ir-drop, power-integrity, pdn, backside-power-delivery, powervia] }
+- { url: /learning/timing-calculator/, title: "Setup and hold calculator", why: "Put in your own delays and see the slack worked out.", tags: [sta, timing, flip-flops, cdc, metastability] }
+- { url: /learning/guides/static-timing-analysis/, title: "Static timing analysis (free PDF)", why: "Timing paths and a real report, read line by line.", tags: [sta, timing, sign-off] }
+- { url: /learning/verilog-fundamentals/, title: "Verilog Fundamentals (free course)", why: "Eight lessons with code you can run.", tags: [verilog, rtl, systemverilog, fsm] }
+- { url: /learning/guides/rtl-to-gdsii/, title: "RTL to GDSII (free PDF)", why: "The twelve steps from Verilog to a layout.", tags: [asic-flow, physical-design, synthesis, asic, fabless, tape-out] }
+- { url: /learning/guides/analog-design-flow/, title: "The analog design flow (free PDF)", why: "A two-stage op-amp, from spec sheet to layout.", tags: [analog, amplifiers] }
+- { url: /learning/guides/vlsi-tools/, title: "VLSI tools: which tool for which job (free PDF)", why: "The industry tools, with a free one to practise on for each.", tags: [eda, open-source-eda, pdk] }
+- { url: /learning/chip-explorer/, title: "3D chip explorer", why: "Take a chip and its package apart, piece by piece.", tags: [advanced-packaging, packaging, chiplets, interposer] }
+- { url: /learning/questions/, title: "Interview questions by role", why: "100 questions with answers for each of six roles.", tags: [jobs] }
+- { url: /learning/guides/vlsi-career-roadmap/, title: "The VLSI career roadmap (free PDF)", why: "The main job tracks and a six-month plan.", tags: [jobs, vlsi] }

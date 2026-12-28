@@ -1,5 +1,6 @@
 ---
 title: "Custom AI Chips Are About to Outship GPUs: What Broadcom's Results and IDC's Forecast Tell Engineers"
+seo_title: "Custom AI Chips (XPUs) vs GPUs: The 2027 Forecast"
 description: "IDC expects custom AI accelerators to outnumber GPUs in 2027 shipments, and Broadcom says its custom XPUs are taking share from merchant GPUs. We explain what an XPU is, why a fixed workload favours custom silicon, what still keeps GPUs ahead on revenue, and what the shift means for design engineers in India."
 categories: [industry]
 tags: [ai-accelerators, asic, xpu, gpu, broadcom, google-tpu, idc, hbm, cowos, systolic-array, india, careers]

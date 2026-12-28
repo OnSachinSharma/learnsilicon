@@ -1,5 +1,6 @@
 ---
 title: "The Senate Passes a Chip Export Package: Licences, Location Checks and Allied Tool Curbs in One Bill"
+seo_title: "US Senate Chip Export Control Package Explained"
 description: "The US Senate has passed, without objection, a package that would write AI chip licensing into law, require location verification on exported accelerators and push allies to curb chipmaking-tool sales and servicing to China. We explain what is in it, how regulators decide which chips count as advanced, and what it means for engineers in India."
 categories: [industry]
 tags: [export-controls, ai-overwatch-act, chip-security-act, match-act, ai-accelerators, tpp, location-verification, china, entity-list, india, careers]

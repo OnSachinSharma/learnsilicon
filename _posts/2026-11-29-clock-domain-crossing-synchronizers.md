@@ -1,5 +1,6 @@
 ---
 title: "Clock Domain Crossing: Why the Two-Flop Synchronizer Works, and When It Doesn't"
+seo_title: "Clock Domain Crossing and the Two-Flop Synchronizer"
 description: "Metastability, MTBF, and the right way to pass single bits, multi-bit buses and data streams between asynchronous clock domains."
 categories: [vlsi]
 tags: [cdc, metastability, verilog, synchronizer]

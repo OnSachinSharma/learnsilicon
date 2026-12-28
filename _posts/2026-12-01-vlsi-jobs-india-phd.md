@@ -1,5 +1,6 @@
 ---
 title: "After the PhD: Where VLSI and Chip Design Researchers Find Jobs in India"
+seo_title: "VLSI Jobs in India After a PhD"
 description: "A practical 2026 guide for PhD holders in VLSI and semiconductors: industry R&D, the new fabs and packaging plants, government labs, IITs and NITs, startups, typical pay, the specialisations in short supply, and how to apply."
 categories: [careers]
 tags: [careers, phd, india, jobs, ism, vlsi, semiconductors]
