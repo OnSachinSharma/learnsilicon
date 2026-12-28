@@ -47,7 +47,7 @@ description: A free interactive scan chain animation on the ISCAS-89 s27 benchma
   </div>
 </section>
 
-<div class="prose" markdown="1">
+{% capture prose_md %}
 
 ## How to read it
 
@@ -75,7 +75,8 @@ The page's engine evaluates s27 for all 128 combinations of inputs and flop valu
 
 Real chips have hundreds of thousands of flops in hundreds of chains, often behind a test-compression decompressor, but every chain shifts and captures exactly like this. The complete guide covers scan design rules, at-speed test, compression, memory BIST and JTAG; the free preview is on the <a href="/learning/">Learning page</a>.
 
-</div>
+{% endcapture %}
+<div class="prose">{{ prose_md | markdownify }}</div>
 
 <script src="{{ '/assets/js/scan-chain-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/scan-chain.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

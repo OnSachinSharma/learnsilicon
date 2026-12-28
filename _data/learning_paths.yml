@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: low-power-design
+  added: "2026-12-28 20:00"
+  title: "Low-Power Design"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of the 31-page guide, written for a first-time reader: the three kinds of power in a chip explained with one picture, clock gating and why it needs a latch, voltage and frequency scaling measured on SKY130, AI tools for low-power work, a list of everything the complete guide covers and a short self-test."
+  exclusive: "The complete guide, 31 pages in 8 chapters: energy, speed and leakage measured on SKY130 from 1.8 V to 0.3 V; how power tools estimate power; clock gating on a 16 x 16 register file (86% less power, 27% less area) with RTL and sign-off rules; operand isolation measured on a 16-bit multiplier; glitches and bus-invert coding; DVFS, the minimum-energy point and level shifters simulated and sized; multi-Vt cells; power gating with a header switch (leakage cut about 1,900 times), rush current, IR drop and break-even time; isolation and retention; a power-gating controller in Verilog with a testbench that catches the classic bugs; a complete UPF file explained command by command; power-aware verification; the Cadence flow (Genus, Joules, Xcelium, Conformal Low Power, Voltus) with commands. Includes 16 must-know points, 12 practice problems with solutions, 16 interview questions, a glossary and 24 references."
 - slug: design-for-test
   added: "2026-12-27 21:00"
   title: "Design for Test"

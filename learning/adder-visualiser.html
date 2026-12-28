@@ -57,7 +57,7 @@ description: A free interactive adder visualiser. Pick an adder architecture and
   </div>
 </section>
 
-<div class="prose" markdown="1">
+{% capture prose_md %}
 
 ## How to read it
 
@@ -81,7 +81,8 @@ Smallest cell sizes and no wire load, so the numbers are for comparing architect
 
 This page draws the carry networks only. A real adder also needs the generate/propagate gates at the top and an XOR per bit for the sum, and its delay depends on gate sizes, fanout and wires as well as the number of levels.
 
-</div>
+{% endcapture %}
+<div class="prose">{{ prose_md | markdownify }}</div>
 
 <script src="{{ '/assets/js/adder-visualiser-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/adder-visualiser.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

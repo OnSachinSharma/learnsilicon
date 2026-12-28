@@ -67,7 +67,7 @@ description: A free static timing calculator. Enter clock-to-Q, logic delay, set
   </div>
 </section>
 
-<div class="prose" markdown="1">
+{% capture prose_md %}
 
 ## The equations
 
@@ -89,7 +89,8 @@ The first three examples use the path from `r1` to `r2` in a small SKY130 netlis
 
 This calculator covers one path with fixed delays. A timing tool looks up each delay from the library for the real input slew and load, finds the worst path through every gate, and applies variation and clock reconvergence corrections. The free Static Timing Analysis guide on the <a href="/learning/">Learning page</a> explains each of those steps.
 
-</div>
+{% endcapture %}
+<div class="prose">{{ prose_md | markdownify }}</div>
 
 <script src="{{ '/assets/js/timing-calculator-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/timing-calculator.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
