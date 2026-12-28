@@ -7,6 +7,7 @@ tools, courses, Exclusive PDFs, articles and news. New entries in those files be
 "keys" holds extra words a reader may type; "body" is searched but ranks lowest.{%- endcomment -%}
 {%- assign X = site.data.exclusive -%}
 [{"type":"Search","title":"Search LearnSilicon","url":{{ '/search/' | relative_url | jsonify }},"skip":true}
+,{"type":"Page","title":"Placement Preparation","url":{{ '/placement/' | relative_url | jsonify }},"desc":"Career roadmap, preparation notes, question banks, interview kits and job articles for VLSI placements, in one place.","meta":"All placement material","keys":"placement preparation campus interview job career"}
 {%- assign paths = site.data.learning_paths | sort: "added", "last" | reverse -%}
 {%- for g in paths -%}
 ,{"type":"Free guide","title":{{ g.title | jsonify }},"url":{{ '/learning/guides/' | append: g.slug | append: '/' | relative_url | jsonify }},"desc":{{ g.description | strip_html | jsonify }},"meta":{{ g.pages | append: "-page PDF" | jsonify }},"keys":{{ g.slug | append: " free pdf guide notes book" | jsonify }}}

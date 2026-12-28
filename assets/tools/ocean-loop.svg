@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" font-family="Inter,Segoe UI,Roboto,Arial,sans-serif"><title>Flow chart of an OCEAN script</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6670"/></marker></defs><rect width="760" height="400" rx="14" fill="#fff" stroke="#e7e8ea"/>
+<rect x="60" y="40" width="250" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="185.0" y="63.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Set up</text>
+<text x="185.0" y="82.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">simulator, design, models</text>
+<rect x="60" y="116" width="250" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="185.0" y="139.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Choose the analysis</text>
+<text x="185.0" y="158.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">DC sweep of the input</text>
+<rect x="60" y="192" width="250" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="185.0" y="215.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Set one value</text>
+<text x="185.0" y="234.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">desVar WP</text>
+<rect x="60" y="268" width="250" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="185.0" y="291.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">run()</text>
+<text x="185.0" y="310.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">wait for the simulator</text>
+<polyline points="185,95 185,114" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="185,171 185,190" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="185,247 185,266" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="420" y="268" width="270" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="555.0" y="291.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Measure</text>
+<text x="555.0" y="310.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">cross() finds the threshold</text>
+<polyline points="311,295 418,295" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="420" y="192" width="270" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="555.0" y="215.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Write one line</text>
+<text x="555.0" y="234.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">fprintf to a CSV file</text>
+<polyline points="555,267 555,248" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="455" y="100" width="200" height="54" rx="9" fill="#fff8eb" stroke="#d97706" stroke-width="1.5"/>
+<text x="555.0" y="131.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">More widths?</text>
+<polyline points="555,191 555,156" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="454,127 370,127 370,219 312,219" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="398" y="118" font-size="13" fill="#d97706" text-anchor="middle" font-weight="600" xml:space="preserve">yes</text>
+<rect x="455" y="34" width="200" height="40" rx="9" fill="#f5f6f7" stroke="#c3c8ce" stroke-width="1.5"/>
+<text x="555.0" y="58.5" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">Close the file</text>
+<polyline points="555,99 555,76" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="574" y="92" font-size="13" fill="#d97706" text-anchor="middle" font-weight="600" xml:space="preserve">no</text>
+<text x="380" y="366" font-size="13.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">The loop changes one number and repeats the same steps.</text>
+</svg>

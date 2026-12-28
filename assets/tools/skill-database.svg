@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" font-family="Inter,Segoe UI,Roboto,Arial,sans-serif"><title>The design database seen from SKILL</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6670"/></marker></defs><rect width="760" height="330" rx="14" fill="#fff" stroke="#e7e8ea"/>
+<text x="380" y="36" font-size="16" fill="#1c1f23" text-anchor="middle" font-weight="600" xml:space="preserve">A cellview is a box of lists. The ~&gt; arrow opens the box.</text>
+<rect x="290" y="60" width="180" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="380.0" y="83.0" font-size="15" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">cv</text>
+<text x="380.0" y="102.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">the open cellview</text>
+<rect x="40" y="152" width="180" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="130.0" y="175.0" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">cv~&gt;instances</text>
+<text x="130.0" y="194.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">every placed cell</text>
+<polyline points="380,115 130,150" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="290" y="152" width="180" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="380.0" y="175.0" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">cv~&gt;shapes</text>
+<text x="380.0" y="194.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">every drawn shape</text>
+<polyline points="380,115 380,150" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="540" y="152" width="180" height="54" rx="9" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.5"/>
+<text x="630.0" y="175.0" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">cv~&gt;terminals</text>
+<text x="630.0" y="194.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">every pin</text>
+<polyline points="380,115 630,150" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="20" y="246" width="165" height="54" rx="9" fill="#fff8eb" stroke="#d97706" stroke-width="1.5"/>
+<text x="102.5" y="269.0" font-size="13.5" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">inst~&gt;cellName</text>
+<text x="102.5" y="288.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">&quot;nmos&quot;</text>
+<polyline points="130,207 102,244" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="200" y="246" width="165" height="54" rx="9" fill="#fff8eb" stroke="#d97706" stroke-width="1.5"/>
+<text x="282.5" y="269.0" font-size="13.5" fill="#1c1f23" text-anchor="middle" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">inst~&gt;name</text>
+<text x="282.5" y="288.0" font-size="12.5" fill="#5f6670" text-anchor="middle" font-weight="400" xml:space="preserve">&quot;M1&quot;</text>
+<polyline points="130,207 282,244" fill="none" stroke="#5f6670" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="560" y="270" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="400" font-family="Menlo,Consolas,monospace" xml:space="preserve">~&gt;?  lists every name you can ask for</text>
+<text x="560" y="292" font-size="14" fill="#1c1f23" text-anchor="middle" font-weight="400" font-family="Menlo,Consolas,monospace" xml:space="preserve">~&gt;?? lists the names with their values</text>
+</svg>
