@@ -1,6 +1,30 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-27
+  region: Global
+  title: "US chip export bill will become law on 1 January without Trump's signature"
+  summary: "President Trump reversed his Christmas Eve promise and said on Sunday that he will neither sign nor veto the Export Controls Modernization Act, so it takes effect on 1 January. He argued that it is unnecessary and harms relations with China; Senators Elizabeth Warren and Tim Scott both welcomed it. The Act bars sales of Nvidia's Blackwell chips to China and requires exported data-centre chips to carry anti-diversion measures."
+  source: "Associated Press via WSAZ; ABC News"
+  url: "https://www.wsaz.com/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/"
+- date: 2026-12-27
+  region: India
+  title: "India's year in chips: Tata's Assam plant in pilot runs, Dholera fab now due in 2028"
+  summary: "A Business Today review of 2026 says Tata's assembly and test plant in Assam began pilot production in October, while Micron, Kaynes Semicon and CG Semi are all producing commercially in Sanand. The Tata-PSMC wafer fab in Dholera missed its original December 2026 goal, and commissioning is now expected in 2028. Kaynes is already exporting power modules to a customer in California."
+  source: "Business Today"
+  url: "https://www.businesstoday.in/technology/story/indias-ai-report-card-2026-from-200-billion-in-pledges-to-homegrown-models-and-its-first-chip-575770-2026-12-27"
+- date: 2026-12-27
+  region: Global
+  title: "SK hynix begins early HBM4E production with a 32 GB, 8-die stack"
+  summary: "SK hynix said on 27 December that it has finished developing HBM4E and started early mass production, beginning with an 8-high version because customer demand is moving there. It claims more than 16 Gb/s per pin and over 20 percent better power efficiency than HBM4. The first units are for customer qualification; the company named no buyers and gave no date for large shipments."
+  source: "SK hynix; Bloomberg via Taipei Times"
+  url: "https://news.skhynix.com/en/mass-production-hbm4e/"
+- date: 2026-12-26
+  region: Global
+  title: "Huawei's HiSilicon presents a dual-core RISC-V chip for wearables"
+  summary: "The Hi3322V, shown at HiSilicon's developer conference in Shanghai, pairs a 266 MHz main core with a 64 MHz core that keeps the wireless link alive while the rest sleeps, according to Huawei Central. It also carries a small neural processor rated at 50 GOPS for on-device voice tasks, along with Bluetooth 6.0 and NearLink 2.0."
+  source: "Huawei Central, citing ITHome"
+  url: "https://huaweicentral.com/huawei-is-launching-a-new-risc-v-chip-for-smartwatches"
 - date: 2026-12-25
   region: Global
   title: "China warns Washington again as the chip export bill waits for a signature"
@@ -337,27 +361,3 @@
   summary: "In its 2027 outlook, IDC forecasts that shipments of custom AI accelerators will nearly double to about 14.4 million units, or 59 percent of all accelerators, passing GPUs for the first time; Google's TPU makes up close to 60 percent of that custom total. GPUs are still expected to earn more than half of accelerator revenue. IDC also sees CoWoS-type packaging capacity growing 79 percent to about 2.6 million wafers and warns of a possible market correction in 2028."
   source: "IDC"
   url: "https://www.idc.com/resource-center/press-releases/idc-2027-global-semiconductor-trends-2/"
-- date: 2026-12-10
-  region: Global
-  title: "Broadcom's AI chip revenue more than triples as custom accelerators gain ground"
-  summary: "Broadcom reported AI semiconductor revenue of $22.3 billion for its fiscal fourth quarter, up 245 percent from a year earlier, with custom accelerators (XPUs) making up about three quarters of it. The company expects $26.0 billion of AI revenue next quarter and raised its fiscal 2027 AI revenue target to $125 billion. Its chief executive said XPUs are taking share from merchant GPUs and that four customers will have XPUs in volume production in 2027."
-  source: "Broadcom"
-  url: "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"
-- date: 2026-12-10
-  region: Global
-  title: "Synopsys launches Sentaurus II, adding AI agents and GPU solvers to device simulation"
-  summary: "Synopsys has introduced Sentaurus II, a new version of its TCAD platform for simulating transistors, power devices and processes, which combines its device tools with Ansys multiphysics analysis. It adds agent-run calibration workflows, AI surrogate models trained on TCAD data and GPU acceleration; Synopsys claims up to 10 times faster results. Early access is open now, with first general availability in early 2027."
-  source: "Synopsys"
-  url: "https://news.synopsys.com/2026-12-10-Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-R-D-and-Manufacturing"
-- date: 2026-12-10
-  region: India
-  title: "India asks Dai Nippon Printing to look at making photomasks locally"
-  summary: "On a visit to Japan around SEMICON Japan 2026, Electronics and IT Minister Ashwini Vaishnaw said Dai Nippon Printing is exploring partnerships to support India's first fab, and he asked it to consider producing lithography photomasks in India. He also met Fuji Corporation, Canon and vacuum-equipment maker ULVAC, inviting them to build or source more of their products in India. No investments or timelines were announced."
-  source: "IANS via Social News XYZ"
-  url: "https://www.socialnews.xyz/2026/12/10/ashwini-vaishnaw-urges-japanese-firms-to-explore-manufacturing-more-products-in-india/"
-- date: 2026-12-10
-  region: Global
-  title: "TSMC's November revenue eases from October's record but stays far above last year"
-  summary: "TSMC reported consolidated revenue of NT$561.91 billion for November 2026, 4.3 percent below October and 63.5 percent above November 2025. Revenue for January to November reached NT$5,047.52 billion, up 45.3 percent on the same period last year. The monthly report gives no split by node or platform; that comes with fourth-quarter results."
-  source: "TSMC filing (SEC)"
-  url: "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm"
