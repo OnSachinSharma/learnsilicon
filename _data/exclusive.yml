@@ -10,10 +10,10 @@
 #           Buyers see it the moment they pay. Also turn on email receipts.
 # Never put Google Drive links in this file: the repository is public.
 prices:
-  kit: 35       # interview kits (₹)
-  course: 67    # courses (₹)
-  bundle: 129   # Placement bundle: all 6 interview kits (₹)
-  guide: 64     # topic guides and complete editions (₹)
+  kit: 43       # interview kits (₹)
+  course: 83    # courses (₹)
+  bundle: 200   # Placement bundle: all 6 interview kits (₹)
+  guide: 74     # topic guides and complete editions (₹)
 bundle:   # all six interview kits in one purchase; id = placement-bundle
   title: "Placement Bundle: all 6 interview kits"
   pay_url: ""
