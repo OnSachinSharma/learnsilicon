@@ -15,6 +15,10 @@ Every article aims to be precise, practical and free of filler, with real equati
 - **Electronics:** analog and mixed-signal circuits such as amplifiers, voltage references and regulators, plus the device physics behind them.
 - **Tech News:** short, sourced explainers on semiconductors, foundries, EDA and the wider industry, with a special focus on India.
 
+## How we work
+
+See [how we make and check our guides]({{ '/how-we-work/' | relative_url }}), including where AI helps.
+
 ## Who it's for
 
 Students preparing for VLSI careers, engineers moving into chip design, and anyone curious about the silicon inside their devices.
