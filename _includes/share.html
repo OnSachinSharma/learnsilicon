@@ -1,0 +1,23 @@
+{%- comment -%}Share buttons. Use: include share.html label="Share this lesson:" title=page.title suffix=" (free lesson)". Once per page.{%- endcomment -%}
+{%- assign share_url = page.url | absolute_url -%}
+{%- assign share_title = include.title | default: page.title -%}
+{%- capture share_text %}{{ share_title }}{{ include.suffix }}{% endcapture -%}
+<div class="guide-share" data-url="{{ share_url }}" data-title="{{ share_text | escape }}">
+  <span>{{ include.label | default: "Share this page:" }}</span>
+  <a class="share-wa" data-via="whatsapp" href="https://wa.me/?text={{ share_text | append: ' ' | append: share_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+  <a data-via="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}" target="_blank" rel="noopener">LinkedIn</a>
+  <a data-via="telegram" href="https://t.me/share/url?url={{ share_url | url_encode }}&amp;text={{ share_text | url_encode }}" target="_blank" rel="noopener">Telegram</a>
+  <button type="button" class="share-copy" data-via="copy_link">Copy link</button>
+</div>
+<script>
+(function(){
+  var box=document.querySelector('.guide-share'); if(!box) return;
+  var btn=box.querySelector('.share-copy'), url=box.dataset.url;
+  if(navigator.share){var n=document.createElement('button');n.type='button';n.dataset.via='device';n.textContent='Share…';n.addEventListener('click',function(){navigator.share({title:box.dataset.title,text:box.dataset.title,url:url}).catch(function(){})});box.insertBefore(n,btn);}
+  btn.addEventListener('click',function(){
+    function done(){btn.textContent='Link copied';setTimeout(function(){btn.textContent='Copy link'},2000)}
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('Copy this link',url)})}else{prompt('Copy this link',url)}
+  });
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-via]');if(b&&window.gtag)gtag('event','share',{method:b.dataset.via,item_id:location.pathname});});
+})();
+</script>

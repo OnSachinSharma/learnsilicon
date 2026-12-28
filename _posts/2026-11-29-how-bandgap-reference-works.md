@@ -1,5 +1,6 @@
 ---
 title: "How a Bandgap Reference Works: Cancelling Temperature with PTAT and CTAT"
+seo_title: "How a Bandgap Reference Works: PTAT and CTAT"
 description: "Why almost every chip contains a bandgap reference, how adding a CTAT and a PTAT voltage gives about 1.2 V that barely moves with temperature, and how to read its datasheet numbers."
 categories: [electronics]
 tags: [analog, bandgap, voltage-reference, low-power]

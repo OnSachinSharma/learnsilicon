@@ -1,5 +1,6 @@
 ---
 title: "First Light in Albany: What High-NA EUV Changes, and What It Costs"
+seo_title: "High-NA EUV in Albany: What 0.55 NA Changes"
 description: "A publicly owned High-NA EUV scanner in New York has exposed its first wafers. Here is what happened, the optics behind a 0.55 numerical aperture explained from first principles, the trade-offs that come with it, and what it means for VLSI engineers in India."
 categories: [industry]
 tags: [lithography, euv, high-na, asml, ibm, process-technology, india, careers]

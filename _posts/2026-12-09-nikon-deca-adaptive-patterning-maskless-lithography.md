@@ -1,5 +1,6 @@
 ---
 title: "Drawing the Wires After the Chips Land: Nikon, Deca and Maskless Lithography for Chiplets"
+seo_title: "Adaptive Patterning: Nikon, Deca, Maskless Lithography"
 description: "Nikon has agreed to explore licensing Deca's Adaptive Patterning, which redraws each package's wiring to fit where its dies actually landed, for use on its maskless lithography tools. We explain die shift, why it caps chiplet density, how maskless exposure works, and what it means for packaging engineers in India."
 categories: [industry]
 tags: [advanced-packaging, chiplets, lithography, nikon, deca, rdl, fan-out, panel-level-packaging, eda, india, careers]

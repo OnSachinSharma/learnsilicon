@@ -1,5 +1,6 @@
 ---
 title: "Operators and Continuous Assignment"
+seo_title: "Verilog Operators and assign: Width and Sign Rules"
 course: verilog-fundamentals
 kind: lesson
 lesson: 4

@@ -1,5 +1,6 @@
 ---
 title: "21,000 TPP and 6,500 GB/s: Reading the Numbers in the US Chip Export Bill"
+seo_title: "US Chip Export Bill: TPP and DRAM Bandwidth Limits"
 description: "President Trump says he will sign the export control bill Congress passed this week. The final text fixes two performance lines for AI chips. We work out where the H200, MI325X, B200 and Rubin fall, and why memory bandwidth now counts as much as arithmetic."
 categories: [industry]
 tags: [export-controls, tpp, performance-density, hbm, hbm4, dram-bandwidth, ai-accelerators, cloud, india, careers]

@@ -1,5 +1,6 @@
 ---
 title: "Stacking Memory in America: Why Micron Is Spending $25 Billion on HBM Packaging in New York"
+seo_title: "Micron HBM Packaging Plant in Marcy, New York"
 description: "Micron will build its first US high-bandwidth memory packaging plant at Marcy, New York, with a pilot line in 2028 and volume output in 2031. We explain what HBM assembly involves, why packaging has become the bottleneck, and what it means for India's assembly and test plants."
 categories: [industry]
 tags: [micron, hbm, hbm4, advanced-packaging, tsv, hybrid-bonding, dram, wolfspeed, new-york, usa, india, osat, careers]

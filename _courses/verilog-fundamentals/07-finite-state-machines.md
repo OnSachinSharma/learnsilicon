@@ -1,5 +1,6 @@
 ---
 title: "Finite State Machines"
+seo_title: "Verilog State Machines: Build a UART Transmitter"
 course: verilog-fundamentals
 kind: lesson
 lesson: 7

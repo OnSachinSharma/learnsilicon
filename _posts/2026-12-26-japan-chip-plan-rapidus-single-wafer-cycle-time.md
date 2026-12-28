@@ -1,5 +1,6 @@
 ---
 title: "Japan's 39.4 Trillion Yen Chip Plan Rests on a Race Against Cycle Time"
+seo_title: "Rapidus, Single-Wafer Cycle Time and Japan Chip Plan"
 description: "Japan's Cabinet has approved a five-year growth plan with 39.4 trillion yen for semiconductors, about a tenth of it public money. We look at what the 2 nm goal demands, and work out why Rapidus wants to process every wafer alone, and what that costs."
 categories: [industry]
 tags: [japan, rapidus, 2nm, semiconductor-manufacturing, cycle-time, yield, hcltech, india, careers]

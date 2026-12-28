@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "Adder visualiser: how ripple, lookahead, carry-select, Kogge-Stone and Brent-Kung adders compute their carries"
+seo_title: "Adder Visualiser: Ripple, Lookahead, Kogge-Stone"
 permalink: /learning/adder-visualiser/
 description: A free interactive adder visualiser. Pick an adder architecture and two numbers, then step through the carry network level by level to see when each sum bit becomes known.
 ---
@@ -76,7 +77,7 @@ The same five architectures, 32 bits wide, synthesised to the SkyWater SKY130 li
 | Brent-Kung | 1,258.7 | 2.08 |
 | Kogge-Stone | 2,560.0 | 1.74 |
 
-Smallest cell sizes and no wire load, so the numbers are for comparing architectures, not signoff. The guide also shows what happens when the synthesis tool is free to restructure: it turned all five into the same ripple chain. The free preview is on the [Learning page](/learning/).
+Smallest cell sizes and no wire load, so the numbers are for comparing architectures, not signoff. The guide also shows what happens when the synthesis tool is free to restructure: it turned all five into the same ripple chain. The free preview is on the <a href="/learning/">Learning page</a>.
 
 This page draws the carry networks only. A real adder also needs the generate/propagate gates at the top and an XOR per bit for the sum, and its delay depends on gate sizes, fanout and wires as well as the number of levels.
 
@@ -84,3 +85,5 @@ This page draws the carry networks only. A real adder also needs the generate/pr
 
 <script src="{{ '/assets/js/adder-visualiser-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/adder-visualiser.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+{% include share.html label="Share this tool:" suffix=" (free, in the browser)" %}

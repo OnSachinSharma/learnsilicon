@@ -1,0 +1,15 @@
+{%- comment -%}"Learn the basics behind this article": up to three free tools, guides or lessons whose tags match the article's tags. Links come from _data/learn_next.yml.{%- endcomment -%}
+{%- assign ln_count = 0 -%}{%- capture ln_items -%}
+{%- for l in site.data.learn_next -%}
+  {%- assign ln_hit = false -%}
+  {%- for t in l.tags -%}{%- if page.tags contains t -%}{%- assign ln_hit = true -%}{%- endif -%}{%- endfor -%}
+  {%- if ln_hit and ln_count < 3 -%}{%- assign ln_count = ln_count | plus: 1 -%}
+  <li><a href="{{ l.url | relative_url }}">{{ l.title }}</a> <span>{{ l.why }}</span></li>
+  {%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{%- if ln_count > 0 -%}
+<section class="learn-next">
+  <h2>Learn the basics behind this article</h2>
+  <ul>{{ ln_items }}</ul>
+</section>
+{%- endif -%}

@@ -1,0 +1,26 @@
+# After each push, tells Bing and the other IndexNow engines which pages changed.
+# Run it once by hand (Actions > Tell search engines > Run workflow) to send every page.
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Changed pages
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          sleep 180   # let GitHub Pages publish first
+          python3 _tools/indexnow/ping.py --since "$BEFORE"
+      - name: Every page
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 _tools/indexnow/ping.py --all

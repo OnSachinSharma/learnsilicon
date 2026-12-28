@@ -1,5 +1,6 @@
 ---
 title: "The Part Silicon Cannot Make: Why ST and AWS Signed a Multi-Billion-Dollar Deal for Lasers"
+seo_title: "Indium Phosphide Lasers: The ST and AWS Deal"
 description: "STMicroelectronics has closed its purchase of photonics firm PICadvanced, days after agreeing to supply AWS with indium phosphide lasers for AI data centre links. We explain why silicon cannot make its own light, work through a laser power budget, and look at why these small chips are in short supply."
 categories: [industry]
 tags: [silicon-photonics, indium-phosphide, lasers, stmicroelectronics, aws, optical-interconnect, co-packaged-optics, bicmos, ai-hardware, india, careers]

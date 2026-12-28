@@ -41,6 +41,7 @@ layout: default
     {% if page.kind == "lesson" %}
     <div class="lesson-done"><label><input type="checkbox" id="lesson-done-box"> Mark this lesson as complete</label></div>
     {% endif %}
+    {% include share.html label="Share this lesson:" suffix=" (free Verilog lesson)" %}
     <nav class="lesson-nav">
       {% assign prev = nil %}{% assign next = nil %}
       {% if page.kind == "lesson" %}

@@ -1,5 +1,6 @@
 ---
 title: "Light Moves Into the Package: Ayar Labs and MediaTek Tape Out Optical Engines on TSMC's COUPE"
+seo_title: "Co-Packaged Optics: Ayar Labs, MediaTek, TSMC COUPE"
 description: "Ayar Labs and MediaTek have taped out optical engines on TSMC's COUPE photonics platform, aimed at linking AI accelerators with light instead of copper. We explain why copper is running out of reach, how an optical engine is built, and which skills this shift rewards."
 categories: [industry]
 tags: [silicon-photonics, co-packaged-optics, tsmc, coupe, mediatek, serdes, interconnect, ai-hardware, packaging, india, careers]

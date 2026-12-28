@@ -1,5 +1,6 @@
 ---
 title: "Two Chips, One Answer: Why AWS Built an SRAM Chip Just to Generate Tokens"
+seo_title: "AWS Trainium3SR: Why an SRAM Chip for Inference"
 description: "Amazon's new Trainium3SR splits AI inference into two jobs and gives the second one to an SRAM-based chip. Here is what was announced, why prefill and decode want different hardware, and what it means for VLSI engineers."
 categories: [industry]
 tags: [aws, trainium, ai-chips, inference, sram, hbm, memory-wall, careers, india]

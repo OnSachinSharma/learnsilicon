@@ -1,5 +1,6 @@
 ---
 title: "Data Types: wire, reg, Vectors and Numbers"
+seo_title: "Verilog Data Types: wire vs reg, Vectors, Numbers"
 course: verilog-fundamentals
 kind: lesson
 lesson: 3

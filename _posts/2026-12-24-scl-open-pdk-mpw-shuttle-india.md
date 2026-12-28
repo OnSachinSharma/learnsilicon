@@ -1,5 +1,6 @@
 ---
 title: "362 Designs for One Shuttle: What India's Open 1.2 and 0.8 Micron Process Kits Offer"
+seo_title: "SCL Open PDK (1.2 and 0.8 µm) and MPW Shuttle, India"
 description: "India's government chip lab released two open process design kits this year, and the first shared fabrication run drew 362 design submissions. We explain what a PDK contains, use one submitted chip to see what 1.2 µm really means, and look at what the kits still lack."
 categories: [industry]
 tags: [pdk, scl, mpw, open-source-eda, india, tape-out, cmos, careers]

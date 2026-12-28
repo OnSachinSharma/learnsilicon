@@ -1,5 +1,6 @@
 ---
 title: "Backside Power Goes on the Export List: What Washington's New Licence Rule Covers, and Why It Picked This Technology"
+seo_title: "Backside Power Delivery and the New US Export Rule"
 description: "From 15 December, the US will require a licence worldwide to export the design software and process know-how for chips that deliver power from the back of the wafer. We explain what backside power delivery is, why it makes the list, what the rule leaves out, and what it means for engineers in India."
 categories: [industry]
 tags: [export-controls, bis, backside-power-delivery, powervia, tsmc-a16, intel-18a, ir-drop, eda, quantum, india, careers]

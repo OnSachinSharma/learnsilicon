@@ -1,5 +1,6 @@
 ---
 title: "Two 2nm Bets on One State: What Samsung's Taylor Expansion and TSMC's Texas Fab Mean"
+seo_title: "Samsung Taylor and TSMC Texas 2nm Fabs Explained"
 description: "On 17 December Samsung raised its Texas plan to $133 billion with three more 2nm-class fabs in Taylor, and TSMC confirmed a 2nm fab in Brazos County. We explain what the fabs will make, why HBM base dies now need a logic process, and what it means for India and for chip engineers."
 categories: [industry]
 tags: [samsung, tsmc, foundry, 2nm, gaa, hbm, hbm4, base-die, advanced-packaging, texas, usa, india, careers]

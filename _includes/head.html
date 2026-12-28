@@ -2,7 +2,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
-{% seo %}
+{% comment %}Search title: "seo_title" in the front matter if set, else the page title. Keep it short and say plainly what the page is about.
+Share picture: assets/og/<page address with dashes>.png if it exists (made by _tools/share-cards/make_cards.py), else the page's own image or the default.{% endcomment %}
+<title>{% if page.url == '/' %}{{ page.seo_title }}{% else %}{{ page.seo_title | default: page.title | smartify | strip_html | normalize_whitespace | escape_once }} | {{ site.title }}{% endif %}</title>
+{% capture seo_tags %}{% seo title=false %}{% endcapture %}
+{%- assign card_name = page.url | remove_first: '/' | append: '#' | remove: '/#' | replace: '/', '-' -%}
+{%- capture card_path %}/assets/og/{{ card_name }}.png{% endcapture -%}
+{%- assign card = site.static_files | where: "path", card_path | first -%}
+{%- if card %}{% assign seo_tags = seo_tags | replace: '/assets/img/og-image.png', card_path %}{% endif -%}
+{{ seo_tags }}
+{% include breadcrumbs.html %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
