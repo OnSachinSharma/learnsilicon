@@ -2,7 +2,7 @@
 layout: default
 ---
 {% assign cat = page.categories | first %}
-<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="post pub" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-header">
     <div class="card-meta">
       {% for c in site.nav_categories %}{% if c.slug == cat %}<a class="pill" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endif %}{% endfor %}
@@ -23,7 +23,7 @@ layout: default
   </div>
 
   {% if page.tags.size > 0 %}
-  <p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>
+  <p class="tags">Topics: {{ page.tags | join: ", " }}</p>
   {% endif %}
 
   {% include share.html label="Share this article:" %}
@@ -35,11 +35,7 @@ layout: default
   {% include subscribe.html id="post" %}
 
   <footer class="author-box">
-    <img src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="56" height="56" style="border-radius:12px">
-    <div>
-      <strong>LearnSilicon</strong>
-      <p>Clear, practical articles on VLSI, chip design and electronics, from first principles. <a href="{{ '/about/' | relative_url }}">About LearnSilicon →</a></p>
-    </div>
+    <p>LearnSilicon publishes articles and lessons on VLSI, chip design and electronics. <a href="{{ '/how-we-work/' | relative_url }}">How we research and check them</a></p>
   </footer>
 
   {% assign related = site.categories[cat] | where_exp: "p", "p.url != page.url" %}

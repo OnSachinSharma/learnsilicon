@@ -4,7 +4,7 @@ layout: default
 {% assign cid = page.course %}
 {% assign course = site.courses | where: "course", cid | where: "kind", "overview" | first %}
 {% assign lessons = site.courses | where: "course", cid | where: "kind", "lesson" | sort: "lesson" %}
-<div class="course-layout">
+<div class="course-layout pub">
   <aside class="course-side">
     <a class="course-back" href="{{ '/learning/' | relative_url }}">← All learning</a>
     <a class="course-name" href="{{ course.url | relative_url }}">{{ course.title }}</a>
@@ -16,13 +16,13 @@ layout: default
   </aside>
   <article class="lesson">
     {% if page.kind == "lesson" %}
-    <p class="eyebrow">{{ course.title }} · Lesson {{ page.lesson }}</p>
+    <p class="eyebrow">{{ course.title }}, lesson {{ page.lesson }}</p>
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
-    <p class="lesson-meta">{% include read-time.html content=content %}{% if page.objectives %} · What you'll learn below{% endif %}</p>
-    {% if page.objectives %}<div class="objectives"><strong>In this lesson you will:</strong><ul>{% for o in page.objectives %}<li>{{ o }}</li>{% endfor %}</ul></div>{% endif %}
+    <p class="lesson-meta">{% include read-time.html content=content %}</p>
+    {% if page.objectives %}<div class="objectives"><strong>In this lesson</strong><ul>{% for o in page.objectives %}<li>{{ o }}</li>{% endfor %}</ul></div>{% endif %}
     {% else %}
-    <p class="eyebrow">Free course · {{ course.level }}</p>
+    <p class="eyebrow">Free course, {{ course.level | downcase }}</p>
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
     {% endif %}
@@ -31,10 +31,10 @@ layout: default
     {% assign ce = site.data.exclusive.complete | where: "course", cid | first %}
     {% if ce %}
     <aside class="exclusive">
-      <div class="ex-head"><span class="ex-badge">★ Complete edition</span><strong>{{ ce.title }} (PDF, {{ ce.pages }} pages)</strong><span class="ex-price">₹{{ site.data.exclusive.prices.guide }}</span></div>
+      <div class="ex-head"><span class="ex-badge">Complete edition</span><strong>{{ ce.title }} (PDF, {{ ce.pages }} pages)</strong><span class="ex-price">₹{{ site.data.exclusive.prices.guide }}</span></div>
       <p class="ex-note" style="margin-top:0">{{ ce.desc }}</p>
       <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: ce.id | relative_url }}">Get the complete edition</a>
-      <a class="ex-free" href="{{ ce.sample | relative_url }}" target="_blank" rel="noopener">See 5 free sample pages →</a>
+      <a class="ex-free" href="{{ ce.sample | relative_url }}" target="_blank" rel="noopener">See 5 free sample pages</a>
       <p class="ex-note">Every lesson stays free on this site. The PDF is for those who want the solutions, extra practice and a printable copy.</p>
     </aside>
     {% elsif page.exclusive %}{% include exclusive.html ex=page.exclusive %}{% endif %}
