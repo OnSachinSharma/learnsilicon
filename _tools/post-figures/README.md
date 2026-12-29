@@ -1,6 +1,6 @@
 # Article figures
 
-`python3 make.py` redraws the figures used in the basics articles (setup and hold, CMOS inverter, chiplets, blocking vs non-blocking, clock domain crossing)
+`python3 make.py` redraws the figures used in the basics articles (setup and hold, CMOS inverter, chiplets, blocking vs non-blocking, clock domain crossing, bandgap, LDO)
 into `assets/img/posts/`. Needs `pip install fonttools brotli`.
 
 - `saqp.py`: quadruple patterning figure for the CXMT article.

@@ -1,98 +1,177 @@
 ---
 title: "LDO Regulators Explained: Dropout, Quiescent Current and Stability"
 seo_title: "LDO Regulator: Dropout, Quiescent Current, Stability"
-description: "How a low-dropout regulator works, what dropout voltage and quiescent current really mean, why stability is the hard part, and why quiescent current matters so much in battery-powered and implantable devices."
+description: "How a low-dropout regulator keeps its output steady, with simple figures and simulations: what dropout really means, where the battery goes, and why some LDOs ring."
 categories: [electronics]
 tags: [analog, ldo, power-management, low-power]
 math: true
+last_modified_at: 2026-12-29
 ---
 
-Almost every chip needs a clean, steady supply voltage, but batteries droop and switching regulators are noisy. The **low-dropout regulator (LDO)** sits between the two: a small linear regulator that holds its output steady even when the input is only slightly higher. This article covers how an LDO works and the three numbers that define one.
+You are in the shower and someone opens a tap in the kitchen. The pressure drops, so you turn the handle a little until the flow feels right again. You are a regulator: you sense, compare and adjust.
+
+A **low-dropout regulator (LDO)** does the same job for voltage. A battery slowly runs down, and a chip's current jumps up and down, but the LDO keeps turning its "handle" so that the output stays steady.
 
 <!--more-->
 
-## The basic loop
+## What is inside
 
-An LDO has four parts:
+<figure class="fig">
+<a href="/assets/img/posts/ldo-loop.svg" title="Open the figure full size"><img src="/assets/img/posts/ldo-loop.svg" width="560" height="350" alt="LDO circuit. A pass transistor connects the 1.8 V input to the 1.2 V output. Resistors R1 and R2 feed part of the output to an amplifier, which compares it with a 0.6 V reference and controls the pass transistor."></a>
+<figcaption>The whole regulator. Cout is a capacitor that acts as a small store of charge.</figcaption>
+</figure>
 
-1. A **reference voltage** $$V_{REF}$$, usually from a bandgap.
-2. An **error amplifier** that compares a scaled-down copy of the output with $$V_{REF}$$.
-3. A **pass transistor**, usually a large PMOS, that sits between input and output and acts as a variable resistor.
-4. A **feedback divider** $$R_1$$, $$R_2$$ from output to ground.
+There are four parts:
 
-The loop adjusts the pass transistor's gate until the divided output equals the reference:
+- **Pass transistor:** the valve between input and output. It is usually a very wide PMOS transistor.
+- **Two resistors:** they give the amplifier a fixed fraction of the output to look at.
+- **Reference:** a steady voltage to compare against, usually from a [bandgap reference]({{ '/electronics/how-bandgap-reference-works/' | relative_url }}).
+- **Amplifier:** it compares the two and moves the valve.
+
+The amplifier holds the middle of the two resistors at the reference voltage. That fixes the output:
 
 $$
 V_{OUT} = V_{REF}\left(1 + \frac{R_1}{R_2}\right)
 $$
 
-For example, with $$V_{REF} = 1.2$$ V, a 1.8 V output needs $$R_1/R_2 = 0.5$$.
+With a 0.6 V reference and two equal resistors, the output is $$0.6 \times 2 = 1.2$$ V.
 
-## Number 1: dropout voltage
+<figure class="fig">
+<a href="/assets/img/posts/ldo-loop-steps.svg" title="Open the figure full size"><img src="/assets/img/posts/ldo-loop-steps.svg" width="560" height="330" alt="Loop of steps: the chip needs more current, the output dips, the amplifier sees the dip, it opens the valve, and the output recovers."></a>
+<figcaption>This loop never stops. It is what keeps the output steady.</figcaption>
+</figure>
 
-The **dropout voltage** is the smallest input-output difference at which the regulator still regulates:
+An LDO is judged mostly on three things: dropout, quiescent current and stability.
+
+## 1. Dropout: how close can the input get?
+
+A valve can only lower the pressure. In the same way, an LDO's output is always below its input. The smallest gap at which it still works is the **dropout voltage**.
+
+<figure class="fig">
+<a href="/assets/img/posts/ldo-dropout.svg" title="Open the figure full size"><img src="/assets/img/posts/ldo-dropout.svg" width="560" height="410" alt="Output against input voltage at 1 mA and 40 mA. Both are flat at 1.2 V for high input. The 40 mA curve starts to fall earlier than the 1 mA curve."></a>
+<figcaption>Read it from right to left, as if a battery were running down.</figcaption>
+</figure>
+
+We simulated a 1.2 V LDO built from a SKY130 transistor. On the flat part, the input changes and the output does not. That is regulation. On the slope, the valve is fully open. It is now just a small resistor, so
 
 $$
-V_{DO} = V_{IN,min} - V_{OUT}
+V_{dropout} \approx I_{load} \times R_{on}
 $$
 
-With a PMOS pass device, the transistor can be driven fully on (its gate pulled to ground), and the dropout is roughly the load current times the on-resistance of the pass device:
+At 40 mA our regulator needed 65 mV, which means an open valve of about 1.6 Ω. At 1 mA it needed only about 2 mV. **So a dropout number means little unless you know the current.**
 
-$$
-V_{DO} \approx I_{LOAD} \cdot R_{on}
-$$
+A wider transistor has a lower $$R_{on}$$ and a smaller dropout. The price is area, and a bigger gate that is harder for the amplifier to move. That will matter in part 3.
 
-A lower dropout means a larger pass transistor, which costs more area and adds gate capacitance (and that affects stability, below). Low dropout matters because it lets a battery be used further down its discharge curve.
+**Reading a datasheet.** Texas Instruments gives this example: a 3.3 V regulator with at most 175 mV of dropout at 200 mA needs an input of at least $$3.3 + 0.175 = 3.475$$ V.
 
 <!--ad-->
 
-## Number 2: quiescent current
+## 2. Quiescent current: what the LDO itself uses
 
-The **quiescent current** $$I_Q$$ is what the regulator itself consumes: the error amplifier, the reference and the divider. It is wasted from the battery's point of view, and at light load it dominates.
+The amplifier, reference and resistors need current even when the chip is asleep. This is the **quiescent current**, $$I_Q$$. Your load never gets it.
 
-Efficiency is
+For a device that sleeps most of the time, this can decide the battery life. Here is a 200 mAh battery that feeds nothing but the regulator itself:
+
+| Quiescent current | Battery lasts |
+|---|---|
+| 50 µA | about 5.5 months |
+| 5 µA | about 4.6 years |
+| 0.5 µA | about 46 years (on paper: the battery itself would wear out first) |
+
+This is why sensors, wearables and medical implants look for an $$I_Q$$ below 1 µA.
+
+**And when the load is awake?** Then the main loss is heat in the valve. All of the load current passes through it, so
 
 $$
-\eta = \frac{V_{OUT}\, I_{LOAD}}{V_{IN}\,(I_{LOAD} + I_Q)}
+P_{heat} \approx (V_{IN} - V_{OUT}) \times I_{load}
 $$
 
-At heavy load $$\eta \approx V_{OUT}/V_{IN}$$, but at light load $$I_Q$$ takes over. Consider a 200 mAh battery feeding only the regulator's own overhead:
+| For a 1.2 V, 100 mA load | Heat in the LDO | Efficiency |
+|---|---|---|
+| From a 1.5 V input | 0.03 W | 80% |
+| From a 3.3 V input | 0.21 W | 36% |
 
-| Quiescent current | Battery life from overhead alone |
+An LDO works well when the input is only a little above the output. With a large gap, it is mainly a heater.
+
+<figure class="fig">
+<a href="/assets/img/posts/ldo-or-switcher.svg" title="Open the figure full size"><img src="/assets/img/posts/ldo-or-switcher.svg" width="560" height="330" alt="Flow chart. If the output is close to the input or the current is small, use an LDO. Otherwise use a switching regulator, and add an LDO after it if the load is sensitive to noise."></a>
+<figcaption>A switching regulator is another type of supply. It wastes less power but adds ripple.</figcaption>
+</figure>
+
+## 3. Stability: why some LDOs ring
+
+Think of the shower again. If the water takes a few seconds to react, you turn the handle too far, then too far back, and it swings between hot and cold. A delay inside a feedback loop causes swinging.
+
+An LDO has two main delays:
+
+- **At the output:** the capacitor takes time to charge and discharge. This delay gets *shorter* as the load current grows.
+- **At the gate:** the amplifier takes time to move the big gate of the pass transistor.
+
+If both delays are of similar size, the loop overshoots. We tested the same LDO with two different gate drivers, a slow one and one that is 20 times faster:
+
+<figure class="fig">
+<a href="/assets/img/posts/ldo-ringing.svg" title="Open the figure full size"><img src="/assets/img/posts/ldo-ringing.svg" width="560" height="410" alt="Output voltage after the load jumps from 0.1 to 20 mA. With the slow gate driver the output swings up and down several times. With the fast one it moves smoothly to its new value."></a>
+<figcaption>Zoomed in: the whole vertical scale is only a few millivolts.</figcaption>
+</figure>
+
+Engineers measure this with **phase margin**, the safety distance from endless oscillation. Around 60° is comfortable. Near 0° the output never settles.
+
+| Gate driver | Phase margin at 0.1 mA | Phase margin at 20 mA |
+|---|---|---|
+| Slow | 87° | 16° |
+| Fast | 90° | 61° |
+
+There are two lessons in this small table:
+
+1. **Test every load, not one.** The slow version looks perfect at light load and rings at heavy load. In other designs, the worst case is at light load.
+2. **Speed costs current.** A faster gate driver usually needs more quiescent current. Dropout, $$I_Q$$ and stability pull against each other.
+
+The output capacitor is part of this loop as well, so use the value and type that the datasheet asks for. Be careful with small ceramic capacitors. They lose capacitance when a voltage is applied and when they get hot. In one TI example, a "10 µF" part could be as low as 3.5 µF in the worst case.
+
+## Other numbers on the datasheet
+
+| Name | The question it answers |
 |---|---|
-| 50 µA | 4,000 hours (about 5.5 months) |
-| 5 µA | 40,000 hours (about 4.6 years) |
-| 0.5 µA | 400,000 hours (about 46 years) |
+| Line regulation | How much does the output move when the input changes? |
+| Load regulation | How much does it move when the load current changes? |
+| PSRR | How well is ripple on the input kept away from the output? |
+| Load transient | How far does it dip after a sudden step, and how fast does it recover? |
 
-This is why devices that must run for years on one battery, such as wearables, wireless sensors and medical implants, push quiescent current down to the sub-microampere range.
+You can see load regulation in the last figure. The output settles about 3 mV lower after the step, because the amplifier's gain is not infinite.
 
-## Number 3: stability
+## Check yourself
 
-An LDO is a feedback loop, and feedback loops can oscillate. The challenge is that the LDO has **two significant poles**:
+<details markdown="1"><summary>You need 1.8 V from a 0.6 V reference. What is R1/R2?</summary>
 
-- the **output pole**, set by the load capacitance and the output resistance. Its position **moves with load current**, because the pass transistor's resistance changes.
-- the **gate pole**, set by the error amplifier's output resistance and the large gate capacitance of the pass transistor.
+$$1.8 / 0.6 = 3$$, so $$R_1/R_2 = 2$$.
+</details>
 
-Two low-frequency poles can give 180° of phase shift, and the design must keep enough **phase margin** across the whole load range, from no load to full load.
+<details markdown="1"><summary>An open pass transistor has 0.5 Ω. What is the dropout at 200 mA?</summary>
 
-Two common approaches:
+$$0.2 \times 0.5 = 0.1$$ V, or 100 mV.
+</details>
 
-- **Externally compensated LDOs** use a large output capacitor (often microfarads). The output pole becomes dominant, and the capacitor's **ESR** can add a helpful zero.
-- **Capacitor-less (capless) LDOs** remove the off-chip capacitor to save pins and board space, which is attractive in a system-on-chip. They rely on on-chip compensation such as Miller compensation and must handle fast load steps without a big capacitor to absorb them.
+<details markdown="1"><summary>You must make 1.0 V at 2 A from a 5 V supply. Is an LDO a good choice?</summary>
 
-## Other specifications
+No. The heat would be about $$(5 - 1) \times 2 = 8$$ W, with only 20% efficiency. Use a switching regulator. If the load is sensitive to noise, switch down to a little above 1.0 V first, then add an LDO.
+</details>
 
-| Spec | What it measures |
-|---|---|
-| **Line regulation** | Change in $$V_{OUT}$$ per volt of change in $$V_{IN}$$ |
-| **Load regulation** | Change in $$V_{OUT}$$ across the load-current range |
-| **PSRR** | How well supply ripple is kept out of the output, versus frequency |
-| **Load transient** | Overshoot/undershoot and settling time after a step in load current |
+## What to remember
 
-These specs trade off against each other. More loop gain improves regulation and PSRR but makes stability harder, and more quiescent current speeds up the transient response but drains the battery.
+1. An LDO senses, compares and adjusts a valve, all the time.
+2. Dropout is the smallest input-to-output gap that still works, and it grows with load.
+3. $$I_Q$$ sets the battery life of a sleeping device.
+4. Check stability from no load to full load, with the real capacitor.
 
-## Key takeaways
+**Next step:** see [how the bandgap reference works]({{ '/electronics/how-bandgap-reference-works/' | relative_url }}), or how a clean supply is spread across a chip with the free [Power Planning guide]({{ '/learning/guides/power-planning/' | relative_url }}).
 
-- An LDO is an error amplifier, a pass transistor and a divider in a loop: $$V_{OUT} = V_{REF}(1 + R_1/R_2)$$.
-- Dropout sets how far the battery can discharge, and quiescent current sets how long it lasts at light load.
-- Stability across the full load range is the central design challenge, especially for capless on-chip LDOs.
+<div class="sources" markdown="1">
+## Sources and further reading
+
+- Texas Instruments: [LDO Basics](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/slyy151a.pdf), SLYY151A (the 3.3 V dropout example, heat formula, capacitor losses).
+- B. Razavi: [The Low Dropout Regulator](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2019.pdf), IEEE Solid-State Circuits Magazine, 2019 (circuit choices and stability).
+- SkyWater SKY130 [device models](https://github.com/google/skywater-pdk-libs-sky130_fd_pr) (`pfet_01v8`).
+- Our simulation: ngspice 42, typical models, 27 °C, a PMOS 4 mm wide in total, 1.8 V input except in the dropout graph, 1 µF output capacitor. The amplifier is a simple mathematical model with a gain of 300. The slow and fast drivers have 100 kΩ and 5 kΩ output resistance. Dropout is read where the output has fallen by 2%.
+</div>
+
+*Visit us: [learnsilicon.com](https://learnsilicon.com)*

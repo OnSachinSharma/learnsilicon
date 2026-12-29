@@ -290,3 +290,95 @@ for i, (a, b) in enumerate(R):
     y = 74+i*72; f.arrow(30, y+28, 54, y+28); f.box(58, y, 186, 56, "org", "orgf"); f.arrow(248, y+28, 288, y+28, "teal"); f.box(292, y, 254, 56, "teal", "tealf")
     for x, t in ((151, a), (419, b)): f.text(x, y+(25 if "\n" in t else 34), t, 16)
 f.save(OUT + "cdc-which-method.svg")
+
+# ---------- bandgap ----------
+def axes(f, x0, x1, y0, y1, X, Y, xt, yt, xl, yl, foot, fx=str, fy=str):
+    for v in yt:
+        f.raw(f'<line x1="{x0}" x2="{x1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" style="stroke:var(--grid)"/>'); f.text(x0-10, Y(v)+5, fy(v), 15, "mut", "end")
+    f.line([(x0, y0), (x0, y1), (x1, y1)], wob=.5)
+    for v in xt: f.text(X(v), y1+21, fx(v), 15, "mut")
+    f.text((x0+x1)/2, y1+46, xl, 16); f.text(x0, y0-20, yl, 16, a="start"); f.text((x0+x1)/2, y1+69, foot, 13, "mut")
+f = Fig(410, "One voltage falls with temperature, a second rises, and their sum stays almost flat")
+X = lambda t: 84+(t+40)*2.67; Y = lambda v: 330-v*195
+axes(f, 84, 525, 52, 330, X, Y, (-40, 0, 40, 80, 125), (0, .4, .8, 1.2), "temperature (°C)", "voltage (V)", "simulated: SKY130 bipolar transistors, ideal amplifier")
+f.curve([(X(t), Y(a)) for t, a, b in D["bgparts"]], "org"); f.curve([(X(t), Y(9.75*b)) for t, a, b in D["bgparts"]], "red"); f.curve([(X(t), Y(v)) for t, v in D["bg"]["9.75"]], "teal", 4)
+f.text(X(45), Y(1.22)-14, "the sum: about 1.23 V, nearly flat", 18, "teal", b=True)
+f.text(X(-32), Y(.80)-16, "base-emitter voltage: falls", 16, "org", "start", True); f.text(X(-32), Y(.40)+26, "small difference x 9.75: rises", 16, "red", "start", True)
+f.save(OUT + "bandgap-sum.svg")
+
+f = Fig(400, "Bandgap core: an amplifier drives two equal resistors, one feeding a single transistor and one feeding a resistor and eight transistors")
+f.line([(130, 300), (130, 60), (400, 60)]); f.line([(290, 60), (290, 100)]); f.dot(290, 60)
+f.dot(130, 60); f.arrow(400, 60, 490, 60); f.dot(400, 60, 4); f.text(496, 50, "output", 17, "teal", b=True); f.text(496, 84, "1.23 V", 17, "teal", b=True)
+for x in (130, 290): f.box(x-13, 92, 26, 60, "ink", "pap")
+f.text(104, 128, "R2", 17, a="end"); f.text(264, 128, "R2", 17, a="end")
+f.line([(290, 152), (290, 212)]); f.box(277, 212, 26, 46, "red", "redf"); f.text(264, 240, "R1", 17, "red", "end", True); f.line([(290, 258), (290, 300)])
+for x, t in ((130, "1"), (290, "8")):
+    f.box(x-30, 300, 60, 40, "org", "orgf"); f.text(x, 326, f"Q x {t}", 17, b=True); f.line([(x, 340), (x, 358)]); f.line([(x-20, 358), (x+20, 358)], w=3)
+f.dot(130, 180); f.dot(290, 180); f.line([(400, 60), (400, 142)]); f.line([(370, 210), (430, 210), (400, 142), (370, 210)], "teal", 2.5, "tealf")
+f.line([(130, 180), (238, 180), (238, 278), (386, 278), (386, 212)], "mut"); f.line([(290, 180), (340, 180), (340, 250), (414, 250), (414, 212)], "mut")
+f.text(400, 200, "amp", 14); f.text(440, 160, "keeps the two\ndots equal", 16, "teal", "start", True)
+f.text(340, 322, "R1 carries the\nsmall difference", 16, "red", "start", True)
+f.text(30, 384, "Q x 8 means eight equal transistors side by side", 15, "mut", "start")
+f.save(OUT + "bandgap-circuit.svg")
+
+f = Fig(410, "Output against temperature for three resistor ratios: too small falls, too large rises, right one is a shallow arch")
+X = lambda t: 92+(t+40)*2.62; Y = lambda v: 330-(v-1.12)*1300
+axes(f, 92, 525, 52, 330, X, Y, (-40, 0, 40, 80, 125), (1.15, 1.2, 1.25, 1.3), "temperature (°C)", "output voltage (V), zoomed in", "simulated: SKY130 bipolar transistors, ideal amplifier", fy=lambda v: f"{v:.2f}")
+for k, c, w, t, x, dy in (("8.5", "org", 2.5, "ratio 8.5: too small", 10, -12), ("9.75", "teal", 4, "ratio 9.75: just right", 60, -14), ("11", "red", 2.5, "ratio 11: too large", 20, -14)):
+    P_ = D["bg"][k]; f.curve([(X(a), Y(b)) for a, b in P_], c, w)
+f.text(X(20), Y(1.30)-22, "ratio 11: too large", 16, "red", b=True); f.text(X(82), Y(1.2275)+22, "ratio 9.75: just right", 16, "teal", b=True); f.text(X(0), Y(1.163)+34, "ratio 8.5: too small", 16, "org", b=True)
+f.save(OUT + "bandgap-ratio.svg")
+
+f = Fig(380, "Flow chart for a bandgap output that is wrong")
+f.box(130, 14, 300, 44); f.text(280, 42, "The output looks wrong. How?", 18, b=True)
+f.line([(30, 36), (130, 36)]); f.line([(30, 36), (30, 338)])
+for i, (a, b) in enumerate((("Stuck near 0 V", "It never started: check\nthe start-up circuit"), ("Falls as it gets hotter", "Ratio R2/R1 is too small"), ("Rises as it gets hotter", "Ratio R2/R1 is too large"), ("Flat, but tens of\nmillivolts off", "Amplifier offset, or\nmismatched parts"))):
+    y = 78+i*76; f.arrow(30, y+29, 54, y+29); f.box(58, y, 190, 58, "org", "orgf"); f.arrow(252, y+29, 292, y+29, "teal"); f.box(296, y, 250, 58, "teal", "tealf")
+    for x, t in ((153, a), (421, b)): f.text(x, y+(26 if "\n" in t else 35), t, 16)
+f.save(OUT + "bandgap-debug-flow.svg")
+
+# ---------- LDO ----------
+f = Fig(350, "LDO: a pass transistor between input and output, controlled by an amplifier that compares a fraction of the output with a reference")
+f.arrow(20, 80, 196, 80, w=3); f.text(24, 62, "input, 1.8 V", 17, a="start")
+f.box(200, 52, 120, 56, "teal", "tealf"); f.text(260, 76, "pass transistor", 16, b=True); f.text(260, 97, "(the valve)", 14, "mut")
+f.arrow(324, 80, 540, 80, w=3); f.text(536, 62, "output, 1.2 V", 17, a="end")
+f.line([(400, 80), (400, 118)]); f.dot(400, 80); f.box(387, 118, 26, 50); f.text(424, 148, "R1", 17, a="start"); f.line([(400, 168), (400, 214)]); f.box(387, 214, 26, 50); f.text(424, 244, "R2", 17, a="start"); f.line([(400, 264), (400, 284)]); f.line([(380, 284), (420, 284)], w=3)
+f.dot(400, 191); f.line([(300, 156), (300, 226), (220, 191), (300, 156)], "org", 2.5, "orgf"); f.text(274, 196, "amp", 15)
+f.line([(400, 191), (340, 191), (340, 174), (302, 174)]); f.arrow(220, 191, 220, 112, "org"); f.text(208, 156, "opens or\ncloses", 15, "org", "end")
+f.line([(302, 210), (330, 210), (330, 268)]); f.text(300, 288, "reference 0.6 V", 16, "teal", b=True)
+f.line([(480, 80), (480, 150)]); f.dot(480, 80); f.line([(462, 150), (498, 150)], w=3); f.line([(462, 160), (498, 160)], w=3); f.line([(480, 160), (480, 196)]); f.line([(464, 196), (496, 196)], w=3); f.text(506, 160, "Cout", 16, a="start")
+f.text(280, 330, "The amplifier keeps the middle of R1 and R2 at 0.6 V.", 16)
+f.save(OUT + "ldo-loop.svg")
+
+f = Fig(330, "The control loop: load takes more, output dips, amplifier notices, valve opens, output recovers")
+S5 = ((20, 40, "1. The chip suddenly\nneeds more current"), (300, 40, "2. The output\ndips a little"), (300, 200, "3. The amplifier sees\nthe dip"), (20, 200, "4. It opens the valve\nand current rises"))
+for i, (x, y, t) in enumerate(S5): f.box(x, y, 240, 76, "org" if i < 2 else "teal", "orgf" if i < 2 else "tealf"); f.text(x+120, y+34, t, 17)
+f.arrow(264, 78, 296, 78); f.arrow(420, 120, 420, 196); f.arrow(296, 238, 264, 238); f.arrow(140, 196, 140, 120, "teal")
+f.text(152, 162, "5. the output recovers", 16, "teal", "start", True)
+f.text(280, 312, "All of this takes a few microseconds or less.", 15, "mut")
+f.save(OUT + "ldo-loop-steps.svg")
+
+f = Fig(410, "Output against input voltage: flat at 1.2 V until the input gets too close, then it falls with the input, sooner at heavy load")
+X = lambda v: 84+(v-1.1)*1100; Y = lambda v: 330-(v-1.0)*1080
+axes(f, 84, 525, 52, 330, X, Y, (1.1, 1.2, 1.3, 1.4, 1.5), (1.0, 1.1, 1.2), "input voltage (V)", "output voltage (V)", "simulated: SKY130 PMOS pass transistor, 4 mm wide in total")
+f.line([(X(1.1), Y(1.1)), (X(1.22), Y(1.22))], "mut", 2, dash="6 5"); f.text(X(1.212), Y(1.228), "output = input", 14, "mut", "end")
+for k, c in (("1", "teal"), ("40", "org")): f.curve([(X(a), Y(b)) for a, b in D["drop"][k] if b >= 1.0 and a >= 1.1], c, 3.2)
+f.text(X(1.4), Y(1.2)-14, "regulating: steady 1.2 V", 17, "teal", b=True)
+f.text(X(1.235), Y(1.125), "dropout: the valve is fully open", 17, "org", "start", True); f.text(X(1.235), Y(1.095), "and cannot open any further", 15, "mut", "start")
+f.text(X(1.235), Y(1.055), "teal: 1 mA load", 16, "teal", "start"); f.text(X(1.235), Y(1.03), "orange: 40 mA load", 16, "org", "start")
+f.save(OUT + "ldo-dropout.svg")
+
+f = Fig(410, "Output after a sudden load step: a slow gate driver rings, a fast one settles smoothly")
+X = lambda t: 96+(t-18)*30.6; Y = lambda v: 300-(v-1196)*28
+axes(f, 96, 525, 52, 330, X, Y, (18, 20, 25, 30), (1196, 1198, 1200, 1202, 1204), "time (microseconds)", "output voltage (mV), zoomed in", "simulated: load jumps from 0.1 mA to 20 mA at 20 µs, 1 µF".replace("µs", "microseconds").replace("1 µF", "1 microfarad"))
+f.curve([(X(t), Y(1000*v)) for t, v in D["step"]["100000"]], "red", 2.2); f.curve([(X(t), Y(1000*v)) for t, v in D["step"]["5000"]], "teal", 3.4)
+f.text(X(26.7), Y(1203), "red: slow gate driver, rings", 17, "red", b=True); f.text(X(26.7), Y(1197), "teal: fast gate driver, settles", 17, "teal", b=True)
+f.save(OUT + "ldo-ringing.svg")
+
+f = Fig(330, "Flow chart: LDO or switching regulator")
+f.box(90, 14, 380, 60); f.text(280, 38, "Is the output close to the input,\nor is the current small?", 17)
+f.arrow(190, 76, 140, 112); f.arrow(370, 76, 420, 112); f.text(146, 96, "yes", 16, "teal", b=True); f.text(414, 96, "no", 16, "org", b=True)
+f.box(20, 116, 240, 86, "teal", "tealf"); f.text(140, 146, "Use an LDO", 19, b=True); f.text(140, 172, "quiet, small, few parts", 16)
+f.box(300, 116, 240, 86, "org", "orgf"); f.text(420, 146, "Use a switching regulator", 18, b=True); f.text(420, 172, "wastes less power as heat", 16)
+f.arrow(420, 204, 420, 240); f.box(300, 244, 240, 66, "teal", "tealf"); f.text(420, 270, "Is the load sensitive to noise?\nAdd an LDO after it", 16)
+f.save(OUT + "ldo-or-switcher.svg")
