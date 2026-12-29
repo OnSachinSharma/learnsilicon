@@ -1079,3 +1079,8 @@ body:has(.pub) .rb-offer{font-weight:400}
   .pub .topic-grid .topic-card:nth-child(3){border-top:1px solid var(--line)}
   .pub .cat-grid .cat-card:nth-child(2){border-top:1px solid var(--line)}
 }
+/* A clear break between the top section and the content: a full-width double rule */
+.pub .top{border-bottom:5px double var(--rule);padding-bottom:32px}
+.pub .home-layout{margin-top:28px}
+.pub .home-main>section.block:first-of-type .section-row,.pub .home-panel{border-top:0;padding-top:0}
+@media (max-width:640px){.pub .top{padding-bottom:26px}.pub .home-layout{margin-top:24px}}
