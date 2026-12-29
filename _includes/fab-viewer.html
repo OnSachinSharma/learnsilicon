@@ -1,0 +1,40 @@
+{% comment %}The 3D animator box. device: mosfet or finfet. Code: _tools/transistor-fabrication/{% endcomment %}
+<section class="cx" id="fab" data-device="{{ include.device }}" aria-label="3D animation of a transistor being made">
+  <nav class="cx-seg fab-pick" aria-label="Transistor type">
+    <a href="{{ '/learning/transistor-fabrication/' | relative_url }}"{% if include.device == "mosfet" %} aria-current="page"{% endif %}>Flat MOSFET</a>
+    <a href="{{ '/learning/finfet-fabrication/' | relative_url }}"{% if include.device == "finfet" %} aria-current="page"{% endif %}>FinFET</a>
+  </nav>
+  <noscript><p>The animation needs JavaScript. Every step is also written out below, with pictures.</p></noscript>
+  <div class="cx-main">
+    <div class="fab-stage-wrap">
+      <div class="cx-stage">
+        <canvas aria-label="3D model of a transistor being built. Each step is described in the caption and in the guide below."></canvas>
+        <div class="cx-labels" aria-hidden="true"></div>
+        <button type="button" class="fab-start" hidden>▶ Build it from bare silicon</button>
+        <p class="cx-nogl-msg">Your browser could not start 3D graphics (WebGL 2). Every step is written out below, with pictures.</p>
+      </div>
+      <div class="fab-cap" aria-live="polite">
+        <p class="fab-count"></p>
+        <p class="fab-title"></p>
+        <p class="fab-line"></p>
+      </div>
+      <div class="fab-ctl">
+        <input class="fab-scrub" type="range" min="0" max="18" step="0.01" value="18" aria-label="Position in the process">
+        <button type="button" data-act="back">Back</button>
+        <button type="button" class="fab-play" data-act="play">Play</button>
+        <button type="button" data-act="next">Next step</button>
+        <select class="fab-speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        <span class="fab-gap"></span>
+        <button type="button" data-act="rotate" aria-pressed="false">Spin</button>
+        {% if include.device == "finfet" %}<button type="button" data-act="cut" aria-pressed="false">Cut open</button>
+        {% endif %}<button type="button" data-act="labels" aria-pressed="true">Labels</button>
+        <button type="button" data-act="reset">Reset</button>
+      </div>
+    </div>
+    <aside class="cx-panel" aria-label="Steps and colours">
+      <div class="fab-list"></div>
+      <div class="fab-key"><h2>Colours on screen now</h2><ul class="fab-legend"></ul></div>
+    </aside>
+  </div>
+  <p class="cx-note">Not to scale. Thin films are drawn much thicker than they are, so that you can see them. The flow is a general teaching version, not any one company's process.</p>
+</section>

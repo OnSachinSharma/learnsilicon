@@ -1,0 +1,92 @@
+---
+layout: default
+title: "How a FinFET is made: a 3D animation from bare silicon to a wrapped gate"
+seo_title: "How a FinFET Is Made: 3D Fabrication Animation"
+permalink: /learning/finfet-fabrication/
+description: Watch a FinFET being built in 3D in 18 short steps, from the fins and the stand-in gate to the real metal gate. Cut the model open, turn it, and read one simple line per step.
+image: /assets/img/finfet-fabrication/og.png
+---
+<header class="section-head">
+  <p class="eyebrow">Learning · Interactive 3D</p>
+  <h1>How a FinFET is made</h1>
+  <p class="lede">A FinFET is a transistor whose channel stands up like a fin, with the gate wrapped around it. Watch one being built in 18 short steps. New to this? Start with the <a href="/learning/transistor-fabrication/">flat transistor</a>.</p>
+</header>
+
+{% include fab-style.html %}
+
+{% include fab-viewer.html device="finfet" %}
+
+<article class="prose cx-guide fab-guide">
+<h2>Why stand the channel up?</h2>
+<p>A transistor should let no current through when it is off. In a flat transistor, the gate sits on top and controls the silicon just below it. As transistors got shorter, the source and drain came closer together, and current began to leak through the silicon further down, where the gate has little control.</p>
+<p>The answer is to remove the silicon that the gate cannot control. Make the channel a thin wall, and put the gate on both sides and the top.</p>
+<svg class="fab-loop" viewBox="0 0 640 250" role="img" aria-label="Two cross-sections side by side. Flat transistor: the gate touches the silicon only from above, and leakage can pass deep below. FinFET: the gate wraps three sides of a thin fin.">
+  <g style="stroke:none">
+    <path d="M30 120H290V210H30z" style="fill:#7d8796;stroke:none"/><path d="M30 104H290V112H30z" style="fill:#9a6be0;stroke:none"/><path d="M30 60H290V104H30z" style="fill:#4d5f9a;stroke:none"/>
+    <path d="M30 112H290V120H30z" style="fill:#22e0c8;stroke:none"/>
+    <path d="M350 170H610V210H350z" style="fill:#7d8796;stroke:none"/><path d="M350 150H610V172H350z" style="fill:#b4cfe4;stroke:none"/><path d="M350 40H610V150H350z" style="fill:#4d5f9a;stroke:none"/>
+    <path d="M455 62H505V150H455z" style="fill:#9a6be0;stroke:none"/><path d="M462 69H498V150H462z" style="fill:#22e0c8;stroke:none"/><path d="M468 75H492V172H468z" style="fill:#7d8796;stroke:none"/>
+  </g>
+  <text x="160" y="88" style="fill:#fff">Gate</text><text x="400" y="100" style="fill:#fff">Gate</text>
+  <text x="160" y="172" style="fill:#fff">Leakage can pass here</text><text x="480" y="196" style="fill:#fff">Silicon</text>
+  <text x="160" y="28">Flat: gate on one side</text><text x="480" y="28">FinFET: gate on three sides</text>
+  <text class="s" x="320" y="238">Both are cut through the gate. Current flows towards you. The bright layer is the channel.</text>
+</svg>
+
+<h2>The whole story in six pictures</h2>
+<ol class="fab-strip">
+  <li><img src="{{ '/assets/img/finfet-fabrication/s1.jpg' | relative_url }}" width="480" height="360" loading="lazy" alt="A plain block of silicon with two thin lines on top">1. Two thin lines, made from one strip</li>
+  <li><img src="{{ '/assets/img/finfet-fabrication/s2.jpg' | relative_url }}" width="480" height="360" loading="lazy" alt="Two silicon fins standing above pale oxide">2. Fins standing above the oxide</li>
+  <li><img src="{{ '/assets/img/finfet-fabrication/s3.jpg' | relative_url }}" width="480" height="360" loading="lazy" alt="A red bar crossing over two fins">3. A stand-in gate across both fins</li>
+  <li><img src="{{ '/assets/img/finfet-fabrication/s4.jpg' | relative_url }}" width="480" height="360" loading="lazy" alt="Faceted yellow blocks on both sides of the gate">4. Source and drain, grown from the fins</li>
+  <li><img src="{{ '/assets/img/finfet-fabrication/s5.jpg' | relative_url }}" width="480" height="360" loading="lazy" alt="Cut view: two fins wrapped by thin layers and a metal gate">5. The real gate, cut open</li>
+  <li><img src="{{ '/assets/img/finfet-fabrication/s6.jpg' | relative_url }}" width="480" height="360" loading="lazy" alt="Copper wires above tungsten contacts and a FinFET">6. Contacts and copper wires</li>
+</ol>
+
+<h2>What is new compared with the flat transistor</h2>
+<table>
+<thead><tr><th></th><th>Flat MOSFET</th><th>FinFET</th></tr></thead>
+<tbody>
+<tr><td>Channel</td><td>The flat top of the silicon</td><td>The top and both sides of a thin fin</td></tr>
+<tr><td>Thinnest pattern</td><td>Printed with light</td><td>Set by the thickness of a film (double patterning)</td></tr>
+<tr><td>Gate</td><td>Made first, and it stays</td><td>A stand-in is made first, then swapped for metal</td></tr>
+<tr><td>Source and drain</td><td>Implanted into the wafer</td><td>Grown as new crystal</td></tr>
+<tr><td>To get more current</td><td>Draw a wider transistor</td><td>Add more fins</td></tr>
+</tbody>
+</table>
+<p class="note">Intel used a metal gate made last on flat transistors too, from 45 nm on. The first column describes the older flow in our <a href="/learning/transistor-fabrication/">flat transistor animation</a>.</p>
+
+<h2>Every step, explained</h2>
+{% include finfet-fabrication-guide.html %}
+
+<h2>What this animation leaves out</h2>
+<ul>
+<li><strong>Doping below the fins.</strong> An implant under the channel stops current from passing between source and drain through the bottom of the fin. It is part of a real flow, but we do not show it.</li>
+<li><strong>Cutting fins and gates.</strong> Fins and gates are made as long, regular lines. Extra masks then remove the parts that are not needed.</li>
+<li><strong>The PMOS transistor.</strong> It is made on the same wafer, with its own source and drain material and its own gate metals.</li>
+<li><strong>What comes next.</strong> In the newest chips the gate goes all the way round. The fin is replaced by a stack of thin sheets, called nanosheets. Samsung moved first, and TSMC did the same with its N2 process. Many of the steps you saw here, such as the stand-in gate and the grown source and drain, are still used.</li>
+</ul>
+
+<h2>Check yourself</h2>
+<details><summary>One printed strip gives two fins. What sets the width of each fin?</summary><p>The thickness of the film on the side walls of the strip. A film can be made very thin and very even, so the fins can be much thinner than anything the light could print directly.</p></details>
+<details><summary>A fin is 8 nm wide and stands 34 nm above the oxide. How wide is the channel of a transistor with three fins?</summary><p>One fin gives two side walls and a top: 2 × 34 + 8 = 76 nm. Three fins give 3 × 76 = 228 nm.</p></details>
+<details><summary>Why is a stand-in gate used at all?</summary><p>The gate shape is needed early, because the spacers, the source and the drain all line up with it. But the real gate materials should not go through the heat of the source and drain steps. The stand-in gives the shape first, and the real gate takes its place later.</p></details>
+<details><summary>What would happen if the oxide were lowered a little less?</summary><p>Less of each fin would stand above the oxide. The channel would be narrower and the transistor would carry less current. If the depth varies over the wafer, the current varies too, so this etch must be very even.</p></details>
+
+<div class="sources">
+<h2>Sources and further reading</h2>
+<ul>
+<li>C. Auth et al., "A 22nm high performance and low-power CMOS technology featuring fully-depleted tri-gate transistors, self-aligned contacts and high density MIM capacitors," <em>Symposium on VLSI Technology</em>, 2012. Fin width, height and pitch, raised source and drain, SiGe for PMOS, nine copper layers.</li>
+<li>C. Hu, <a href="https://microlab.berkeley.edu/text/seminars/slides/2011-8_FinFET_and_the_Concept_Behind_It.pdf" rel="noopener">"FinFET and the Concept Behind It"</a>, UC Berkeley seminar slides, 2011. Why silicon far from the gate leaks, and how a thin fin solves it.</li>
+<li>T.-J. King Liu, <a href="https://www2.eecs.berkeley.edu/Colloquium/Archives/11-12/Fall2011/kingliu-presentation.pdf" rel="noopener">FinFET colloquium slides</a>, UC Berkeley, 2011. Spacer lithography (SADP) step by step, and FinFETs on ordinary wafers.</li>
+<li>Y. Li et al., <a href="https://doi.org/10.3390/nano11071689" rel="noopener">"Four-Period Vertically Stacked SiGe/Si Channel FinFET Fabrication and Its Electrical Characteristics,"</a> <em>Nanomaterials</em>, vol. 11, no. 7, 1689, 2021 (free to read). The order of a gate-last flow: fins, oxide recess, dummy gate, spacers, polish, dummy gate removal, high-k and metal gate.</li>
+<li>E. Rosseel et al., <a href="https://ecs.confex.com/ecs/226/webprogram/Paper41397.html" rel="noopener">"Characterization of Epitaxial Si:C:P and Si:P Layers for Source/Drain Formation in Advanced Bulk FinFETs,"</a> ECS meeting, 2014.</li>
+<li>S. Mukesh and J. Zhang, <a href="https://doi.org/10.3390/electronics11213589" rel="noopener">"A Review of the Gate-All-Around Nanosheet FET Process Opportunities,"</a> <em>Electronics</em>, vol. 11, no. 21, 3589, 2022 (free to read).</li>
+<li>IEEE Spectrum, <a href="https://spectrum.ieee.org/tsmc-n2" rel="noopener">report on TSMC's N2 nanosheet process</a>, December 2024.</li>
+</ul>
+</div>
+</article>
+
+<script src="{{ '/assets/js/transistor-fabrication.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+{% include share.html label="Share this tool:" suffix=" (free, in the browser)" %}

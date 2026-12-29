@@ -1,5 +1,11 @@
 # Interactive tools shown in the always-visible side panel on /learning/.
 # short: label used in the phone bottom bar. kind: "3D", "Interactive" or "Calculator". Add new tools at the TOP (newest first).
+- title: How a FinFET is made
+  short: FinFET in 3D
+  url: /learning/finfet-fabrication/
+  kind: 3D
+  thumb: /assets/img/finfet-fabrication/teaser.jpg
+  blurb: Watch fins being carved and the gate wrapped around them, in 18 steps. Cut the model open to look inside.
 - title: How a transistor is made
   short: Transistor in 3D
   url: /learning/transistor-fabrication/
