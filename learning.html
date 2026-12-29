@@ -5,10 +5,10 @@ seo_title: "Free VLSI Courses, PDF Guides and Tools"
 permalink: /learning/
 description: Free courses and learning paths for VLSI and chip design, with optional Exclusive packs for solutions and interview prep.
 ---
+<div class="pub">
 <header class="section-head">
-  <p class="eyebrow">Learning</p>
   <h1>Learn chip design, step by step</h1>
-  <p class="lede">Every course and lesson is free. Optional <span class="ex-badge">★ Exclusive</span> packs add worked solutions, interview questions and downloadable notes.</p>
+  <p class="lede">Every course, lesson and short guide here is free. Paid PDFs add worked solutions, interview questions and longer notes.</p>
 </header>
 
 {% comment %}"How to use your tools": one slim row of links, filled from _courses/tools. It scrolls sideways when it does not fit.{% endcomment %}
@@ -25,11 +25,10 @@ description: Free courses and learning paths for VLSI and chip design, with opti
 {% comment %}Two columns: content on the left, newest first; the tools panel on the right stays in view while you scroll (a bottom bar on phones). Tools come from _data/learning_tools.yml.{% endcomment %}
 <div class="learn-layout">
 <aside class="tool-panel" aria-labelledby="tool-panel-title">
-  <div class="tp-head"><h2 id="tool-panel-title"><span class="tp-full">3D and interactive tools</span><span class="tp-short" aria-hidden="true">Tools</span></h2><span class="tag-free">Free</span></div>
+  <div class="tp-head"><h2 id="tool-panel-title"><span class="tp-full">3D and interactive tools</span><span class="tp-short" aria-hidden="true">Tools</span></h2></div>
   <ul class="tp-list">
     {% for t in site.data.learning_tools %}
     <li><a class="tp-item" href="{{ t.url | relative_url }}">
-      <img src="{{ t.thumb | relative_url }}" alt="" width="72" height="72" loading="lazy">
       <span><em>{{ t.kind }}</em><strong><span class="tp-full">{{ t.title }}</span><span class="tp-short" aria-hidden="true">{{ t.short | default: t.title }}</span></strong><small>{{ t.blurb }}</small></span>
     </a></li>
     {% endfor %}
@@ -39,72 +38,67 @@ description: Free courses and learning paths for VLSI and chip design, with opti
 <div class="learn-main">
 
 <section class="learn-section learn-first">
-  <div class="section-row"><h2 class="section-title">VLSI learning paths</h2><span class="sr-right"><span class="updated">Newest first</span> <span class="tag-free">Free PDF</span></span></div>
-  <div class="path-grid">
+  <div class="section-row"><h2 class="section-title">Free PDF guides</h2><span class="updated">Newest first</span></div>
+  <div class="guide-rows">
     {% assign new_after = site.time | date: '%s' | minus: 604800 %}
     {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
     {% for lp in paths %}
     {% assign added_s = lp.added | date: '%s' | plus: 0 %}
     {% capture pdf %}/assets/learning-paths/{{ lp.slug }}.pdf{% endcapture %}
     {% capture gpage %}/learning/guides/{{ lp.slug }}/{% endcapture %}
-    <article class="path-card">
-      <a class="path-thumb" href="{{ gpage | relative_url }}"><img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of the {{ lp.title }} visual guide" width="800" height="566" loading="lazy"></a>
-      <div class="path-body">
-        <p class="eyebrow">{% if lp.added == nil or added_s > new_after %}<span class="tag-new">New</span> {% endif %}{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
-        <h3><a href="{{ gpage | relative_url }}">{{ lp.title }}</a></h3>
-        <p>{{ lp.description }}</p>
-        <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a><button type="button" class="btn btn-ghost path-share" data-url="{{ gpage | absolute_url }}" title="Copy a link to this guide's page">Copy link</button></div>
-        {% if lp.exclusive %}<div class="path-ex">
-          <p><span class="ex-badge">★ Exclusive edition</span> {{ lp.exclusive }}</p>
-          <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide for ₹{{ site.data.exclusive.prices.guide }}{% else %}Get the course for ₹{{ site.data.exclusive.prices.course }}{% endif %}</a>
-        </div>{% endif %}
-      </div>
+    <article class="guide-row">
+      <h3><a href="{{ gpage | relative_url }}">{{ lp.title }}</a></h3>
+      <p class="by">{% if lp.added == nil or added_s > new_after %}New, {% endif %}{{ lp.level | downcase }}, {{ lp.pages }} pages</p>
+      <p class="guide-desc">{{ lp.description }}</p>
+      <p class="guide-links"><a href="{{ pdf | relative_url }}" target="_blank" rel="noopener"><strong>Open free PDF</strong></a><a href="{{ pdf | relative_url }}" download>Download</a><button type="button" class="path-share" data-url="{{ gpage | absolute_url }}" title="Copy a link to this guide's page">Copy link</button></p>
+      {% if lp.exclusive %}<details class="guide-more-info">
+        <summary>{% if lp.kind == 'guide' %}Complete guide, ₹{{ site.data.exclusive.prices.guide }}{% else %}Full course PDF, ₹{{ site.data.exclusive.prices.course }}{% endif %}</summary>
+        <p>{{ lp.exclusive }}</p>
+        <a class="btn btn-primary" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide{% else %}Get the course{% endif %}</a>
+      </details>{% endif %}
     </article>
     {% endfor %}
   </div>
 </section>
 
 <section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Interview question banks</h2><a class="tag-free" href="{{ '/learning/questions/' | relative_url }}">100 free per role →</a></div>
+  <div class="section-row"><h2 class="section-title">Interview question banks</h2><a class="more" href="{{ '/learning/questions/' | relative_url }}">100 free per role</a></div>
   <div class="qb-roles">
     {% for r in site.data.qbank_roles %}
-    {% if r.live %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>100 questions · Free PDF · Kit ₹{{ site.data.exclusive.prices.kit }}</em></a>
+    {% if r.live %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>100 questions with a free PDF. Interview kit ₹{{ site.data.exclusive.prices.kit }}</em></a>
     {% else %}<div class="qb-role is-soon"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>Coming soon</em></div>{% endif %}
     {% endfor %}
   </div>
 </section>
 
 <section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Free courses</h2><span class="tag-free">Free</span></div>
+  <div class="section-row"><h2 class="section-title">Free courses</h2></div>
   <div class="learn-grid">
     {% assign overviews = site.courses | where: "kind", "overview" %}
     {% for c in overviews %}{% if c.course == "tools" %}{% continue %}{% endif %}
     {% assign ls = site.courses | where: "course", c.course | where: "kind", "lesson" %}
     <a class="learn-card course-card" href="{{ c.url | relative_url }}">
-      <p class="eyebrow">{{ c.level }} · {{ ls.size }} of {{ c.planned }} lessons live</p>
+      <p class="eyebrow">{{ c.level }}, {{ ls.size }} of {{ c.planned }} lessons ready</p>
       <h3>{{ c.title }}</h3>
       <p>{{ c.description }}</p>
-      <div class="course-bar"><span style="width:{{ ls.size | times: 100 | divided_by: c.planned }}%"></span></div>
-      <span class="more">Start the course →</span>
+      <span class="more">Start the course</span>
     </a>
     {% endfor %}
     <div class="learn-card learn-card-soon">
-      <p class="eyebrow">Coming next</p>
       <h3>Analog IC Basics</h3>
       <p>MOSFET models, current mirrors, amplifiers, references and regulators, from first principles.</p>
-      <span class="soon-badge">Coming soon</span>
+      <span class="by">Coming soon</span>
     </div>
     <div class="learn-card learn-card-soon">
-      <p class="eyebrow">Coming next</p>
       <h3>Static Timing Analysis</h3>
       <p>Setup, hold, clocks, constraints and reading real timing reports.</p>
-      <span class="soon-badge">Coming soon</span>
+      <span class="by">Coming soon</span>
     </div>
   </div>
 </section>
 
 <section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Reading lists</h2><span class="tag-free">Free</span></div>
+  <div class="section-row"><h2 class="section-title">Reading lists</h2></div>
   <div class="learn-grid">
     {% for path in site.data.learning.free %}
     <article class="learn-card">
@@ -115,6 +109,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
         {% if path.order == "newest" %}{% for p in site.posts %}{% if path.posts contains p.slug %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}
         {% else %}{% for slug in path.posts %}{% for p in site.posts %}{% if p.slug == slug %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}{% endfor %}{% endif %}
       </ol>
+      {% if path.posts.size > 8 %}<p><a href="{{ '/blog/' | relative_url }}">See all articles</a></p>{% endif %}
     </article>
     {% endfor %}
   </div>
@@ -122,7 +117,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
 
 <section class="learn-section">
   <div class="exclusive">
-    <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>What's in the Exclusive PDFs?</strong></div>
+    <div class="ex-head"><span class="ex-badge">Paid PDFs</span><strong>What's in the Exclusive PDFs?</strong></div>
     <ul>
       <li>Five complete courses (31 to 83 pages): Layout, RTL to GDSII, VLSI Tools, Analog Design Flow and the Career Roadmap, at ₹{{ site.data.exclusive.prices.course }} each</li>
       <li>Deep topic guides with SPICE-simulated graphs, starting with the 44-page CMOS Inverter, at ₹{{ site.data.exclusive.prices.guide }} each</li>
@@ -141,3 +136,4 @@ document.querySelectorAll('.path-share').forEach(function(b){b.addEventListener(
   if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)})}else{prompt('Copy this link',u)}
 })});
 </script>
+</div>
