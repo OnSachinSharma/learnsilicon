@@ -1,0 +1,121 @@
+<!-- Written guide for /learning/transistor-fabrication/.
+     The 3D animator reads its titles (h4) and one-line captions (data-line) from here, so edit the words
+     in this file, not in the JS. data-step ids must match STEPS in _tools/transistor-fabrication/fab.js. -->
+
+<h3>Prepare the ground</h3>
+
+<section class="cx-part" id="step-wafer" data-step="wafer" data-part="Prepare the ground" data-line="Everything starts from a flat, polished slice of very pure silicon.">
+<h4>Start with bare silicon</h4>
+<p>A wafer is cut from one large crystal of silicon and polished until it is mirror-flat. It is about 0.7 mm thick, but the transistor will use only a very thin layer at the top. The rest is there to hold it.</p>
+<p>Our wafer is lightly p-type, which means a little boron was added while the crystal was grown. The model shows a tiny block of that wafer, cut open at the front.</p>
+</section>
+
+<section class="cx-part" id="step-hardmask" data-step="hardmask" data-part="Prepare the ground" data-line="A thin oxide and a tough nitride layer go on top to protect the silicon.">
+<h4>Cover it with a hard layer</h4>
+<p>First the wafer is heated in oxygen, and its surface turns into a thin film of silicon dioxide. Then silicon nitride is deposited over it. The nitride is the real shield. It will protect the silicon below it during etching, and it will tell the polishing step where to stop.</p>
+<p>Why not put nitride straight on the silicon? Nitride pulls hard on whatever it sits on. The soft oxide in between takes up that stress.</p>
+</section>
+
+<section class="cx-part" id="step-litho" data-step="litho" data-part="Prepare the ground" data-line="Light shines through a mask and softens the photoresist only where it lands.">
+<h4>Print the pattern with light</h4>
+<p>Photoresist is a light-sensitive liquid that is spun over the wafer and dried. The mask is a glass plate with dark shapes on it. Light passes through the clear parts and changes the resist below. A developer liquid then washes the changed parts away.</p>
+<p>What stays behind is a copy of the dark shape. This step is called <strong>photolithography</strong>. It is repeated for every layer that needs a pattern, so a full chip goes through it dozens of times. In a real machine the mask sits far above the wafer and a lens shrinks its image.</p>
+</section>
+
+<section class="cx-part" id="step-trench" data-step="trench" data-part="Prepare the ground" data-line="Plasma cuts away the silicon that the resist does not cover, leaving an island.">
+<h4>Etch the trenches</h4>
+<p>Charged gas (a plasma) eats straight down through the nitride, the oxide and then the silicon. It cuts mostly downwards and very little sideways, so the walls stay steep. The resist has then done its job and is removed.</p>
+<p>The island in the middle is where our transistor will live. It is called the <strong>active area</strong>.</p>
+</section>
+
+<section class="cx-part" id="step-sti" data-step="sti" data-part="Prepare the ground" data-line="The trenches are filled with oxide and polished flat, so each transistor is cut off from its neighbours.">
+<h4>Fill the trenches and polish</h4>
+<p>Oxide is deposited until the trenches overflow. A rotating pad and a fine slurry then grind the surface flat. This is <strong>chemical mechanical polishing</strong>, or CMP. It stops on the hard nitride, which is then dissolved away.</p>
+<p>The oxide walls are called <strong>shallow trench isolation</strong> (STI). Without them, current could leak from one transistor to the next. Older processes, at about 0.35 µm and above, grew thick oxide between devices instead (LOCOS), which wasted space at the edges.</p>
+</section>
+
+<section class="cx-part" id="step-well" data-step="well" data-part="Prepare the ground" data-line="Boron ions are fired into the silicon to set how it behaves.">
+<h4>Implant the p-well</h4>
+<p>An implanter speeds up boron ions and shoots them into the wafer. Their energy decides how deep they go, and their number decides how strongly the silicon is doped. Our NMOS transistor needs a p-type body, and this step makes it.</p>
+<p>A lighter implant near the surface fine-tunes the <strong>threshold voltage</strong>, the gate voltage at which the transistor starts to turn on. A PMOS transistor gets an n-well instead, made with phosphorus or arsenic.</p>
+</section>
+
+<h3>Build the gate</h3>
+
+<section class="cx-part" id="step-gateox" data-step="gateox" data-part="Build the gate" data-line="A very thin, very clean oxide is grown on the island. It will separate the gate from the silicon.">
+<h4>Grow the gate oxide</h4>
+<p>The old thin oxide is stripped and a fresh one is grown in a furnace. This is the most delicate film in the device. At the 0.13 µm generation it was only about 2 nm thick. We draw it far too thick so that you can see it.</p>
+<p>Thinner oxide gives the gate a stronger grip on the channel. But if it is too thin, electrons slip straight through it. That leakage is why Intel moved to a thicker hafnium-based material with a metal gate at 45 nm, announced in 2007.</p>
+</section>
+
+<section class="cx-part" id="step-poly" data-step="poly" data-part="Build the gate" data-line="The whole wafer is covered with polysilicon, the material of the gate.">
+<h4>Deposit the polysilicon</h4>
+<p>Polysilicon is silicon made of many small crystals instead of one. It is deposited from a gas. Once it is heavily doped it conducts well enough to work as the gate.</p>
+<p>It also survives the high temperatures that are still to come. That matters, because in this process the gate is made <em>before</em> the source and drain.</p>
+</section>
+
+<section class="cx-part" id="step-gate" data-step="gate" data-part="Build the gate" data-line="Light, a mask and an etch again. This time only a narrow strip of polysilicon is left.">
+<h4>Cut out the gate</h4>
+<p>The same three moves as before: print the pattern, etch, remove the resist. The strip that remains is the gate. Look at the back of the model. The gate runs past the island and over the trench oxide, so that a contact can land on it there.</p>
+<p>The width of this strip, measured from source side to drain side, is the <strong>gate length</strong>. It has a large effect on speed and leakage, so it is one of the most tightly controlled sizes on the chip.</p>
+</section>
+
+<h3>Form source and drain</h3>
+
+<section class="cx-part" id="step-ldd" data-step="ldd" data-part="Form source and drain" data-line="A light dose of arsenic makes two shallow n-type regions, one on each side of the gate.">
+<h4>Implant the shallow extensions</h4>
+<p>Watch where the ions stop. The gate blocks them, so the doped regions line up with its edges without any extra mask for alignment. This is called a <strong>self-aligned</strong> process, and it is why the gate is made first.</p>
+<p>These shallow regions are the <strong>lightly doped drain</strong> (LDD), or extensions. They soften the electric field next to the drain. A strong field there would speed up electrons so much that they could damage the gate oxide.</p>
+</section>
+
+<section class="cx-part" id="step-spacer" data-step="spacer" data-part="Form source and drain" data-line="Nitride is laid over everything, then etched straight down. Only the walls beside the gate survive.">
+<h4>Build the spacers</h4>
+<p>This is a neat trick. The film is the same thickness everywhere, but next to the gate it stands tall, because it climbs the side wall. The etch removes the same amount from the top everywhere. The flat parts disappear and the tall parts stay.</p>
+<p>No mask is needed. The spacers will keep the next, much heavier implant a small distance away from the channel.</p>
+</section>
+
+<section class="cx-part" id="step-sd" data-step="sd" data-part="Form source and drain" data-line="A heavy dose of arsenic makes the deep source and drain. A short, hot anneal repairs the crystal.">
+<h4>Implant source and drain, then heat</h4>
+<p>The gate and the spacers block the ions, so the deep regions start further out than the shallow ones. That gives each side a step shape: shallow near the channel, deep further away.</p>
+<p>Implanting knocks silicon atoms out of place, and the new arsenic atoms do not work until they sit properly in the crystal. A short burst of heat fixes both. One textbook example is 20 seconds at 1,050 °C. It is kept short because heat also makes the dopants spread. You can see them creep slightly under the gate.</p>
+</section>
+
+<section class="cx-part" id="step-silicide" data-step="silicide" data-part="Form source and drain" data-line="Nickel reacts with bare silicon to form a layer that conducts much better. The rest is washed off.">
+<h4>Coat the contacts with silicide</h4>
+<p>A thin nickel film covers everything. When it is heated, it reacts only where it touches silicon: on the source, the drain and the top of the gate. On the oxide and the spacers nothing happens, and an acid clean removes the unused metal.</p>
+<p>The result is called <strong>salicide</strong>, short for self-aligned silicide. The spacer matters here too, because it keeps the gate from being joined to the source or drain. Titanium was used at 0.25 µm and above, cobalt from about 0.18 µm to 90 nm, and nickel from 65 nm.</p>
+</section>
+
+<h3>Wire it up</h3>
+
+<section class="cx-part" id="step-glass" data-step="glass" data-part="Wire it up" data-line="The finished transistor is covered with insulating oxide, and the bumpy top is polished flat.">
+<h4>Bury it in glass</h4>
+<p>This layer keeps the metal wires away from the transistor. It is called the <strong>interlayer dielectric</strong> (ILD). We draw it see-through so that you can still look inside.</p>
+<p>The polish is needed because the glass bulges over the gate. A lens can only focus on a flat surface, so every layer above depends on this one being level.</p>
+</section>
+
+<section class="cx-part" id="step-holes" data-step="holes" data-part="Wire it up" data-line="Narrow holes are cut through the glass, down to the source, the drain and the gate.">
+<h4>Etch the contact holes</h4>
+<p>There is another mask and another etch here, which we skip in the animation. The etch must stop on the silicide. The gate stands higher than the source and drain, so its hole is shallower.</p>
+<p>Notice that the gate contact is at the back, over the trench oxide and not over the channel. The two holes at the front look cut in half because our block is cut through them.</p>
+</section>
+
+<section class="cx-part" id="step-tungsten" data-step="tungsten" data-part="Wire it up" data-line="Tungsten fills the holes, and polishing removes the extra metal from the top.">
+<h4>Fill the holes with tungsten</h4>
+<p>A thin titanium nitride lining goes in first, too thin to show here. It helps the tungsten stick. Tungsten is used because it can be deposited from a gas, and so it fills deep, narrow holes well.</p>
+<p>After polishing, only the metal inside the holes is left. These pillars are the <strong>contacts</strong>.</p>
+</section>
+
+<section class="cx-part" id="step-metal" data-step="metal" data-part="Wire it up" data-line="Slots are cut in a new layer of glass, filled with copper and polished flat.">
+<h4>Lay the first copper wires</h4>
+<p>Copper is hard to etch into shapes. So the shape is etched into the glass, copper fills it, and the extra is polished away. This is the <strong>damascene</strong> method. Copper has about 40% lower resistance than the aluminium used before it.</p>
+<p>This is metal 1. A real chip repeats the same moves for many more layers above it. You can see them in the <a href="/learning/chip-explorer/#digital-stack">metal stack view</a> of our 3D chip explorer.</p>
+</section>
+
+<h3>See it work</h3>
+
+<section class="cx-part" id="step-on" data-step="on" data-part="See it work" data-line="A voltage on the gate pulls electrons to the surface. They form a channel, and current flows.">
+<h4>Switch it on</h4>
+<p>A positive gate voltage pulls electrons towards the oxide. Above the threshold voltage, enough of them gather to form a thin conducting layer between source and drain. That layer is the <strong>channel</strong>. The moving dots are electrons going from source to drain.</p>
+<p>Remove the gate voltage and the channel disappears. This is the on and off of a digital chip, and every step above was there to make it work.</p>
+</section>

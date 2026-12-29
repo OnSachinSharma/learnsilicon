@@ -1,5 +1,11 @@
 # Interactive tools shown in the always-visible side panel on /learning/.
 # short: label used in the phone bottom bar. kind: "3D", "Interactive" or "Calculator". Add new tools at the TOP (newest first).
+- title: How a transistor is made
+  short: Transistor in 3D
+  url: /learning/transistor-fabrication/
+  kind: 3D
+  thumb: /assets/img/transistor-fabrication/teaser.jpg
+  blurb: Watch a MOSFET being built in 18 steps, from bare silicon to copper wires. Play, pause and turn it.
 - title: Power calculator
   short: Power calculator
   url: /learning/power-calculator/
