@@ -15,15 +15,17 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
       <a class="btn btn-primary" href="{{ '/placement/' | relative_url }}">Placement preparation</a>
       <a class="btn btn-ghost" href="{{ '/learning/' | relative_url }}">Get the free PDFs</a>
       <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the articles</a>
-      {% if site.social.whatsapp_channel != "" %}<a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join on WhatsApp</a>{% endif %}
     </div>
     <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search guides, questions, articles…" autocomplete="off" aria-label="Search"></form>
+  </div>
+  <div class="hero-foot">
     <ul class="hero-stats">
       <li><strong>{{ site.posts.size }}</strong> in-depth articles</li>
       <li><strong>{{ site.data.learning_paths.size }}</strong> free PDF guides</li>
       {% assign live_banks = site.data.qbank_roles | where: "live", true %}<li><strong>{{ live_banks.size | times: 100 }}</strong> free interview questions</li>
       <li><strong>Daily</strong> chip news</li>
     </ul>
+    {% if site.social.whatsapp_channel != "" %}<a class="hero-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join on WhatsApp</a>{% endif %}
   </div>
 </section>
 
