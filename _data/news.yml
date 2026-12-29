@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2026-12-28
+  region: India
+  title: "izmo Microsystems ships custom infrared camera packages for defence and space"
+  summary: "The Indian packaging firm says it has completed commercial delivery of custom packages to an Indian maker of infrared cameras for defence and space. Each one places several circuits in a single light module, which cuts down on boards and connectors. For an earlier space camera project, the company says it shrank a 200 mm square board to an 81 mm square module, about 84 percent less area."
+  source: "izmo press release via Business Standard"
+  url: "https://www.business-standard.com/content/press-releases-ani/izmo-microsystems-delivers-custom-semiconductor-packaging-for-infrared-imaging-in-defence-and-space-126122800511_1.html"
+- date: 2026-12-28
+  region: Global
+  title: "Singapore charges Megaspeed over 576 servers containing Nvidia chips"
+  summary: "Prosecutors filed two charges against Megaspeed International on 28 December, alleging that it worked with Aperia International to transfer the servers to another Singapore firm, Superphi. Five people and seven companies have now been charged in the wider investigation. The case was adjourned to 22 February and does not itself concern breaches of US export controls."
+  source: "Courthouse News"
+  url: "https://www.courthousenews.com/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips/"
+- date: 2026-12-28
+  region: Global
+  title: "Pentagon takes DRAM maker CXMT off its Chinese military companies list"
+  summary: "A notice filed on 28 December removes ChangXin Memory Technologies from the Section 1260H list, citing an August appeals court ruling that lidar maker Hesai was denied a fair chance to respond before it was listed. The Pentagon keeps the right to list CXMT again on other grounds. A separate ban on federal purchases of its chips still begins in December 2027."
+  source: "Reuters via SRN News; US Department of Defense"
+  url: "https://srnnews.com/us-removes-cxmt-from-pentagons-list-of-chinese-military-companies-notice-shows/"
 - date: 2026-12-27
   region: Global
   title: "US chip export bill will become law on 1 January without Trump's signature"
@@ -19,6 +37,12 @@
   summary: "SK hynix said on 27 December that it has finished developing HBM4E and started early mass production, beginning with an 8-high version because customer demand is moving there. It claims more than 16 Gb/s per pin and over 20 percent better power efficiency than HBM4. The first units are for customer qualification; the company named no buyers and gave no date for large shipments."
   source: "SK hynix; Bloomberg via Taipei Times"
   url: "https://news.skhynix.com/en/mass-production-hbm4e/"
+- date: 2026-12-26
+  region: Global
+  title: "Mythic plans an analog chip for running large language models in 2027"
+  summary: "IEEE Spectrum reports that Mythic aims to finalise the design of Vanguard in the first quarter of 2027 and have samples near the end of the year. The chip multiplies inside flash memory cells, with digital logic and SRAM alongside, and is meant only for running trained models. Mythic claims 120 TOPS per watt; researchers quoted in the report warn about limited accuracy and the cost of reloading large models from outside memory."
+  source: "IEEE Spectrum"
+  url: "https://spectrum.ieee.org/analog-ai-chips"
 - date: 2026-12-26
   region: Global
   title: "Huawei's HiSilicon presents a dual-core RISC-V chip for wearables"
@@ -337,27 +361,3 @@
   summary: "Murugappa group company Carborundum Universal (CUMI) has partnered with Infineon on a proposed facility, costing about $141 million, to make silicon carbide substrate wafers in India for compound semiconductor device makers. Infineon will contribute crystal growth know-how and its Cold Split wafering technology and is expected to be a key customer, while CUMI brings its SiC materials and manufacturing experience. CUMI has applied for support under ISM 2.0; no approval, site or timeline has been announced."
   source: "Evertiq"
   url: "https://evertiq.com/news/2026-12-11-cumi-partners-with-infineon-to-manufacture-sic-substrate-wafers-in-india"
-- date: 2026-12-11
-  region: Global
-  title: "US will require a licence anywhere in the world to export backside power chip design tools and know-how"
-  summary: "A Commerce Department interim final rule, filed on 11 December and due to take effect on publication on 15 December, adds worldwide licence requirements for EDA software and technology used to build chips with backside power delivery, along with large 4.5 K helium refrigerators, cryogenic chip design software and ultra-stable optical cavities used in quantum systems. Finished chips that already use backside power are not newly controlled. Public comments are open for 60 days after publication."
-  source: "Federal Register (BIS)"
-  url: "https://www.federalregister.gov/d/2026-25447"
-- date: 2026-12-11
-  region: Global
-  title: "Volkswagen will design its own car chips, under the name Lambda 51°"
-  summary: "Volkswagen Group plans a family of system-on-chips called Lambda 51°, developed with unnamed technology partners for driver assistance, infotainment, telematics and AI in its future vehicles. Chip research and development will move to its Transparent Factory in Dresden, which may also host prototype production, while external partners will handle series manufacturing. The first cars using the chips are planned for the first half of the 2030s."
-  source: "electrive"
-  url: "https://www.electrive.com/2026/12/11/vw-plant-in-dresden-to-develop-its-own-chips-for-software-defined-vehicles/"
-- date: 2026-12-10
-  region: India
-  title: "CG Semi orders cleanroom air systems for its second Sanand OSAT plant"
-  summary: "Swedish ventilation maker Systemair has won an order worth about SEK 30 million from CG Semi for air handling and dry cooling coil units for cleanrooms at CG Semi's second assembly and test facility in Sanand, Gujarat. The units will be made at Systemair's Greater Noida factory, with delivery due by the end of March 2027. CG Semi says its two Sanand plants together will handle up to 15 million chips a day."
-  source: "Systemair via PR Newswire"
-  url: "https://www.prnewswire.com/news-releases/systemair-secures-sek-30-million-order-for-indian-semiconductor-facility-302963009.html"
-- date: 2026-12-10
-  region: Global
-  title: "IDC expects custom AI chips to outnumber GPUs in 2027 shipments"
-  summary: "In its 2027 outlook, IDC forecasts that shipments of custom AI accelerators will nearly double to about 14.4 million units, or 59 percent of all accelerators, passing GPUs for the first time; Google's TPU makes up close to 60 percent of that custom total. GPUs are still expected to earn more than half of accelerator revenue. IDC also sees CoWoS-type packaging capacity growing 79 percent to about 2.6 million wafers and warns of a possible market correction in 2028."
-  source: "IDC"
-  url: "https://www.idc.com/resource-center/press-releases/idc-2027-global-semiconductor-trends-2/"

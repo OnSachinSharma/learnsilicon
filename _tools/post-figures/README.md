@@ -3,6 +3,7 @@
 `python3 make.py` redraws the figures used in the setup/hold, CMOS inverter and chiplet articles
 into `assets/img/posts/`. Needs `pip install fonttools brotli`.
 
+- `saqp.py`: quadruple patterning figure for the CXMT article.
 - `sketch.py`: small hand-drawn style SVG kit (wobbly lines, light and dark colours, embedded letters).
 - `data.json`: simulated points (ngspice 42, SKY130, typical, 1.8 V, 27 °C) for the graphs.
 - `patrick-hand.woff2`: Patrick Hand by Patrick Wagesreiter, SIL Open Font License 1.1 (`OFL.txt`).
