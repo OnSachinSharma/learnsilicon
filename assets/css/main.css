@@ -1013,8 +1013,7 @@ body:has(.pub) .rb-offer{font-weight:400}
 .pub .news-source,.pub .news-source a{font-size:14px;color:var(--muted)}
 
 /* Side panel as a contents list */
-.pub .home-panel{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:10px 0 0;scrollbar-color:transparent transparent}
-.pub .home-panel:hover{scrollbar-color:var(--line) transparent}
+.pub .home-panel{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:10px 0 0;scrollbar-width:none}
 .pub .hp-head h2{line-height:1.3}
 .pub .hp-sub{font-size:15px;margin:0 0 6px}
 .pub .hp-guides,.pub .hp-also{display:block;font-size:16px}
@@ -1064,7 +1063,7 @@ body:has(.pub) .rb-offer{font-weight:400}
   .top-links li:first-child{grid-column:1/-1}
   .pub .home-panel{overflow:visible}
   .pub .hp-guides li:nth-child(n+6),.pub .home-panel .hp-group{display:none}
-  .pub .home-main .home-grid,.pub .hp-guides{margin:0;padding:0}
+  .pub .hp-guides{margin:0;padding:0}
   .pub .hp-guides li{width:auto}
 }
 @media (max-width:640px){
@@ -1079,8 +1078,15 @@ body:has(.pub) .rb-offer{font-weight:400}
   .pub .topic-grid .topic-card:nth-child(3){border-top:1px solid var(--line)}
   .pub .cat-grid .cat-card:nth-child(2){border-top:1px solid var(--line)}
 }
-/* A clear break between the top section and the content: a full-width double rule */
-.pub .top{border-bottom:5px double var(--rule);padding-bottom:32px}
-.pub .home-layout{margin-top:28px}
+/* The top section sits on its own slightly darker band, edge to edge, closed by one fine line */
+body:has(.pub){--band:#f1f3f1}
+@media (prefers-color-scheme:dark){body:has(.pub){--band:#1b1e1f}}
+.pub .top{padding:32px 0 34px;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);
+  border-bottom:1px solid var(--line);border-image:linear-gradient(var(--line) 0 0) 1/0 0 1px/0 100vmax}
+.pub .top .chip-layout,.pub .top .hero-search input{background:var(--bg)}
+.pub .home-layout{margin-top:34px}
 .pub .home-main>section.block:first-of-type .section-row,.pub .home-panel{border-top:0;padding-top:0}
-@media (max-width:640px){.pub .top{padding-bottom:26px}.pub .home-layout{margin-top:24px}}
+.pub .top-links li{padding:7px 0}
+.pub .hp-guides li,.pub .hp-also li{padding:7px 0}
+.pub .lead-side article+article{margin-top:18px;padding-top:18px}
+@media (max-width:640px){.pub .top{padding:22px 0 26px}.pub .home-layout{margin-top:26px}}

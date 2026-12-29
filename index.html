@@ -12,8 +12,7 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
   </figure>
   <div class="top-text">
     <h1>VLSI and chip design, explained from first principles</h1>
-    <p>Articles and free PDF guides on digital, analog and physical design, for students and working engineers. Several of the worked examples are simulated or laid out by us with open tools on the SKY130 process.</p>
-    <p>We also write about semiconductor news from India and the world, with sources listed.</p>
+    <p>Articles and free PDF guides on digital, analog and physical design, with semiconductor news from India and the world. Several of the worked examples are simulated or laid out by us with open tools on the SKY130 process.</p>
   </div>
   <div class="top-side">
     <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search the site" autocomplete="off" aria-label="Search"></form>
@@ -36,10 +35,9 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
   </div>
   <p class="hp-sub">PDF guides, newest first</p>
   {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
-  {% assign new_after = site.time | date: '%s' | minus: 604800 %}
   <ul class="hp-guides">
-    {% for lp in paths limit:9 %}{% assign added_s = lp.added | date: '%s' | plus: 0 %}
-    <li><a class="hp-guide" href="{{ '/learning/guides/' | append: lp.slug | append: '/' | relative_url }}">{{ lp.title }}</a><small>{% if lp.added == nil or added_s > new_after %}new, {% endif %}{{ lp.pages }} pages</small></li>
+    {% for lp in paths limit:7 %}
+    <li><a class="hp-guide" href="{{ '/learning/guides/' | append: lp.slug | append: '/' | relative_url }}">{{ lp.title }}</a><small>{{ lp.pages }} pages</small></li>
     {% endfor %}
   </ul>
   <p class="hp-all"><a href="{{ '/learning/' | relative_url }}">All {{ paths.size }} guides</a></p>
@@ -81,7 +79,7 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
     </article>
     {% endif %}
     <div class="lead-side">
-      {% for p in site.posts limit:4 offset:1 %}{% assign pc = p.categories | first %}
+      {% for p in site.posts limit:3 offset:1 %}{% assign pc = p.categories | first %}
       <article>
         <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
         <p class="by">{% for c in site.nav_categories %}{% if c.slug == pc %}{{ c.name }}{% endif %}{% endfor %}, {{ p.date | date: "%-d %B" }}</p>
@@ -100,7 +98,7 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
     <a class="more" href="{{ '/blog/' | relative_url }}">All articles</a>
   </div>
   <div class="list">
-    {% for p in site.posts limit:5 offset:5 %}{% include post-card.html post=p %}{% endfor %}
+    {% for p in site.posts limit:5 offset:4 %}{% include post-card.html post=p %}{% endfor %}
   </div>
 </section>
 <aside class="home-news">
