@@ -5,9 +5,9 @@ seo_title: "Semiconductor and VLSI News, Updated Daily"
 permalink: /news/
 description: The latest semiconductor, silicon and VLSI news from India and around the world, summarised with links to the original sources.
 ---
+<div class="pub">
 <header class="section-head news-head">
   <div class="news-head-text">
-  <p class="eyebrow">News</p>
   <h1>Chip and VLSI news</h1>
   <p class="lede">Short summaries of what's happening in semiconductors, in India and worldwide. Every item links to its original source.</p>
   {% assign latest = site.data.news | sort: "date" | last %}<p class="card-meta">Last updated {{ latest.date | date: "%b %-d, %Y" }}</p>
@@ -25,7 +25,7 @@ description: The latest semiconductor, silicon and VLSI news from India and arou
 </div>
 {% include subscribe.html id="news" %}
 <aside class="exclusive">
-  <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>Turn the news into an offer letter</strong></div>
+  <div class="ex-head"><span class="ex-badge">Paid PDFs</span><strong>Preparing for interviews?</strong></div>
   <ul>
     <li>Interview kits for RTL, DV, PD, DFT, analog and layout roles: ₹{{ site.data.exclusive.prices.kit }} each</li>
     <li>Placement Bundle, all six interview kits: ₹{{ site.data.exclusive.prices.bundle }}</li>
@@ -44,3 +44,4 @@ document.querySelectorAll('.news-filter .chip').forEach(function(b){
   });
 });
 </script>
+</div>

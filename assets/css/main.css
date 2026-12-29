@@ -1157,3 +1157,81 @@ body:has(.pub){--band:#f1f3f1;--code-bg:#f3f4f2}
 .pub .lesson-list li.is-upcoming em{background:none;padding:0;font-size:15px}
 .course-layout.pub .post-dek+.post-body{margin-top:24px}
 .pub .lesson .prose img[src*="/assets/tools/"],.pub.course-layout .prose img[src*="/assets/tools/"]{border:0}
+
+/* ---------- "pub" look: Learning, News, Blog and category pages ---------- */
+.pub .section-head{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+.pub .section-head h1{font-size:34px;letter-spacing:-.01em;margin:0 0 8px}
+.pub .section-head .lede{max-width:64ch}
+.pub .section-head .card-meta{margin:8px 0 0}
+.pub .chips{gap:4px 20px}
+.pub .chips+.list{margin-top:10px}
+.pub .chips a,.pub button.chip{border:0;border-radius:0;background:none;padding:4px 0;font-size:16px;color:var(--accent)}
+.pub button.chip{color:var(--muted);border-bottom:2px solid transparent}
+.pub button.chip.is-active{color:var(--text);border-bottom-color:var(--accent)}
+.pub .news-list .news-title{font-size:20px;margin:3px 0 5px}
+.pub .news-item{padding:16px 0}
+.pub .news-summary{color:var(--text)}
+.pub .wa-side{border:0;border-left:1px solid var(--line);border-radius:0;background:none;padding:2px 0 2px 22px}
+.pub .wa-side h2{font:600 17px/1.3 var(--serif)}
+.pub .wa-side p{font-size:15px}
+.pub .wa-side .btn-wa{background:none;color:var(--accent);padding:0;font-size:16px}
+.pub .wa-side .wa-qr{border-radius:0}
+.pub .howto-strip{border:0;border-radius:0;background:none;padding:12px 0;margin:0 0 28px;align-items:baseline}
+.pub .howto-strip h2{font-size:17px}
+.pub .howto-strip ul{gap:4px 18px}
+.pub .howto-strip li a{border:0;padding:0;font-size:16px;font-weight:400}
+.pub .howto-strip li a:hover{text-decoration:underline}
+.pub .learn-layout{gap:36px}
+.pub .learn-section{margin-top:44px}
+.pub .learn-first{margin-top:0}
+.guide-row{padding:18px 0;border-bottom:1px solid var(--line)}
+.guide-row h3,.pub .learn-card h3{font:600 20px/1.3 var(--serif);margin:0}
+.guide-desc{margin:6px 0 8px;max-width:70ch}
+.guide-links{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0}
+.guide-links button{font:inherit;border:0;background:none;padding:0;color:var(--accent);cursor:pointer}
+.guide-links button:hover{text-decoration:underline}
+.guide-more-info{margin-top:8px}
+.guide-more-info summary{cursor:pointer;color:var(--muted)}
+.guide-more-info summary:hover{color:var(--text)}
+.guide-more-info p{margin:8px 0 12px;max-width:70ch}
+.pub .qb-roles,.pub .learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:0}
+.pub .qb-role,.pub .learn-card{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0;color:var(--text)}
+.pub .qb-role strong{font:600 17px/1.35 var(--serif);color:var(--accent)}
+.pub .qb-role:hover strong{text-decoration:underline}
+.pub .qb-role span{font-size:16px}
+.pub .qb-role em{font-size:15px;font-weight:400;color:var(--muted);margin-top:0}
+.pub .learn-card p{font-size:16px;margin:4px 0 8px}
+.pub .learn-card .eyebrow{font-size:15px;margin:0}
+.pub .learn-card ol{font-size:16px;padding-left:22px}
+.pub .tool-panel{border:0;border-radius:0;background:none;padding:0;margin:0;scrollbar-width:none}
+.pub .tp-head{border-top:1px solid var(--rule);padding-top:10px;margin-bottom:4px}
+.pub .tp-head h2{font-size:20px}
+.pub .tp-list{gap:0}
+.pub .tp-item{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+.pub .tp-item:hover{transform:none}
+.pub .tp-item:hover strong{color:var(--accent);text-decoration:underline}
+.pub .tp-item em{order:3;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.pub .tp-item strong{font-size:16px;font-weight:600}
+.pub .tp-item small{font-size:15px}
+.pub .tp-note{font-size:15px}
+@media (max-width:900px){
+  .pub .tool-panel{background:var(--bg);border-top:1px solid var(--rule);padding:10px 24px calc(10px + env(safe-area-inset-bottom));box-shadow:none}
+  .pub .tp-head{border-top:0;padding-top:0;margin:0}
+  .pub .tp-head h2{font:600 16px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--text)}
+  .pub .tp-list{gap:18px}
+  .pub .tp-item{border:0;padding:0}
+  .pub .tp-item em{display:none}
+  .pub .tp-item strong{font-weight:400;color:var(--accent)}
+}
+@media (max-width:640px){
+  .pub .section-head{padding:26px 0 18px}
+  .pub .section-head h1{font-size:28px}
+  .pub .qb-roles,.pub .learn-grid{grid-template-columns:1fr}
+  .pub .wa-side{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+  .pub .howto-strip{margin-bottom:18px;align-items:stretch}
+}
+/* Long reading lists show the first eight; the rest are on the Blog page */
+.pub .learn-card ol li:nth-child(n+9){display:none}
+.pub .learn-card ol+p{margin-top:8px}
+.pub .exclusive ul{list-style:none}
+.pub .exclusive li{padding:5px 0;line-height:1.5}
