@@ -1,0 +1,114 @@
+<!-- Written guide for /learning/finfet-fabrication/.
+     The 3D animator reads its titles (h4) and one-line captions (data-line) from here, so edit the words
+     in this file, not in the JS. data-step ids must match STEPS in _tools/transistor-fabrication/finfet.js. -->
+
+<h3>Make the fins</h3>
+
+<section class="cx-part" id="step-wafer" data-step="wafer" data-part="Make the fins" data-line="The same polished silicon wafer as before. The fins will be carved out of it.">
+<h4>Start with bare silicon</h4>
+<p>Nothing is glued on top to make a fin. The fins are cut from the wafer itself, so each one is still part of the same crystal. That matters, because electrons move best through one unbroken crystal.</p>
+</section>
+
+<section class="cx-part" id="step-hardmask" data-step="hardmask" data-part="Make the fins" data-line="A tough nitride layer goes on top. It will protect the silicon that becomes the fins.">
+<h4>Cover it with a hard layer</h4>
+<p>This works like the first steps of the flat transistor. The nitride shields what is below it during etching, and later it tells the polishing step where to stop. A very thin oxide under it is not shown here.</p>
+</section>
+
+<section class="cx-part" id="step-strip" data-step="strip" data-part="Make the fins" data-line="Light and a mask leave a single strip of photoresist. It is much wider than a fin.">
+<h4>Print one wide strip</h4>
+<p>Fins are too thin and too close together to print one by one with the ordinary light used for most layers. In Intel's 22 nm process, the fins were 8 nm wide and repeated every 60 nm.</p>
+<p>So the fab prints something bigger and easier, and uses a trick to get thin lines from it. The strip will be thrown away. It only has to give us two straight side walls. In many processes the strip is first copied into a stronger material.</p>
+</section>
+
+<section class="cx-part" id="step-pair" data-step="pair" data-part="Make the fins" data-line="A film coats the strip, and an etch leaves it only on the side walls. Then the strip is removed.">
+<h4>Turn one strip into two thin lines</h4>
+<p>If you know the spacer step from the flat transistor, this is the same idea. The film is etched straight down until only the parts standing against the walls are left. When the strip is taken out, two thin lines remain.</p>
+<p>One printed line has become two, and the width of each line is set by how thick the film was, not by the light. This is called <strong>self-aligned double patterning</strong> (SADP), or sidewall image transfer.</p>
+</section>
+
+<section class="cx-part" id="step-fins" data-step="fins" data-part="Make the fins" data-line="Plasma cuts straight down around the two lines. Two thin walls of silicon are left standing.">
+<h4>Etch the fins</h4>
+<p>These walls are the <strong>fins</strong>. The etch has to stay straight all the way down, because a fin that is wider at the bottom is harder for the gate to control there. Real fins lean in slightly at the top. We draw them straight.</p>
+</section>
+
+<section class="cx-part" id="step-sti" data-step="sti" data-part="Make the fins" data-line="Oxide fills the gaps, and polishing makes the top flat. The nitride is then removed.">
+<h4>Fill with oxide and polish</h4>
+<p>This is shallow trench isolation again, as in the flat transistor. It also holds the thin fins upright while the surface is being polished.</p>
+</section>
+
+<section class="cx-part" id="step-reveal" data-step="reveal" data-part="Make the fins" data-line="The oxide is etched down, but not all the way. The tops of the fins now stand above it.">
+<h4>Let the fins stand out</h4>
+<p>This step is what makes a FinFET three-dimensional. The part of the fin above the oxide will be the transistor. The part below stays buried and joins the fin to the wafer.</p>
+<p>How far the oxide is lowered sets the <strong>fin height</strong>, and so how much current each fin can carry. Intel chose 34 nm at the 22 nm generation. A taller fin gives more current, but also more capacitance to charge.</p>
+</section>
+
+<h3>Build a stand-in gate</h3>
+
+<section class="cx-part" id="step-dummy" data-step="dummy" data-part="Build a stand-in gate" data-line="A thin oxide and a thick layer of polysilicon go over the fins, and the top is polished flat.">
+<h4>Cover the fins with polysilicon</h4>
+<p>This polysilicon will not be the final gate. It is a stand-in, called a <strong>dummy gate</strong>. It holds the place of the real gate while the hot steps are done.</p>
+</section>
+
+<section class="cx-part" id="step-dgate" data-step="dgate" data-part="Build a stand-in gate" data-line="Print, etch and clean. One bar of polysilicon now crosses over both fins.">
+<h4>Cut out the stand-in gate</h4>
+<p>The bar sits on the fins like a saddle. The fin under it will be the channel. The parts of the fins that stick out in front and behind will become the drain and the source.</p>
+<p>One gate usually crosses several fins. The fins work side by side, so a designer who wants more current adds more fins. The width of a FinFET therefore comes in whole steps: two fins, three fins, but never two and a half.</p>
+</section>
+
+<section class="cx-part" id="step-spacer" data-step="spacer" data-part="Build a stand-in gate" data-line="An insulating film is laid over everything and etched straight down. It stays on the walls of the gate.">
+<h4>Build the spacers</h4>
+<p>The fins have side walls too, and there the film must go. The gate stands taller than the fins, so the etch can run long enough to clear the fins while a wall is still left beside the gate.</p>
+</section>
+
+<h3>Form source and drain</h3>
+
+<section class="cx-part" id="step-recess" data-step="recess" data-part="Form source and drain" data-line="The fins are etched away on both sides of the gate. Under the gate they stay.">
+<h4>Cut back the fins</h4>
+<p>The bare fins are very thin, and a thin piece of silicon has a high resistance. So the exposed parts are removed to make room for something bigger and better. The stand-in gate and the spacers protect the channel.</p>
+</section>
+
+<section class="cx-part" id="step-epi" data-step="epi" data-part="Form source and drain" data-line="New silicon crystal, full of phosphorus, grows from the cut fins. It becomes the source and the drain.">
+<h4>Grow the source and drain</h4>
+<p>The new atoms line up with the crystal below them. This is called <strong>epitaxy</strong>. The crystal grows faster in some directions than in others, which gives it slanted faces. The phosphorus is added while it grows, so the material is n-type from the start.</p>
+<p>The larger shape gives the contact more area to land on. A PMOS FinFET uses silicon-germanium here instead. It squeezes the channel, and that helps holes move faster.</p>
+</section>
+
+<section class="cx-part" id="step-glass" data-step="glass" data-part="Form source and drain" data-line="Glass covers everything and is polished until the top of the stand-in gate shows again.">
+<h4>Bury it in glass</h4>
+<p>The glass keeps the shape of the gate, like a mould. That is what makes the next step possible.</p>
+</section>
+
+<h3>Swap in the real gate</h3>
+
+<section class="cx-part" id="step-pull" data-step="pull" data-part="Swap in the real gate" data-line="The polysilicon is dissolved. The model opens here so that you can see the bare fins inside.">
+<h4>Take out the stand-in gate</h4>
+<p>From here on, the front half of the model is cut away through the middle of the gate. You are looking at the ends of the two fins, with the empty space around them where the gate used to be.</p>
+<p>Why build a gate only to remove it? The source and drain need a lot of heat, and that heat could harm the materials of the real gate. So the real gate is made last. This order is called <strong>gate-last</strong>, or replacement metal gate.</p>
+</section>
+
+<section class="cx-part" id="step-hkmg" data-step="hkmg" data-part="Swap in the real gate" data-line="A thin insulator, a thin metal and then a thick metal fill the space. The gate now touches three sides of each fin.">
+<h4>Wrap the fins in the real gate</h4>
+<p>The insulator comes first. It is a <strong>high-k</strong> material, usually based on hafnium. It can be thicker than silicon dioxide and still give the gate the same grip, so fewer electrons leak through it. Films this thin and even are built up by atomic layer deposition, one layer of atoms after another.</p>
+<p>The next thin metal sets the threshold voltage, and the last metal fills the rest. This wrapped shape is the whole point of a FinFET. In a flat transistor, the gate has weak control over silicon far below it, and current can leak there. In a fin, no silicon is far from the gate.</p>
+</section>
+
+<h3>Wire it up</h3>
+
+<section class="cx-part" id="step-contacts" data-step="contacts" data-part="Wire it up" data-line="Openings are cut through new glass, down to the source, the drain and the gate, and filled with tungsten.">
+<h4>Make the contacts</h4>
+<p>Each source and drain contact is a long bar that lies across both fins and joins them. That is how two fins act as one transistor. The gate contact lands beside the fins.</p>
+<p>Before the metal goes in, a thin silicide is made where it touches the silicon, as in the flat transistor. It is too thin to show here.</p>
+</section>
+
+<section class="cx-part" id="step-metal" data-step="metal" data-part="Wire it up" data-line="Slots are cut in another layer of glass, filled with copper and polished flat.">
+<h4>Lay the first copper wires</h4>
+<p>This is the same damascene method as in the flat transistor. Many more layers follow above it. Intel's 22 nm process had nine layers of copper.</p>
+</section>
+
+<h3>See it work</h3>
+
+<section class="cx-part" id="step-on" data-step="on" data-part="See it work" data-line="The gate pulls electrons to the top and both sides of each fin. Three surfaces carry the current.">
+<h4>Switch it on</h4>
+<p>The model is cut open again. The bright lining on each fin is the channel. The dots are electrons leaving the channel towards the drain, which is hidden so that you can see them.</p>
+<p>Unfold the channel and you get its width: two side walls plus the top. With Intel's numbers, one fin gives 34 + 8 + 34 = 76 nm of width, while the fins repeat every 60 nm. So a FinFET fits more channel on the chip than the space it takes up.</p>
+</section>
