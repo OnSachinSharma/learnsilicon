@@ -525,3 +525,63 @@ for i, (a, b) in enumerate((("1. Write down the job in one sentence", "\"Say yes
     y = 16+i*74; f.box(60, y, 440, 56, "org" if i < 4 else "teal", "orgf" if i < 4 else "tealf"); f.text(280, y+24, a, 18, b=True); f.text(280, y+46, b, 15)
     if i < 4: f.arrow(280, y+58, 280, y+72)
 f.save(OUT + "fsm-steps.svg")
+
+# ---------- current buffer ----------
+f = Fig(270, "A current buffer takes the signal current in easily and sends the same current out firmly")
+f.box(20, 78, 124, 84, "mut", "grid"); f.text(82, 114, "weak source", 17, b=True); f.text(82, 137, "sensor, diode", 14, "mut")
+f.box(206, 58, 148, 124, "teal", "tealf"); f.text(280, 112, "current", 20, b=True); f.text(280, 136, "buffer", 20, b=True)
+f.box(416, 78, 124, 84, "mut", "grid"); f.text(478, 114, "load", 17, b=True); f.text(478, 137, "resistor, stage", 14, "mut")
+f.arrow(148, 120, 202, 120, "org", 3.5); f.arrow(358, 120, 412, 120, "org", 3.5); f.text(175, 106, "current", 14, "org"); f.text(385, 106, "same", 14, "org")
+f.text(206, 212, "way in: easy", 17, "org", b=True); f.text(206, 234, "low resistance", 15, "mut"); f.text(374, 212, "way out: firm", 17, "teal", b=True); f.text(374, 234, "high resistance", 15, "mut")
+f.text(280, 34, "same current, very different resistances", 17, b=True)
+f.save(OUT + "current-buffer-idea.svg")
+
+def gnd(x, y): f.line([(x-14, y), (x+14, y)], w=3); f.line([(x-8, y+6), (x+8, y+6)], w=2); f.line([(x-3, y+12), (x+3, y+12)], w=2)
+def diode(x, y0, y1):
+    m = (y0+y1)/2; f.line([(x, y0), (x, m-13)]); f.line([(x-13, m+11), (x+13, m+11), (x, m-11), (x-13, m+11)], "org", 2.2, "orgf"); f.line([(x-13, m-12), (x+13, m-12)], "org", 2.6); f.line([(x, m+11), (x, y1)]); gnd(x, y1)
+    f.arrow(x-46, m-22, x-22, m-8, "org"); f.arrow(x-50, m-6, x-26, m+8, "org"); f.text(x-52, m-24, "light", 15, "org")
+def cap(x, y0, y1, t):
+    m = (y0+y1)/2; f.line([(x, y0), (x, m-5)]); f.line([(x-13, m-5), (x+13, m-5)], w=3); f.line([(x-13, m+5), (x+13, m+5)], w=3); f.line([(x, m+5), (x, y1)]); gnd(x, y1); f.text(x+19, m+6, t, 15, a="start")
+def nmos(x, y, n="M1"):
+    """Drain on top at (x, y-34), source at (x, y+34), gate to the left at (x-40, y)."""
+    f.line([(x, y-34), (x, y-16), (x-16, y-16)], "teal", 2.6); f.line([(x, y+34), (x, y+16), (x-16, y+16)], "teal", 2.6); f.line([(x-16, y-22), (x-16, y+22)], "teal", 3.4); f.line([(x-24, y-18), (x-24, y+18)], "teal", 3); f.line([(x-24, y), (x-40, y)], "teal", 2.4)
+    f.text(x+12, y+6, n, 17, "teal", "start", True)
+f = Fig(420, "Two ways to read a photodiode: straight into a resistor, or through a common-gate transistor first")
+f.text(132, 28, "A. Resistor only", 18, "red", b=True); f.text(418, 28, "B. With a current buffer", 18, "teal", b=True); f.line([(268, 40), (268, 372)], "grid", 2)
+for x in (110, 420): f.line([(x-22, 52), (x+22, 52)], w=3); f.line([(x, 52), (x, 68)]); f.box(x-11, 68, 22, 50); f.text(x+20, 98, "10 kohm", 15, a="start")
+f.line([(110, 118), (110, 250)]); f.dot(110, 150); f.arrow(110, 150, 206, 150); f.text(212, 156, "out", 16, a="start", b=True); f.dot(110, 250)
+diode(110, 250, 344); f.line([(110, 250), (196, 250)]); cap(196, 250, 344, "1 pF")
+f.line([(420, 118), (420, 156)]); f.dot(420, 138); f.arrow(420, 138, 500, 138); f.text(506, 144, "out", 16, a="start", b=True)
+nmos(420, 190); f.text(374, 184, "fixed", 15, "mut", "end"); f.text(374, 203, "voltage", 15, "mut", "end"); f.line([(420, 224), (420, 250)]); f.dot(420, 250)
+f.line([(360, 250), (486, 250)]); diode(360, 250, 344); cap(486, 250, 344, "1 pF")
+f.arrow(420, 254, 420, 306, w=2.2); f.line([(420, 306), (420, 344)]); gnd(420, 344); f.text(430, 300, "bias", 14, "mut", "start")
+f.text(280, 402, "the 1 pF is part of the diode: you cannot remove it", 15, "mut")
+f.save(OUT + "current-buffer-circuit.svg")
+
+f = Fig(410, "Response to a pulse of light: resistor alone rises slowly, with the current buffer it rises almost at once")
+X = lambda t: 84+(t-10)*3.15; Y = lambda v: 330-v*2.4
+axes(f, 84, 525, 52, 330, X, Y, (20, 50, 80, 110, 140), (0, 25, 50, 75, 100), "time (ns)", "change of the output (mV)", "simulated: SKY130 NMOS, 10 microamp pulse of 60 ns, 10 kilohm, 1 pF")
+f.curve([(X(a), Y(b)) for a, b in D["cb"]["direct"]], "red", 3); f.curve([(X(a), Y(b)) for a, b in D["cb"]["cg"]], "teal", 3.6)
+f.text(X(27), Y(100)-10, "B: with the buffer", 17, "teal", "start", True); f.text(X(37), Y(56), "A: resistor only", 17, "red", "start", True)
+f.save(OUT + "current-buffer-speed.svg")
+
+f = Fig(410, "Input resistance of the common-gate stage stays near 600 ohm for small loads and climbs when the load is much larger")
+lg = math.log10; X = lambda r: 92+(lg(r)-2)*105; Y = lambda v: 330-(lg(v)-2.5)*160
+axes(f, 92, 525, 52, 330, X, Y, (100, 1e3, 1e4, 1e5, 1e6), (500, 1000, 3000, 10000), "load on the drain (ohm)", "input resistance (ohm)", "simulated: SKY130 NMOS at 100 microamp; both scales are logarithmic", fx=lambda v: {1e2: "100", 1e3: "1k", 1e4: "10k", 1e5: "100k", 1e6: "1M"}[v], fy=lambda v: {500: "500", 1000: "1k", 3000: "3k", 10000: "10k"}[v])
+pts = [(X(a), Y(b)) for a, b in D["cb"]["rin"]]; f.curve(pts, "teal", 3.4); [f.dot(x, y, 4.5, "teal") for x, y in pts]
+f.text(X(900), Y(640)-26, "good: way in is easy", 17, "teal", b=True); f.text(X(9e4), Y(5600), "trap: load too large,\nway in is no longer easy", 16, "red", "end", True)
+f.save(OUT + "current-buffer-trap.svg")
+
+f = Fig(410, "Current against output voltage: a single transistor slopes, a cascode is flat but needs more voltage")
+X = lambda v: 84+v*245; Y = lambda v: 330-v*1.85
+axes(f, 84, 525, 52, 330, X, Y, (0, .5, 1, 1.5), (0, 50, 100, 150), "voltage at the output (V)", "current (microamp)", "simulated: SKY130 NMOS, the same lower transistor in both")
+f.curve([(X(a), Y(b)) for a, b in D["cb"]["single"] if b >= 0], "org", 3); f.curve([(X(a), Y(b)) for a, b in D["cb"]["casc"] if b >= 0], "teal", 3.6)
+f.text(X(1.2), Y(146), "one transistor: current drifts", 16, "org", b=True); f.text(X(1.2), Y(111)+26, "cascode: nearly flat", 17, "teal", b=True)
+f.save(OUT + "current-buffer-cascode.svg")
+
+f = Fig(390, "Which problem do you have? Four problems and the current buffer circuit that solves each")
+f.box(130, 14, 300, 42); f.text(280, 41, "What is your problem?", 18, b=True); f.line([(30, 35), (130, 35)]); f.line([(30, 35), (30, 340)])
+for i, (a, b) in enumerate((("The sensor has a large\ncapacitance", "Common-gate input stage"), ("One transistor gives\ntoo little gain", "Cascode"), ("The input must match\n50 ohm", "Common-gate amplifier\nwith 1/gm = 50 ohm"), ("The op-amp capacitor\nleaks signal forward", "Current buffer in series\nwith the capacitor"))):
+    y = 76+i*78; f.arrow(30, y+30, 54, y+30); f.box(58, y, 206, 60, "org", "orgf"); f.arrow(268, y+30, 304, y+30, "teal"); f.box(308, y, 236, 60, "teal", "tealf")
+    for x, t in ((161, a), (426, b)): f.text(x, y+(27 if "\n" in t else 36), t, 16)
+f.save(OUT + "current-buffer-uses.svg")
