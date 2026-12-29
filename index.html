@@ -3,26 +3,26 @@ layout: default
 title: Home
 seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 ---
-<section class="hero hero-home">
-  <div class="hero-visual">{% include hero-art.svg.html %}</div>
-  <div class="hero-text">
-    <p class="eyebrow">VLSI · Chip design · Electronics</p>
-    <h1>{{ site.tagline }}</h1>
-    <p class="lede">First-principles articles on VLSI, Verilog and analog design, free PDF guides and interview question banks for every major chip-design role, and daily semiconductor news from India and the world.</p>
+{% comment %}Home uses the "pub" styles at the end of main.css: plain headings, hairlines, few colours.{% endcomment %}
+<div class="pub">
+<section class="top">
+  <figure class="top-fig">
+    <a href="{{ '/vlsi/asic-design-flow-rtl-to-gdsii/' | relative_url }}">{% include home-layout.svg.html %}</a>
+    <figcaption>A 4-bit counter we took from Verilog to layout, 23 µm wide. <a href="{{ '/vlsi/asic-design-flow-rtl-to-gdsii/' | relative_url }}">See every step</a></figcaption>
+  </figure>
+  <div class="top-text">
+    <h1>VLSI and chip design, explained from first principles</h1>
+    <p>Articles and free PDF guides on digital, analog and physical design, with semiconductor news from India and the world. Several of the worked examples are simulated or laid out by us with open tools on the SKY130 process.</p>
   </div>
-  <div class="hero-side">
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ '/placement/' | relative_url }}">Placement preparation</a>
-      <a class="btn btn-ghost" href="{{ '/learning/' | relative_url }}">Get the free PDFs</a>
-      <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the articles</a>
-      {% if site.social.whatsapp_channel != "" %}<a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join on WhatsApp</a>{% endif %}
-    </div>
-    <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search guides, questions, articles…" autocomplete="off" aria-label="Search"></form>
-    <ul class="hero-stats">
-      <li><strong>{{ site.posts.size }}</strong> in-depth articles</li>
-      <li><strong>{{ site.data.learning_paths.size }}</strong> free PDF guides</li>
-      {% assign live_banks = site.data.qbank_roles | where: "live", true %}<li><strong>{{ live_banks.size | times: 100 }}</strong> free interview questions</li>
-      <li><strong>Daily</strong> chip news</li>
+  <div class="top-side">
+    <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search the site" autocomplete="off" aria-label="Search"></form>
+    {% assign live_banks = site.data.qbank_roles | where: "live", true %}
+    <ul class="top-links">
+      <li><a href="{{ '/placement/' | relative_url }}"><strong>Placement preparation</strong></a></li>
+      <li><a href="{{ '/learning/' | relative_url }}">Free PDF guides</a><span>{{ site.data.learning_paths.size }}</span></li>
+      <li><a href="{{ '/learning/questions/' | relative_url }}">Interview questions</a><span>{{ live_banks.size | times: 100 }}</span></li>
+      <li><a href="{{ '/blog/' | relative_url }}">Articles</a><span>{{ site.posts.size }}</span></li>
+      {% if site.social.whatsapp_channel != "" %}<li><a href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">WhatsApp channel</a><span>free</span></li>{% endif %}
     </ul>
   </div>
 </section>
@@ -32,19 +32,15 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 <aside class="home-panel" aria-labelledby="free-panel-title">
   <div class="hp-head">
     <h2 id="free-panel-title">Free to learn</h2>
-    <a class="more" href="{{ '/learning/' | relative_url }}">All →</a>
   </div>
-  <p class="hp-sub">Free PDF guides, newest first</p>
+  <p class="hp-sub">PDF guides, newest first</p>
   {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
-  {% assign new_after = site.time | date: '%s' | minus: 604800 %}
   <ul class="hp-guides">
-    {% for lp in paths %}{% assign added_s = lp.added | date: '%s' | plus: 0 %}
-    <li><a class="hp-guide" href="{{ '/learning/guides/' | append: lp.slug | append: '/' | relative_url }}">
-      <img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="" width="800" height="566"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
-      <span><strong>{{ lp.title }}</strong><small>{% if lp.added == nil or added_s > new_after %}<span class="tag-new">New</span> {% endif %}{{ lp.pages }} pages</small></span>
-    </a></li>
+    {% for lp in paths limit:7 %}
+    <li><a class="hp-guide" href="{{ '/learning/guides/' | append: lp.slug | append: '/' | relative_url }}">{{ lp.title }}</a><small>{{ lp.pages }} pages</small></li>
     {% endfor %}
   </ul>
+  <p class="hp-all"><a href="{{ '/learning/' | relative_url }}">All {{ paths.size }} guides</a></p>
   <div class="hp-group">
     <h3>Interview question banks</h3>
     <div class="qb-links">{% for r in live_banks %}<a href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}">{{ r.title }}</a>{% endfor %}</div>
@@ -52,8 +48,8 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
   <div class="hp-group">
     <h3>Also free</h3>
     <ul class="hp-also">
-      <li><a href="{{ '/learning/verilog-fundamentals/' | relative_url }}"><em>Course</em>Verilog Fundamentals</a></li>
-      {% for t in site.data.learning_tools %}<li><a href="{{ t.url | relative_url }}"><em>{{ t.kind }}</em>{{ t.short | default: t.title }}</a></li>{% endfor %}
+      <li><a href="{{ '/learning/verilog-fundamentals/' | relative_url }}">Verilog Fundamentals</a><small>course</small></li>
+      {% for t in site.data.learning_tools %}<li><a href="{{ t.url | relative_url }}">{{ t.short | default: t.title }}</a>{% if t.kind != "3D" %}<small>{{ t.kind | downcase }}</small>{% endif %}</li>{% endfor %}
     </ul>
   </div>
 </aside>
@@ -68,34 +64,26 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 {% if news_day > post_day %}{% assign updated_on = latest_news.date %}{% else %}{% assign updated_on = featured.date %}{% endif %}
 <section class="block">
   <div class="section-row">
-    <h2 class="section-title">Latest on LearnSilicon</h2>
+    <h2 class="section-title">Latest articles</h2>
     <span class="updated">Updated <time datetime="{{ updated_on | date: '%Y-%m-%d' }}">{{ updated_on | date: "%-d %b %Y" }}</time></span>
   </div>
-  <div class="feature-grid">
-    {% if featured %}
-    <a class="feature-main" href="{{ featured.url | relative_url }}">
-      {% assign fcat = featured.categories | first %}
-      <div class="fm-top">
-        <span class="pill">{% for c in site.nav_categories %}{% if c.slug == fcat %}{{ c.name }}{% endif %}{% endfor %}</span>
-        <span class="fm-meta">{{ featured.date | date: "%-d %b %Y" }} · {% include read-time.html content=featured.content %}</span>
-      </div>
-      <div class="fm-body">
-        <h3>{{ featured.title }}</h3>
-        <p>{{ featured.description | strip_html }}</p>
-        {% assign h2s = featured.content | split: '<h2' %}{% assign shown_h = 0 %}
-        {% capture inside %}{% for part in h2s offset:1 %}{% assign htext = part | split: '</h2>' | first | split: '>' | last | strip %}{% if htext != "Sources" and htext != "Key takeaways" and shown_h < 4 %}{% assign shown_h = shown_h | plus: 1 %}<li>{{ htext }}</li>{% endif %}{% endfor %}{% endcapture %}
-        {% if shown_h > 1 %}<p class="fm-inside-label">Inside this article</p><ul class="fm-inside">{{ inside }}</ul>{% endif %}
-        <span class="more">Read the article →</span>
-      </div>
-    </a>
+  <div class="lead-grid">
+    {% if featured %}{% assign fcat = featured.categories | first %}
+    <article class="lead">
+      <p class="by">{% for c in site.nav_categories %}{% if c.slug == fcat %}{{ c.name }}{% endif %}{% endfor %}, {{ featured.date | date: "%-d %B %Y" }}</p>
+      <h3><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h3>
+      <p class="lead-dek">{{ featured.description | strip_html }}</p>
+      {% comment %}If the newest article has its own figure, show its first one.{% endcomment %}
+      {% if featured.content contains '<figure class="fig"' %}{% assign fig = featured.content | split: '<figure class="fig"' %}{% assign fig_img = fig[1] | split: '<img src="' %}{% assign fig_src = fig_img[1] | split: '"' | first %}{% assign fig_alt = fig_img[1] | split: 'alt="' %}{% assign fig_alt = fig_alt[1] | split: '"' | first %}
+      {% if fig_src %}<a class="lead-fig" href="{{ featured.url | relative_url }}"><img src="{{ fig_src }}" alt="{{ fig_alt }}"></a>{% endif %}{% endif %}
+    </article>
     {% endif %}
-    <div class="feature-side">
+    <div class="lead-side">
       {% for p in site.posts limit:3 offset:1 %}{% assign pc = p.categories | first %}
-      <a class="feature-mini" href="{{ p.url | relative_url }}">
-        <span class="pill">{% for c in site.nav_categories %}{% if c.slug == pc %}{{ c.name }}{% endif %}{% endfor %}</span>
-        <h4>{{ p.title }}</h4>
-        <span class="meta">{{ p.date | date: "%-d %b" }} · {% include read-time.html content=p.content %}</span>
-      </a>
+      <article>
+        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        <p class="by">{% for c in site.nav_categories %}{% if c.slug == pc %}{{ c.name }}{% endif %}{% endfor %}, {{ p.date | date: "%-d %B" }}</p>
+      </article>
       {% endfor %}
     </div>
   </div>
@@ -107,7 +95,7 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 <section>
   <div class="section-row">
     <h2 class="section-title">More articles</h2>
-    <a class="more" href="{{ '/blog/' | relative_url }}">All articles →</a>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All articles</a>
   </div>
   <div class="list">
     {% for p in site.posts limit:5 offset:4 %}{% include post-card.html post=p %}{% endfor %}
@@ -115,31 +103,29 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 </section>
 <aside class="home-news">
   <div class="section-row">
-    <h2 class="section-title">News highlights</h2>
-    <a class="more" href="{{ '/news/' | relative_url }}">All news →</a>
+    <h2 class="section-title">News</h2>
+    <a class="more" href="{{ '/news/' | relative_url }}">All news</a>
   </div>
   {% for n in news_sorted limit:5 %}{% include news-item.html item=n compact=true %}{% endfor %}
-  {% include whatsapp.html id="home" compact=true %}
 </aside>
 </div>
 
 {% assign X = site.data.exclusive %}
 <section class="learn-band">
   <div>
-    <p class="eyebrow">Placement prep</p>
     <h2>Interview kits for six chip-design roles</h2>
     <p>Questions candidates report from chip companies, with model answers, follow-ups and common traps. ₹{{ X.prices.kit }} per kit, or all six for ₹{{ X.prices.bundle }}. Everything else on the site stays free.</p>
   </div>
   <div class="band-actions">
-    <a class="btn btn-light" href="{{ '/exclusive/' | relative_url }}">See the kits →</a>
+    <a class="btn btn-primary" href="{{ '/exclusive/' | relative_url }}">See the kits</a>
     <a class="band-link" href="{{ '/assets/free/rtl-interview-kit-free-sample.pdf' | relative_url }}" target="_blank" rel="noopener">Free 4-page sample</a>
   </div>
 </section>
 
 <section class="block">
   <div class="section-row">
-    <h2 class="section-title">🔥 Hot topics</h2>
-    <a class="more" href="{{ '/topics/' | relative_url }}">All topics →</a>
+    <h2 class="section-title">Topics</h2>
+    <a class="more" href="{{ '/topics/' | relative_url }}">All topics</a>
   </div>
   <div class="topic-grid">
     {% for t in site.data.hot_topics %}{% assign n = site.tags[t.tag] | size %}
@@ -153,13 +139,13 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 </section>
 
 <section class="block">
-  <div class="section-row"><h2 class="section-title">Explore by category</h2></div>
+  <div class="section-row"><h2 class="section-title">Sections</h2></div>
   <div class="cat-grid">
     {% for c in site.nav_categories %}{% assign cp = site.pages | where: "slug", c.slug | first %}{% assign n = site.categories[c.slug] | size %}
     <a class="cat-card cat-{{ c.slug }}" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">
       <strong>{{ c.name }}</strong>
       <span>{{ cp.description }}</span>
-      <em>{{ n }} article{% if n != 1 %}s{% endif %} →</em>
+      <em>{{ n }} article{% if n != 1 %}s{% endif %}</em>
     </a>
     {% endfor %}
   </div>
@@ -168,5 +154,6 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 
 <div class="block">{% include subscribe.html id="home" %}</div>
 
+</div>
 </div>
 </div>
