@@ -1235,3 +1235,4 @@ body:has(.pub){--band:#f1f3f1;--code-bg:#f3f4f2}
 .pub .learn-card ol+p{margin-top:8px}
 .pub .exclusive ul{list-style:none}
 .pub .exclusive li{padding:5px 0;line-height:1.5}
+.guide-row .by::first-letter{text-transform:uppercase}
