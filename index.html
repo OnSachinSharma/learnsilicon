@@ -3,12 +3,14 @@ layout: default
 title: Home
 seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
 ---
-<section class="hero">
+<section class="hero hero-home">
+  <div class="hero-visual">{% include hero-art.svg.html %}</div>
   <div class="hero-text">
     <p class="eyebrow">VLSI · Chip design · Electronics</p>
     <h1>{{ site.tagline }}</h1>
     <p class="lede">First-principles articles on VLSI, Verilog and analog design, free PDF guides and interview question banks for every major chip-design role, and daily semiconductor news from India and the world.</p>
-    <div class="hero-row">
+  </div>
+  <div class="hero-side">
     <div class="hero-actions">
       <a class="btn btn-primary" href="{{ '/placement/' | relative_url }}">Placement preparation</a>
       <a class="btn btn-ghost" href="{{ '/learning/' | relative_url }}">Get the free PDFs</a>
@@ -16,7 +18,6 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
       {% if site.social.whatsapp_channel != "" %}<a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join on WhatsApp</a>{% endif %}
     </div>
     <form class="hero-search" action="{{ '/search/' | relative_url }}" role="search"><input type="search" name="q" placeholder="Search guides, questions, articles…" autocomplete="off" aria-label="Search"></form>
-    </div>
     <ul class="hero-stats">
       <li><strong>{{ site.posts.size }}</strong> in-depth articles</li>
       <li><strong>{{ site.data.learning_paths.size }}</strong> free PDF guides</li>
@@ -24,7 +25,6 @@ seo_title: "LearnSilicon: Free VLSI Guides, Interview Questions and Chip News"
       <li><strong>Daily</strong> chip news</li>
     </ul>
   </div>
-  <div class="hero-visual">{% include hero-art.svg.html %}</div>
 </section>
 
 {% comment %}Free to learn lives in a side panel that stays in view on desktop (sticky, newest guide first). On phones it sits right under the hero as a sideways-scrolling row, so the free PDFs are still on the first screen.{% endcomment %}
