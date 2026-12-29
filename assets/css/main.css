@@ -567,6 +567,25 @@ html:has(.search-panel[open]){overflow:hidden;scrollbar-gutter:stable}
 .wa-compact h2{font-size:18px}
 .home-news .wa-card{margin:20px 0 0}
 @media (max-width:640px){.wa-qr{display:none}}
+/* News page: small card on the right of the heading, one slim row on phones */
+.news-head{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.news-head-text{flex:1;min-width:0}
+.wa-side{flex:none;gap:16px;margin:0;padding:12px 14px;border-radius:12px;border-left-width:3px}
+.wa-side .eyebrow{display:none}
+.wa-side h2{margin:0 0 2px;font-size:15px}
+.wa-side p{margin:0 0 10px;font-size:13px;line-height:1.4}
+.wa-side .btn-wa{padding:6px 12px;border-radius:8px;font-size:13px;gap:6px}
+.wa-side .wa-qr{width:88px;height:88px;padding:4px;border-radius:8px}
+@media (max-width:800px){
+  .news-head{display:block}
+  .wa-side{margin-top:18px;padding:10px 12px}
+  .wa-side .wa-qr{display:none}
+  .wa-side .wa-text{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .wa-side h2{grid-column:1;margin:0}
+  .wa-side p:not(.eyebrow){grid-column:1;margin:0}
+  .wa-side .btn-wa{grid-column:2;grid-row:1/3}
+}
+@media (max-width:480px){.wa-side p:not(.eyebrow){display:none}}
 /* "Latest" running ribbon */
 .ribbon{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13px;line-height:1}
 .ribbon-inner{display:flex;align-items:center;gap:12px;height:32px}
