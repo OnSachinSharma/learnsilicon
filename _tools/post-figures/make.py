@@ -382,3 +382,146 @@ f.box(20, 116, 240, 86, "teal", "tealf"); f.text(140, 146, "Use an LDO", 19, b=T
 f.box(300, 116, 240, 86, "org", "orgf"); f.text(420, 146, "Use a switching regulator", 18, b=True); f.text(420, 172, "wastes less power as heat", 16)
 f.arrow(420, 204, 420, 240); f.box(300, 244, 240, 66, "teal", "tealf"); f.text(420, 270, "Is the load sensitive to noise?\nAdd an LDO after it", 16)
 f.save(OUT + "ldo-or-switcher.svg")
+
+# ---------- ASIC flow ----------
+f = Fig(610, "The ASIC flow: specification, RTL, simulation, synthesis, place and route, sign-off, tape-out, with the file each step hands over")
+ST = (("1. Specification", "decide what the chip must do", "a written plan", "org"), ("2. RTL design", "describe it in Verilog", "count4.v", "org"), ("3. Verification", "simulate: does it do the job?", "tested RTL", "org"),
+      ("4. Synthesis", "turn the code into gates", "netlist (list of gates)", "teal"), ("5. Place and route", "give every gate a place, add wires", "layout", "teal"), ("6. Sign-off", "check everything again", "clean reports", "red"), ("7. Tape-out", "send it to the factory", "GDSII file", "red"))
+for i, (a, b, c, col) in enumerate(ST):
+    y = 46+i*78; f.box(66, y, 262, 56, col, col+"f"); f.text(197, y+23, a, 18, b=True); f.text(197, y+45, b, 15)
+    f.arrow(332, y+28, 372, y+28, "mut"); f.text(380, y+34, c, 16, "ink", "start")
+    if i < 6: f.arrow(197, y+58, 197, y+76)
+f.text(197, 30, "what you do", 16, "mut"); f.text(380, 30, "what you hand over", 16, "mut", "start")
+f.line([(62, 230), (30, 230), (30, 152)], "red", 2, dash="6 5"); f.arrow(30, 152, 62, 152, "red"); f.line([(62, 464), (14, 464), (14, 386)], "red", 2, dash="6 5"); f.arrow(14, 386, 62, 386, "red")
+f.text(280, 600, "dashed red: a problem was found, so go back and fix it", 15, "red")
+f.save(OUT + "asic-flow-map.svg")
+
+f = Fig(420, "Synthesis turns the counter into 7 logic gates and 4 flip-flops, one row for each bit")
+f.text(150, 28, "7 logic gates", 17, "org", b=True); f.text(420, 28, "4 flip-flops", 17, "teal", b=True)
+RW = (("bit 0", None, "XOR"), ("bit 1", "NAND, 2 inputs", "XNOR"), ("bit 2", "NAND, 3 inputs", "XNOR"), ("bit 3", "NAND, 4 inputs", "XNOR"))
+for i, (b, n, x) in enumerate(RW):
+    y = 48+i*76; f.text(16, y+31, b, 17, a="start", b=True)
+    if n: f.box(70, y, 132, 50, "org", "orgf"); f.text(136, y+31, n, 16); f.arrow(204, y+25, 234, y+25)
+    f.box(238, y, 82, 50, "org", "orgf"); f.text(279, y+31, x, 17); f.arrow(322, y+25, 366, y+25)
+    f.box(370, y, 100, 50, "teal", "tealf"); f.text(420, y+31, "flip-flop", 17); f.arrow(472, y+25, 500, y+25); f.text(504, y+31, f"count[{i}]", 14, a="start")
+f.text(280, 372, "NAND: are all the lower bits 1, and is enable 1?", 16); f.text(280, 397, "XOR and XNOR: if so, flip this bit.", 16)
+f.save(OUT + "asic-gates.svg")
+
+G = D["count4"]; f = Fig(660, "The real layout of the counter in four steps: floorplan with power lines, placed cells, clock tree, and routed wires")
+S = 10.3; KIND = lambda n: "teal" if n.startswith("dfrtp") else ("red" if n == "clkbuf_4" else ("org" if n[:4] in ("nand", "xnor", "xor2") else ("mut" if n.startswith("clkbuf") else None)))
+def panel(ox, oy, t, lay):
+    X = lambda v: ox+v*S; Y = lambda v: oy+(24.48-v)*S
+    R = lambda r, st: f.raw(f'<rect x="{X(r[0]):.1f}" y="{Y(r[3]):.1f}" width="{(r[2]-r[0])*S:.1f}" height="{(r[3]-r[1])*S:.1f}" style="{st}"/>')
+    f.text(ox+121, oy-12, t, 17, b=True); f.box(ox, oy, 23.46*S, 24.48*S, "ink", "pap")
+    if "cells" in lay:
+        for n, k, x, y, w in G["cells"]:
+            c = KIND(k)
+            if c == "red" and "clk" not in lay: continue
+            if c: R((x, y, x+w, y+2.72), f"fill:var(--{c}f);stroke:var(--{c});stroke-width:1.2" if c != "mut" else "fill:var(--grid);stroke:var(--mut);stroke-width:1.2")
+    if "power" in lay:
+        for k in ("m1", "m4"):
+            for r in G[k]:
+                if r[0] in ("VDD", "VSS"): R(r[1:], f"fill:var(--{'red' if r[0]=='VDD' else 'mut'});opacity:.75")
+    for k, c in (("m1", "teal"), ("m2", "org"), ("m3", "red")):
+        for r in G[k]:
+            clk = r[0].startswith("clk")
+            if r[0] in ("VDD", "VSS") or not ("wires" in lay or ("clk" in lay and clk)): continue
+            R(r[1:], f"fill:var(--{'red' if 'wires' not in lay else c})")
+    if "pins" in lay:
+        for n, x, y in G["pins"]: R((x-.4, y-.35, x+.4, y+.35), "fill:var(--ink)")
+panel(24, 44, "a. Floorplan and power", ("power", "pins")); panel(300, 44, "b. Placement", ("cells", "pins"))
+panel(24, 348, "c. Clock tree", ("cells", "clk", "pins")); panel(300, 348, "d. Routing", ("cells", "wires", "clk", "pins"))
+f.text(280, 626, "teal: flip-flops, orange: logic, grey: buffers, red: clock", 15); f.text(280, 648, "real result, SKY130, 23 x 24 microns", 14, "mut")
+f.save(OUT + "asic-layout-steps.svg")
+
+f = Fig(440, "Sign-off flow chart: five questions, all must be yes before tape-out")
+f.text(280, 28, "Five questions before the file is sent", 18, b=True)
+for i, (a, b) in enumerate((("Is it fast enough?", "timing (STA)"), ("Can the factory make it?", "design rules (DRC)"), ("Does the layout match the netlist?", "LVS"), ("Do the gates still match the RTL?", "equivalence check"), ("Is the supply strong enough?", "power and IR drop"))):
+    y = 46+i*62; f.box(24, y, 270, 44, "teal", "tealf"); f.text(159, y+28, a, 16); f.text(306, y+28, b, 15, "mut", "start")
+    f.line([(456, y+22), (482, y+22)], "red", 2, dash="6 5"); f.arrow(159, y+46, 159, y+60, "teal")
+f.line([(482, 68), (482, 316)], "red", 2, dash="6 5"); f.text(494, 180, "any \"no\":", 16, "red", "start", True); f.text(494, 202, "go back", 15, "red", "start"); f.text(494, 222, "and fix", 15, "red", "start")
+f.box(24, 358, 270, 52, "org", "orgf"); f.text(159, 390, "All yes: tape-out", 18, b=True)
+f.save(OUT + "asic-signoff.svg")
+
+# ---------- finite state machines ----------
+import math
+def state(x, y, n, out=None, c="teal", r=38):
+    f.raw(f'<circle cx="{x}" cy="{y}" r="{r}" style="fill:var(--{c}f);stroke:var(--{c});stroke-width:2.4"/>')
+    f.text(x, y+(6 if out is None else -2), n, 18, b=True)
+    if out is not None: f.text(x, y+20, out, 15)
+def hop(x1, x2, y, bend, t, c="ink", ty=0, r=38):
+    """Curved arrow between two states on one line; bend < 0 goes above."""
+    s = 1 if x2 > x1 else -1; a, b, k = x1+s*r*.72, x2-s*r*.72, y+(-1 if bend < 0 else 1)*r*.72; cx, cy = (a+b)/2, k+bend
+    f.raw(f'<path d="M{a:.0f} {k:.0f}Q{cx:.0f} {cy:.0f} {b:.0f} {k:.0f}" style="fill:none;stroke:var(--{c});stroke-width:2.2"/>'); an = math.atan2(k-cy, b-cx)
+    f.line([(b-10*math.cos(an-.45), k-10*math.sin(an-.45)), (b, k), (b-10*math.cos(an+.45), k-10*math.sin(an+.45))], c, 2.2, wob=.3)
+    f.text(cx, (k+cy)/2+(-8 if bend < 0 else 22)+ty, t, 16, c, b=True)
+def loop(x, y, t, c="ink", r=38):
+    f.raw(f'<path d="M{x-14} {y-r+3}C{x-34} {y-r-44} {x+34} {y-r-44} {x+14} {y-r+3}" style="fill:none;stroke:var(--{c});stroke-width:2.2"/>'); f.line([(x+13, y-r-9), (x+14, y-r+3), (x+25, y-r-4)], c, 2.2, wob=.3); f.text(x, y-r-40, t, 16, c, b=True)
+
+f = Fig(300, "A turnstile has two states: a coin unlocks it, a push locks it again")
+state(150, 150, "Locked", r=52); state(410, 150, "Open", c="org", r=52)
+hop(150, 410, 150, -60, "coin", "org", r=52); hop(410, 150, 150, 60, "push (you walk through)", "teal", r=52)
+loop(150, 150, "push", r=52); loop(410, 150, "coin", r=52)
+f.text(280, 284, "A circle is where we are now. An arrow is what makes us move.", 15, "mut")
+f.save(OUT + "fsm-turnstile.svg")
+
+f = Fig(330, "Three parts of a state machine: next-state logic, state register, output logic. In a Mealy machine the input also goes directly to the output logic")
+f.box(76, 90, 128, 80, "org", "orgf"); f.text(140, 118, "next-state", 17, b=True); f.text(140, 138, "logic", 17, b=True); f.text(140, 159, "where to go?", 14, "mut")
+f.box(248, 90, 112, 80, "teal", "tealf"); f.text(304, 118, "state", 17, b=True); f.text(304, 138, "register", 17, b=True); f.text(304, 159, "where are we?", 14, "mut")
+f.box(404, 90, 100, 80, "org", "orgf"); f.text(454, 118, "output", 17, b=True); f.text(454, 138, "logic", 17, b=True); f.text(454, 159, "what to say?", 14, "mut")
+f.arrow(206, 130, 246, 130); f.arrow(362, 130, 402, 130); f.arrow(506, 130, 546, 130); f.text(528, 118, "y", 18, b=True)
+f.arrow(16, 118, 74, 118); f.text(24, 108, "x", 18, b=True); f.dot(46, 118)
+f.line([(382, 130), (382, 216), (56, 216), (56, 148)]); f.dot(382, 130); f.arrow(56, 148, 74, 148); f.text(220, 206, "current state", 15, "mut")
+f.line([(46, 118), (46, 42), (454, 42)], "red", 2.2, dash="7 5"); f.arrow(454, 42, 454, 86, "red"); f.text(250, 32, "only in a Mealy machine", 17, "red", b=True)
+f.line([(304, 172), (304, 252)]); f.text(304, 270, "clock", 16)
+f.text(280, 312, "teal: memory (flip-flops), orange: logic gates", 15, "mut")
+f.save(OUT + "fsm-blocks.svg")
+
+XS = (62, 208, 354, 500)
+f = Fig(350, "Moore state diagram for the 101 detector with four states")
+for x, n, o in zip(XS, ("S0", "S1", "S10", "S101"), ("y = 0", "y = 0", "y = 0", "y = 1")): state(x, 160, n, o, "org" if n == "S101" else "teal")
+hop(62, 208, 160, -26, "1"); hop(208, 354, 160, -26, "0"); hop(354, 500, 160, -26, "1"); loop(62, 160, "0"); loop(208, 160, "1")
+hop(500, 354, 160, 26, "0"); hop(354, 62, 160, 70, "0"); hop(500, 208, 160, 170, "1")
+f.text(280, 336, "the number on an arrow is the next bit, x", 15, "mut")
+f.save(OUT + "fsm-moore.svg")
+
+f = Fig(320, "Mealy state diagram for the 101 detector with three states; the output is written on the arrows")
+XM = (90, 280, 470)
+for x, n in zip(XM, ("S0", "S1", "S10")): state(x, 160, n)
+hop(90, 280, 160, -26, "1 / 0"); hop(280, 470, 160, -26, "0 / 0"); loop(90, 160, "0 / 0"); loop(280, 160, "1 / 0")
+hop(470, 280, 160, 26, "1 / 1", "org", ty=-32); hop(470, 90, 160, 130, "0 / 0")
+f.text(280, 306, "on each arrow: next bit x / output y", 15, "mut")
+f.save(OUT + "fsm-mealy.svg")
+
+f = Fig(400, "Waveforms for input 1 0 1 0 1: the Mealy output rises in the same cycle as the last 1, the Moore output one cycle later")
+X0, W = 104, 73
+def wave(y, vals, c, w=3):
+    p = []
+    for i, v in enumerate(vals): p += [(X0+i*W, y-(26 if v else 0)), (X0+(i+1)*W, y-(26 if v else 0))]
+    f.curve(p, c, w)
+for i in range(7): f.raw(f'<line x1="{X0+i*W}" x2="{X0+i*W}" y1="40" y2="350" style="stroke:var(--grid);stroke-width:1.5"/>')
+for i in range(6): f.text(X0+(i+.5)*W, 30, f"cycle {i+1}", 14, "mut")
+for y, n in ((86, "x"), (156, "Mealy y"), (256, "Moore y")): f.text(12, y-6, n, 17, a="start", b=True)
+wave(86, (1, 0, 1, 0, 1, 0), "ink"); wave(156, (0, 0, 1, 0, 1, 0), "red"); wave(256, (0, 0, 0, 1, 0, 1), "teal")
+for y, st, c in ((184, ("S0", "S1", "S10", "S1", "S10", "S1"), "red"), (284, ("S0", "S1", "S10", "S101", "S10", "S101"), "teal")):
+    f.text(12, y, "state", 14, "mut", "start")
+    for i, s in enumerate(st): f.text(X0+(i+.5)*W, y, s, 14, c)
+f.arrow(X0+2.5*W, 300, X0+3.4*W, 300, "org"); f.text(X0+2.95*W, 324, "one cycle later", 16, "org", b=True)
+f.text(280, 382, "vertical lines are the clock edges", 15, "mut")
+f.save(OUT + "fsm-timing.svg")
+
+f = Fig(300, "If the input wobbles in the middle of a cycle, the Mealy output wobbles too, but the Moore output does not")
+f.raw('<rect x="110" y="34" width="300" height="220" style="fill:var(--orgf);opacity:.55"/>')
+for y, n in ((86, "x"), (156, "Mealy y"), (226, "Moore y")): f.text(12, y-6, n, 17, a="start", b=True)
+for x in (110, 410): f.line([(x, 34), (x, 254)], "mut", 2, dash="5 5")
+f.curve([(110, 86), (200, 86), (200, 60), (232, 60), (232, 86), (270, 86), (270, 60), (296, 60), (296, 86), (540, 86)], "ink")
+f.curve([(110, 156), (206, 156), (206, 130), (238, 130), (238, 156), (276, 156), (276, 130), (302, 130), (302, 156), (540, 156)], "red")
+f.curve([(110, 226), (540, 226)], "teal"); f.text(328, 74, "x wobbles", 15, "ink", "start"); f.text(328, 144, "so does y", 15, "red", "start"); f.text(328, 214, "steady", 15, "teal", "start")
+f.text(260, 280, "one clock cycle, in state S10", 16, "org", b=True)
+f.save(OUT + "fsm-glitch.svg")
+
+f = Fig(400, "How to design any state machine in five steps")
+for i, (a, b) in enumerate((("1. Write down the job in one sentence", "\"Say yes when the last three bits are 1, 0, 1\""), ("2. Ask: what must I remember?", "each different answer is one state"), ("3. Draw an arrow for every input", "2 input values: 2 arrows leave each state"), ("4. Try an example on paper", "follow the arrows with 1 0 1 0 1"), ("5. Copy the drawing into code", "one case line for each state"))):
+    y = 16+i*74; f.box(60, y, 440, 56, "org" if i < 4 else "teal", "orgf" if i < 4 else "tealf"); f.text(280, y+24, a, 18, b=True); f.text(280, y+46, b, 15)
+    if i < 4: f.arrow(280, y+58, 280, y+72)
+f.save(OUT + "fsm-steps.svg")
