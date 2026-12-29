@@ -24,7 +24,7 @@ img{max-width:100%;height:auto}
 .header-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);letter-spacing:-.01em}
 .brand:hover{text-decoration:none}
-.logo{height:34px;width:auto;display:block}
+.logo{height:28px;width:auto;display:block}
 .logo-dark{display:none}
 @media (prefers-color-scheme:dark){.logo-light{display:none}.logo-dark{display:block}}
 .nav{display:flex;align-items:center;gap:22px;font-size:15px;min-width:0;margin-left:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
