@@ -3,15 +3,15 @@ layout: default
 ---
 {% assign b = site.data.qbank[page.bank] %}
 {% assign img_base = '/assets/questions/img/' | append: page.bank | append: '/' %}
-<div class="qb">
-  <a class="course-back" href="{{ '/learning/questions/' | relative_url }}">← All question banks</a>
+<div class="qb pub">
+  <a class="course-back" href="{{ '/learning/questions/' | relative_url }}">All question banks</a>
   <header class="section-head">
-    <p class="eyebrow">Question bank · {{ b.role }}</p>
+    <p class="eyebrow">{{ b.role }}</p>
     <h1>{{ b.title }} interview questions</h1>
     <p class="lede">{{ b.description }}</p>
-    <p class="qb-meta"><span class="tag-free">100 questions free</span>{% if b.updated %} <span class="qb-updated">Updated {{ b.updated }}</span>{% endif %} <a class="btn btn-primary" href="{{ '/assets/questions/' | append: page.bank | append: '-100-questions.pdf' | relative_url }}" download>Download free PDF</a> <button class="btn btn-ghost qb-toggle" type="button" data-open="0">Show all answers</button></p>
+    <p class="qb-meta"><span class="qb-updated">100 questions, free{% if b.updated %}. Updated {{ b.updated }}{% endif %}</span> <a class="btn btn-primary" href="{{ '/assets/questions/' | append: page.bank | append: '-100-questions.pdf' | relative_url }}" download>Download free PDF</a> <button class="btn btn-ghost qb-toggle" type="button" data-open="0">Show all answers</button></p>
   </header>
-  <p class="ex-teaser"><span class="ex-badge">★ Exclusive</span> Want real reported interview questions with model answers, follow-ups and traps? <a href="{{ '/exclusive/get/?item=' | append: page.bank | append: '-kit' | relative_url }}">Get the {{ b.title }} interview kit for ₹{{ site.data.exclusive.prices.kit }}</a></p>
+  <p class="ex-teaser">The paid kit has questions reported from real interviews, with model answers, follow-ups and traps. <a href="{{ '/exclusive/get/?item=' | append: page.bank | append: '-kit' | relative_url }}">Get the {{ b.title }} interview kit for ₹{{ site.data.exclusive.prices.kit }}</a></p>
   {% if b.rounds %}
   <details class="qb-guide" open>
     <summary>How {{ b.title }} interviews actually run</summary>
@@ -50,7 +50,7 @@ layout: default
   {% endfor %}
   {% include share.html label="Share these questions:" %}
   <aside class="exclusive">
-    <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>{{ b.title }} Exclusive interview kit (PDF)</strong><span class="ex-price">₹{{ site.data.exclusive.prices.kit }}</span></div>
+    <div class="ex-head"><span class="ex-badge">Paid PDF</span><strong>{{ b.title }} interview kit</strong><span class="ex-price">₹{{ site.data.exclusive.prices.kit }}</span></div>
     <p style="margin:0 0 14px">{{ b.exclusive }}</p>
     <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: page.bank | append: '-kit' | relative_url }}">Get the kit for ₹{{ site.data.exclusive.prices.kit }}</a>
     <p class="ex-note">The 100 questions above are free, always. <a href="{{ '/exclusive/' | relative_url }}">See all Exclusive PDFs</a></p>

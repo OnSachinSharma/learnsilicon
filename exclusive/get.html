@@ -7,10 +7,10 @@ sitemap: false
 robots: noindex
 ---
 {% include ex-items.html %}
-<div class="ex-get">
-  <a class="course-back" href="{{ '/exclusive/' | relative_url }}">← All Exclusive PDFs</a>
+<div class="ex-get pub">
+  <a class="course-back" href="{{ '/exclusive/' | relative_url }}">All Exclusive PDFs</a>
   <header class="section-head">
-    <p class="eyebrow" id="exKind">★ Exclusive</p>
+    <p class="eyebrow" id="exKind">Paid PDF</p>
     <h1 id="exTitle">Get your Exclusive PDF</h1>
     <p class="lede" id="exDesc">Choose a course or interview kit from the <a href="{{ '/exclusive/' | relative_url }}">Exclusive page</a>.</p>
     <p class="ex-get-price" id="exPrice" hidden></p>
@@ -86,7 +86,7 @@ robots: noindex
       return u.toString();
     } catch(e){ return base; }
   }
-  $('exKind').textContent = '★ Exclusive ' + it.kind.toLowerCase() + ' · PDF';
+  $('exKind').textContent = it.kind + ', PDF';
   $('exTitle').textContent = it.title;
   $('exDesc').textContent = it.desc;
   $('exPrice').textContent = '₹' + it.price;

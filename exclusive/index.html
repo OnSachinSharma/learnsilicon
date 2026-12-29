@@ -4,20 +4,20 @@ title: Exclusive courses and interview kits
 description: In-depth Exclusive PDFs from LearnSilicon. Topic guides and complete editions for ₹74, complete VLSI courses for ₹83, role-wise interview kits for ₹43, or all six kits in the Placement Bundle for ₹200.
 permalink: /exclusive/
 ---
+<div class="pub">
 {% assign X = site.data.exclusive %}
 <header class="section-head">
-  <p class="eyebrow">★ Exclusive</p>
-  <h1>Go deeper with the Exclusive PDFs</h1>
+  <h1>Exclusive PDFs: full courses and interview kits</h1>
   <p class="lede">All lessons, learning paths and 100-question banks stay free. The Exclusive PDFs are complete, researched courses and interview kits with worked numbers, drawn answers and cited sources.</p>
 </header>
 
 <section class="learn-section">
   <article class="ex-card ex-bundle">
-    <p class="eyebrow">★ Best value · Placement Bundle</p>
+    <p class="eyebrow">Placement Bundle</p>
     <h2>All 6 interview kits in one purchase</h2>
     <p>RTL Design, Design Verification, Physical Design, DFT, Analog Design and Analog Layout. Each kit has 27 to 30 questions candidates actually report from chip companies, each with what the interviewer is really testing, a model answer, the follow-ups and the trap, plus how each employer runs its interview loop, a one-page mind map, cheat sheets, answers drawn as diagrams, 30 rapid-fire questions and a 4-week plan. Ideal if you are still choosing your role, or preparing for placement season.</p>
     <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.bundle }} <s>₹{{ X.prices.kit | times: X.kits.size }}</s></span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=placement-bundle' | relative_url }}">Get the bundle</a></div>
-    <a class="ex-free" href="{{ '/assets/free/rtl-interview-kit-free-sample.pdf' | relative_url }}" target="_blank" rel="noopener">Free: see 4 sample pages from the RTL kit →</a>
+    <a class="ex-free" href="{{ '/assets/free/rtl-interview-kit-free-sample.pdf' | relative_url }}" target="_blank" rel="noopener">Free: see 4 sample pages from the RTL kit</a>
   </article>
 </section>
 
@@ -26,11 +26,10 @@ permalink: /exclusive/
   <div class="ex-grid">
     {% for k in X.kits %}{% assign b = site.data.qbank[k.bank] %}
     <article class="ex-card">
-      <p class="eyebrow">Interview kit · PDF</p>
       <h3>{{ b.title }}</h3>
       <p>{{ b.exclusive }}</p>
       <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.kit }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: k.bank | append: '-kit' | relative_url }}">Get the kit</a></div>
-      <a class="ex-free" href="{{ '/learning/questions/' | append: k.bank | append: '/' | relative_url }}">Free: 100 {{ b.title }} questions →</a>
+      <a class="ex-free" href="{{ '/learning/questions/' | append: k.bank | append: '/' | relative_url }}">Free: 100 {{ b.title }} questions</a>
     </article>
     {% endfor %}
   </div>
@@ -41,21 +40,21 @@ permalink: /exclusive/
   <div class="ex-grid">
     {% for g in X.guides %}{% assign lp = site.data.learning_paths | where: "slug", g.slug | first %}
     <article class="ex-card">
-      <p class="eyebrow">Topic guide · PDF</p>
+      <p class="eyebrow">Topic guide</p>
       <h3>{{ g.title }}</h3>
       <p>{{ lp.exclusive }}</p>
       <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.guide }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: g.slug | relative_url }}">Get the guide</a></div>
-      <a class="ex-free" href="{{ '/learning/guides/' | append: g.slug | append: '/' | relative_url }}">Free: the {{ lp.pages }}-page preview →</a>
+      <a class="ex-free" href="{{ '/learning/guides/' | append: g.slug | append: '/' | relative_url }}">Free: the {{ lp.pages }}-page preview</a>
     </article>
     {% endfor %}
     {% for e in X.complete %}
     <article class="ex-card">
-      <p class="eyebrow">Complete edition · PDF</p>
+      <p class="eyebrow">Complete edition</p>
       <h3>{{ e.title }}</h3>
       <p>{{ e.desc }}</p>
       <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.guide }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: e.id | relative_url }}">Get the PDF</a></div>
-      <a class="ex-free" href="{{ '/learning/' | append: e.course | append: '/' | relative_url }}">Free: all 8 lessons online →</a>
-      <a class="ex-free" href="{{ e.sample | relative_url }}" target="_blank" rel="noopener">Free: 5 sample pages →</a>
+      <a class="ex-free" href="{{ '/learning/' | append: e.course | append: '/' | relative_url }}">Free: all 8 lessons online</a>
+      <a class="ex-free" href="{{ e.sample | relative_url }}" target="_blank" rel="noopener">Free: 5 sample pages</a>
     </article>
     {% endfor %}
   </div>
@@ -66,11 +65,10 @@ permalink: /exclusive/
   <div class="ex-grid">
     {% for c in X.courses %}{% assign lp = site.data.learning_paths | where: "slug", c.slug | first %}
     <article class="ex-card">
-      <p class="eyebrow">Course · PDF</p>
       <h3>{{ c.title }}</h3>
       <p>{{ lp.exclusive }}</p>
       <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.course }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: c.slug | relative_url }}">Get the course</a></div>
-      <a class="ex-free" href="{{ '/learning/guides/' | append: c.slug | append: '/' | relative_url }}">Free: the {{ lp.pages }}-page visual guide →</a>
+      <a class="ex-free" href="{{ '/learning/guides/' | append: c.slug | append: '/' | relative_url }}">Free: the {{ lp.pages }}-page visual guide</a>
     </article>
     {% endfor %}
   </div>
@@ -78,7 +76,7 @@ permalink: /exclusive/
 
 <section class="learn-section">
   <div class="exclusive">
-    <div class="ex-head"><span class="ex-badge">★ How it works</span><strong>Three steps to your PDF</strong></div>
+    <div class="ex-head"><strong>How to get your PDF</strong></div>
     <ol class="ex-steps">
       <li><strong>Fill in your details</strong> on a short form (name, email, phone, college or company).</li>
       <li><strong>Pay securely</strong> with UPI, card or net banking.</li>
@@ -87,3 +85,4 @@ permalink: /exclusive/
     <p class="ex-note" style="margin-top:0"><strong>No returns or refunds:</strong> these are digital downloads delivered instantly, so please check the free sample under each item before you buy. PDFs are for personal use. See the <a href="{{ '/terms/' | relative_url }}">terms</a>, <a href="{{ '/refund-policy/' | relative_url }}">refund policy</a> and <a href="{{ '/delivery-policy/' | relative_url }}">delivery policy</a>. Questions? Write to <a href="mailto:way2learnsilicon@gmail.com">way2learnsilicon@gmail.com</a>.</p>
   </div>
 </section>
+</div>

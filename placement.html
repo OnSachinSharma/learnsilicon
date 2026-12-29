@@ -5,6 +5,7 @@ seo_title: "VLSI Placement Preparation: Questions, Kits, Notes"
 permalink: /placement/
 description: Everything on LearnSilicon for VLSI campus placements and job interviews in one place, with a career roadmap, short notes, free question banks for six roles, interview kits and job guides.
 ---
+<div class="pub">
 {% comment %}One page for all placement material. Everything is read from the data files, so new banks, kits, prices and
 job articles (any post tagged "jobs") show up here by themselves. Section numbers match the five steps at the top.{% endcomment %}
 {% assign X = site.data.exclusive %}
@@ -13,7 +14,6 @@ job articles (any post tagged "jobs") show up here by themselves. Section number
 {% assign notes = site.data.learning_paths | where: "slug", "vlsi-basic-preparation-notes" | first %}
 {% assign job_posts = site.tags.jobs %}
 <header class="section-head">
-  <p class="eyebrow">Placement preparation</p>
   <h1>Prepare for your VLSI placement</h1>
   <p class="lede">Everything we have for campus placements and chip-design interviews, in one place. New to this? Follow the five steps in order. Short of time? Jump straight to the one you need.</p>
 </header>
@@ -30,16 +30,16 @@ job articles (any post tagged "jobs") show up here by themselves. Section number
 
 <section class="learn-section">
   <article class="ex-card ex-bundle">
-    <p class="eyebrow">★ Placement Bundle</p>
+    <p class="eyebrow">Placement Bundle</p>
     <h2>All {{ X.kits.size }} interview kits in one purchase</h2>
     <p>{% for k in X.kits %}{{ site.data.qbank[k.bank].title }}{% unless forloop.last %}, {% endunless %}{% endfor %}. Useful if you are applying for more than one role, or have not chosen one yet.</p>
     <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.bundle }} <s>₹{{ X.prices.kit | times: X.kits.size }}</s></span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=placement-bundle' | relative_url }}">Get the bundle</a></div>
-    <a class="ex-free" href="{{ '/assets/free/rtl-interview-kit-free-sample.pdf' | relative_url }}" target="_blank" rel="noopener">Free: see 4 sample pages from the RTL kit →</a>
+    <a class="ex-free" href="{{ '/assets/free/rtl-interview-kit-free-sample.pdf' | relative_url }}" target="_blank" rel="noopener">Free: see 4 sample pages from the RTL kit</a>
   </article>
 </section>
 
 <section class="learn-section pl-sec" id="roadmap">
-  <div class="pl-head"><span class="pl-num" aria-hidden="true">1</span><h2>Career roadmap</h2><span class="tag-free">Free</span></div>
+  <div class="pl-head"><span class="pl-num" aria-hidden="true">1</span><h2>Career roadmap</h2></div>
   <p class="pl-intro">Start here if you are not sure which role suits you. The roadmap shows who does what in the chip industry and what to learn first.</p>
   <article class="pl-guide">
     <a href="{{ '/learning/guides/vlsi-career-roadmap/' | relative_url }}"><img src="{{ '/assets/learning-paths/vlsi-career-roadmap.jpg' | relative_url }}" alt="Cover of {{ roadmap.title }}" width="800" height="566"></a>
@@ -47,13 +47,13 @@ job articles (any post tagged "jobs") show up here by themselves. Section number
       <h3><a href="{{ '/learning/guides/vlsi-career-roadmap/' | relative_url }}">{{ roadmap.title }}</a></h3>
       <p>{{ roadmap.description }}</p>
       <div class="pl-actions"><a class="btn btn-primary" href="{{ '/assets/learning-paths/vlsi-career-roadmap.pdf' | relative_url }}" target="_blank" rel="noopener">Open the free {{ roadmap.pages }}-page PDF</a></div>
-      <p class="pl-more"><span class="ex-badge">★ Exclusive</span> {{ roadmap.exclusive }} <a href="{{ '/exclusive/get/?item=vlsi-career-roadmap' | relative_url }}">Get the complete guide for ₹{{ X.prices.course }} →</a></p>
+      <p class="pl-more">{{ roadmap.exclusive }} <a href="{{ '/exclusive/get/?item=vlsi-career-roadmap' | relative_url }}">Get the complete guide for ₹{{ X.prices.course }}</a></p>
     </div>
   </article>
 </section>
 
 <section class="learn-section pl-sec" id="notes">
-  <div class="pl-head"><span class="pl-num" aria-hidden="true">2</span><h2>Preparation notes</h2><span class="tag-free">Free</span></div>
+  <div class="pl-head"><span class="pl-num" aria-hidden="true">2</span><h2>Preparation notes</h2></div>
   <p class="pl-intro">One set of short notes to revise the subjects that written tests and first rounds draw on.</p>
   <article class="pl-guide">
     <a href="{{ '/learning/guides/vlsi-basic-preparation-notes/' | relative_url }}"><img src="{{ '/assets/learning-paths/vlsi-basic-preparation-notes.jpg' | relative_url }}" alt="Cover of {{ notes.title }}" width="800" height="566" loading="lazy"></a>
@@ -66,10 +66,10 @@ job articles (any post tagged "jobs") show up here by themselves. Section number
 </section>
 
 <section class="learn-section pl-sec" id="questions">
-  <div class="pl-head"><span class="pl-num" aria-hidden="true">3</span><h2>Interview question banks</h2><span class="tag-free">Free</span></div>
+  <div class="pl-head"><span class="pl-num" aria-hidden="true">3</span><h2>Interview question banks</h2></div>
   <p class="pl-intro">Pick your role. Each bank has 100 questions with answers, what to expect in each interview round, and a PDF to download.</p>
   <div class="qb-roles">
-    {% for r in banks %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>Open 100 questions →</em></a>
+    {% for r in banks %}<a class="qb-role" href="{{ '/learning/questions/' | append: r.bank | append: '/' | relative_url }}"><strong>{{ r.title }}</strong><span>{{ r.blurb }}</span><em>Open 100 questions</em></a>
     {% endfor %}
   </div>
 </section>
@@ -89,10 +89,11 @@ job articles (any post tagged "jobs") show up here by themselves. Section number
 </section>
 
 <section class="learn-section pl-sec" id="jobs">
-  <div class="pl-head"><span class="pl-num" aria-hidden="true">5</span><h2>Jobs and careers</h2><span class="tag-free">Free</span></div>
+  <div class="pl-head"><span class="pl-num" aria-hidden="true">5</span><h2>Jobs and careers</h2></div>
   <p class="pl-intro">Articles on chip-design careers and the job market in India: the roles, who hires and how to apply.</p>
   <div class="pl-posts">
     {% for p in job_posts %}<a class="feature-mini" href="{{ p.url | relative_url }}"><h3>{{ p.title }}</h3><p>{{ p.description | strip_html }}</p><span class="meta">{{ p.date | date: "%-d %b %Y" }} · {% include read-time.html content=p.content %}</span></a>
     {% endfor %}
   </div>
 </section>
+</div>

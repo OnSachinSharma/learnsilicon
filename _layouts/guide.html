@@ -5,15 +5,15 @@ layout: default
 everything shown here comes from that guide's entry in _data/learning_paths.yml.{% endcomment %}
 {% assign lp = site.data.learning_paths | where: "slug", page.guide | first %}
 {% capture pdf %}/assets/learning-paths/{{ lp.slug }}.pdf{% endcapture %}
-<div class="guide-page">
-  <a class="course-back" href="{{ '/learning/' | relative_url }}">← All free guides</a>
+<div class="guide-page pub">
+  <a class="course-back" href="{{ '/learning/' | relative_url }}">All free guides</a>
   <div class="guide-hero">
     <a class="guide-cover" href="{{ pdf | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/learning-paths/' | append: lp.slug | append: '.jpg' | relative_url }}" alt="Cover of {{ lp.title }}" width="800" height="566"></a>
     <div class="guide-info">
-      <p class="eyebrow">{{ lp.level }} · Visual PDF · {{ lp.pages }} pages</p>
+      <p class="eyebrow">{{ lp.level }}, PDF, {{ lp.pages }} pages</p>
       <h1>{{ lp.title }}</h1>
       <p class="lede">{{ lp.description }}</p>
-      <p class="guide-free"><span class="tag-free">Free</span> No sign-up. Opens in your browser.</p>
+      <p class="guide-free">Free, no sign-up. It opens in your browser.</p>
       <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a></div>
       {% include share.html label="Share this guide:" title=lp.title suffix=" (free PDF)" %}
     </div>
@@ -21,7 +21,7 @@ everything shown here comes from that guide's entry in _data/learning_paths.yml.
 
   {% if lp.exclusive %}
   <aside class="exclusive">
-    <div class="ex-head"><span class="ex-badge">★ Exclusive edition</span><strong>{{ lp.title }}</strong><span class="ex-price">₹{% if lp.kind == 'guide' %}{{ site.data.exclusive.prices.guide }}{% else %}{{ site.data.exclusive.prices.course }}{% endif %}</span></div>
+    <div class="ex-head"><span class="ex-badge">Paid edition</span><strong>{{ lp.title }}</strong><span class="ex-price">₹{% if lp.kind == 'guide' %}{{ site.data.exclusive.prices.guide }}{% else %}{{ site.data.exclusive.prices.course }}{% endif %}</span></div>
     <p style="margin:0 0 14px">{{ lp.exclusive }}</p>
     <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide{% else %}Get the course{% endif %}</a>
     <p class="ex-note">The PDF above stays free, always.</p>
@@ -29,12 +29,11 @@ everything shown here comes from that guide's entry in _data/learning_paths.yml.
   {% endif %}
 
   <section class="learn-section">
-    <div class="section-row"><h2 class="section-title">More free guides</h2><a class="more" href="{{ '/learning/' | relative_url }}">All →</a></div>
+    <div class="section-row"><h2 class="section-title">More free guides</h2><a class="more" href="{{ '/learning/' | relative_url }}">All guides</a></div>
     <ul class="guide-more">
       {% assign others = site.data.learning_paths | sort: "added", "last" | reverse %}
       {% for o in others %}{% if o.slug != lp.slug %}
       <li><a class="gm-item" href="{{ '/learning/guides/' | append: o.slug | append: '/' | relative_url }}">
-        <img src="{{ '/assets/learning-paths/' | append: o.slug | append: '.jpg' | relative_url }}" alt="" width="800" height="566" loading="lazy">
         <span><strong>{{ o.title }}</strong><small>{{ o.pages }} pages</small></span>
       </a></li>
       {% endif %}{% endfor %}
