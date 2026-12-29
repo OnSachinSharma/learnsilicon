@@ -1236,3 +1236,81 @@ body:has(.pub){--band:#f1f3f1;--code-bg:#f3f4f2}
 .pub .exclusive ul{list-style:none}
 .pub .exclusive li{padding:5px 0;line-height:1.5}
 .guide-row .by::first-letter{text-transform:uppercase}
+
+/* Home hero: chip drawing | headline and text | actions, then one quiet line of counts.
+   The last column and gap match .home-layout, so the actions line up with the panel below. */
+.hero-home{grid-template-columns:172px minmax(0,1fr) 300px;gap:20px 36px;align-items:center;padding:28px 0 0}
+.hero-home .hero-visual{display:block;max-width:none}
+.hero-home .hero-art{width:100%;max-height:none}
+.hero-home h1{font-size:38px;margin:4px 0 8px}
+.hero-home .lede{font-size:15.5px;line-height:1.55;max-width:none}
+.hero-home .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.hero-home .hero-actions .btn{display:flex;align-items:center;justify-content:center;height:40px;padding:0 6px;font-size:14px;line-height:1.2;text-align:center;white-space:nowrap}
+.hero-home .hero-actions .btn-ghost{font-size:13.5px;font-weight:500}
+.hero-home .hero-actions .btn-primary{grid-column:1/-1}
+.hero-home .hero-search{margin:10px 0 0;max-width:none}
+.hero-home .hero-search input{display:block;height:40px;padding:0 14px;font-size:14px}
+.hero-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;border-top:1px solid var(--line);padding-top:12px}
+.hero-home .hero-stats{margin:0;gap:4px 28px;font-size:13.5px}
+.hero-home .hero-stats strong{font-size:15px}
+.hero-wa{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--text);white-space:nowrap}
+.hero-wa .wa-icon{color:#25d366;flex:none}
+.hero-home + .home-layout{margin-top:28px}
+@media (max-width:1100px){
+  .hero-home{grid-template-columns:130px minmax(0,1fr) 300px;column-gap:28px}
+  .hero-home h1{font-size:32px}
+  .hero-home .lede{font-size:15px}
+}
+/* Tablets: actions in one row under the text */
+@media (max-width:900px){
+  .hero-home{grid-template-columns:150px minmax(0,1fr)}
+  .hero-home .hero-side{grid-column:1/-1}
+  .hero-home .hero-stats{column-gap:18px;font-size:13px}
+  .hero-home .hero-actions{grid-template-columns:repeat(3,1fr)}
+  .hero-home .hero-actions .btn-primary{grid-column:auto}
+}
+/* Phones: small chip beside the headline, then the text, buttons and search */
+@media (max-width:640px){
+  .hero-home{grid-template-columns:76px minmax(0,1fr);gap:8px 14px;padding-top:18px}
+  .hero-home .hero-text{display:contents}
+  .hero-home .hero-visual{grid-column:1;grid-row:1/3}
+  .hero-home .eyebrow{grid-column:2;grid-row:1;align-self:end;font-size:11px;letter-spacing:.05em}
+  .hero-home h1{grid-column:2;grid-row:2;align-self:start;font-size:clamp(17px,5.9vw,26px);margin:0;white-space:nowrap}
+  .hero-home .lede{grid-column:1/-1;font-size:15px}
+  .hero-home .hero-side{margin-top:6px}
+  .hero-home .hero-actions{grid-template-columns:1fr 1fr}
+  .hero-home .hero-actions .btn-primary{grid-column:1/-1}
+  .hero-home .hero-actions .btn-ghost{font-size:13px}
+  .hero-home .hero-search input{font-size:16px}
+  .hero-foot{justify-content:center;border-top:0;padding:4px 0 0}
+  .hero-home + .home-layout{margin-top:16px}
+}
+/* Home page below the top section: one gap between sections, one corner radius, nothing wrapping awkwardly */
+.hero-home~.home-layout .home-main>.block,.hero-home~.home-layout .learn-band{margin-top:48px}
+.hero-home~.home-layout .home-main>.block:first-child{margin-top:0}
+.hero-home~.home-layout .subscribe{margin:0}
+.hero-home~.home-layout .section-row{align-items:center;min-height:36px}
+.hero-home~.home-layout .section-row .more{font-size:14px}
+.hero-home~.home-layout :is(.feature-main,.feature-mini,.home-panel,.learn-band,.topic-card,.cat-card,.subscribe,.wa-card){border-radius:12px}
+.hero-home~.home-layout .home-grid .list>:first-child,.hero-home~.home-layout .home-news .news-item:first-of-type{padding-top:18px}
+.hero-home~.home-layout .home-news .news-item{padding:18px 0}
+.hero-home~.home-layout .feature-main{padding:26px 28px}
+.hero-home~.home-layout .feature-mini{display:flex;flex-direction:column;align-items:flex-start}
+.hero-home~.home-layout .feature-mini .meta{margin-top:auto}
+.hero-home~.home-layout .learn-band{padding:28px 32px}
+.hero-home~.home-layout .learn-band h2{font-size:25px}
+.hero-home~.home-layout .home-news .btn-wa{font-size:14px;padding:9px 12px;white-space:nowrap}
+@media (max-width:1100px){.hero-home~.home-layout .home-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (min-width:641px) and (max-width:900px){
+  .hero-home .hero-foot .hero-stats{column-gap:14px;font-size:12.5px}
+  .hero-home~.home-layout .hp-also{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+}
+@media (max-width:640px){
+  .hero-home~.home-layout .home-main>.block,.hero-home~.home-layout .learn-band{margin-top:36px}
+  .hero-home~.home-layout .feature-main,.hero-home~.home-layout .learn-band{padding:22px 20px}
+}
+@media (max-width:480px){
+  .hero-home~.home-layout .section-row{gap:6px}
+  .hero-home~.home-layout .section-title{font-size:12.5px;letter-spacing:.05em}
+  .hero-home~.home-layout .section-row .updated{font-size:12px}
+}
