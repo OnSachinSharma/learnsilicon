@@ -1,12 +1,12 @@
 {%- comment -%}"Join our WhatsApp channel" card. The link comes from site.social.whatsapp_channel in _config.yml; set it to "" to hide the card everywhere.
-Use compact=true for the smaller version (news page, home sidebar).{%- endcomment -%}
+Use compact=true for the smaller version (home sidebar), or side=true for the small card beside the News heading.{%- endcomment -%}
 {%- if site.social.whatsapp_channel != "" -%}
-<section class="wa-card{% if include.compact %} wa-compact{% endif %}" aria-labelledby="waTitle-{{ include.id | default: 'x' }}">
+<section class="wa-card{% if include.compact %} wa-compact{% endif %}{% if include.side %} wa-side{% endif %}" aria-labelledby="waTitle-{{ include.id | default: 'x' }}">
   <div class="wa-text">
     <p class="eyebrow">WhatsApp channel · free</p>
     <h2 id="waTitle-{{ include.id | default: 'x' }}">Get chip news on WhatsApp</h2>
-    <p>Daily semiconductor and VLSI news, new lessons and free PDFs, straight to your phone. Your number stays private.</p>
-    <a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}Join our WhatsApp channel</a>
+    <p>{% if include.side %}Free. Your number stays private.{% else %}Daily semiconductor and VLSI news, new lessons and free PDFs, straight to your phone. Your number stays private.{% endif %}</p>
+    <a class="btn btn-wa" href="{{ site.social.whatsapp_channel }}" target="_blank" rel="noopener">{% include whatsapp-icon.svg.html %}{% if include.side %}Join channel{% else %}Join our WhatsApp channel{% endif %}</a>
   </div>
   {%- unless include.compact -%}
   <img class="wa-qr" src="{{ '/assets/img/whatsapp-qr.svg' | relative_url }}" width="140" height="140" alt="QR code to join the LearnSilicon WhatsApp channel" loading="lazy">
