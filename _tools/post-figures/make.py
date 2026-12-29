@@ -585,3 +585,108 @@ for i, (a, b) in enumerate((("The sensor has a large\ncapacitance", "Common-gate
     y = 76+i*78; f.arrow(30, y+30, 54, y+30); f.box(58, y, 206, 60, "org", "orgf"); f.arrow(268, y+30, 304, y+30, "teal"); f.box(308, y, 236, 60, "teal", "tealf")
     for x, t in ((161, a), (426, b)): f.text(x, y+(27 if "\n" in t else 36), t, 16)
 f.save(OUT + "current-buffer-uses.svg")
+
+# ---------- careers and AI ----------
+def hbars(f, x0, x1, y0, rows, top, h=40, gap=18, unit="%"):
+    """Horizontal bars with a label above each one."""
+    for i, (t, v, c) in enumerate(rows):
+        y = y0+i*(h+gap+20); f.text(x0, y-7, t, 16, a="start"); f.box(x0, y, max(2, (x1-x0)*v/top), h, c, c+"f"); f.text(x0+(x1-x0)*v/top+10, y+h/2+7, f"{v:g}{unit}", 18, c, "start", True)
+def steps(f, rows, x=60, w=440, y0=16, h=56, pitch=74, last="teal"):
+    for i, (a, b) in enumerate(rows):
+        y = y0+i*pitch; c = last if i == len(rows)-1 else "org"; f.box(x, y, w, h, c, c+"f"); f.text(x+w/2, y+24, a, 18, b=True); f.text(x+w/2, y+46, b, 15)
+        if i < len(rows)-1: f.arrow(x+w/2, y+h+2, x+w/2, y+pitch-2)
+
+f = Fig(330, "A language model gives a chance to each possible next word and picks a likely one")
+f.box(30, 24, 500, 50, "teal", "tealf"); f.text(280, 56, "\"The clock signal goes to every ...\"", 19, b=True); f.arrow(280, 76, 280, 98)
+f.text(280, 118, "the model gives every possible next word a chance", 15, "mut")
+for i, (t, v, c) in enumerate((("flip-flop", 70, "teal"), ("block", 20, "org"), ("morning", 1, "mut"))):
+    y = 138+i*50; f.text(150, y+24, t, 18, a="end"); f.box(162, y, v*4, 34, c, c+"f" if c != "mut" else "grid"); f.text(172+v*4, y+24, ("likely", "possible", "very unlikely")[i], 16, c, "start")
+f.text(280, 314, "bar lengths are only to show the idea", 14, "mut")
+f.save(OUT + "ai-next-word.svg")
+
+f = Fig(300, "Developers expected to be 24 percent faster with AI, felt 20 percent faster, but were measured 19 percent slower")
+f.line([(280, 44), (280, 232)], "ink", 2.4); f.text(268, 30, "slower", 16, "red", "end", True); f.text(292, 30, "faster", 16, "teal", "start", True)
+for i, (t, v, c) in enumerate((("Before: they expected", 24, "teal"), ("After: they felt", 20, "teal"), ("Measured with a clock", -19, "red"))):
+    y = 50+i*62; w = abs(v)*7; f.box(280 if v > 0 else 280-w, y, w, 42, c, c+"f")
+    f.text(268 if v > 0 else 292, y+27, t, 16, a="end" if v > 0 else "start"); f.text(280+v*7/2, y+28, f"{abs(v)}%", 19, c, b=True)
+f.text(280, 262, "16 experienced programmers, 246 real tasks, early 2025", 15, "mut"); f.text(280, 284, "source: METR", 14, "mut")
+f.save(OUT + "ai-felt-measured.svg")
+
+f = Fig(470, "Flow chart: can I use this AI answer? Check for secrets, check whether you can test the answer, check whether a mistake would hurt")
+def q(y, t): f.box(40, y, 300, 60, "org", "orgf"); [f.text(190, y+(27 if "\n" in t else 37)+i*20, l, 17) for i, l in enumerate(t.split("\n"))]
+def out(y, t, c): f.box(396, y, 150, 60, c, c+"f"); [f.text(471, y+27+i*20, l, 16) for i, l in enumerate(t.split("\n"))]
+q(20, "Would I share secret\nor private data?"); q(130, "Can I check the answer\nmyself?"); q(240, "Would a mistake hurt\nsomeone or cost money?")
+f.arrow(342, 50, 392, 50, "red"); f.text(366, 40, "yes", 15, "red"); out(20, "Stop: do not\npaste it", "red"); f.arrow(190, 82, 190, 126); f.text(202, 109, "no", 15, a="start")
+f.arrow(342, 160, 392, 160, "teal"); f.text(366, 150, "yes", 15, "teal"); out(130, "Use it,\nthen check it", "teal"); f.arrow(190, 192, 190, 236); f.text(202, 219, "no", 15, a="start")
+f.arrow(342, 270, 392, 270, "red"); f.text(366, 260, "yes", 15, "red"); out(240, "Ask a person\nwho knows", "red"); f.arrow(190, 302, 190, 346); f.text(202, 329, "no", 15, a="start")
+f.box(40, 350, 300, 60, "teal", "tealf"); f.text(190, 377, "Fine for ideas.", 17, b=True); f.text(190, 398, "Do not call it a fact.", 16)
+f.text(280, 446, "start at the top, every time", 15, "mut")
+f.save(OUT + "ai-safe-use.svg")
+
+f = Fig(400, "A job is a bundle of tasks: some AI can draft, some it helps with, some stay with a person")
+f.text(280, 28, "One job: checking a chip design (verification)", 18, b=True)
+COL = (("AI can draft", "teal", ("simple test code", "summary of a log", "first report")), ("AI helps, you lead", "org", ("finding a bug", "test plan", "reading a spec")), ("You", "red", ("is it safe to\nbuild the chip?", "asking the\ndesigner why", "taking the\nblame")))
+for i, (t, c, L) in enumerate(COL):
+    x = 18+i*180; f.text(x+82, 62, t, 17, c, b=True)
+    for k, s in enumerate(L):
+        y = 78+k*86; f.box(x, y, 164, 70, c, c+"f"); [f.text(x+82, y+(41 if "\n" not in s else 31)+m*20, l, 16) for m, l in enumerate(s.split("\n"))]
+f.text(280, 364, "Losing the first column changes the job.", 17); f.text(280, 388, "It does not remove it.", 17)
+f.save(OUT + "ai-job-tasks.svg")
+
+f = Fig(320, "Young workers in the United States: employment fell 11 percent in the jobs most exposed to AI and grew 10 percent in the least exposed")
+f.line([(280, 52), (280, 218)], "ink", 2.4); f.text(268, 38, "fewer jobs", 16, "red", "end", True); f.text(292, 38, "more jobs", 16, "teal", "start", True)
+f.box(280-11*18, 64, 11*18, 56, "red", "redf"); f.text(280-99, 99, "about 11% down", 18, "red", b=True); f.text(292, 90, "work most exposed to AI", 16, a="start"); f.text(292, 110, "(such as simple coding)", 14, "mut", "start")
+f.box(280, 146, 10*18, 56, "teal", "tealf"); f.text(370, 181, "about 10% up", 18, "teal", b=True); f.text(268, 172, "work least exposed", 16, a="end"); f.text(268, 192, "to AI", 16, a="end")
+f.text(280, 252, "workers aged 22 to 25, November 2022 to June 2026, USA", 15, "mut"); f.text(280, 276, "a pattern, not proof that AI is the cause", 16, "org", b=True); f.text(280, 302, "source: Stanford Digital Economy Lab", 14, "mut")
+f.save(OUT + "ai-young-workers.svg")
+
+f = Fig(300, "Three questions to ask about each task you do, and what to do next")
+for i, (a, b) in enumerate((("Same steps every time?", "Let AI or a script do it.\nLearn to check the result."), ("Needs judgement or\nknowledge of your field?", "Practise this most.\nIt is your value."), ("Needs trust, people\nor responsibility?", "Volunteer for it early.\nIt is hard to automate."))):
+    y = 20+i*88; f.box(20, y, 226, 68, "org", "orgf"); f.arrow(250, y+34, 296, y+34, "teal"); f.text(273, y+24, "yes", 14, "teal"); f.box(300, y, 240, 68, "teal", "tealf")
+    [f.text(133, y+(40 if "\n" not in a else 30)+k*20, l, 16) for k, l in enumerate(a.split("\n"))]; [f.text(420, y+30+k*20, l, 16) for k, l in enumerate(b.split("\n"))]
+f.save(OUT + "ai-task-sort.svg")
+
+f = Fig(420, "Unemployment in India in November 2026: 4.7 percent overall, 6.3 in cities, 14 for ages 15 to 29, 16.9 for young people in cities")
+f.text(30, 30, "Out of 100 people who want work, how many have none?", 17, a="start", b=True)
+hbars(f, 30, 470, 72, (("Everyone, 15 and older", 4.7, "teal"), ("Everyone in cities", 6.3, "teal"), ("Ages 15 to 29", 14, "org"), ("Ages 15 to 29 in cities", 16.9, "red")), 18)
+f.text(280, 398, "source: MoSPI, PLFS monthly bulletin, November 2026", 14, "mut")
+f.save(OUT + "india-unemployment.svg")
+
+f = Fig(370, "Of every 100 workers in India, about 56 are self-employed, 24 have a regular salary and 20 do casual work")
+for i in range(100):
+    c = "org" if i < 56 else ("teal" if i < 80 else "mut"); x, y = 34+(i % 10)*25, 40+(i//10)*25
+    f.raw(f'<circle cx="{x}" cy="{y}" r="9.5" style="fill:var(--{c if c!="mut" else "grid"}{"f" if c!="mut" else ""});stroke:var(--{c});stroke-width:2"/>')
+for y, n, t, s, c in ((62, "56", "work for themselves", "farm, shop, own trade", "org"), (156, "24", "have a regular salary", "the jobs most graduates want", "teal"), (250, "20", "do casual work", "paid by the day", "mut")):
+    f.text(302, y+12, n, 34, c, "start", True); f.text(354, y, t, 17, a="start", b=True); f.text(354, y+21, s, 14, "mut", "start")
+f.text(280, 322, "each circle is 1 of every 100 workers in India", 15, "mut"); f.text(280, 346, "source: MoSPI, PLFS annual report 2025", 14, "mut")
+f.save(OUT + "india-work-types.svg")
+
+f = Fig(470, "A job search loop: pick a role, read 20 job adverts, count the skills, build one project, apply and ask for feedback, then go round again")
+steps(f, (("1. Pick one role", "one, not five"), ("2. Read 20 real job adverts for it", "write down every skill they ask for"), ("3. Count", "the 5 skills that appear most are your syllabus"), ("4. Build one project that uses them", "small, finished, and explained in writing"), ("5. Apply, and note every question you miss", "each miss tells you what to learn next")), x=40, w=420, h=60, pitch=80)
+f.line([(462, 366), (520, 366), (520, 206)], "red", 2, dash="6 5"); f.arrow(520, 206, 464, 206, "red"); f.text(500, 194, "again", 15, "red", b=True); f.text(260, 440, "one round takes a few weeks", 15, "mut")
+f.save(OUT + "india-job-loop.svg")
+
+f = Fig(500, "Which job does what on the way from an idea to a tested chip")
+f.text(140, 28, "the chip's journey", 16, "mut"); f.text(400, 28, "who works here", 16, "mut")
+for i, (a, b, s, c) in enumerate((("Write the logic", "RTL design", "Verilog, state machines", "teal"), ("Prove it is right", "Design verification", "SystemVerilog, UVM", "teal"), ("Make it testable", "DFT", "scan chains, fault models", "teal"), ("Give it a shape", "Physical design and STA", "placement, wiring, timing", "teal"), ("Handle real-world signals", "Analog and mixed-signal", "amplifiers, references, layout", "org"), ("Try it on real hardware", "FPGA and lab validation", "boards, scripts, instruments", "org"))):
+    y = 44+i*74; f.box(20, y, 240, 54, "mut", "grid"); f.text(140, y+33, a, 17, b=True); f.line([(262, y+27), (286, y+27)], "mut"); f.box(290, y, 250, 54, c, c+"f"); f.text(415, y+23, b, 17, b=True); f.text(415, y+44, s, 14, "mut")
+    if i < 3: f.arrow(140, y+56, 140, y+72)
+f.text(280, 492, "teal: the digital path     orange: work beside it".replace("     ", ", "), 14, "mut")
+f.save(OUT + "vlsi-role-map.svg")
+
+f = Fig(400, "Which role suits you: match what you enjoy to a role")
+f.text(140, 28, "I enjoy ...", 18, b=True); f.text(420, 28, "Try first", 18, b=True)
+for i, (a, b) in enumerate((("building things from logic", "RTL design"), ("finding mistakes, puzzles", "Design verification"), ("maps, space, tidy layouts", "Physical design"), ("circuits, maths, physics", "Analog design"), ("asking \"how do we test it?\"", "DFT"))):
+    y = 44+i*66; f.box(20, y, 256, 48, "org", "orgf"); f.text(148, y+30, a, 16); f.arrow(280, y+24, 318, y+24); f.box(322, y, 218, 48, "teal", "tealf"); f.text(431, y+30, b, 17, b=True)
+f.text(280, 388, "not sure? do one small project in two of them", 15, "mut")
+f.save(OUT + "vlsi-which-role.svg")
+
+f = Fig(420, "Share of core VLSI job openings: verification 28 percent, front-end design 26, physical verification 18, physical design 14")
+f.text(30, 30, "Out of 100 open chip-design jobs", 17, a="start", b=True)
+hbars(f, 30, 470, 72, (("Verification", 28, "teal"), ("Front-end design (RTL)", 26, "teal"), ("Physical verification (DRC, LVS)", 18, "org"), ("Physical design", 14, "org")), 30)
+f.text(280, 382, "50 largest chip-design centres of global companies in India,", 14, "mut"); f.text(280, 402, "last quarter of 2025. Source: Careernet, reported by HRKatha", 14, "mut")
+f.save(OUT + "vlsi-openings.svg")
+
+f = Fig(400, "A six-month plan: basics, Verilog, pick a role, project, interview practice")
+steps(f, (("Months 1 and 2: basics", "digital logic, CMOS, a little Linux and Python"), ("Month 2: write Verilog every day", "start before you feel ready"), ("Month 3: try two roles, choose one", "one small project in each"), ("Months 4 and 5: one real project", "finish it, test it, write it up"), ("Month 6: practise explaining it", "and apply every week")))
+f.save(OUT + "vlsi-six-months.svg")
