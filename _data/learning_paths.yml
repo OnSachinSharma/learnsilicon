@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: vlsi-in-60-drawings
+  added: "2026-12-30 13:30"
+  title: "VLSI in 60 Drawings"
+  level: Beginner
+  pages: 13
+  kind: guide
+  description: "The first 10 pages of the guide, free. One topic on one page, with one drawing you can redraw yourself: what is inside a chip, the MOSFET as a switch, why chips leak, the CMOS inverter, NAND and NOR, delay, power, setup and hold time, and how fast a chip can run. Each page has three short steps, one number to remember, one common mistake and a question to check yourself. No earlier VLSI knowledge is needed."
+  exclusive: "The complete guide: 60 topics, 60 drawings, one page each, 64 pages in all. It goes from a single switch to a full chip in seven parts: from one switch to a clock, digital building blocks, from RTL to a finished layout, devices and layout, analog, memory, and test, power and systems. Topics include FIFOs, metastability, clock trees, IR drop, the antenna effect, latch-up, ESD, FinFET to gate-all-around, the two-stage op-amp, bandgap, LDO, PLL, SAR ADC, SRAM, DRAM, flash, scan chains, power gating, chiplets, HBM and the systolic array. Every page has three short steps, a number to remember, a common mistake and a question with its answer. Many curves come from our own SKY130 simulations. Also includes a page on learning with AI tools, a four-week plan and 35 references."
 - slug: low-power-design
   added: "2026-12-28 20:00"
   title: "Low-Power Design"
