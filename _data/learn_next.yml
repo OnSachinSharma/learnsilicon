@@ -15,4 +15,5 @@
 - { url: /learning/guides/vlsi-tools/, title: "VLSI tools: which tool for which job (free PDF)", why: "The industry tools, with a free one to practise on for each.", tags: [eda, open-source-eda, pdk] }
 - { url: /learning/chip-explorer/, title: "3D chip explorer", why: "Take a chip and its package apart, piece by piece.", tags: [advanced-packaging, packaging, chiplets, interposer] }
 - { url: /learning/questions/, title: "Interview questions by role", why: "100 questions with answers for each of six roles.", tags: [jobs] }
+- { url: /learning/guides/vlsi-in-60-drawings/, title: "VLSI in 60 Drawings (first 10 pages free)", why: "One topic, one page, one drawing, from the first switch.", tags: [vlsi, mosfet, cmos] }
 - { url: /learning/guides/vlsi-career-roadmap/, title: "The VLSI career roadmap (free PDF)", why: "The main job tracks and a six-month plan.", tags: [jobs, vlsi] }

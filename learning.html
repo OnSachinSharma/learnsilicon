@@ -44,6 +44,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
     {% assign new_after = site.time | date: '%s' | minus: 604800 %}
     {% assign paths = site.data.learning_paths | sort: "added", "last" | reverse %}
     {% for lp in paths %}
+    {% assign xg = site.data.exclusive.guides | where: "slug", lp.slug | first %}
     {% assign added_s = lp.added | date: '%s' | plus: 0 %}
     {% capture pdf %}/assets/learning-paths/{{ lp.slug }}.pdf{% endcapture %}
     {% capture gpage %}/learning/guides/{{ lp.slug }}/{% endcapture %}
@@ -56,7 +57,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
         <div class="path-actions"><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">Open free PDF</a><a class="btn btn-ghost" href="{{ pdf | relative_url }}" download>Download</a><button type="button" class="btn btn-ghost path-share" data-url="{{ gpage | absolute_url }}" title="Copy a link to this guide's page">Copy link</button></div>
         {% if lp.exclusive %}<div class="path-ex">
           <p><span class="ex-badge">★ Exclusive edition</span> {{ lp.exclusive }}</p>
-          <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide for ₹{{ site.data.exclusive.prices.guide }}{% else %}Get the course for ₹{{ site.data.exclusive.prices.course }}{% endif %}</a>
+          <a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: lp.slug | relative_url }}">{% if lp.kind == 'guide' %}Get the complete guide for ₹{{ xg.price | default: site.data.exclusive.prices.guide }}{% else %}Get the course for ₹{{ site.data.exclusive.prices.course }}{% endif %}</a>
         </div>{% endif %}
       </div>
     </article>
@@ -125,7 +126,7 @@ description: Free courses and learning paths for VLSI and chip design, with opti
     <div class="ex-head"><span class="ex-badge">★ Exclusive</span><strong>What's in the Exclusive PDFs?</strong></div>
     <ul>
       <li>Five complete courses (31 to 83 pages): Layout, RTL to GDSII, VLSI Tools, Analog Design Flow and the Career Roadmap, at ₹{{ site.data.exclusive.prices.course }} each</li>
-      <li>Deep topic guides with SPICE-simulated graphs, starting with the 44-page CMOS Inverter, at ₹{{ site.data.exclusive.prices.guide }} each</li>
+      <li>Deep topic guides with SPICE-simulated graphs, starting with the 44-page CMOS Inverter, from ₹{{ site.data.exclusive.prices.guide }}</li>
       <li>Six interview kits built from real reported interview questions, each with what is being tested, a model answer, follow-ups and the trap, at ₹{{ site.data.exclusive.prices.kit }} each</li>
       <li>Worked examples checked by hand, practice problems with solutions and cited references</li>
     </ul>

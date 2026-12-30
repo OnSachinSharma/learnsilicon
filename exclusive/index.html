@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Exclusive courses and interview kits
-description: In-depth Exclusive PDFs from LearnSilicon. Topic guides and complete editions for ₹74, complete VLSI courses for ₹83, role-wise interview kits for ₹43, or all six kits in the Placement Bundle for ₹200.
+description: In-depth Exclusive PDFs from LearnSilicon. Topic guides and complete editions from ₹74, complete VLSI courses for ₹83, role-wise interview kits for ₹43, or all six kits in the Placement Bundle for ₹200.
 permalink: /exclusive/
 ---
 {% assign X = site.data.exclusive %}
@@ -37,14 +37,14 @@ permalink: /exclusive/
 </section>
 
 <section class="learn-section">
-  <div class="section-row"><h2 class="section-title">Topic guides and complete editions</h2><span class="ex-price">₹{{ X.prices.guide }} each</span></div>
+  <div class="section-row"><h2 class="section-title">Topic guides and complete editions</h2><span class="ex-price">From ₹{{ X.prices.guide }}</span></div>
   <div class="ex-grid">
     {% for g in X.guides %}{% assign lp = site.data.learning_paths | where: "slug", g.slug | first %}
     <article class="ex-card">
       <p class="eyebrow">Topic guide · PDF</p>
       <h3>{{ g.title }}</h3>
       <p>{{ lp.exclusive }}</p>
-      <div class="ex-card-foot"><span class="ex-price">₹{{ X.prices.guide }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: g.slug | relative_url }}">Get the guide</a></div>
+      <div class="ex-card-foot"><span class="ex-price">₹{{ g.price | default: X.prices.guide }}</span><a class="btn ex-btn" href="{{ '/exclusive/get/?item=' | append: g.slug | relative_url }}">Get the guide</a></div>
       <a class="ex-free" href="{{ '/learning/guides/' | append: g.slug | append: '/' | relative_url }}">Free: the {{ lp.pages }}-page preview →</a>
     </article>
     {% endfor %}

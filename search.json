@@ -26,7 +26,7 @@ tools, courses, Exclusive PDFs, articles and news. New entries in those files be
 ,{"type":"Exclusive","title":{{ b.title | append: " interview kit" | jsonify }},"url":{{ '/exclusive/get/?item=' | append: k.bank | append: '-kit' | relative_url | jsonify }},"desc":{{ b.exclusive | strip_html | jsonify }},"meta":{{ X.prices.kit | prepend: "₹" | jsonify }},"keys":{{ k.bank | append: " exclusive paid pdf" | jsonify }}}
 {%- endfor -%}
 {%- for g in X.guides -%}{%- assign lp = site.data.learning_paths | where: "slug", g.slug | first -%}
-,{"type":"Exclusive","title":{{ g.title | jsonify }},"url":{{ '/exclusive/get/?item=' | append: g.slug | relative_url | jsonify }},"desc":{{ lp.exclusive | strip_html | jsonify }},"meta":{{ X.prices.guide | prepend: "₹" | jsonify }},"keys":{{ g.slug | append: " exclusive paid pdf" | jsonify }}}
+,{"type":"Exclusive","title":{{ g.title | jsonify }},"url":{{ '/exclusive/get/?item=' | append: g.slug | relative_url | jsonify }},"desc":{{ lp.exclusive | strip_html | jsonify }},"meta":{{ g.price | default: X.prices.guide | prepend: "₹" | jsonify }},"keys":{{ g.slug | append: " exclusive paid pdf" | jsonify }}}
 {%- endfor -%}
 {%- for e in X.complete -%}
 ,{"type":"Exclusive","title":{{ e.title | jsonify }},"url":{{ '/exclusive/get/?item=' | append: e.id | relative_url | jsonify }},"desc":{{ e.desc | jsonify }},"meta":{{ X.prices.guide | prepend: "₹" | jsonify }},"keys":{{ e.id | append: " exclusive paid pdf" | jsonify }}}

@@ -123,7 +123,7 @@ const price = (k) => Number(yml.match(new RegExp("^  " + k + ": (\\d+)", "m"))[1
 const onSale = [
   ...[...yml.matchAll(/^  - \{ bank: ([\w-]+)/gm)].map((m) => [m[1] + "-kit", price("kit")]),
   ...[...yml.split(/^guides:/m)[0].matchAll(/^  - \{ slug: ([\w-]+)/gm)].map((m) => [m[1], price("course")]),
-  ...[...yml.split(/^guides:/m)[1].matchAll(/^  - \{ slug: ([\w-]+)/gm)].map((m) => [m[1], price("guide")]),
+  ...[...yml.split(/^guides:/m)[1].matchAll(/^  - \{ slug: ([\w-]+)(?:.*?\bprice: (\d+))?/gm)].map((m) => [m[1], m[2] ? m[2] * 100 : price("guide")]),
   ...[...yml.matchAll(/^  - id: ([\w-]+)/gm)].map((m) => [m[1], price("guide")]),
   ["placement-bundle", price("bundle")],
 ];
