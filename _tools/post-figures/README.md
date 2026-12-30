@@ -4,6 +4,7 @@
 into `assets/img/posts/`. Needs `pip install fonttools brotli`.
 
 - `saqp.py`: quadruple patterning figure for the CXMT article.
+- `checkpoint.py`: checkpoint and restart timeline for the Moore Threads cluster article.
 - `sketch.py`: small hand-drawn style SVG kit (wobbly lines, light and dark colours, embedded letters).
 - `data.json`: simulated points (ngspice 42, SKY130, typical, 1.8 V, 27 °C) for the graphs.
 - `patrick-hand.woff2`: Patrick Hand by Patrick Wagesreiter, SIL Open Font License 1.1 (`OFL.txt`).
