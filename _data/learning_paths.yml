@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: cascode-current-mirror
+  added: "2026-12-31 09:45"
+  title: "The Cascode Current Mirror"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of module 1.2 of Analog VLSI Design. It shows why the current of a basic mirror changes with the output voltage and how one more transistor on each side stops that, explains the job of all four transistors, writes down a full specification, and reads the current and resistance curves, simulated with the open GF180MCU 180 nm models. It also lists everything in the complete module and has ten questions to test yourself."
+  exclusive: "The complete module, 40 pages in nine parts. One real 10 to 20 µA cascode mirror, from a written specification to a checked layout: the output resistance derived step by step, W and L of all four transistors with a reason for each, the first size that fails in the fast, cold corner and how it is fixed, the voltage the circuit costs, 13 parameters with the equation and the test for each, 15 corner and temperature cases, Monte Carlo and yield, a two-row layout with DRC, LVS and post-layout results, a real wiring mistake that only LVS found, a debugging chart, nine worked exercises and ten interview questions. The last part shows what to do when the process changes, with the same circuit in open 180, 130 and 45 nm models. The Cadence Virtuoso and ADE steps are written from public material and have not been run; every ngspice result was. Netlists, the layout script and the GDS file are attached inside the PDF."
 - slug: memory-technologies-compared
   added: "2026-12-31 09:30"
   title: "Eight Memories Compared"
