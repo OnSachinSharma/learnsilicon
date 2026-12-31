@@ -23,6 +23,7 @@ adsense_slot_in_article: ""   # ad unit ID for the in-article slot
 adsense_slot_sidebar: ""      # ad unit ID for the end-of-post slot
 google_analytics: "G-0TQ665ZTCM"   # GA4 measurement ID (learnsilicon.com)
 exclusive_buy_url: ""   # (old, unused by the Exclusive PDFs) payment link for lesson packs
+contact_email: "way2learnsilicon@gmail.com" # shown on the "Stuck? Email us" card (_includes/help-card.html); "" hides it
 # Where the "Get Exclusive" details form is sent. FormSubmit emails each request to this address.
 # The first request sends an activation email: open it and click Activate once.
 exclusive_form: "https://formsubmit.co/ajax/way2learnsilicon@gmail.com"
