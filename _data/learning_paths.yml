@@ -1,6 +1,12 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: memory-technologies-compared
+  added: "2026-12-31 09:30"
+  title: "Eight Memories Compared"
+  level: Beginner
+  pages: 16
+  description: "SRAM, DRAM, NAND, NOR, MRAM, RRAM, PCM and FeRAM side by side: how each stores a bit, how fast it is, how long it lasts and where it is used. Then the work under way at the end of 2026, graded by how close it is to a product. With eight figures, worked numbers for a 70-billion-weight AI model, practice questions with answers and 39 references."
 - slug: vlsi-in-60-drawings
   added: "2026-12-30 13:30"
   title: "VLSI in 60 Drawings"
