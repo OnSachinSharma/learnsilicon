@@ -1022,3 +1022,12 @@ html:has(.search-panel[open]){overflow:hidden;scrollbar-gutter:stable}
   .hero-home~.home-layout .section-title{font-size:12.5px;letter-spacing:.05em}
   .hero-home~.home-layout .section-row .updated{font-size:12px}
 }
+
+/* "Stuck? Email us" card (_includes/help-card.html) */
+.help-card{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin:28px 0;padding:18px 22px;border-radius:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent)}
+.help-card h2{margin:0 0 4px;font-size:18px;line-height:1.3}
+.help-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.help-act{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.help-addr{font-size:13px;color:var(--muted);user-select:all}
+.block>.help-card{margin:0}
+@media (max-width:640px){.help-card{flex-direction:column;align-items:stretch}.help-act .btn{text-align:center}}

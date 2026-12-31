@@ -1,0 +1,26 @@
+{%- comment -%}"Stuck? Email us" card. Pass topic="..." to put the page's name in the email subject, id for a unique heading.
+The address comes from site.contact_email in _config.yml; set it to "" to hide the card everywhere.{%- endcomment -%}
+{%- if site.contact_email != "" -%}
+{%- if include.topic -%}{%- capture help_subject -%}Help with: {{ include.topic | strip_html }}{%- endcapture -%}{%- else -%}{%- assign help_subject = "I need help with a topic, tool or circuit" -%}{%- endif -%}
+{%- capture help_body -%}What I am stuck on (topic, tool or circuit):
+
+
+What I have tried so far:
+
+
+What I expected, and what I got instead:
+
+
+(Please attach a screenshot, schematic or error message if you have one.)
+{%- endcapture -%}
+<section class="help-card" aria-labelledby="helpTitle-{{ include.id | default: 'x' }}">
+  <div>
+    <h2 id="helpTitle-{{ include.id | default: 'x' }}">Stuck on a topic, a tool or a circuit?</h2>
+    <p>Email us and we can help. Tell us what you are working on, what you tried and where it went wrong. A screenshot or schematic makes it easier.</p>
+  </div>
+  <div class="help-act">
+    <a class="btn btn-primary" href="mailto:{{ site.contact_email }}?subject={{ help_subject | cgi_escape | replace: '+', '%20' }}&amp;body={{ help_body | cgi_escape | replace: '+', '%20' | replace: '%0A', '%0D%0A' }}">Email us your question</a>
+    <span class="help-addr">{{ site.contact_email }}</span>
+  </div>
+</section>
+{%- endif -%}
