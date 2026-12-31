@@ -1,6 +1,14 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: basic-current-mirror
+  added: "2026-12-31 09:15"
+  title: "The Basic Current Mirror"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of module 1.1 of Analog VLSI Design. It explains what a current mirror does and the job of each transistor, writes down a full specification with a reason for every limit, and reads the most important plot of a mirror, simulated with the open GF180MCU 180 nm models. It also lists everything in the complete module and has ten questions to test yourself."
+  exclusive: "The complete module, 39 pages in nine parts. One real 10 to 20 µA mirror, from a written specification to a checked layout: hand calculation of W and L, sizing from the gm/ID chart, the first size that fails on a cold chip and how it is fixed, 13 parameters with the equation and the test for each, 15 corner and temperature cases, Monte Carlo and yield, a common-centroid layout with DRC, LVS and post-layout results, a debugging chart, nine worked exercises and ten interview questions. The last part shows what to do when the process changes: which formulas stay, which numbers must be measured again, and the same circuit in open 180, 130 and 45 nm models. The Cadence Virtuoso and ADE steps are written from public material and have not been run; every ngspice result was. Netlists, the layout script and the GDS file are attached inside the PDF."
 - slug: vlsi-in-60-drawings
   added: "2026-12-30 13:30"
   title: "VLSI in 60 Drawings"

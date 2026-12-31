@@ -43,6 +43,7 @@ guides:   # deep topic guides; id = slug (also listed in learning_paths.yml with
   - { slug: design-for-test, title: "Design for Test: the complete guide", pay_url: "" }
   - { slug: low-power-design, title: "Low-Power Design: the complete guide", pay_url: "" }
   - { slug: vlsi-in-60-drawings, title: "VLSI in 60 Drawings: the complete guide", price: 167, pay_url: "" }
+  - { slug: basic-current-mirror, title: "The Basic Current Mirror: the complete module", price: 94, pay_url: "" }
 complete:   # complete editions of free web courses: lessons stay free online, the full PDF uses prices.guide; id = id
   - id: verilog-fundamentals-complete
     course: verilog-fundamentals
