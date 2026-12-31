@@ -96,7 +96,9 @@ holds the settings; its `name` must match the Worker's name in Cloudflare (`lear
 4. Make sure `ALLOWED_ORIGIN` (Text) is `https://learnsilicon.com`.
 
 ## Step C. Let the Worker find the PDFs
-The Worker looks for each PDF by file name in the Drive folder `01-PAID-current` and the folders inside it.
+The Worker looks for each PDF by file name in every Drive folder shared with its service account (normally
+`01-PAID-current`) and the folders inside, skipping any folder with "archive" in its name.
+If two folders hold the same name, `01-PAID-current` wins, then the folder shared first.
 It signs in as a Google "service account", a robot user that can only see what you share with it.
 
 1. In <https://console.cloud.google.com> create a project, then enable the **Google Drive API** for it.

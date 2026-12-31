@@ -322,9 +322,10 @@ async function generate(env, body) {
 // Keep them the same as _data/exclusive.yml.
 // When you raise a price, put the lowest price ever charged in earlierPaise. New orders use paise; buyers who
 // already paid an older price can still get fresh download links.
-// The PDFs stay in Google Drive, in the folder named by DRIVE_FOLDER below. The Worker finds each
-// one by its file name (the `pdf` of each item), so a new PDF needs no id. No PDF, no sale: an
-// order is refused before any payment when a file cannot be found.
+// The PDFs stay in Google Drive, in folders shared with the Worker's service account (normally the
+// one named by DRIVE_FOLDER below). The Worker finds each one by its file name (the `pdf` of each
+// item), so a new PDF needs no id. No PDF, no sale: an order is refused before any payment when a
+// file cannot be found.
 //   GOOGLE_DRIVE_KEY  secret   the whole JSON key file of a Google service account that the
 //                              folder is shared with (Viewer)
 //   SHOP_FILES   secret   optional, older way, used first when it has the item:
@@ -381,6 +382,7 @@ function unb64url(text) {
 
 // ---------- finding the PDFs in Google Drive ----------
 const DRIVE_FOLDER = "01-PAID-current";
+const MAX_SHARED_FOLDERS = 8;          // keeps one listing inside the free plan's request limit
 const DRIVE_API = "https://www.googleapis.com/drive/v3/files";
 const LIST_KEEP_MS = 5 * 60 * 1000;   // reuse the folder listing for this long
 const LIST_RETRY_MS = 15 * 1000;      // but look again after this long when a PDF is missing
@@ -437,7 +439,7 @@ async function driveQuery(token, q) {
   const files = [];
   let page = "";
   do {
-    const params = new URLSearchParams({ q, pageSize: "1000", fields: "nextPageToken,files(id,name,mimeType)", orderBy: "modifiedTime desc" });
+    const params = new URLSearchParams({ q, pageSize: "1000", fields: "nextPageToken,files(id,name,mimeType,sharedWithMeTime)", orderBy: "modifiedTime desc" });
     if (page) params.set("pageToken", page);
     const res = await fetch(DRIVE_API + "?" + params, { headers: { Authorization: "Bearer " + token } });
     if (!res.ok) throw new Error("drive list failed " + res.status);
@@ -448,22 +450,33 @@ async function driveQuery(token, q) {
   return files;
 }
 
-// Every PDF in DRIVE_FOLDER and the folders inside it, as a Map of file name -> Drive id.
-async function readDriveFolder(env) {
+// Every PDF shared with the service account, as a Map of file name -> Drive id: those inside any
+// shared folder (and the folders inside it), then those shared one by one. DRIVE_FOLDER is read
+// first, then the folder shared longest ago; the first copy of a name wins, so something shared
+// later can add a PDF but never replace one. Archive folders are skipped: they hold old editions.
+async function readDrive(env) {
   const token = await googleToken(env);
   const folderType = "application/vnd.google-apps.folder";
-  const roots = await driveQuery(token, "sharedWithMe and trashed = false and mimeType = '" + folderType + "' and name = '" + DRIVE_FOLDER + "'");
-  // Exactly one, so a folder of the same name shared by somebody else is never used.
-  if (roots.length !== 1) throw new Error("expected one shared " + DRIVE_FOLDER + " folder, found " + roots.length);
+  const shared = await driveQuery(token, "sharedWithMe and trashed = false and (mimeType = '" + folderType + "' or mimeType = 'application/pdf')");
+  const usable = (f) => f.mimeType === folderType && !/archive/i.test(f.name);
+  const roots = shared
+    .filter(usable)
+    .sort((a, b) => (b.name === DRIVE_FOLDER) - (a.name === DRIVE_FOLDER) || (a.sharedWithMeTime || "").localeCompare(b.sharedWithMeTime || ""))
+    .slice(0, MAX_SHARED_FOLDERS);
   const ids = new Map();
-  let level = roots;
-  for (let depth = 0; depth < 4 && level.length; depth++) {
-    const inside = level.map((f) => "'" + f.id + "' in parents").join(" or ");
-    const found = await driveQuery(token, "trashed = false and (" + inside + ")");
-    // Newest first, so if two files share a name the latest one is kept.
-    for (const f of found) if (f.mimeType === "application/pdf" && !ids.has(f.name)) ids.set(f.name, f.id);
-    level = found.filter((f) => f.mimeType === folderType);
+  const add = (files) => files.forEach((f) => f.mimeType === "application/pdf" && !ids.has(f.name) && ids.set(f.name, f.id));
+  for (const root of roots) {
+    let level = [root];
+    for (let depth = 0; depth < 4 && level.length; depth++) {
+      const inside = level.map((f) => "'" + f.id + "' in parents").join(" or ");
+      const found = await driveQuery(token, "trashed = false and (" + inside + ")");
+      add(found);   // newest first, so within one folder the latest file of a name is kept
+      level = found.filter(usable);
+    }
   }
+  add(shared);
+  if (!roots.length && !ids.size) throw new Error("nothing is shared with the service account");
+  console.log("drive:", roots.length, "shared folders,", ids.size, "PDFs");
   return ids;
 }
 
@@ -473,7 +486,7 @@ async function drivePdfs(env, maxAgeMs) {
   if (driveList && driveList.key === env.GOOGLE_DRIVE_KEY && Date.now() - driveList.at < maxAgeMs) return driveList.ids;
   let ids = null;
   try {
-    ids = await readDriveFolder(env);
+    ids = await readDrive(env);
   } catch (e) {
     console.log("drive folder not read:", e && e.message);
   }
@@ -640,7 +653,8 @@ export default {
     }
     if (req.method === "GET" && (path === "" || path === "/health")) {
       const missing = await missingPdfs(env, Object.keys(SHOP).filter((k) => SHOP[k].pdf));
-      const drive = !env.GOOGLE_DRIVE_KEY ? "off" : (await drivePdfs(env, LIST_KEEP_MS)) ? "on" : "error";
+      const found = await drivePdfs(env, LIST_KEEP_MS);
+      const drive = !env.GOOGLE_DRIVE_KEY ? "off" : found ? "on" : "error";
       return json(
         {
           ok: true,
@@ -649,6 +663,7 @@ export default {
           shop_files: missing.length === 0,
           missing,   // items on sale whose PDF cannot be found; buyers cannot pay for these
           drive,     // finding PDFs by name in Google Drive: on, off (no key) or error
+          drive_pdfs: found ? found.size : 0,   // how many PDFs the service account can see
         },
         200,
         headers

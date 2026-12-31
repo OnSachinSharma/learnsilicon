@@ -13,7 +13,7 @@ const FOLDER = "application/vnd.google-apps.folder";
 const base = { RAZORPAY_KEY_ID: "rk", RAZORPAY_KEY_SECRET: "rs", ALLOWED_ORIGIN: "https://learnsilicon.com" };
 
 // A small fake of Drive, the Google sign-in and Razorpay.
-function world({ guides = [], roots = 1, googleDown = false, publicOk = true, order = {} } = {}) {
+function world({ guides = [], shared = null, inside = {}, googleDown = false, publicOk = true, order = {} } = {}) {
   const w = { orders: 0, publicIds: [], apiIds: [], queries: 0, guides };
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(url);
@@ -40,7 +40,8 @@ function world({ guides = [], roots = 1, googleDown = false, publicOk = true, or
     }
     w.queries++;
     const q = u.searchParams.get("q");
-    if (q.startsWith("sharedWithMe")) return reply({ files: Array.from({ length: roots }, (_, i) => ({ id: "root" + i, name: "01-PAID-current", mimeType: FOLDER })) });
+    if (q.startsWith("sharedWithMe")) return reply({ files: shared || [{ id: "root0", name: "01-PAID-current", mimeType: FOLDER }] });
+    for (const [id, files] of Object.entries(inside)) if (q.includes("'" + id + "' in parents")) return reply({ files });
     if (q.includes("'root0' in parents")) return reply({ files: [{ id: "g", name: "guides", mimeType: FOLDER }] });
     if (q.includes("'g' in parents")) return reply({ files: w.guides.map((name) => ({ id: "id-" + name, name, mimeType: "application/pdf" })) });
     throw new Error("unexpected query " + q);
@@ -108,8 +109,33 @@ env = { ...base, GOOGLE_DRIVE_KEY: KEY, SHOP_FILES: '{"dram":"OLD"}' };
 r = await post(worker, env, "/shop/verify", { payment });
 assert.equal(await (await worker.fetch(new Request(r.body.links[0].url), env)).text(), "PRIVATE");
 
-// Google down, a broken key, or a second folder of the same name: ids still sell, the rest is refused.
-for (const [opts, key] of [[{ googleDown: true }, KEY], [{}, "not json"], [{ roots: 2 }, KEY]]) {
+// Two folders of the same name, a file shared by itself, and an archive with old editions.
+const pdf = (id, name) => ({ id, name, mimeType: "application/pdf" });
+const folder = (id, name, sharedWithMeTime) => ({ id, name, mimeType: FOLDER, sharedWithMeTime });
+w = world({
+  shared: [
+    pdf("LOOSE", "low-power-design-guide-exclusive.pdf"), pdf("LATE", DRAM), folder("arch", "02-archive-old-versions", "2026-01-01"),
+    folder("other", "New guides", "2026-02-01"), folder("new", "01-PAID-current", "2026-12-31"), folder("old", "01-PAID-current", "2026-12-26"),
+  ],
+  inside: {
+    old: [pdf("OLD", DRAM)],
+    new: [pdf("NEW", DRAM), pdf("RRAM", "rram-guide-exclusive.pdf")],
+    other: [pdf("X", "rram-guide-exclusive.pdf"), pdf("DFT", "design-for-test-guide-exclusive.pdf"), folder("sub-arch", "archive", "")],
+  },
+});
+worker = await fresh(); env = { ...base, GOOGLE_DRIVE_KEY: KEY };
+for (const [item, id] of [["dram", "OLD"], ["rram", "RRAM"], ["design-for-test", "DFT"], ["low-power-design", "LOOSE"]]) {
+  const order = { amount_paid: 99999, notes: { item } };
+  const inner = globalThis.fetch;
+  globalThis.fetch = (url, init) => String(url).includes("/v1/orders/") ? Promise.resolve(Response.json({ status: "paid", created_at: Date.now() / 1000, ...order })) : inner(url, init);
+  r = await post(worker, env, "/shop/verify", { payment });
+  await worker.fetch(new Request(r.body.links[0].url), env);
+  assert.equal(w.apiIds.pop(), id, item);
+}
+r = await health(worker, env); assert.equal(r.drive, "on"); assert.equal(r.drive_pdfs, 4);
+
+// Google down, a broken key, or nothing shared: ids still sell, the rest is refused.
+for (const [opts, key] of [[{ googleDown: true }, KEY], [{}, "not json"], [{ shared: [] }, KEY]]) {
   w = world({ guides: [DRAM, "rram-guide-exclusive.pdf"], ...opts }); worker = await fresh();
   env = { ...base, GOOGLE_DRIVE_KEY: key, SHOP_FILES: '{"dram":"D1"}' };
   assert.equal((await post(worker, env, "/shop/order", buy)).status, 200);
