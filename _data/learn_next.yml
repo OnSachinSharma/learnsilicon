@@ -3,6 +3,7 @@
 - { url: /learning/guides/6t-sram/, title: "The 6T SRAM cell (free PDF)", why: "How the cell holds, reads and writes a bit, with simulated curves.", tags: [sram, memory-design] }
 - { url: /learning/guides/dram/, title: "The 1T1C DRAM cell and array (free PDF)", why: "Charge sharing, sensing and refresh, from the first capacitor.", tags: [dram, hbm, hbm4, hbm4e] }
 - { url: /learning/guides/ai-hardware-foundations/, title: "AI hardware foundations (free PDF)", why: "Matrix maths, the roofline and systolic arrays.", tags: [ai-chips, ai-accelerators, ai-hardware, systolic-array] }
+- { url: /learning/guides/memory-technologies-compared/, title: "Eight memories compared (free PDF)", why: "SRAM to FeRAM: speed, lifetime, uses and what comes next.", tags: [memory, nand, mram, rram] }
 - { url: /learning/guides/cmos-inverter/, title: "The CMOS inverter (free PDF)", why: "The smallest logic gate, measured on SKY130 transistors.", tags: [cmos, inverter, gaa, pmos, finfet, device-physics] }
 - { url: /learning/finfet-fabrication/, title: "How a FinFET is made (3D animation)", why: "Fins, stand-in gate and wrapped metal gate, in 18 steps.", tags: [finfet, gaa, process-technology, device-physics] }
 - { url: /learning/transistor-fabrication/, title: "How a transistor is made (3D animation)", why: "Eighteen steps from bare silicon to copper wires.", tags: [finfet, gaa, lithography, euv, fabrication, device-physics, process-technology] }
