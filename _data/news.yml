@@ -1,6 +1,24 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2027-01-01
+  region: Global
+  title: "South Korea's chip exports triple to $534.2 billion in 2026"
+  summary: "Trade ministry figures released on 1 January show chip exports rose 208 percent and made up about 45 percent of all goods sold abroad. December alone brought in $74.5 billion, the first time chips have passed $70 billion in a month. Total exports reached a record $1.19 trillion."
+  source: "Aju Press, citing South Korea's trade ministry"
+  url: "https://www.ajupress.com/view/20270101091436020"
+- date: 2026-12-31
+  region: India
+  title: "India says 110 chip design startups and small firms now have DLI support"
+  summary: "Minister of State Jitin Prasada gave the number in a written Lok Sabha reply on 30 December. The Design Linked Incentive scheme has an outlay of ₹1,000 crore and gives fabless firms access to advanced design tools. Deep-tech startups can now keep that status for up to 20 years after they are incorporated."
+  source: "Free Press Journal; ANI"
+  url: "https://www.freepressjournal.in/business/indias-chip-dreams-gain-momentum-1000-crore-semiconductor-scheme-backs-110-startups-msmes"
+- date: 2026-12-31
+  region: Global
+  title: "Parts for 1.6T optical links run short, from laser wafers to signal chips"
+  summary: "TrendForce says about two-thirds of demand for indium phosphide wafers, the base for the lasers, is not being met. Signal-processing chips for these modules take more than a year to arrive, and only Broadcom and Marvell can supply them reliably. A December fire at a Furukawa Electric plant in Japan tightened laser supply further."
+  source: "TrendForce"
+  url: "https://www.trendforce.com/presscenter/news/20261231-13382.html"
 - date: 2026-12-30
   region: Global
   title: "South Korea's chip output slips for a second month as stocks build up"
@@ -343,21 +361,3 @@
   summary: "Renesas has agreed to buy the land, buildings and equipment of Sharp's Kameyama Plant No. 2 in Mie Prefecture for 85 billion yen, with the handover planned for April 2027. It intends to make power MOSFETs and analog chips such as memory interfaces there on 300mm wafers, aimed first at AI data centres. No start date for production was given."
   source: "Renesas Electronics"
   url: "https://www.renesas.com/en/about/newsroom/renesas-and-sharp-enter-agreement-renesas-acquire-sharp-s-kameyama-plant-no-2-and-begin-exploring"
-- date: 2026-12-15
-  region: Global
-  title: "imec and partners print 18 nm pitch metal lines in a single High-NA EUV exposure"
-  summary: "An IEDM paper from imec with Samsung, Lam Research and ASML shows ruthenium lines at 18 nm pitch patterned in one 0.55 NA EUV exposure with metal-oxide resist and dry development, avoiding the pitch walk that comes with multiple patterning. Test structures were defect-free over 1.2 mm line lengths. A design study with curvilinear M0 layouts found 11 percent more M1 routing resource and 9 to 13 percent fewer vias in upper layers."
-  source: "IEEE IEDM 2026 session listing"
-  url: "https://iedm26.mapyourshow.com/8_0/sessions/session-details.cfm?scheduleid=264"
-- date: 2026-12-15
-  region: Global
-  title: "SK hynix weighs a memory packaging and test plant in Japan's Miyagi Prefecture"
-  summary: "Nikkei reports that SK hynix is in talks with the Korean and Japanese governments about a back-end plant in Miyagi that would dice, package and test memory chips, with an investment of several hundred billion yen and an announcement possible next year. SK hynix says it is reviewing options for additional production bases and that nothing has been decided. The report follows the company's board approval last week of a back-end site in Malaysia."
-  source: "Nocut News (citing Nikkei)"
-  url: "https://en.nocutnews.co.kr/news/6621673"
-- date: 2026-12-15
-  region: Global
-  title: "Solidigm takes its floating-gate penta-level NAND to 240 layers"
-  summary: "In an IEDM paper co-authored with SK hynix, Solidigm describes a five-bits-per-cell (PLC) floating-gate NAND platform that moves from 192 to 240 layers and reaches an areal density of 30.9 Gb per square millimetre through a tighter pillar layout. A digitally timed programming scheme narrows the stored voltage states, and the recovered margin can go to lower bit error rates or faster programming. The paper is presented on 15 December in San Francisco."
-  source: "IEEE IEDM 2026 session listing"
-  url: "https://iedm26.mapyourshow.com/8_0/sessions/session-details.cfm?scheduleid=212"
