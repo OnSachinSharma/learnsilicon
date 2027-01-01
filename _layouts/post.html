@@ -42,6 +42,7 @@ layout: default
       <strong>LearnSilicon</strong>
       <p>Clear, practical articles on VLSI, chip design and electronics, from first principles. <a href="{{ '/about/' | relative_url }}">About LearnSilicon →</a></p>
     </div>
+    {% if site.social.linkedin != "" %}<a class="btn btn-ghost author-follow" href="{{ site.social.linkedin }}" target="_blank" rel="noopener">Follow us on LinkedIn</a>{% endif %}
   </footer>
 
   {% assign related = site.categories[cat] | where_exp: "p", "p.url != page.url" %}

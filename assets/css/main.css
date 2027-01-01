@@ -111,6 +111,8 @@ pre code{background:none;padding:0;font-size:inherit}
 .author-box{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px 22px;margin:40px 0}
 .author-box img{border-radius:50%;flex:none}
 .author-box p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.author-follow{flex:none;align-self:center;margin-left:auto}
+@media (max-width:640px){.author-box{flex-wrap:wrap}.author-box>div{flex:1;min-width:0}.author-follow{width:100%;margin:0;text-align:center}}
 .related h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .related ul{padding-left:18px}
 .related li{margin:6px 0}
