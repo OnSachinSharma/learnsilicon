@@ -1,0 +1,4 @@
+.subckt inv A Y VSS VDD
+X0 Y A VSS VSS nfet_03v3 w=1u l=0.28u
+X1 Y A VDD VDD pfet_03v3 w=2u l=0.28u
+.ends
