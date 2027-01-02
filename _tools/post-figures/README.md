@@ -10,6 +10,7 @@ into `assets/img/posts/`. Needs `pip install fonttools brotli`.
 - `yttria_wall.py`: what fluorine plasma does to quartz, alumina and yttria, for the yttrium article.
 - `three_topics.py`: the figures for the AI and VLSI engineers, CPU/GPU/TPU/NPU, and VLSI vs embedded articles.
 - `missing_topics.py` (with `finfet_sky130.json`): figures for the FinFET, HBM, stick diagram and "What is VLSI" articles. `stick_order.py` counts diffusion breaks for every gate order.
+- `missing_topics_2.py` (with `abc_recipes.json`): figures for the quantum, Verilog basics, free tools, AI in VLSI, VLSI career and in-memory computing articles.
 - `memcmp.py`: the eight clean technical drawings in the memory comparison article and its PDF.
 - `sketch.py`: small hand-drawn style SVG kit (wobbly lines, light and dark colours, embedded letters).
 - `data.json`: simulated points (ngspice 42, SKY130, typical, 1.8 V, 27 °C) for the graphs.
