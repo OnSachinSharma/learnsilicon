@@ -1,6 +1,22 @@
 # Visual learning paths: free PDF + thumbnail in /assets/learning-paths/<slug>.pdf|.jpg
 # "added" (UTC, "YYYY-MM-DD HH:MM") sets the order on /learning/: newest first. Always set it on new entries.
 # "exclusive" describes the paid Exclusive edition of each guide.
+- slug: current-sources
+  added: "2027-01-02 07:25"
+  title: "Current Sources"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of module 1.4 of Analog VLSI Design. It shows why one transistor with a fixed gate voltage gives anything from 1.8 to 59 µA, how a mirror with two resistors brings the current under control, writes down a full specification, and reads the current and resistance curves, simulated with the open GF180MCU 180 nm models. It also lists everything in the complete module and has ten questions to test yourself."
+  exclusive: "The complete module, 44 pages in nine parts. One real PMOS current source, 10 µA in and 20 µA out, from a written specification to a checked layout: what a resistor in the source does to output resistance, mismatch and noise, how many volts to give it, the strip and the W and L with a reason for each, a first size that fails and how it is fixed, a noise result that was too good to be true, the NMOS version, 13 parameters with the equation and the test for each, 135 corner, temperature and supply cases, Monte Carlo and yield, a layout with matched resistors, DRC, LVS and post-layout results, a debugging chart, nine worked exercises and ten interview questions. The last part shows what to do when the process changes, with the same circuit in open 180, 130 and 45 nm models. The Cadence Virtuoso and ADE steps are written from public material and have not been run; every ngspice result was. Netlists, the layout script and the GDS file are attached inside the PDF."
+- slug: wide-swing-current-mirror
+  added: "2027-01-02 07:20"
+  title: "The Wide-Swing Cascode Mirror"
+  level: Intermediate
+  pages: 11
+  kind: guide
+  description: "A free 11-page preview of module 1.3 of Analog VLSI Design. It shows where a normal cascode mirror wastes more than half a volt and how a bias transistor wins it back, explains the job of every transistor, writes down a full specification, and reads the current and resistance curves, simulated with the open GF180MCU 180 nm models. It also lists everything in the complete module and has ten questions to test yourself."
+  exclusive: "The complete module, 41 pages in nine parts. One real 10 to 20 µA wide-swing mirror, from a written specification to a checked layout: the two limits of the bias voltage, the textbook quarter-size rule and why it fails in every corner, the calculation that repairs it, W and L of every transistor with a reason for each, 13 parameters with the equation and the test for each, 15 corner and temperature cases, Monte Carlo and yield, a layout with DRC, LVS and post-layout results, our own DRC errors and a short that only LVS found, a debugging chart, nine worked exercises and ten interview questions. The last part shows what to do when the process changes, with the same circuit in open 180, 130 and 45 nm models. The Cadence Virtuoso and ADE steps are written from public material and have not been run; every ngspice result was. Netlists, the layout script and the GDS file are attached inside the PDF."
 - slug: cascode-current-mirror
   added: "2026-12-31 09:45"
   title: "The Cascode Current Mirror"
