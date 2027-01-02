@@ -13,6 +13,7 @@
 - { url: /learning/verilog-fundamentals/, title: "Verilog Fundamentals (free course)", why: "Eight lessons with code you can run.", tags: [verilog, rtl, systemverilog, fsm] }
 - { url: /learning/guides/rtl-to-gdsii/, title: "RTL to GDSII (free PDF)", why: "The twelve steps from Verilog to a layout.", tags: [asic-flow, physical-design, synthesis, asic, fabless, tape-out] }
 - { url: /learning/guides/analog-design-flow/, title: "The analog design flow (free PDF)", why: "A two-stage op-amp, from spec sheet to layout.", tags: [analog, amplifiers] }
+- { url: /learning/guides/layout-basics/, title: "Layout basics (free PDF)", why: "From the sketch to real shapes that pass the rule checks.", tags: [layout, standard-cells] }
 - { url: /learning/guides/vlsi-tools/, title: "VLSI tools: which tool for which job (free PDF)", why: "The industry tools, with a free one to practise on for each.", tags: [eda, open-source-eda, pdk] }
 - { url: /learning/chip-explorer/, title: "3D chip explorer", why: "Take a chip and its package apart, piece by piece.", tags: [advanced-packaging, packaging, chiplets, interposer] }
 - { url: /learning/questions/, title: "Interview questions by role", why: "100 questions with answers for each of six roles.", tags: [jobs] }
