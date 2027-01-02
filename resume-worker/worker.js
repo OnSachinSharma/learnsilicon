@@ -349,6 +349,8 @@ GUIDE_IDS.forEach((id) => (SHOP[id] = { paise: 7400, earlierPaise: 6400, files: 
 SHOP["vlsi-in-60-drawings"] = { paise: 16700, files: ["vlsi-in-60-drawings"], pdf: "vlsi-in-60-drawings-guide-exclusive.pdf" };
 SHOP["basic-current-mirror"] = { paise: 9400, files: ["basic-current-mirror"], pdf: "basic-current-mirror-guide-exclusive.pdf" };
 SHOP["cascode-current-mirror"] = { paise: 9400, files: ["cascode-current-mirror"], pdf: "cascode-current-mirror-guide-exclusive.pdf" };
+SHOP["wide-swing-current-mirror"] = { paise: 9400, files: ["wide-swing-current-mirror"], pdf: "wide-swing-current-mirror-guide-exclusive.pdf" };
+SHOP["current-sources"] = { paise: 9400, files: ["current-sources"], pdf: "current-sources-guide-exclusive.pdf" };
 SHOP["placement-bundle"] = { paise: 20000, earlierPaise: 12900, files: KIT_IDS };
 
 const LINK_MINUTES = 30;        // how long one download link works

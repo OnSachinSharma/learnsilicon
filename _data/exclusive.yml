@@ -45,6 +45,8 @@ guides:   # deep topic guides; id = slug (also listed in learning_paths.yml with
   - { slug: vlsi-in-60-drawings, title: "VLSI in 60 Drawings: the complete guide", price: 167, pay_url: "" }
   - { slug: basic-current-mirror, title: "The Basic Current Mirror: the complete module", price: 94, pay_url: "" }
   - { slug: cascode-current-mirror, title: "The Cascode Current Mirror: the complete module", price: 94, pay_url: "" }
+  - { slug: wide-swing-current-mirror, title: "The Wide-Swing Cascode Mirror: the complete module", price: 94, pay_url: "" }
+  - { slug: current-sources, title: "Current Sources: the complete module", price: 94, pay_url: "" }
 complete:   # complete editions of free web courses: lessons stay free online, the full PDF uses prices.guide; id = id
   - id: verilog-fundamentals-complete
     course: verilog-fundamentals
