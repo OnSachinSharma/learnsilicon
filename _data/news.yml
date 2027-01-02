@@ -1,6 +1,30 @@
 # Newest first. Each item: date (YYYY-MM-DD), region (India | Global), title, summary, source, url
 # RULE for anyone adding news: write every title and summary in your own words. Never copy or lightly edit text from the source; keep only the facts, figures and names.
 # Also follow the DAILY RUN RULES at the top of README.md.
+- date: 2027-01-02
+  region: Global
+  title: "Yttrium licences stay in place as China's other rare earth pause nears 10 January"
+  summary: "Washington and Beijing have agreed to run their trade truce to 10 July 2027, but the formal notice pausing China's October 2025 rare earth rules still ends on 10 January. The April 2025 controls, which cover yttrium and six other rare earths, were never paused. Yttrium oxide coats the inside of plasma etch chambers."
+  source: "RawMaterials.net; Thomson Reuters"
+  url: "https://rawmaterials.net/rare-earths-many-open-questions-heading-into-the-new-year/"
+- date: 2027-01-02
+  region: Global
+  title: "US chip export act is due to become law without the President's signature"
+  summary: "Senator Elizabeth Warren's office puts the moment at midnight Eastern time on 2 January, ten days after the bill reached the President, leaving out Sundays. Higher penalties and the ban on licences for the most powerful AI chips apply at once. Rules on remote access follow within 60 days and those on chipmaking tools within 150."
+  source: "Office of Senator Warren via Forth; Troutman Pepper Locke"
+  url: "https://www.forth.news/lists/ussen-warren/Cia9LQff6tz9fyhEFb4pC"
+- date: 2027-01-01
+  region: India
+  title: "Tata's Assam chip packaging plant to be inaugurated by mid-2027, minister says"
+  summary: "IT minister Ashwini Vaishnaw gave the first-half timing on 1 January and showed chips from the five Indian units now in commercial production: Micron, Kaynes, CG Semi, CDIL and Suchi Semicon. Kaynes is exporting to the US, CDIL to Germany and Suchi to Japan. Twelve projects in six states have been approved so far."
+  source: "PTI via ETV Bharat"
+  url: "https://www.etvbharat.com/en/technology/india-to-get-own-mobile-brand-in-2027-asia-largest-atmp-chip-plant-in-assam-in-h1-says-ashwini-vaishnaw-enn27010104891"
+- date: 2027-01-01
+  region: Global
+  title: "Chinese fabs have imported about 343 ASML immersion scanners that need upkeep"
+  summary: "The count covers imports by Chinese-owned fabs from 2012 to early 2026 and comes from a research centre quoted by Reuters. An industry source says such machines need calibration by their maker about every six months, and some light source parts last around a year. The new US act targets servicing as well as sales."
+  source: "TrendForce, citing Reuters and The Economic Observer"
+  url: "https://trendforce.com/news/2027/01/01/news-u-s-curbs-threaten-china-chip-tool-servicing-smics-asml-replacement-cost-estimated-nearly-60-higher"
 - date: 2027-01-01
   region: Global
   title: "South Korea's chip exports triple to $534.2 billion in 2026"
@@ -337,27 +361,3 @@
   summary: "Apple has made about $8.5 billion in purchase commitments for memory from Micron's Manassas, Virginia plant, to be used with Apple's own 5G modems. The chips will be LPDDR5X on Micron's 1-alpha process, which the companies say will be the first LPDDR5X made in the US, with output starting in 2028. Micron is adding more than $1 billion of capacity at the site."
   source: "Apple Newsroom"
   url: "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/"
-- date: 2026-12-16
-  region: Global
-  title: "imec puts a lifetime number on 300 mm monolayer WSe₂ p-type transistors"
-  summary: "In an IEDM paper scheduled for the afternoon of 16 December, imec reports what it calls the first bias temperature instability study of monolayer WSe₂ pFETs made on 300 mm wafers at a 50 nm contacted gate pitch. For a ten-year life it extrapolates a maximum overdrive of 1.1 V at 25 °C, falling to 0.41 V at 125 °C. Hole trapping in the gate dielectric, which partly recovers, dominates at low bias, while permanent trap generation appears at higher stress."
-  source: "IEEE IEDM 2026 tip sheet"
-  url: "https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2026-Tipsheet-FINAL.pdf#imec-wse2"
-- date: 2026-12-16
-  region: Global
-  title: "Intel builds germanium nanoribbon PMOS with a sub-nanometre gate stack"
-  summary: "Intel's IEDM paper 33.1, in the 16 December morning session, pairs germanium nanoribbon p-channel transistors with an ultra-thin germanium oxynitride interface under hafnium oxide. The company reports an equivalent oxide thickness of 0.64 nm in nanoribbon devices against 1.00 nm for its silicon reference, hole mobility near 230 cm²/V·s, and lower bias temperature instability than silicon at the same oxide field. Intel presents it as a route to germanium PMOS in future stacked CFET transistors."
-  source: "IEEE IEDM 2026 tip sheet; BALD Engineering"
-  url: "https://www.blog.baldengineering.com/2026/12/iedm-2026-intel-demonstrates-germanium.html"
-- date: 2026-12-16
-  region: Global
-  title: "SK hynix plans a shared development platform for customer-specific AI memory"
-  summary: "In an IEDM keynote on 14 December, the head of SK hynix's future technology research unit said the company is building a common technology platform for memory tailored to individual customers' AI systems. It rests on bonding separately made cell and peripheral-circuit wafers, design-technology co-optimisation that SK hynix credits with about 15 percent faster data transfer and, with AI help, roughly 35 percent shorter development, and a planned extension of that co-design to packaging and whole systems. No product timeline was given."
-  source: "TheElec"
-  url: "https://www.thelec.net/news/articleView.html?idxno=16480"
-- date: 2026-12-15
-  region: Global
-  title: "Renesas to buy a former Sharp LCD plant and convert it for 300mm power chips"
-  summary: "Renesas has agreed to buy the land, buildings and equipment of Sharp's Kameyama Plant No. 2 in Mie Prefecture for 85 billion yen, with the handover planned for April 2027. It intends to make power MOSFETs and analog chips such as memory interfaces there on 300mm wafers, aimed first at AI data centres. No start date for production was given."
-  source: "Renesas Electronics"
-  url: "https://www.renesas.com/en/about/newsroom/renesas-and-sharp-enter-agreement-renesas-acquire-sharp-s-kameyama-plant-no-2-and-begin-exploring"

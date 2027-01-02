@@ -7,6 +7,7 @@ into `assets/img/posts/`. Needs `pip install fonttools brotli`.
 - `checkpoint.py`: checkpoint and restart timeline for the Moore Threads cluster article.
 - `nand_tools.py`: wafers and bits from a taller NAND stack, for the China fab licence article.
 - `korea_price_volume.py`: export value drawn as price times volume, for the Korea chip export article.
+- `yttria_wall.py`: what fluorine plasma does to quartz, alumina and yttria, for the yttrium article.
 - `three_topics.py`: the figures for the AI and VLSI engineers, CPU/GPU/TPU/NPU, and VLSI vs embedded articles.
 - `memcmp.py`: the eight clean technical drawings in the memory comparison article and its PDF.
 - `sketch.py`: small hand-drawn style SVG kit (wobbly lines, light and dark colours, embedded letters).
